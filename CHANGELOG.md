@@ -1,3 +1,6 @@
+6.4.2
+- Correction : le comptage anonyme des mondes actifs, désactivé par erreur depuis la 4.0.0, fonctionne de nouveau. L'envoi ne bloque plus l'interface si le serveur ne répond pas
+
 6.4.1
 - Diminution de la taille de la police du texte standard
 

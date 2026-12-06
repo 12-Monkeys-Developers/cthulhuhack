@@ -1,6 +1,6 @@
 // Import Modules
 import { CTHACK } from "./module/config.mjs"
-import { SYSTEM_NAME, LOG_HEAD, DEV_MODE } from "./module/constants.mjs"
+import { SYSTEM_NAME, LOG_HEAD } from "./module/constants.mjs"
 import { registerHandlebarsHelpers } from "./module/helpers.mjs"
 import { registerSystemSettings } from "./module/settings.mjs"
 import { CthackUtils } from "./module/utils.mjs"
@@ -167,12 +167,15 @@ Hooks.once("init", function () {
 })
 
 // Register world usage statistics
-function registerWorldCount(registerKey) {
-  if (game.user.isGM) {
+async function registerWorldCount(registerKey) {
+  if (!game.user.isGM) return
+
+  // Asynchronous : the interface is not blocked while waiting for the server
+  try {
     let worldKey = game.settings.get(registerKey, "worldKey")
-    if (worldKey == undefined || worldKey == "") {
+    if (!worldKey) {
       worldKey = foundry.utils.randomID(32)
-      game.settings.set(registerKey, "worldKey", worldKey)
+      await game.settings.set(registerKey, "worldKey", worldKey)
     }
 
     // Simple API counter
@@ -184,22 +187,19 @@ function registerWorldCount(registerKey) {
       system_version: game.system.version,
     }
 
-    let apiURL = "https://worlds.qawstats.info/worlds-counter"
-    $.ajax({
-      url: apiURL,
-      type: "POST",
-      data: JSON.stringify(worldData),
-      contentType: "application/json; charset=utf-8",
-      dataType: "json",
-      async: false,
+    await fetch("https://worlds.qawstats.info/worlds-counter", {
+      method: "POST",
+      headers: { "Content-Type": "application/json; charset=utf-8" },
+      body: JSON.stringify(worldData),
     })
+  } catch (error) {
+    console.warn(LOG_HEAD + "World count registration failed", error)
   }
 }
 
 Hooks.once("ready", function () {
-  if (!DEV_MODE) {
-    registerWorldCount("cthack")
-  }
+  // Local development is told apart by its version, "#{VERSION}#"
+  registerWorldCount("cthack")
 
   // Game Manager
   game.system.applicationManager = new applications.CthulhuHackManager()
