@@ -1,0 +1,517 @@
+/*
+ * Interface « Art déco 1920 » (6.5.0) : laque noire, filets de laiton, capitales espacées, dés néons couleur laiton.
+ */
+body.cth-artdeco {
+  --ad-noir: #0d0e0c;
+  --ad-laque: #151612;
+  --ad-laiton: #c9a55a;
+  --ad-laiton-pale: #ecd9a6;
+  --ad-laiton-sombre: #6e5a2e;
+  --ad-vert: #9fd45a;
+  --ad-rouge: #d0574a;
+  --ad-texte: #ece4d0;
+  --ad-gris: #a69c86;
+  --ad-filet: rgba(201, 165, 90, 0.35);
+  --ad-capitales: "CTH Josefin", "Josefin Sans", sans-serif;
+  --ad-titre: "CTH Playfair", "Playfair Display", serif;
+  --cth-de: 236 200 120;
+  --cth-de-texte: #fff4d8;
+  --cth-degat: 224 87 74;
+  --cth-attaque: 159 212 90;
+  --cth-chiffres: "CTH Josefin", sans-serif;
+  --cth-champ: rgba(0, 0, 0, 0.45);
+  --cth-champ-bord: rgba(201, 165, 90, 0.45);
+  --cth-champ-texte: var(--ad-texte);
+  /* Fenêtres (jets, objets, recherche, gestionnaire) : laque, filets de laiton, rayons de soleil */
+  --fen-cadre: 3px solid var(--ad-laiton-sombre);
+  --fen-rayon: 2px;
+  --fen-rayon-petit: 0;
+  --fen-ombre: 0 0 0 1px #000, 0 18px 50px rgba(0, 0, 0, 0.8);
+  --fen-entete-fond: rgba(0, 0, 0, 0.85);
+  --fen-entete-texte: var(--ad-laiton);
+  --fen-entete-police: 12px var(--ad-capitales);
+  --fen-entete-espace: 0.2em;
+  --fen-fond:
+    radial-gradient(ellipse 95% 75% at 50% 0%, transparent, var(--ad-laque) 78%),
+    repeating-conic-gradient(from 90deg at 50% 0%, rgba(201, 165, 90, 0.07) 0deg 3deg, transparent 3deg 9deg), var(--ad-laque);
+  --fen-contenu-ombre: inset 0 0 0 5px var(--ad-laque), inset 0 0 0 6px var(--ad-filet);
+  --fen-texte: var(--ad-texte);
+  --fen-police: 15px/1.35 "EBGaramond", serif;
+  --fen-filet: var(--ad-filet);
+  --fen-cartouche: rgba(0, 0, 0, 0.32);
+  --fen-plateau: radial-gradient(60% 90% at 50% 45%, rgba(201, 165, 90, 0.14), transparent 70%), rgba(0, 0, 0, 0.4);
+  --fen-legende: 11px var(--ad-capitales);
+  --fen-legende-texte: var(--ad-laiton);
+  --fen-titre: italic 600 26px/1.1 var(--ad-titre);
+  --fen-titre-texte: var(--ad-laiton-pale);
+  --fen-valeur: italic 700 32px/1 var(--ad-titre);
+  --fen-valeur-texte: var(--ad-laiton-pale);
+  --fen-valeur-ombre: 0 2px 0 #000;
+  --fen-accent: 201 165 90;
+  --fen-case: rgba(201, 165, 90, 0.35);
+  --fen-pouce: var(--ad-noir);
+  --fen-option-fond: var(--ad-laque);
+  --fen-option-texte: var(--ad-texte);
+  --fen-bouton-fond: transparent;
+  --fen-bouton-bord: 1px solid var(--ad-laiton-sombre);
+  --fen-bouton-texte: var(--ad-laiton-pale);
+  --fen-bouton-police: 12px var(--ad-capitales);
+  --fen-bouton-survol-fond: rgba(201, 165, 90, 0.14);
+  --fen-bouton-survol-texte: var(--ad-laiton-pale);
+  --fen-bouton-lueur: 0 0 12px rgba(201, 165, 90, 0.3);
+  --fen-defaut-fond: linear-gradient(var(--ad-laiton-pale), var(--ad-laiton));
+  --fen-defaut-texte: #1a1408;
+  --fen-defaut-bord: 1px solid var(--ad-laiton);
+  --fen-image-bord: 1px solid var(--ad-laiton-sombre);
+  --fen-alerte: #e8c26a;
+}
+
+/* ---------- Fenêtre ---------- */
+body.cth-artdeco .cthack.sheet.actor {
+  border: 3px solid var(--ad-laiton-sombre);
+  box-shadow:
+    0 0 0 1px #000,
+    0 18px 50px rgba(0, 0, 0, 0.8);
+}
+body.cth-artdeco .cthack.sheet.actor .window-header {
+  background: rgba(0, 0, 0, 0.75);
+  border-bottom: 1px solid var(--ad-laiton-sombre);
+  color: var(--ad-laiton);
+  font-family: var(--ad-capitales);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+body.cth-artdeco .cthack.sheet.actor .window-content {
+  background:
+    linear-gradient(rgba(13, 14, 12, 0.6), rgba(13, 14, 12, 0.85)),
+    var(--ad-laque) url("../ui/sheet.webp") center / cover;
+  color: var(--ad-texte);
+  font:
+    15px/1.35 "EBGaramond",
+    serif;
+}
+body.cth-artdeco .cthack.sheet.actor .cth-titre {
+  font: 11px var(--ad-capitales);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--ad-laiton);
+}
+body.cth-artdeco .cthack.sheet.actor .cth-titre::before,
+body.cth-artdeco .cthack.sheet.actor .cth-titre::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--ad-laiton));
+}
+body.cth-artdeco .cthack.sheet.actor .cth-titre::after {
+  transform: scaleX(-1);
+}
+
+/* ---------- Colonne de gauche ---------- */
+body.cth-artdeco .cthack.sheet.actor.character .sidebar.cth-gauche {
+  border-right: 1px solid rgba(201, 165, 90, 0.3);
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.35), transparent);
+}
+body.cth-artdeco .cthack.sheet.actor.character .cth-portrait {
+  width: 160px;
+}
+body.cth-artdeco .cthack.sheet.actor.character .cth-portrait img {
+  width: 100%;
+  filter: drop-shadow(0 6px 14px #000);
+}
+body.cth-artdeco .cthack.sheet.actor.character .cth-sauv {
+  min-height: 34px;
+  padding-left: 14px;
+  border: 1px solid var(--ad-filet);
+  background: rgba(0, 0, 0, 0.35);
+  clip-path: polygon(8px 0, 100% 0, 100% 100%, 8px 100%, 0 50%);
+}
+body.cth-artdeco .cthack.sheet.actor.character .cth-sauv:hover {
+  border-color: var(--ad-laiton);
+  background: rgba(201, 165, 90, 0.1);
+}
+body.cth-artdeco .cthack.sheet.actor.character .cth-sauv .cth-long {
+  font: 13px var(--ad-capitales);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+body.cth-artdeco .cthack.sheet.actor.character .cth-sauv .cth-aide {
+  font:
+    italic 12px "EBGaramond",
+    serif;
+  color: var(--ad-gris);
+}
+body.cth-artdeco .cthack.sheet.actor.character .cth-sauv-valeur {
+  display: grid;
+  place-items: center;
+  align-self: stretch;
+  width: 46px;
+  background: linear-gradient(var(--ad-laiton-pale), var(--ad-laiton) 55%, var(--ad-laiton-sombre));
+  color: #1a1408;
+  font: 700 20px var(--ad-titre);
+}
+body.cth-artdeco .cthack.sheet.actor.character .cth-sauv.adv .cth-long::after {
+  content: " ▲";
+  color: var(--ad-vert);
+  font-size: 10px;
+}
+body.cth-artdeco .cthack.sheet.actor.character .cth-sauv.malus .cth-sauv-valeur {
+  background: linear-gradient(#f0b1a8, var(--ad-rouge));
+}
+body.cth-artdeco .cthack.sheet.actor.character .cth-fortune-valeur {
+  font: 700 22px var(--ad-titre);
+  color: var(--ad-laiton-pale);
+}
+body.cth-artdeco .cthack.sheet.actor.character .cth-condition {
+  padding: 5px 10px;
+  border-left: 3px solid var(--ad-rouge);
+  background: rgba(208, 87, 74, 0.12);
+  color: #f0a59b;
+  font: 12px var(--ad-capitales);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* ---------- En-tête ---------- */
+body.cth-artdeco .cthack.sheet.actor .cth-identite {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--ad-filet);
+}
+body.cth-artdeco .cthack.sheet.actor .cth-identite::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  width: 9px;
+  height: 9px;
+  background: var(--ad-laiton);
+  transform: translateX(-50%) rotate(45deg);
+}
+body.cth-artdeco .cthack.sheet.actor .cth-nom h1 {
+  font: italic 600 38px/1.05 var(--ad-titre);
+  color: var(--ad-laiton-pale);
+  letter-spacing: 0.01em;
+  text-shadow: 0 2px 0 #000;
+}
+body.cth-artdeco .cthack.sheet.actor .cth-nom input {
+  font: italic 600 28px var(--ad-titre);
+  color: var(--ad-laiton-pale);
+}
+body.cth-artdeco .cthack.sheet.actor .cth-puce {
+  font: 13px var(--ad-capitales);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ad-laiton);
+}
+body.cth-artdeco .cthack.sheet.actor .cth-puce + .cth-puce::before {
+  content: "· ";
+  color: var(--ad-laiton-sombre);
+}
+body.cth-artdeco .cthack.sheet.actor .cth-puce.cth-discret {
+  font:
+    italic 15px "EBGaramond",
+    serif;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ad-gris);
+}
+body.cth-artdeco .cthack.sheet.actor .cth-accroche {
+  font-style: italic;
+  color: var(--ad-gris);
+}
+body.cth-artdeco .cthack.sheet.actor .cth-champs label {
+  font: 11px var(--ad-capitales);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ad-laiton);
+}
+body.cth-artdeco .cthack.sheet.actor .cth-sceau {
+  opacity: 0.9;
+  filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.9));
+}
+
+body.cth-artdeco .cthack.sheet.actor.character .cth-res {
+  padding: 10px 12px;
+  border: 1px solid rgba(201, 165, 90, 0.45);
+  background: rgba(0, 0, 0, 0.4);
+}
+body.cth-artdeco .cthack.sheet.actor.character .cth-res::before,
+body.cth-artdeco .cthack.sheet.actor.character .cth-res::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--ad-laiton);
+}
+body.cth-artdeco .cthack.sheet.actor.character .cth-res::before {
+  top: -2px;
+  left: -2px;
+  border-right: 0;
+  border-bottom: 0;
+}
+body.cth-artdeco .cthack.sheet.actor.character .cth-res::after {
+  bottom: -2px;
+  right: -2px;
+  border-left: 0;
+  border-top: 0;
+}
+body.cth-artdeco .cthack.sheet.actor.character .cth-res-nom {
+  font: 11.5px/1.15 var(--ad-capitales);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ad-laiton-pale);
+}
+body.cth-artdeco .cthack.sheet.actor.character .cth-res-max {
+  font:
+    italic 12px "EBGaramond",
+    serif;
+  color: var(--ad-gris);
+}
+body.cth-artdeco .cthack.sheet.actor.character .cth-res-max em {
+  color: #e7988d;
+}
+body.cth-artdeco .cthack.sheet.actor .cth-echelle i {
+  padding: 2px 0;
+  border: 1px solid var(--ad-filet);
+  font: 11px var(--ad-capitales);
+  color: var(--ad-gris);
+}
+body.cth-artdeco .cthack.sheet.actor .cth-echelle .on {
+  background: var(--ad-laiton);
+  color: #1a1408;
+  border-color: var(--ad-laiton);
+  font-weight: 700;
+}
+body.cth-artdeco .cthack.sheet.actor .cth-echelle .perdu {
+  border-style: dashed;
+  border-color: rgba(208, 87, 74, 0.5);
+  color: rgba(231, 152, 141, 0.85);
+  text-decoration: line-through;
+}
+body.cth-artdeco .cthack.sheet.actor .cth-echelle .hors {
+  opacity: 0.25;
+}
+
+body.cth-artdeco .cthack.sheet.actor .cth-bloc {
+  padding: 8px 12px;
+  border-top: 1px solid var(--ad-laiton);
+  border-bottom: 1px solid var(--ad-laiton);
+  background: rgba(0, 0, 0, 0.3);
+}
+body.cth-artdeco .cthack.sheet.actor .cth-bloc label {
+  font: 11px var(--ad-capitales);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ad-laiton);
+}
+body.cth-artdeco .cthack.sheet.actor.character .cth-pv-jauge i {
+  background: var(--ad-rouge);
+  box-shadow: 0 0 6px rgba(208, 87, 74, 0.6);
+  transform: skewX(-20deg);
+}
+body.cth-artdeco .cthack.sheet.actor.character .cth-pv-jauge i.vide {
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: none;
+}
+body.cth-artdeco .cthack.sheet.actor .cth-pv-valeurs {
+  font: 700 20px var(--ad-titre);
+  color: var(--ad-laiton-pale);
+}
+body.cth-artdeco .cthack.sheet.actor .cth-pv-valeurs input {
+  font: 700 20px var(--ad-titre);
+  color: var(--ad-laiton-pale);
+}
+body.cth-artdeco .cthack.sheet.actor .cth-pv-valeurs input:disabled {
+  width: 2.2em;
+  padding: 0;
+}
+body.cth-artdeco .cthack.sheet.actor .cth-pnj-stats b {
+  font: 700 20px var(--ad-titre);
+  color: var(--ad-laiton-pale);
+}
+
+/* ---------- Onglets en chevrons ---------- */
+body.cth-artdeco .cthack.sheet.actor nav.sheet-tabs {
+  justify-content: flex-start;
+  padding-bottom: 0;
+  border-bottom: 1px solid var(--ad-filet);
+}
+body.cth-artdeco .cthack.sheet.actor nav.sheet-tabs [data-tab] {
+  padding: 6px 20px 7px;
+  background: rgba(0, 0, 0, 0.35);
+  clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 100%, 0 100%);
+  color: var(--ad-gris);
+  font: 12px var(--ad-capitales);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+body.cth-artdeco .cthack.sheet.actor nav.sheet-tabs [data-tab]:hover {
+  color: var(--ad-laiton-pale);
+}
+body.cth-artdeco .cthack.sheet.actor nav.sheet-tabs [data-tab].active {
+  background: linear-gradient(var(--ad-laiton-pale), var(--ad-laiton));
+  color: #1a1408;
+  font-weight: normal;
+}
+
+/* ---------- Listes ---------- */
+body.cth-artdeco .cthack.sheet.actor .cth-liste-entete .cth-titre {
+  font: 600 italic 18px var(--ad-titre);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ad-laiton-pale);
+}
+body.cth-artdeco .cthack.sheet.actor .cth-liste-entete .cth-titre::before {
+  display: none;
+}
+body.cth-artdeco .cthack.sheet.actor .cth-encombrement {
+  font: 11px var(--ad-capitales);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ad-gris);
+}
+body.cth-artdeco .cthack.sheet.actor .cth-ajout {
+  border: 1px solid var(--ad-laiton);
+  color: var(--ad-laiton);
+}
+body.cth-artdeco .cthack.sheet.actor .cth-objet {
+  padding: 6px 8px;
+  border-bottom: 1px solid rgba(201, 165, 90, 0.18);
+}
+body.cth-artdeco .cthack.sheet.actor .cth-objet:hover {
+  background: rgba(201, 165, 90, 0.08);
+}
+body.cth-artdeco .cthack.sheet.actor .cth-objet-img {
+  border: 1px solid var(--ad-laiton-sombre);
+  background: #000;
+}
+body.cth-artdeco .cthack.sheet.actor .cth-objet-nom {
+  font-size: 16px;
+}
+body.cth-artdeco .cthack.sheet.actor .cth-objet-nom small {
+  font: 11px var(--ad-capitales);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ad-gris);
+}
+body.cth-artdeco .cthack.sheet.actor .cth-fiche {
+  padding: 8px 10px;
+  border: 1px solid rgba(201, 165, 90, 0.3);
+  background: rgba(0, 0, 0, 0.3);
+}
+body.cth-artdeco .cthack.sheet.actor .cth-fiche .cth-objet-nom {
+  font: 600 16px var(--ad-titre);
+  color: var(--ad-laiton-pale);
+}
+body.cth-artdeco .cthack.sheet.actor .cth-fiche .cth-objet-nom small {
+  font: 11px var(--ad-capitales);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ad-gris);
+}
+body.cth-artdeco .cthack.sheet.actor .cth-usage {
+  font: 11px var(--ad-capitales);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ad-laiton);
+}
+body.cth-artdeco .cthack.sheet.actor .item-description {
+  color: var(--ad-gris);
+  font-size: 14px;
+}
+
+/* ---------- Fiche d'Opposant ---------- */
+body.cth-artdeco .cthack.sheet.actor.opponent .cth-pnj-entete .cth-portrait img {
+  border: 2px solid var(--ad-laiton);
+  box-shadow:
+    0 0 0 3px #000,
+    0 0 0 4px var(--ad-laiton-sombre);
+}
+body.cth-artdeco .cthack.sheet.actor.opponent .cth-nom h1 {
+  font-size: 28px;
+}
+body.cth-artdeco .cthack.sheet.actor.opponent .cth-identite {
+  padding-bottom: 8px;
+}
+body.cth-artdeco .cthack.sheet.actor.opponent .cth-identite::after {
+  left: 0;
+  transform: rotate(45deg);
+}
+
+/* ---------- Tchat ---------- */
+body.cth-artdeco .chat-message:has(.cthack-card, .cth-jet-simple) {
+  border: 1px solid var(--ad-laiton-sombre);
+  background: rgba(13, 14, 12, 0.94);
+}
+body.cth-artdeco .chat-message :is(.cthack-card, .cth-jet-simple) {
+  --card-ink: var(--ad-texte);
+  --card-muted: var(--ad-gris);
+  --card-line: rgba(201, 165, 90, 0.3);
+  font-family: "EBGaramond", serif;
+}
+body.cth-artdeco .chat-message .cthack-card .card-header {
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(201, 165, 90, 0.3);
+}
+body.cth-artdeco .chat-message .cthack-card .card-token img {
+  border: 1px solid var(--ad-laiton);
+}
+body.cth-artdeco .chat-message .cthack-card .card-title .card-kind,
+body.cth-artdeco .chat-message .cthack-card .card-title .card-label {
+  font: 12px var(--ad-capitales);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ad-laiton-pale);
+}
+body.cth-artdeco .chat-message .cthack-card .card-title .card-kind {
+  color: var(--ad-laiton);
+  font-size: 10px;
+}
+body.cth-artdeco .chat-message :is(.cthack-card .card-roll-total, .cth-jet-simple .dice-total) {
+  font: 700 24px var(--ad-titre);
+  color: var(--ad-laiton-pale);
+}
+body.cth-artdeco .chat-message .cthack-card .card-threshold,
+body.cth-artdeco .chat-message .cthack-card .card-real {
+  font: 700 18px var(--ad-titre);
+  color: var(--ad-gris);
+}
+body.cth-artdeco .chat-message .cthack-card .card-check > .card-result {
+  font: 12px var(--ad-capitales);
+  letter-spacing: 0.2em;
+}
+body.cth-artdeco .chat-message .cthack-card.success > .card-check .card-result {
+  color: #13200a;
+  background: var(--ad-vert);
+  box-shadow: 0 0 10px rgba(159, 212, 90, 0.5);
+}
+body.cth-artdeco .chat-message .cthack-card.failure > .card-check .card-result {
+  color: #fff;
+  background: var(--ad-rouge);
+  box-shadow: 0 0 10px rgba(208, 87, 74, 0.5);
+}
+body.cth-artdeco .chat-message .cthack-card .card-resource-lost {
+  padding: 2px 6px;
+  border: 1px dashed #e7988d;
+  color: #e7988d;
+  font: 12px var(--ad-capitales);
+}
+body.cth-artdeco .chat-message .cthack-card button {
+  border: 1px solid var(--ad-laiton);
+  background: transparent;
+  color: var(--ad-laiton-pale);
+  font: 11px var(--ad-capitales);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+body.cth-artdeco .chat-message .cthack-card button:hover {
+  background: rgba(201, 165, 90, 0.15);
+}
+
+/* ---------- Fenêtres : titres de cartouche centrés ---------- */
+body.cth-artdeco :is(.application.cthack:not(.actor), .app.cthack, #cthack-application-manager) legend {
+  margin-inline: auto;
+}
+body.cth-artdeco :is(.application.cthack:not(.actor), .app.cthack, #cthack-application-manager) .window-content {
+  padding: 14px 16px;
+}

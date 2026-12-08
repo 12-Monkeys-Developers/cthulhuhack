@@ -1,0 +1,81 @@
+{{!-- Interfaces (6.5.0) : identité, ressources (échelle des dés) et combat --}}
+<header class="character-sheet-header cth-entete">
+  <div class="cth-identite" data-tampon="{{localize 'CTHACK.Theme.stamp'}}">
+    <div class="cth-nom name" data-name="{{actor.name}}">
+      {{#if unlocked}}
+        {{formInput fields.name value=actor.name}}
+      {{else}}
+        <h1 data-action="searchName" data-name="{{actor.name}}" data-tooltip="{{localize 'TOOLTIPS.SearchName'}}">{{actor.name}}</h1>
+      {{/if}}
+    </div>
+    {{#if unlocked}}
+      <div class="cth-champs">
+        <label>{{localize "CTHACK.Occupation"}} {{formInput systemFields.occupation value=system.occupation}}</label>
+        <label>{{localize "CTHACK.Skills"}} {{formInput systemFields.skills value=system.skills}}</label>
+        <label>{{localize "CTHACK.Archetype"}} {{formInput systemFields.archetype value=system.archetype}}</label>
+        <label class="cth-large">{{formInput systemFields.shortDescription value=system.shortDescription name="system.shortDescription" elementType="input" placeholder=(localize "CTHACK.ShortDescription")}}</label>
+      </div>
+    {{else}}
+      <div class="cth-metier">
+        {{#if system.hasOccupation}}<span class="cth-puce cth-p-metier" data-label="{{localize 'CTHACK.Occupation'}}">{{system.occupation}}</span>{{/if}}
+        {{#if system.hasArchetype}}<span class="cth-puce cth-p-archetype" data-label="{{localize 'CTHACK.Archetype'}}">{{system.archetype}}</span>{{/if}}
+        {{#if system.hasSkills}}<span class="cth-puce cth-discret cth-p-competences" data-label="{{localize 'CTHACK.Skills'}}">{{system.skills}}</span>{{/if}}
+        {{#each conditions as |condition|}}<span class="cth-puce cth-alerte item character-contextmenu" data-item-id="{{condition._id}}" data-tooltip="{{condition.enrichedDescription}}"><i class="fa-solid fa-triangle-exclamation"></i> {{condition.name}}</span>{{/each}}
+      </div>
+      {{#if system.hasShortDescription}}<div class="cth-accroche">{{system.shortDescription}}</div>{{/if}}
+    {{/if}}
+    <img class="cth-sceau" src="systems/cthack/ui/cthack-logo.webp" alt=""/>
+  </div>
+
+  <div class="cth-ressources n{{cthResources.length}}">
+    {{#each cthResources as |res|}}
+      <div class="cth-res draggable{{#if res.lost}} perdue{{/if}}" data-drag="true" data-drag-type="resource" data-drag-target="{{res.key}}" data-drag-value="{{res.value}}">
+        <a class="cth-res-de{{#if res.rollable}} rollable{{/if}}" {{#if res.rollable}}data-action="rollResource"{{/if}} data-resource="{{res.key}}" {{#if res.tooltip}}data-tooltip="{{res.tooltip}}" data-tooltip-direction="UP"{{/if}}>{{cthDie res.value}}</a>
+        <div class="cth-res-texte">
+          <label class="cth-res-nom{{#if res.rollable}} rollable{{/if}}" {{#if res.rollable}}data-action="rollResource"{{/if}} data-resource="{{res.key}}">{{res.label}}</label>
+          {{#if @root.unlocked}}
+            <span class="cth-res-saisie">
+              {{formInput res.valueField value=res.value name=res.valueName choices=@root.diceValues}}
+              {{#if res.withMax}}<span class="cth-sep">max</span>{{formInput res.maxField value=res.max name=res.maxName choices=@root.diceMaxValues}}{{/if}}
+            </span>
+          {{else if res.withMax}}
+            {{cthLadder res.value res.max}}
+            <small class="cth-res-max">{{#if res.lost}}<em>{{localize "CTHACK.Theme.lost"}}</em> · {{/if}}{{localize "CTHACK.Theme.max" value=res.max}}</small>
+          {{/if}}
+        </div>
+      </div>
+    {{/each}}
+  </div>
+
+  <div class="cth-combat">
+    {{#if cthHp}}
+      <div class="cth-bloc cth-pv">
+        <label>{{localize "CTHACK.HitPoints"}}</label>
+        <div class="cth-pv-jauge" style="--pv: {{cthHp.pct}}%">{{#each cthHp.pips as |plein|}}<i class="{{#unless plein}}vide{{/unless}}"></i>{{/each}}</div>
+        <div class="cth-pv-valeurs">
+          {{formInput systemFields.hp.fields.value value=system.hp.value name="system.hp.value"}}
+          <span>/</span>
+          {{formInput systemFields.hp.fields.max value=system.hp.max name="system.hp.max" disabled=locked}}
+        </div>
+      </div>
+    {{/if}}
+    {{#with cthHitDice as |hd|}}
+      <div class="cth-bloc cth-dv{{#if hd.lost}} perdue{{/if}}">
+        <a class="cth-bloc-de{{#if hd.rollable}} rollable{{/if}}" {{#if hd.rollable}}data-action="rollResource"{{/if}} data-resource="hitDice">{{cthDie hd.value null "degat"}}</a>
+        <label class="{{#if hd.rollable}}rollable{{/if}}" {{#if hd.rollable}}data-action="rollResource"{{/if}} data-resource="hitDice">{{hd.label}}</label>
+        {{#if @root.unlocked}}
+          <span class="cth-res-saisie">{{formInput hd.valueField value=hd.value name=hd.valueName choices=@root.diceValues}}<span class="cth-sep">max</span>{{formInput hd.maxField value=hd.max name=hd.maxName choices=@root.diceMaxValues}}</span>
+        {{/if}}
+      </div>
+    {{/with}}
+    {{#each cthDamages as |dmg|}}
+      <div class="cth-bloc cth-degats draggable" data-drag="true" data-drag-type="damage" data-drag-target="{{dmg.key}}" data-drag-value="{{dmg.value}}">
+        <a class="cth-bloc-de{{#if dmg.rollable}} rollable{{/if}}" {{#if dmg.rollable}}data-action="rollDamage"{{/if}} data-resource="{{dmg.key}}">{{cthDie dmg.value}}</a>
+        <label class="{{#if dmg.rollable}}rollable{{/if}}" {{#if dmg.rollable}}data-action="rollDamage"{{/if}} data-resource="{{dmg.key}}">{{dmg.label}}</label>
+        {{#if @root.unlocked}}
+          <span class="cth-res-saisie">{{formInput dmg.field value=dmg.value name=dmg.name choices=@root.diceDamageValues}}</span>
+        {{/if}}
+      </div>
+    {{/each}}
+  </div>
+</header>

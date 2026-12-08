@@ -151,6 +151,14 @@
         }
       }
     },
+    "Theme": {
+      "saves": "Sauvegardes",
+      "saveUnder": "réussite sur {value} ou moins",
+      "lost": "en baisse",
+      "max": "max. {value}",
+      "gear": "Matériel",
+      "stamp": "Confidentiel"
+    },
     "Ui": {
       "Magic": "Magie"
     },
@@ -602,6 +610,12 @@
   },
 
   "SETTINGS": {
+    "InterfaceName": "Interface",
+    "InterfaceHint": "Habillage des fiches de personnage et d'Adversaire et des cartes du tchat, pour vous seul. « Classique » garde l'interface d'origine.",
+    "InterfaceClassique": "Classique",
+    "InterfaceArtDeco": "Art déco 1920",
+    "InterfaceDossier": "Dossier d'enquête",
+    "InterfaceRlyeh": "Néons de R'lyeh",
     "FortuneAvailableName": "Option Fortune",
     "FortuneAvailableHint": "Active la gestion des jetons de Fortune (V1)",
     "FortuneValueName": "Nb jetons Fortune",

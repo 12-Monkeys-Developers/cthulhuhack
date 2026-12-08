@@ -1,6 +1,7 @@
 import { ROLL_TYPE } from "../config/system.mjs"
 import { CTHACK } from "../config.mjs"
 import { CthackUtils } from "../utils.mjs"
+import { animateRollDialog, isThemed, rollDialogHero } from "../themes.mjs"
 
 export default class CtHackRoll extends Roll {
   /**
@@ -376,9 +377,12 @@ export default class CtHackRoll extends Roll {
       attackChoices,
     }
 
+    const title = CtHackRoll.createTitle(options)
+    // Interfaces (6.5.0) : genre de jet, nom et dés animés en tête de la fenêtre
+    if (isThemed()) dialogContext.jetHeros = rollDialogHero(options.rollType, isCheckRoll ? "d20" : isDamageRoll ? damageDice : formula, title)
+
     const content = await foundry.applications.handlebars.renderTemplate("systems/cthack/templates/roll-dialog-v2.hbs", dialogContext)
 
-    const title = CtHackRoll.createTitle(options)
     const buttonLabel = game.i18n.localize("CTHACK.Roll.roll")
     const rollContext = await foundry.applications.api.DialogV2.wait({
       window: { title: title },
@@ -483,6 +487,9 @@ export default class CtHackRoll extends Roll {
             readOnly.value = this._convertAvantages(value)
           })
         })
+
+        // Interfaces (6.5.0) : dés animés de l'en-tête
+        animateRollDialog(dialog.element)
       },
     })
 

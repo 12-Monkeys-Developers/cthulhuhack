@@ -1,0 +1,1254 @@
+/*
+ * Interfaces au choix du joueur (6.5.0) : base commune à « Art déco 1920 », « Dossier d'enquête » et « Néons de R'lyeh ».
+ * Tout est limité à body.cth-theme : l'interface Classique (cthack.css) reste intacte.
+ * Chaque interface pose ses couleurs et ses polices dans son propre fichier (interface-*.less), le tout inclus tel quel dans css/cthack.css (styles/cthack.less).
+ */
+
+/* ---------- Polices (licences OFL et GUST dans ui/fonts/interfaces) ---------- */
+@font-face {
+  font-family: "CTH Josefin";
+  src: url("../ui/fonts/interfaces/josefin-sans-regular.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "CTH Playfair";
+  src: url("../ui/fonts/interfaces/playfair-display.ttf") format("truetype");
+  font-weight: 400 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "CTH Playfair";
+  src: url("../ui/fonts/interfaces/playfair-display-italic.ttf") format("truetype");
+  font-weight: 400 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "CTH Fell";
+  src: url("../ui/fonts/interfaces/im-fell-double-pica.ttf") format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "CTH Fell";
+  src: url("../ui/fonts/interfaces/im-fell-double-pica-italic.ttf") format("truetype");
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "CTH Caveat";
+  src: url("../ui/fonts/interfaces/caveat.ttf") format("truetype");
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "CTH Cursor";
+  src: url("../ui/fonts/interfaces/texgyrecursor-regular.otf") format("opentype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "CTH Cursor";
+  src: url("../ui/fonts/interfaces/texgyrecursor-bold.otf") format("opentype");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "CTH Montserrat";
+  src: url("../ui/fonts/interfaces/montserrat-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "CTH Montserrat";
+  src: url("../ui/fonts/interfaces/montserrat-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "CTH Montserrat";
+  src: url("../ui/fonts/interfaces/montserrat-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "CTH Cinzel";
+  src: url("../ui/fonts/interfaces/cinzel-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* Valeurs par défaut, redéfinies par chaque interface */
+body.cth-theme {
+  --cth-de: 166 240 90;
+  --cth-de-texte: #f2ffe0;
+  --cth-degat: 255 98 82;
+  --cth-degat-texte: #ffe1dc;
+  --cth-attaque: 166 240 90;
+  --cth-chiffres: "CTH Montserrat", sans-serif;
+  --cth-champ: rgba(0, 0, 0, 0.35);
+  --cth-champ-bord: rgba(255, 255, 255, 0.25);
+  --cth-champ-texte: inherit;
+}
+
+/* ---------- Dés néons (fiches et tchat) ---------- */
+body.cth-theme .cth-de {
+  --d: var(--cth-de);
+  --dc: var(--cth-de-texte);
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  vertical-align: middle;
+}
+body.cth-theme .cth-de svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 0 2px rgb(var(--d) / 0.95)) drop-shadow(0 0 7px rgb(var(--d) / 0.55));
+}
+body.cth-theme .cth-de .tube {
+  fill: rgb(var(--d) / 0.1);
+  stroke: rgb(var(--d));
+  stroke-width: 2.6;
+  stroke-linejoin: round;
+}
+body.cth-theme .cth-de .facettes {
+  fill: none;
+  stroke: rgb(var(--d) / 0.5);
+  stroke-width: 1;
+}
+body.cth-theme .cth-de b {
+  position: relative;
+  color: var(--dc);
+  font: 700 13px/1 var(--cth-chiffres);
+  text-shadow:
+    0 0 2px #fff,
+    0 0 6px rgb(var(--d));
+  white-space: nowrap;
+}
+body.cth-theme .cth-de.d20 b,
+body.cth-theme .cth-de.d4 b {
+  padding-top: 5px;
+}
+body.cth-theme .cth-de.d4 b {
+  padding-top: 9px;
+  font-size: 0.85em;
+}
+body.cth-theme .cth-de.degat {
+  --d: var(--cth-degat);
+  --dc: var(--cth-degat-texte);
+}
+body.cth-theme .cth-de.attaque {
+  --d: var(--cth-attaque);
+}
+body.cth-theme .cth-de.ecarte svg,
+body.cth-theme .discarded .cth-de svg {
+  filter: none;
+}
+body.cth-theme .cth-de.ecarte .tube,
+body.cth-theme .discarded .cth-de .tube {
+  stroke: rgba(150, 150, 140, 0.45);
+  fill: none;
+}
+body.cth-theme .cth-de.ecarte .facettes,
+body.cth-theme .discarded .cth-de .facettes {
+  opacity: 0.3;
+}
+body.cth-theme .cth-de.ecarte b,
+body.cth-theme .discarded .cth-de b {
+  color: rgba(255, 255, 255, 0.4);
+  text-shadow: none;
+  text-decoration: line-through;
+}
+body.cth-theme a.rollable .cth-de,
+body.cth-theme .rollable > .cth-de {
+  cursor: pointer;
+  transition: transform 0.12s;
+}
+body.cth-theme a.rollable:hover .cth-de {
+  transform: scale(1.1);
+}
+body.cth-theme a.rollable:hover .cth-de svg {
+  filter: drop-shadow(0 0 3px rgb(var(--d))) drop-shadow(0 0 12px rgb(var(--d) / 0.8));
+}
+
+/* Échelle d'un dé de ressource */
+body.cth-theme .cth-echelle {
+  display: flex;
+  gap: 3px;
+  margin-top: 6px;
+  white-space: nowrap;
+}
+body.cth-theme .cth-echelle i {
+  flex: 1;
+  font-style: normal;
+  text-align: center;
+}
+
+/* ---------- Fiche de personnage : structure ---------- */
+body.cth-theme .cthack.sheet.actor.character .character-content {
+  grid-template-columns: 250px minmax(0, 1fr);
+  grid-template-rows: auto auto minmax(0, 1fr);
+  grid-template-areas: "sidebar header" "sidebar tabs" "sidebar content";
+  column-gap: 0;
+  padding: 0;
+}
+body.cth-theme .cthack.sheet.actor .rollable:hover,
+body.cth-theme .cthack.sheet.actor .rollable:focus {
+  color: inherit;
+  text-shadow: none;
+}
+body.cth-theme .cthack.sheet.actor h1,
+body.cth-theme .cthack.sheet.actor h3 {
+  border: none;
+  margin: 0;
+}
+body.cth-theme .cthack.sheet.actor .cth-titre {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+body.cth-theme .cthack.sheet.actor .cth-titre > span {
+  white-space: nowrap;
+}
+
+/* Colonne de gauche */
+body.cth-theme .cthack.sheet.actor.character .sidebar.cth-gauche {
+  grid-area: sidebar;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 14px 14px;
+  min-height: 0;
+  overflow-y: auto;
+}
+body.cth-theme .cthack.sheet.actor .cth-portrait {
+  position: relative;
+  align-self: center;
+}
+body.cth-theme .cthack.sheet.actor .cth-portrait img {
+  display: block;
+  max-width: 100%;
+  border: none;
+}
+body.cth-theme .cthack.sheet.actor .cth-portrait .hover-icon {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  visibility: hidden;
+  padding: 4px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+}
+body.cth-theme .cthack.sheet.actor .cth-portrait:hover .hover-icon {
+  visibility: visible;
+}
+body.cth-theme .cthack.sheet.actor .cth-legende {
+  display: none;
+}
+body.cth-theme .cthack.sheet.actor.character .cth-sauv-liste {
+  display: grid;
+  gap: 6px;
+}
+body.cth-theme .cthack.sheet.actor.character .cth-sauv {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  cursor: pointer;
+}
+body.cth-theme .cthack.sheet.actor.character .cth-sauv label {
+  display: block;
+  cursor: pointer;
+  min-width: 0;
+}
+body.cth-theme .cthack.sheet.actor.character .cth-sauv .cth-long,
+body.cth-theme .cthack.sheet.actor.character .cth-sauv .cth-aide {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body.cth-theme .cthack.sheet.actor.character .cth-sauv .cth-abr {
+  display: none;
+}
+body.cth-theme .cthack.sheet.actor.character .cth-sauv-saisie {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-right: 6px;
+}
+body.cth-theme .cthack.sheet.actor.character .cth-sauv-saisie input[type="number"] {
+  width: 46px;
+}
+body.cth-theme .cthack.sheet.actor.character .cth-fortune {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+body.cth-theme .cthack.sheet.actor.character .cth-fortune .cth-titre {
+  flex: 1;
+}
+body.cth-theme .cthack.sheet.actor.character .cth-fortune-valeur {
+  min-width: 34px;
+  text-align: center;
+}
+body.cth-theme .cthack.sheet.actor.character .cth-adrenaline {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+body.cth-theme .cthack.sheet.actor.character .cth-adrenaline img {
+  width: 40px;
+  height: 40px;
+  border: none;
+  cursor: pointer;
+}
+body.cth-theme .cthack.sheet.actor.character .cth-conditions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+body.cth-theme .cthack.sheet.actor.character .cth-condition {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+body.cth-theme .cthack.sheet.actor.character .cth-condition img {
+  width: 22px;
+  height: 22px;
+  border: none;
+}
+
+/* En-tête : identité, ressources, combat */
+body.cth-theme .cthack.sheet.actor.character .character-sheet-header.cth-entete {
+  grid-area: header;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-height: none;
+  margin: 0;
+  padding: 16px 22px 0;
+}
+body.cth-theme .cthack.sheet.actor .cth-identite {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 16px;
+  align-items: end;
+}
+body.cth-theme .cthack.sheet.actor .cth-identite > :not(.cth-sceau) {
+  grid-column: 1;
+}
+body.cth-theme .cthack.sheet.actor .cth-sceau {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  align-self: center;
+  width: 70px;
+  border: none;
+}
+body.cth-theme .cthack.sheet.actor .cth-nom {
+  margin: 0;
+}
+body.cth-theme .cthack.sheet.actor .cth-nom h1 {
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+body.cth-theme .cthack.sheet.actor .cth-nom input {
+  width: 100%;
+  height: auto;
+  font: inherit;
+}
+body.cth-theme .cthack.sheet.actor .cth-metier {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin-top: 6px;
+}
+body.cth-theme .cthack.sheet.actor .cth-accroche {
+  margin-top: 4px;
+}
+body.cth-theme .cthack.sheet.actor .cth-champs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px 12px;
+  margin-top: 8px;
+}
+body.cth-theme .cthack.sheet.actor .cth-champs label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+body.cth-theme .cthack.sheet.actor .cth-champs .cth-large {
+  grid-column: 1 / -1;
+}
+body.cth-theme .cthack.sheet.actor .cth-champs input {
+  width: 100%;
+}
+
+body.cth-theme .cthack.sheet.actor.character .cth-ressources {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+}
+body.cth-theme .cthack.sheet.actor.character .cth-res {
+  position: relative;
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr);
+  grid-template-areas: "de nom" "de max" "bas bas";
+  gap: 2px 10px;
+  align-items: center;
+}
+body.cth-theme .cthack.sheet.actor.character .cth-res-de {
+  grid-area: de;
+}
+body.cth-theme .cthack.sheet.actor.character .cth-res-texte {
+  display: contents;
+}
+body.cth-theme .cthack.sheet.actor.character .cth-res .cth-res-nom {
+  grid-area: nom;
+  align-self: end;
+}
+body.cth-theme .cthack.sheet.actor.character .cth-res .cth-res-max {
+  grid-area: max;
+  align-self: start;
+}
+body.cth-theme .cthack.sheet.actor.character .cth-res :is(.cth-echelle, .cth-res-saisie) {
+  grid-area: bas;
+}
+body.cth-theme .cthack.sheet.actor.character .cth-res:not(:has(.cth-res-max)) .cth-res-nom {
+  grid-row: 1 / span 2;
+  align-self: center;
+}
+body.cth-theme .cthack.sheet.actor.character .cth-res-de .cth-de {
+  width: 54px;
+  height: 54px;
+}
+body.cth-theme .cthack.sheet.actor.character .cth-res-de .cth-de b {
+  font-size: 17px;
+}
+body.cth-theme .cthack.sheet.actor.character .cth-res-nom {
+  display: block;
+  cursor: default;
+}
+body.cth-theme .cthack.sheet.actor.character .cth-res-nom.rollable {
+  cursor: pointer;
+}
+body.cth-theme .cthack.sheet.actor.character .cth-res-max {
+  display: block;
+  margin-top: 3px;
+}
+body.cth-theme .cthack.sheet.actor :is(.cth-res-saisie, .cth-pv-valeurs) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+}
+body.cth-theme .cthack.sheet.actor .cth-sep {
+  opacity: 0.7;
+  font-size: 0.85em;
+}
+
+body.cth-theme .cthack.sheet.actor.character .cth-combat {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+body.cth-theme .cthack.sheet.actor .cth-bloc {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  min-width: 0;
+}
+body.cth-theme .cthack.sheet.actor .cth-bloc .cth-de {
+  width: 38px;
+  height: 38px;
+}
+body.cth-theme .cthack.sheet.actor .cth-bloc .cth-res-saisie {
+  flex-basis: 100%;
+  margin-top: 0;
+}
+body.cth-theme .cthack.sheet.actor .cth-bloc label {
+  flex: 1 1 0;
+  min-width: 0;
+  cursor: default;
+}
+body.cth-theme .cthack.sheet.actor .cth-bloc label.rollable {
+  cursor: pointer;
+}
+body.cth-theme .cthack.sheet.actor.character .cth-pv {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "titre valeurs" "jauge jauge";
+}
+body.cth-theme .cthack.sheet.actor.character .cth-pv > label {
+  grid-area: titre;
+  white-space: nowrap;
+}
+body.cth-theme .cthack.sheet.actor.character .cth-pv-jauge {
+  grid-area: jauge;
+  display: flex;
+  gap: 2px;
+}
+body.cth-theme .cthack.sheet.actor.character .cth-pv-jauge i {
+  flex: 1;
+  height: 10px;
+}
+body.cth-theme .cthack.sheet.actor.character .cth-pv-valeurs {
+  grid-area: valeurs;
+  flex-wrap: nowrap;
+  margin: 0;
+}
+body.cth-theme .cthack.sheet.actor .cth-pv-valeurs input {
+  width: 2.4em;
+  padding: 0 2px;
+  text-align: center;
+}
+
+/* Onglets */
+body.cth-theme .cthack.sheet.actor.character nav.sheet-tabs {
+  grid-area: tabs;
+  margin: 14px 22px 0;
+  border: none;
+  gap: 6px;
+}
+body.cth-theme .cthack.sheet.actor nav.sheet-tabs [data-tab],
+body.cth-theme .cthack.sheet.actor nav.sheet-tabs [data-tab].active {
+  height: auto;
+  line-height: 1.2;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+/* Contenu des onglets */
+body.cth-theme .cthack.sheet.actor.character .character-content > .tab.active {
+  padding: 14px 22px 16px;
+}
+body.cth-theme .cthack.sheet.actor .cth-onglet {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-content: start;
+}
+body.cth-theme .cthack.sheet.actor .cth-liste-entete {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+body.cth-theme .cthack.sheet.actor .cth-liste-entete .cth-titre {
+  flex: 1;
+}
+body.cth-theme .cthack.sheet.actor .cth-encombrement {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+body.cth-theme .cthack.sheet.actor .cth-encombrement input {
+  width: 3em;
+  text-align: center;
+}
+body.cth-theme .cthack.sheet.actor .cth-ajout {
+  padding: 2px 6px;
+  cursor: pointer;
+}
+body.cth-theme .cthack.sheet.actor :is(.cth-objets, .cth-fiches) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 14px;
+  align-items: start;
+}
+body.cth-theme .cthack.sheet.actor :is(.cth-objet, .cth-fiche) > details > summary {
+  list-style: none;
+  cursor: pointer;
+}
+body.cth-theme .cthack.sheet.actor :is(.cth-objet, .cth-fiche) > details > summary::-webkit-details-marker {
+  display: none;
+}
+body.cth-theme .cthack.sheet.actor .cth-objet-ligne {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+}
+body.cth-theme .cthack.sheet.actor .cth-objet-ligne:not(:has(.cth-objet-img)) {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+body.cth-theme .cthack.sheet.actor .cth-objet-img {
+  width: 36px;
+  height: 36px;
+  object-fit: cover;
+}
+body.cth-theme .cthack.sheet.actor .cth-objet-nom {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+body.cth-theme .cthack.sheet.actor .cth-objet-nom small {
+  display: block;
+}
+body.cth-theme .cthack.sheet.actor .cth-objet-des {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+body.cth-theme .cthack.sheet.actor .cth-usage {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  text-align: right;
+}
+body.cth-theme .cthack.sheet.actor :is(.cth-objet, .cth-fiche) .item-description {
+  padding: 6px 4px 2px;
+}
+body.cth-theme .cthack.sheet.actor :is(.cth-objet, .cth-fiche) .item-description p {
+  margin: 0 0 4px;
+}
+body.cth-theme .cthack.sheet.actor .cth-materiel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 6px;
+}
+body.cth-theme .cthack.sheet.actor .cth-materiel prose-mirror {
+  min-height: 120px;
+}
+
+/* Champs du mode édition */
+body.cth-theme .cthack.sheet.actor :is(input[type="text"], input[type="number"]) {
+  height: 26px;
+  padding: 0 6px;
+  border: 1px solid var(--cth-champ-bord);
+  border-radius: 3px;
+  background: var(--cth-champ);
+  color: var(--cth-champ-texte);
+  font-family: inherit;
+}
+body.cth-theme .cthack.sheet.actor :is(input[type="text"], input[type="number"]):disabled {
+  border-color: transparent;
+  background: none;
+  opacity: 1;
+}
+body.cth-theme .cthack.sheet.actor select {
+  width: auto;
+  min-width: 58px;
+  height: 26px;
+  padding: 0 4px;
+  border: 1px solid var(--cth-champ-bord);
+  border-radius: 3px;
+  background-color: var(--cth-champ);
+  background-image: none;
+  color: var(--cth-champ-texte);
+  font-family: inherit;
+  -webkit-appearance: auto;
+  appearance: auto;
+}
+body.cth-theme .cthack.sheet.actor input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+}
+
+/* Conditions : liste de la colonne de gauche ou puces de l'en-tête, selon l'interface */
+body.cth-theme .cthack.sheet.actor .cth-metier .cth-alerte {
+  display: none;
+}
+
+/* ---------- Fiche d'Opposant ---------- */
+body.cth-theme .cthack.sheet.actor.opponent .window-content {
+  padding: 14px 18px;
+}
+body.cth-theme .cthack.sheet.actor.opponent .sheet-header.cth-pnj-entete {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  grid-template-areas: "portrait identite" "portrait stats";
+  gap: 8px 16px;
+  align-items: center;
+  margin: 0 0 6px;
+  padding: 0;
+}
+body.cth-theme .cthack.sheet.actor.opponent .sheet-header.cth-pnj-entete.sans-image {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "identite" "stats";
+}
+body.cth-theme .cthack.sheet.actor.opponent .cth-pnj-entete .cth-portrait {
+  grid-area: portrait;
+  width: 96px;
+}
+body.cth-theme .cthack.sheet.actor.opponent .cth-pnj-entete .cth-portrait img {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+}
+body.cth-theme .cthack.sheet.actor.opponent .cth-pnj-entete .cth-identite {
+  grid-area: identite;
+  display: block;
+}
+body.cth-theme .cthack.sheet.actor.opponent .cth-pnj-entete .short-description {
+  display: block;
+  padding: 0;
+  text-align: left;
+}
+body.cth-theme .cthack.sheet.actor.opponent .cth-pnj-entete .short-description input {
+  width: 100%;
+}
+body.cth-theme .cthack.sheet.actor.opponent .cth-pnj-stats {
+  grid-area: stats;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr) minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 8px;
+}
+body.cth-theme .cthack.sheet.actor.opponent .cth-pnj-stats .cth-bloc {
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  padding: 4px 8px;
+}
+body.cth-theme .cthack.sheet.actor.opponent .cth-pnj-stats input[type="number"] {
+  width: 2.4em;
+  padding: 0 2px;
+  text-align: center;
+}
+body.cth-theme .cthack.sheet.actor.opponent .cth-pnj-stats .cth-bloc > label {
+  flex: 0 0 auto;
+}
+body.cth-theme .cthack.sheet.actor.opponent .cth-pnj-stats select {
+  min-width: 0;
+}
+body.cth-theme .cthack.sheet.actor.opponent .cth-pnj-stats .cth-pv-valeurs {
+  margin: 0;
+  flex-wrap: nowrap;
+}
+body.cth-theme .cthack.sheet.actor.opponent nav.sheet-tabs {
+  margin: 6px 0 0;
+  border: none;
+  gap: 6px;
+}
+body.cth-theme .cthack.sheet.actor.opponent nav.sheet-tabs [data-tab] {
+  flex: 0 0 auto;
+  padding: 4px 14px;
+}
+body.cth-theme .cthack.sheet.actor.opponent .opponent-section .tab.active {
+  overflow-y: auto;
+  padding: 10px 2px 4px;
+}
+body.cth-theme .cthack.sheet.actor.opponent :is(.cth-objets, .cth-fiches) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* ---------- Tchat : cartes de jet, résultat sur une ligne ---------- */
+body.cth-theme .chat-message:has(.cthack-card) .message-header,
+body.cth-theme .chat-message:has(.cthack-card) .message-content {
+  background-image: none;
+}
+body.cth-theme .chat-message .cthack-card .card-die.cth-neon {
+  min-width: 0;
+  height: auto;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: none;
+  clip-path: none;
+  line-height: normal;
+  text-decoration: none;
+  opacity: 1;
+}
+body.cth-theme .chat-message .cthack-card .card-dice {
+  gap: 3px;
+  flex-wrap: nowrap;
+}
+body.cth-theme .chat-message .cthack-card .card-damage .cth-de {
+  --d: var(--cth-degat);
+  --dc: var(--cth-degat-texte);
+}
+body.cth-theme .chat-message .cthack-card .card-check {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+}
+body.cth-theme .chat-message .cthack-card .card-roll {
+  flex: 0 1 auto;
+  justify-content: flex-start;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: none;
+}
+body.cth-theme .chat-message .cthack-card .card-roll {
+  gap: 0;
+}
+/* Le total se détache du dé : un filet vertical et de l'air entre les deux */
+body.cth-theme .chat-message .cthack-card .card-versus {
+  margin-left: 14px;
+  padding-left: 14px;
+  border-left: 1px solid var(--card-line);
+  align-items: center;
+  gap: 8px;
+}
+/* Le portrait est déjà dans l'en-tête du message : la carte ne garde que celui de la cible */
+body.cth-theme .chat-message .cthack-card .card-header :is(.card-token:not(.target), .card-duel-arrow) {
+  display: none;
+}
+body.cth-theme .chat-message .cthack-card .card-duel:not(:has(.target)) {
+  display: none;
+}
+body.cth-theme .chat-message .cthack-card .card-check > .card-result {
+  order: 1;
+  margin-left: auto;
+  padding: 2px 10px;
+  border: none;
+  white-space: nowrap;
+}
+body.cth-theme .chat-message .cthack-card .card-check > .card-resource-lost {
+  order: 2;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+body.cth-theme .chat-message .cthack-card .card-check > :is(.card-formula, .card-breakdown) {
+  order: 3;
+  flex-basis: 100%;
+  text-align: left;
+}
+body.cth-theme .chat-message .cthack-card .card-check > .hidden-roll {
+  flex: 0 0 auto;
+}
+body.cth-theme .chat-message .cthack-card .card-threshold,
+body.cth-theme .chat-message .cthack-card .card-real {
+  min-width: 0;
+  padding: 0;
+  border: none;
+}
+body.cth-theme .chat-message .cthack-card .card-damage .card-roll {
+  padding: 4px 0;
+}
+
+/* ---------- Jets simples de Foundry (/r 1d100…) : dés, formule et total sur une ligne (themes.mjs) ---------- */
+body.cth-theme .chat-message:has(.cth-jet-simple) :is(.message-header, .message-content) {
+  background-image: none;
+}
+body.cth-theme .chat-message .dice-roll.cth-jet-simple > .dice-result {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+body.cth-theme .chat-message .dice-roll.cth-jet-simple .cth-ligne {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 8px;
+  border: 1px solid var(--card-line);
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+}
+body.cth-theme .chat-message .dice-roll.cth-jet-simple .cth-ligne-des {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+body.cth-theme .chat-message .dice-roll.cth-jet-simple .cth-ligne-plus {
+  align-self: center;
+  font-style: normal;
+  font-size: 12px;
+  color: var(--card-muted);
+}
+body.cth-theme .chat-message .dice-roll.cth-jet-simple .cth-ligne .dice-formula {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  box-shadow: none;
+  color: var(--card-muted);
+  font-size: 12px;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body.cth-theme .chat-message .dice-roll.cth-jet-simple .cth-ligne .dice-total {
+  flex: none;
+  margin: 0 0 0 auto;
+  padding: 0 0 0 14px;
+  border: none;
+  border-left: 1px solid var(--card-line);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  line-height: 1.1;
+}
+
+/* ---------- Fenêtres du système : jets, choix d'attaque, recherche, objets, gestionnaire du MJ ----------
+ * Les fiches de personnage et d'Adversaire ont leurs propres règles. :is() prend la spécificité de son argument le
+ * plus fort (l'identifiant du gestionnaire) : ces règles passent devant celles de cthack.css sans !important.
+ * Chaque interface donne ses valeurs aux variables --fen-*.
+ */
+body.cth-theme :is(.application.cthack:not(.actor), .app.cthack, #cthack-application-manager) {
+  border: var(--fen-cadre);
+  border-radius: var(--fen-rayon);
+  box-shadow: var(--fen-ombre);
+  overflow: hidden;
+}
+body.cth-theme :is(.application.cthack:not(.actor), .app.cthack, #cthack-application-manager) > .window-header {
+  background: var(--fen-entete-fond);
+  border-bottom: 1px solid var(--fen-filet);
+  color: var(--fen-entete-texte);
+  font: var(--fen-entete-police);
+  letter-spacing: var(--fen-entete-espace);
+  text-transform: uppercase;
+}
+body.cth-theme :is(.application.cthack:not(.actor), .app.cthack, #cthack-application-manager) > .window-header .window-title {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+body.cth-theme :is(.application.cthack:not(.actor), .app.cthack, #cthack-application-manager) > .window-header :is(button, a) {
+  color: inherit;
+}
+body.cth-theme :is(.application.cthack:not(.actor), .app.cthack, #cthack-application-manager) .window-content {
+  background: var(--fen-fond);
+  box-shadow: var(--fen-contenu-ombre, none);
+  color: var(--fen-texte);
+  font: var(--fen-police);
+}
+body.cth-theme :is(.application.cthack:not(.actor), .app.cthack, #cthack-application-manager) fieldset {
+  border: 1px solid var(--fen-filet);
+  border-radius: var(--fen-rayon-petit);
+  background: var(--fen-cartouche);
+}
+body.cth-theme :is(.application.cthack:not(.actor), .app.cthack, #cthack-application-manager) legend {
+  padding: 0 6px;
+  font: var(--fen-legende);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--fen-legende-texte);
+}
+body.cth-theme
+  :is(.application.cthack:not(.actor), .app.cthack, #cthack-application-manager)
+  :is(input:not([type]), input[type="text"], input[type="number"], input[type="search"], select, textarea) {
+  background: var(--cth-champ);
+  border: 1px solid var(--cth-champ-bord);
+  border-radius: var(--fen-rayon-petit);
+  box-shadow: none;
+  color: var(--cth-champ-texte);
+  font-family: inherit;
+}
+body.cth-theme :is(.application.cthack:not(.actor), .app.cthack, #cthack-application-manager) :is(input, select, textarea):focus {
+  outline: none;
+  border-color: rgb(var(--fen-accent));
+  box-shadow: 0 0 0 1px rgb(var(--fen-accent) / 0.35);
+}
+body.cth-theme :is(.application.cthack:not(.actor), .app.cthack, #cthack-application-manager) option {
+  background: var(--fen-option-fond);
+  color: var(--fen-option-texte);
+}
+body.cth-theme :is(.application.cthack:not(.actor), .app.cthack, #cthack-application-manager) :is(input[type="radio"], input[type="checkbox"]) {
+  --checkbox-checked-color: rgb(var(--fen-accent));
+  --checkbox-background-color: var(--fen-case);
+  accent-color: rgb(var(--fen-accent));
+}
+body.cth-theme :is(.application.cthack:not(.actor), .app.cthack, #cthack-application-manager) input[type="range"] {
+  --range-track-color: rgb(var(--fen-accent) / 0.45);
+  --range-track-border-color: transparent;
+  --range-thumb-background-color: var(--fen-pouce);
+  --range-thumb-border-color: rgb(var(--fen-accent));
+  border: none;
+  background: transparent;
+  accent-color: rgb(var(--fen-accent));
+}
+
+/* Boutons du pied de fenêtre */
+body.cth-theme :is(.application.cthack:not(.actor), .app.cthack, #cthack-application-manager) :is(.form-footer, .dialog-buttons) button {
+  min-height: 34px;
+  background: var(--fen-bouton-fond);
+  border: var(--fen-bouton-bord);
+  border-radius: var(--fen-rayon-petit);
+  box-shadow: none;
+  color: var(--fen-bouton-texte);
+  font: var(--fen-bouton-police);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition:
+    background 0.15s,
+    box-shadow 0.15s,
+    color 0.15s;
+}
+body.cth-theme :is(.application.cthack:not(.actor), .app.cthack, #cthack-application-manager) :is(.form-footer, .dialog-buttons) button:hover {
+  background: var(--fen-bouton-survol-fond);
+  box-shadow: var(--fen-bouton-lueur);
+  color: var(--fen-bouton-survol-texte);
+}
+body.cth-theme :is(.application.cthack:not(.actor), .app.cthack, #cthack-application-manager) :is(.form-footer, .dialog-buttons) button:is([autofocus], .default, .bright) {
+  background: var(--fen-defaut-fond);
+  border: var(--fen-defaut-bord);
+  color: var(--fen-defaut-texte);
+}
+body.cth-theme :is(.application.cthack:not(.actor), .app.cthack, #cthack-application-manager) :is(.form-footer, .dialog-buttons) button:is([autofocus], .default, .bright):hover {
+  filter: brightness(1.08);
+  box-shadow: var(--fen-bouton-lueur);
+}
+
+/* Fenêtre de jet : en-tête aux dés animés */
+body.cth-theme :is(.application.cthack:not(.actor), .app.cthack, #cthack-application-manager) .cth-jet-heros {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  margin-bottom: 4px;
+}
+body.cth-theme :is(.application.cthack:not(.actor), .app.cthack, #cthack-application-manager) .cth-jet-genre {
+  font: var(--fen-legende);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--fen-legende-texte);
+}
+body.cth-theme :is(.application.cthack:not(.actor), .app.cthack, #cthack-application-manager) .cth-jet-nom {
+  font: var(--fen-titre);
+  color: var(--fen-titre-texte);
+  text-align: center;
+  text-wrap: balance;
+}
+body.cth-theme :is(.application.cthack:not(.actor), .app.cthack, #cthack-application-manager) .cth-jet-des {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  height: 92px;
+  margin-top: 6px;
+  border: 1px solid var(--fen-filet);
+  border-radius: var(--fen-rayon-petit);
+  background: var(--fen-plateau);
+}
+body.cth-theme :is(.application.cthack:not(.actor), .app.cthack, #cthack-application-manager) .cth-jet-des .cth-de {
+  width: 62px;
+  height: 62px;
+  animation:
+    cth-jet-roule 0.85s cubic-bezier(0.2, 0.8, 0.3, 1.15) calc(var(--i, 0) * 110ms) both,
+    cth-jet-flotte 3.4s ease-in-out calc(0.9s + var(--i, 0) * 0.45s) infinite;
+}
+body.cth-theme :is(.application.cthack:not(.actor), .app.cthack, #cthack-application-manager) .cth-jet-des .cth-de svg {
+  animation: cth-jet-lueur 2.6s ease-in-out calc(var(--i, 0) * 0.3s) infinite;
+}
+body.cth-theme :is(.application.cthack:not(.actor), .app.cthack, #cthack-application-manager) .cth-jet-des .cth-de b {
+  font-size: 20px;
+}
+body.cth-theme :is(.application.cthack:not(.actor), .app.cthack, #cthack-application-manager) .cth-jet-des .cth-de.d4 b {
+  font-size: 16px;
+}
+body.cth-theme :is(.application.cthack:not(.actor), .app.cthack, #cthack-application-manager) .cth-jet-legende {
+  min-height: 1.2em;
+  font: var(--fen-legende);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fen-texte);
+  opacity: 0.85;
+}
+@keyframes cth-jet-roule {
+  0% {
+    opacity: 0;
+    transform: translateY(-26px) rotate(-280deg) scale(0.35);
+    filter: blur(2px);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(3px) rotate(14deg) scale(1.1);
+    filter: none;
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes cth-jet-flotte {
+  0%,
+  100% {
+    transform: none;
+  }
+  50% {
+    transform: translateY(-4px) rotate(5deg);
+  }
+}
+@keyframes cth-jet-lueur {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 2px rgb(var(--d) / 0.95)) drop-shadow(0 0 7px rgb(var(--d) / 0.55));
+  }
+  50% {
+    filter: drop-shadow(0 0 3px rgb(var(--d))) drop-shadow(0 0 16px rgb(var(--d) / 0.85));
+  }
+}
+
+/* Fenêtre de jet : valeurs, cible, modificateurs */
+body.cth-theme :is(.application.cthack:not(.actor), .app.cthack, #cthack-application-manager) .cthack-roll-dialog :is(.dialog-save, .dialog-resource, .dialog-damage),
+body.cth-theme :is(.application.cthack:not(.actor), .app.cthack, #cthack-application-manager) .cthack-roll-dialog .threshold-formula strong {
+  font: var(--fen-valeur);
+  color: var(--fen-valeur-texte);
+  text-shadow: var(--fen-valeur-ombre);
+}
+body.cth-theme :is(.application.cthack:not(.actor), .app.cthack, #cthack-application-manager) .cthack-roll-dialog #selectAvantages {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  color: var(--fen-texte);
+  font: var(--fen-legende);
+  letter-spacing: 0.14em;
+  text-align: center;
+  text-transform: uppercase;
+}
+body.cth-theme :is(.application.cthack:not(.actor), .app.cthack, #cthack-application-manager) .cthack-roll-dialog .dialog-avantages input[type="range"] {
+  width: 100%;
+  max-width: 300px;
+}
+body.cth-theme :is(.application.cthack:not(.actor), .app.cthack, #cthack-application-manager) .cthack-roll-dialog .dialog-modificateur select {
+  width: 4em;
+  height: auto;
+  font: var(--fen-valeur);
+  font-size: 22px;
+  color: var(--fen-valeur-texte);
+  text-align: center;
+}
+body.cth-theme :is(.application.cthack:not(.actor), .app.cthack, #cthack-application-manager) .cthack-roll-dialog .dialog-visibility select {
+  width: 100%;
+}
+body.cth-theme :is(.application.cthack:not(.actor), .app.cthack, #cthack-application-manager) :is(.dialog-target .target-img, .cthack-choose-attack-dialog .participant img) {
+  border: 2px solid rgb(var(--fen-accent) / 0.7);
+}
+body.cth-theme :is(.application.cthack:not(.actor), .app.cthack, #cthack-application-manager) :is(.dialog-target .target-name, .cthack-choose-attack-dialog .participant) {
+  font: var(--fen-legende);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fen-titre-texte);
+}
+body.cth-theme :is(.application.cthack:not(.actor), .app.cthack, #cthack-application-manager) .dialog-target .target-warning {
+  color: var(--fen-alerte);
+}
+body.cth-theme :is(.application.cthack:not(.actor), .app.cthack, #cthack-application-manager) .dialog-bonus .bonus {
+  padding: 2px 8px;
+  border: 1px solid var(--fen-filet);
+  border-radius: var(--fen-rayon-petit);
+  cursor: pointer;
+}
+body.cth-theme :is(.application.cthack:not(.actor), .app.cthack, #cthack-application-manager) :is(.dialog-bonus .bonus.checked, .attack-choice:has(input:checked)) {
+  border-color: rgb(var(--fen-accent) / 0.7);
+  background: rgb(var(--fen-accent) / 0.14);
+}
+body.cth-theme :is(.application.cthack:not(.actor), .app.cthack, #cthack-application-manager) .cthack-choose-attack-dialog .attack-choice .attack-formula {
+  font: var(--fen-valeur);
+  font-size: 18px;
+  color: var(--fen-valeur-texte);
+}
+
+/* Fiches d'objet */
+body.cth-theme :is(.application.cthack:not(.actor), .app.cthack, #cthack-application-manager).sheet.item .item-header > input[name="name"] {
+  width: 100%;
+  height: auto;
+  padding: 2px 0 6px;
+  border: none;
+  border-bottom: 1px solid var(--fen-filet);
+  border-radius: 0;
+  background: transparent;
+  color: var(--fen-titre-texte);
+  font: var(--fen-titre);
+  text-align: center;
+}
+body.cth-theme :is(.application.cthack:not(.actor), .app.cthack, #cthack-application-manager).sheet.item .item-header > input[name="name"]:disabled {
+  opacity: 1;
+}
+body.cth-theme :is(.application.cthack:not(.actor), .app.cthack, #cthack-application-manager).sheet.item :is(label, .field-name) {
+  font: var(--fen-legende);
+  line-height: 1.25;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fen-legende-texte);
+}
+body.cth-theme :is(.application.cthack:not(.actor), .app.cthack, #cthack-application-manager).sheet.item :is(.item-properties, .archetype-grid, .ability-group) {
+  color: var(--fen-texte);
+}
+body.cth-theme :is(.application.cthack:not(.actor), .app.cthack, #cthack-application-manager).sheet.item .item-image img {
+  border: var(--fen-image-bord);
+  border-radius: var(--fen-rayon-petit);
+}
+body.cth-theme :is(.application.cthack:not(.actor), .app.cthack, #cthack-application-manager) :is(prose-mirror, .editor-content) {
+  color: var(--fen-texte);
+}
+body.cth-theme :is(.application.cthack:not(.actor), .app.cthack, #cthack-application-manager) prose-mirror button {
+  color: var(--fen-texte);
+}
+
+/* Recherche */
+body.cth-theme :is(.application.cthack:not(.actor), .app.cthack, #cthack-application-manager) .search-dialog h3 {
+  border: none;
+  font: var(--fen-titre);
+  color: var(--fen-titre-texte);
+  text-align: center;
+}
+body.cth-theme :is(.application.cthack:not(.actor), .app.cthack, #cthack-application-manager) .search-dialog label {
+  font: var(--fen-legende);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--fen-legende-texte);
+}
+
+/* Gestionnaire du MJ */
+body.cth-theme #cthack-application-manager table {
+  border: 1px solid var(--fen-filet);
+  border-collapse: collapse;
+  background: transparent;
+}
+body.cth-theme #cthack-application-manager thead {
+  background: var(--fen-entete-fond);
+}
+body.cth-theme #cthack-application-manager th {
+  padding: 6px 8px;
+  font: var(--fen-legende);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fen-legende-texte);
+}
+body.cth-theme #cthack-application-manager .character-resume {
+  background: var(--fen-cartouche);
+  color: var(--fen-texte);
+  font: var(--fen-police);
+}
+body.cth-theme #cthack-application-manager .character-resume td {
+  padding: 4px 8px;
+  border-top: 1px solid var(--fen-filet);
+}
+body.cth-theme #cthack-application-manager :is(th, td)[data-action] {
+  cursor: pointer;
+}
+body.cth-theme #cthack-application-manager :is(th, td)[data-action]:hover {
+  color: rgb(var(--fen-accent));
+}
+body.cth-theme #cthack-application-manager .resource-label {
+  font: var(--fen-legende);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--fen-legende-texte);
+}
+
+/* Mouvement réduit */
+@media (prefers-reduced-motion: reduce) {
+  body.cth-theme .cth-de {
+    transition: none;
+  }
+  body.cth-theme .cth-jet-des .cth-de,
+  body.cth-theme .cth-jet-des .cth-de svg {
+    animation: none;
+  }
+}

@@ -1,0 +1,74 @@
+{{!-- Interfaces (6.5.0) : attaques, capacités et magie de l'adversaire --}}
+<section class="tab combat cth-onglet {{tabs.combat.cssClass}}" data-group="primary" data-tab="combat">
+  {{#if (or unlocked (gt attacks.length 0))}}
+    <div class="cth-liste-entete">
+      <h3 class="cth-titre"><span>{{localize "CTHACK.OpponentAttacks"}}</span></h3>
+      {{#if unlocked}}<a class="cth-ajout" data-action="createItem" data-tooltip="{{localize 'CTHACK.AddAttack'}}" data-type="attack"><i class="fas fa-plus"></i></a>{{/if}}
+    </div>
+    <div class="cth-objets">
+      {{#each attacks as |attack id|}}
+        <div class="item cth-objet arme opponent-contextmenu draggable" data-item-id="{{attack._id}}">
+          <details>
+            <summary class="cth-objet-ligne">
+              {{#if attack.hasImage}}<img class="cth-objet-img" src="{{attack.img}}" alt=""/>{{/if}}
+              <span class="cth-objet-nom{{#if attack.system.hasDescription}} has-description{{/if}}">{{attack.name}}<small>{{{attack.system.details}}}</small></span>
+              <span class="cth-objet-des">
+                {{#if attack.system.hasDamage}}<a class="rollable" data-action="requestDefense" data-tooltip="{{localize 'CTHACK.Defense.use'}}">{{cthDieFaces 20 "d20" "attaque"}}</a>{{/if}}
+              </span>
+            </summary>
+            <div class="item-description">{{{attack.enrichedDescription}}}</div>
+          </details>
+        </div>
+      {{/each}}
+    </div>
+  {{/if}}
+
+  {{#if (or unlocked (gt opponentAbilities.length 0))}}
+    <div class="cth-liste-entete">
+      <h3 class="cth-titre"><span>{{localize "CTHACK.OpponentAbilities"}}</span></h3>
+      {{#if unlocked}}<a class="cth-ajout" data-action="createItem" data-tooltip="{{localize 'CTHACK.AddOpponentAbility'}}" data-type="opponentAbility"><i class="fas fa-plus"></i></a>{{/if}}
+    </div>
+    <div class="cth-fiches">
+      {{#each opponentAbilities as |ability id|}}
+        <div class="item cth-fiche opponent-contextmenu draggable" data-item-id="{{ability._id}}">
+          <details>
+            <summary class="cth-objet-ligne">
+              {{#if ability.hasImage}}<img class="cth-objet-img" src="{{ability.img}}" alt=""/>{{/if}}
+              <span class="cth-objet-nom{{#if ability.system.hasDescription}} has-description{{/if}}">{{ability.name}}</span>
+              <span class="cth-usage">{{#if ability.system.hasUse}}<span class="cth-puce">{{abilityPeriodToString ability.system.uses.per}} · {{ability.system.uses.value}}/{{ability.system.uses.max}}</span>{{/if}}</span>
+            </summary>
+            <div class="item-description">{{{ability.enrichedDescription}}}</div>
+          </details>
+        </div>
+      {{/each}}
+    </div>
+  {{/if}}
+
+  {{#if (or unlocked (gt magics.length 0))}}
+    <div class="cth-liste-entete">
+      <h3 class="cth-titre"><span>{{localize "CTHACK.OpponentMagics"}}</span></h3>
+      {{#if unlocked}}<a class="cth-ajout" data-action="createItem" data-tooltip="{{localize 'CTHACK.AddMagic'}}" data-type="magic"><i class="fas fa-plus"></i></a>{{/if}}
+    </div>
+    <div class="cth-fiches">
+      {{#each magics as |magic id|}}
+        <div class="item cth-fiche magie opponent-contextmenu draggable" data-item-id="{{magic._id}}">
+          <details>
+            <summary class="cth-objet-ligne">
+              {{#if magic.hasImage}}<img class="cth-objet-img" src="{{magic.img}}" alt=""/>{{/if}}
+              <span class="cth-objet-nom{{#if magic.system.hasDescription}} has-description{{/if}}">{{{magic.name}}}
+                <small>{{magic.system.subtypeLabel}}{{#if magic.system.incantation}} · <em>{{magic.system.incantation}}</em>{{/if}}</small>
+              </span>
+              <span class="cth-objet-des">
+                {{#if magic.system.isDice}}
+                  <a class="rollable" data-action="rollSanity" data-tooltip="{{localize 'CTHACK.Roll.sanity'}}">{{cthDieFaces 20 "d20" "attaque"}}</a>
+                  <span data-tooltip="{{magic.system.dice}}">{{cthDie magic.system.dice}}</span>
+                {{/if}}
+              </span>
+            </summary>
+            <div class="item-description">{{{magic.enrichedDescription}}}</div>
+          </details>
+        </div>
+      {{/each}}
+    </div>
+  {{/if}}
+</section>

@@ -1,0 +1,70 @@
+{{!-- Interfaces (6.5.0) : armes, objets et matériel --}}
+<section class="tab equipment cth-onglet {{tabs.equipment.cssClass}}" data-group="primary" data-tab="equipment">
+  {{#if (or @root.unlocked (or (gt @root.nbWeapons 0) (gt @root.nbOtherItems 0)))}}
+    <div class="cth-liste-entete">
+      <h3 class="cth-titre"><span>{{localize "CTHACK.Items"}}</span></h3>
+      {{#if isEncumbranceEnabled}}
+        <span class="cth-encombrement">
+          {{localize "CTHACK.EncumbranceCurrent"}} {{formInput systemFields.encumbrance.fields.value value=system.encumbrance.value disabled=true}}
+          <span class="cth-sep">/</span>
+          {{formInput systemFields.encumbrance.fields.max value=system.encumbrance.max disabled=locked}}
+        </span>
+      {{/if}}
+      {{#if unlocked}}
+        <a class="cth-ajout" data-action="createItem" data-tooltip="{{localize 'CTHACK.AddEquipment'}}" data-tooltip-direction="LEFT" data-type="weapon" data-alt-type="item"><i class="fas fa-plus"></i></a>
+      {{/if}}
+    </div>
+
+    <div class="cth-objets">
+      {{#each weapons as |item id|}}
+        <div class="item cth-objet arme character-contextmenu draggable" data-item-id="{{item._id}}">
+          <details>
+            <summary class="cth-objet-ligne">
+              {{#if item.hasImage}}<img class="cth-objet-img" src="{{item.img}}" alt=""/>{{/if}}
+              <span class="cth-objet-nom{{#if item.system.hasDescription}} has-description{{/if}}">{{item.name}}
+                {{#if (and (eq item.type "weapon") (eq item.system.hasRange true))}}<small>{{localize "CTHACK.ItemRangeName"}} : {{localize (rangeDesc item.system.range)}}</small>{{/if}}
+              </span>
+              <span class="cth-objet-des">
+                <a class="rollable" data-action="rollWeapon" data-tooltip="{{localize 'CTHACK.Dialog.titleWeapon'}}">{{cthDieFaces 20 "d20" "attaque"}}</a>
+                {{#if item.system.isDice}}
+                  {{#if (isDiceRollable item.system.dice)}}
+                    <a class="rollable" data-action="rollMaterial" data-tooltip="{{localize 'CTHACK.MaterialRollPromptTitle'}} ({{item.system.dice}})">{{cthDie item.system.dice}}</a>
+                  {{else}}
+                    <span data-tooltip="{{item.system.dice}}">{{cthDie item.system.dice}}</span>
+                  {{/if}}
+                {{/if}}
+              </span>
+            </summary>
+            <div class="item-description">{{{item.enrichedDescription}}}</div>
+          </details>
+        </div>
+      {{/each}}
+      {{#each otheritems as |item id|}}
+        <div class="item cth-objet character-contextmenu draggable" data-item-id="{{item._id}}">
+          <details>
+            <summary class="cth-objet-ligne">
+              {{#if item.hasImage}}<img class="cth-objet-img" src="{{item.img}}" alt=""/>{{/if}}
+              <span class="cth-objet-nom{{#if item.system.hasDescription}} has-description{{/if}}">{{item.name}}</span>
+              <span class="cth-objet-des">
+                {{#if (isDiceRollable item.system.dice)}}
+                  <a class="rollable" data-action="rollMaterial" data-tooltip="{{localize 'CTHACK.MaterialRollPromptTitle'}}">{{cthDieFaces 20 "d20"}}</a>
+                {{/if}}
+                {{#if item.system.isDice}}<span data-tooltip="{{item.system.dice}}">{{cthDie item.system.dice}}</span>{{/if}}
+              </span>
+            </summary>
+            <div class="item-description">{{{item.enrichedDescription}}}</div>
+          </details>
+        </div>
+      {{/each}}
+    </div>
+  {{/if}}
+
+  <div class="misc cth-materiel">
+    <h3 class="cth-titre"><span>{{localize "CTHACK.Theme.gear"}}</span></h3>
+    {{#if @root.unlocked}}
+      {{formInput @root.systemFields.equipment enriched=@root.enrichedEquipment value=@root.system.equipment name="system.equipment" toggled=true}}
+    {{else}}
+      <div class="equipment-content">{{{@root.enrichedEquipment}}}</div>
+    {{/if}}
+  </div>
+</section>

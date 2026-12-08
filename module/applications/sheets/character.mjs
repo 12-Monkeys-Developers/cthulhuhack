@@ -1,5 +1,6 @@
 import CtHackActorSheet from "./actor.mjs"
 import { formatDate } from "../../utils.mjs"
+import { characterThemeContext, isThemed, themeParts } from "../../themes.mjs"
 
 const { ux } = foundry.applications
 
@@ -166,7 +167,28 @@ export default class CtHackCharacterSheet extends CtHackActorSheet {
       advantageName: `system.saves.${key}.advantage`,
     }))
 
+    // Interfaces Art déco, Dossier d'enquête et Néons de R'lyeh (6.5.0) : ressources et combat prêts à afficher
+    if (isThemed()) Object.assign(context, characterThemeContext(context))
+
     return context
+  }
+
+  /** Interfaces (6.5.0) : hauteur de la fiche, plus compacte que la fiche d'origine. */
+  static THEMED_HEIGHT = 740
+
+  /** @override */
+  _initializeApplicationOptions(options) {
+    options = super._initializeApplicationOptions(options)
+    if (isThemed()) options.position.height = this.constructor.THEMED_HEIGHT
+    return options
+  }
+
+  /**
+   * Gabarits de l'interface choisie par le joueur (6.5.0).
+   * @override
+   */
+  _configureRenderParts(options) {
+    return themeParts("character", super._configureRenderParts(options))
   }
 
   /** @override */
