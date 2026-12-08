@@ -4,6 +4,7 @@
 - Tchat : avec ces interfaces, les dés des cartes de jet sont des dés néons et le résultat tient sur une ligne (dés, total, seuil, réussite ou échec, ressource perdue) ; le portrait n'est plus répété dans la carte. Les jets simples de Foundry (/r 1d100…) tiennent aussi sur une ligne : dés néons, formule et total
 - Toutes les fenêtres du système suivent l'interface choisie : fenêtres de jet, choix de l'attaque, fiches d'objet, recherche et gestionnaire du MJ. Les fenêtres de jet s'ouvrent sur le nom du jet et ses dés animés, qui roulent de nouveau quand on change les avantages ou désavantages
 - Avec ces interfaces, la fiche de personnage est moins haute (740 pixels au lieu de 860)
+- Écran de pause plus sombre, dans l'ambiance de Cthulhu (toutes les interfaces), le logo du système reste au centre
 
 6.4.3
 - Correction : le comptage anonyme des mondes actifs, désactivé par erreur depuis la 4.0.0, fonctionne de nouveau. L'envoi ne bloque plus l'interface si le serveur ne répond pas
