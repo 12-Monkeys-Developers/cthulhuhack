@@ -151,6 +151,14 @@
         }
       }
     },
+    "Theme": {
+      "saves": "Saves",
+      "saveUnder": "success on {value} or less",
+      "lost": "reduced",
+      "max": "max. {value}",
+      "gear": "Gear",
+      "stamp": "Confidential"
+    },
     "Ui": {
       "Magic": "Magic"
     },
@@ -602,6 +610,12 @@
   },
 
   "SETTINGS": {
+    "InterfaceName": "Interface",
+    "InterfaceHint": "Look of the character and Opponent sheets and of the chat cards, for you only. \"Classic\" keeps the original interface.",
+    "InterfaceClassique": "Classic",
+    "InterfaceArtDeco": "Art Deco 1920",
+    "InterfaceDossier": "Investigation File",
+    "InterfaceRlyeh": "R'lyeh Neons",
     "FortuneAvailableName": "Fortune Option",
     "FortuneAvailableHint": "Allow Fortune option (V1)",
     "FortuneValueName": "Fortune available",

@@ -1,0 +1,61 @@
+{{!-- Interfaces (6.5.0) : en-tête de la fiche d'adversaire --}}
+<header class="sheet-header cth-entete cth-pnj-entete{{#unless (or hasImage unlocked)}} sans-image{{/unless}}">
+  {{#if (or hasImage unlocked)}}
+    <div class="cth-portrait">
+      {{#if unlocked}}
+        <img class="editable-image" src="{{actor.img}}" data-action="editImage" data-edit="img" data-uuid="{{actor.uuid}}" data-tooltip="{{localize 'TOOLTIPS.SelectImage'}}"/>
+      {{else}}
+        <img class="actor-image" src="{{actor.img}}" alt="{{actor.name}}"/>
+        <a class="hover-icon" data-action="shareImage" data-tooltip="{{localize 'TOOLTIPS.ShowImage'}}" data-image="{{actor.img}}" data-name="{{actor.name}}"><i class="fas fa-image fa-fw"></i></a>
+      {{/if}}
+    </div>
+  {{/if}}
+
+  <div class="cth-identite">
+    <div class="cth-nom name">
+      {{#if unlocked}}
+        {{formInput fields.name value=actor.name name="name"}}
+      {{else}}
+        <h1 data-action="searchName" data-name="{{actor.name}}" data-tooltip="{{localize 'TOOLTIPS.SearchName'}}">{{actor.name}}</h1>
+      {{/if}}
+    </div>
+    <div class="cth-accroche short-description">
+      {{#if unlocked}}
+        {{formInput systemFields.shortDescription value=system.shortDescription name="system.shortDescription" elementType="input" placeholder=(localize "CTHACK.ShortDescription")}}
+      {{else}}
+        {{{system.shortDescription}}}
+      {{/if}}
+    </div>
+  </div>
+
+  <div class="cth-pnj-stats">
+    <div class="cth-bloc">
+      <label data-tooltip="{{localize 'CTHACK.HitDice'}}">{{localize "CTHACK.HitDiceShort"}}</label>
+      {{#if unlocked}}
+        {{formInput systemFields.hitDice value=system.hitDice name="system.hitDice" choices=opponentHitDice}}
+      {{else}}
+        <b>{{system.hitDice}}</b>
+      {{/if}}
+    </div>
+    <div class="cth-bloc cth-pv">
+      <label data-tooltip="{{localize 'CTHACK.HitPoints'}}">{{localize "CTHACK.HitPointsShort"}}</label>
+      <div class="cth-pv-valeurs">
+        {{formInput systemFields.hp.fields.value value=system.hp.value name="system.hp.value"}}
+        <span>/</span>
+        {{#if unlocked}}
+          {{formInput systemFields.hp.fields.max value=system.hp.max name="system.hp.max"}}
+        {{else}}
+          <b class="hp-max">{{system.hp.max}}</b>
+        {{/if}}
+      </div>
+    </div>
+    <div class="cth-bloc">
+      <label data-tooltip="{{localize 'CTHACK.OpponentArmor'}}">{{localize "CTHACK.OpponentArmorShort"}}</label>
+      {{#if unlocked}}{{formInput systemFields.armor value=system.armor name="system.armor"}}{{else}}<b>{{system.armor}}</b>{{/if}}
+    </div>
+    <div class="cth-bloc">
+      <label data-tooltip="{{localize 'CTHACK.OpponentTouchMalus'}}">{{localize "CTHACK.OpponentTouchMalusShort"}}</label>
+      {{#if unlocked}}{{formInput systemFields.malus value=system.malus name="system.malus"}}{{else}}<b>{{system.malus}}</b>{{/if}}
+    </div>
+  </div>
+</header>

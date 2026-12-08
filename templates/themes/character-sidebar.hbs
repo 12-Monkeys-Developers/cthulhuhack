@@ -1,0 +1,61 @@
+{{!-- Interfaces (6.5.0) : portrait, sauvegardes, Fortune, Adrénaline et conditions --}}
+<aside class="sidebar cth-gauche">
+  <div class="cth-portrait">
+    {{#if unlocked}}
+      <img class="editable-image" src="{{actor.img}}" data-action="editImage" data-edit="img" data-uuid="{{actor.uuid}}" data-tooltip="{{localize 'TOOLTIPS.SelectImage'}}"/>
+    {{else}}
+      <img class="actor-image" src="{{actor.img}}" alt="{{actor.name}}"/>
+      <a class="hover-icon" data-action="shareImage" data-tooltip="{{localize 'TOOLTIPS.ShowImage'}}" data-image="{{actor.img}}" data-name="{{actor.name}}"><i class="fas fa-image fa-fw"></i></a>
+    {{/if}}
+    <span class="cth-legende">{{actor.name}}</span>
+  </div>
+
+  <section class="cth-sauvegardes">
+    <h3 class="cth-titre"><span>{{localize "CTHACK.Theme.saves"}}</span></h3>
+    <div class="cth-sauv-liste">
+      {{#each savesContext as |save|}}
+        <div class="cth-sauv draggable{{#if save.advantage}} adv{{/if}}{{#if (lt save.value save.sourceValue)}} malus{{/if}}" data-save="{{save.key}}" data-drag="true" data-drag-type="save" data-drag-target="{{save.key}}" data-drag-value="{{save.value}}">
+          <label class="save-name rollable" data-action="rollSave" data-tooltip="{{localize (toDesc save.key)}}" data-tooltip-direction="UP" data-tooltip-class="tooltip-save">
+            <span class="cth-abr">{{cthSaveAbbr save.key}}</span>
+            <span class="cth-long">{{cthSaveLabel save.key}}</span>
+            <small class="cth-aide">{{localize "CTHACK.Theme.saveUnder" value=save.value}}</small>
+          </label>
+          {{#if @root.unlocked}}
+            <span class="cth-sauv-saisie">
+              {{formInput save.valueField value=save.sourceValue name=save.valueName}}
+              {{formInput save.advantageField value=save.advantage name=save.advantageName}}
+            </span>
+          {{else}}
+            <b class="cth-sauv-valeur rollable" data-action="rollSave">{{save.value}}</b>
+          {{/if}}
+        </div>
+      {{/each}}
+    </div>
+  </section>
+
+  {{#if (isEnabled "FortuneAvailable")}}
+    <section class="cth-fortune character-sidebar-contextmenu" data-tooltip="{{localize 'CTHACK.Fortune'}}">
+      <span class="cth-titre"><span>{{localize "CTHACK.Fortune"}}</span></span>
+      <b class="cth-fortune-valeur">{{getFortuneValue}}</b>
+    </section>
+  {{/if}}
+
+  {{#if (isEnabled "Adrenaline")}}
+    <section class="cth-adrenaline">
+      <img class="adrenaline-img" data-action="toggleAdrenaline" data-adrenaline="1" src="{{getAdrenalineImage system.attributes.adrenaline1.value}}" />
+      <img class="adrenaline-img" data-action="toggleAdrenaline" data-adrenaline="2" src="{{getAdrenalineImage system.attributes.adrenaline2.value}}" />
+    </section>
+  {{/if}}
+
+  {{#if (gt conditions.length 0)}}
+    <section class="cth-conditions">
+      <h3 class="cth-titre"><span>{{localize "CTHACK.Conditions"}}</span></h3>
+      {{#each conditions as |condition|}}
+        <div class="cth-condition item character-contextmenu" data-item-id="{{condition._id}}" data-tooltip="{{condition.enrichedDescription}}">
+          {{#if condition.hasImage}}<img src="{{condition.img}}" alt=""/>{{/if}}
+          <span>{{condition.name}}</span>
+        </div>
+      {{/each}}
+    </section>
+  {{/if}}
+</aside>

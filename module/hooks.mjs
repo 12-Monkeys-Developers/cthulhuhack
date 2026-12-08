@@ -2,6 +2,7 @@ import { highlightSuccessFailure } from "./chat.mjs"
 import { configureDiceSoNice } from "./dice.mjs"
 import { Macros } from "./macros.mjs"
 import { SearchChat } from "./applications/research.mjs"
+import { dressSimpleRolls } from "./themes.mjs"
 
 export function registerHooks() {
   Hooks.once("setup", function () {
@@ -43,6 +44,8 @@ export function registerHooks() {
 
   Hooks.on("renderChatMessageHTML", (app, html, data) => {
     highlightSuccessFailure(app, html, data)
+    // Interfaces (6.5.0) : jets simples de Foundry sur une ligne
+    dressSimpleRolls(app, html)
     if (game.user.isGM) {
       html.querySelectorAll(".ask-roll-dice, .ask-defense-dice").forEach((btn) => {
         btn.style.display = "none"

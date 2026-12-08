@@ -1,5 +1,10 @@
 <ol class="card-dice">
   {{#each dice as |die|}}
-    <li class="card-die d{{die.faces}}{{#if die.discarded}} discarded{{/if}}">{{die.value}}</li>
+    {{#if (cthThemed)}}
+      {{!-- Interfaces (6.5.0) : dés néons --}}
+      <li class="card-die cth-neon d{{die.faces}}{{#if die.discarded}} discarded{{/if}}">{{cthDieFaces die.faces die.value}}</li>
+    {{else}}
+      <li class="card-die d{{die.faces}}{{#if die.discarded}} discarded{{/if}}">{{die.value}}</li>
+    {{/if}}
   {{/each}}
 </ol>

@@ -1,5 +1,6 @@
 import CtHackActorSheet from "./actor.mjs"
 import { CombatCard } from "../../chat/combat-card.mjs"
+import { themeParts } from "../../themes.mjs"
 
 const { ux } = foundry.applications
 
@@ -86,6 +87,14 @@ export default class CtHackOpponentSheet extends CtHackActorSheet {
     context.opponentHitDice = SYSTEM.OPPONENT_HIT_DICE
 
     return context
+  }
+
+  /**
+   * Gabarits de l'interface choisie par le joueur (6.5.0).
+   * @override
+   */
+  _configureRenderParts(options) {
+    return themeParts("opponent", super._configureRenderParts(options))
   }
 
   /** @override */

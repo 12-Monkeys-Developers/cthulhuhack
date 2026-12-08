@@ -98,6 +98,15 @@
   <input type="hidden" name="selectedModifiers">
   <input type="hidden" name="initialAvantages" value="{{initialAvantages}}">
 {{/inline}}
+{{#if jetHeros}}
+  {{!-- Interfaces (6.5.0) : genre de jet, nom et dés animés (module/themes.mjs, animateRollDialog) --}}
+  <div class="cth-jet-heros" data-faces="{{jetHeros.faces}}" data-count="{{jetHeros.count}}" data-damage="{{jetHeros.damage}}">
+    {{#if jetHeros.kind}}<span class="cth-jet-genre">{{jetHeros.kind}}</span>{{/if}}
+    <span class="cth-jet-nom">{{jetHeros.name}}</span>
+    <div class="cth-jet-des"></div>
+    <span class="cth-jet-legende"></span>
+  </div>
+{{/if}}
 {{#if isTargetLayout}}
   {{!-- Avec cible : cible, attaque (FOR ou DEX contre un Opposant) et visibilité à gauche ; sauvegarde, seuil, modificateurs et avantages à droite --}}
   <div class="cthack-roll-dialog two-columns">

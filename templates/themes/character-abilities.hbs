@@ -1,0 +1,54 @@
+{{!-- Interfaces (6.5.0) : capacités et magie --}}
+<section class="tab abilities cth-onglet {{tabs.abilities.cssClass}}" data-group="primary" data-tab="abilities">
+  {{#if (or unlocked (gt abilities.length 0))}}
+    <div class="cth-liste-entete">
+      <h3 class="cth-titre"><span>{{localize "CTHACK.Abilities"}}</span></h3>
+      {{#if unlocked}}<a class="cth-ajout" data-action="createItem" data-tooltip="{{localize 'CTHACK.AddAbility'}}" data-type="ability"><i class="fas fa-plus"></i></a>{{/if}}
+    </div>
+    <div class="cth-fiches">
+      {{#each abilities as |item id|}}
+        <div class="item cth-fiche character-contextmenu draggable" data-item-id="{{item._id}}">
+          <details>
+            <summary class="cth-objet-ligne">
+              {{#if item.hasImage}}<img class="cth-objet-img" src="{{item.img}}" alt=""/>{{/if}}
+              <span class="cth-objet-nom{{#if item.system.hasDescription}} has-description{{/if}}">{{{item.name}}}</span>
+              <span class="cth-usage">
+                {{#if item.system.hasUse}}<span class="cth-puce">{{abilityPeriodToString item.system.uses.per}} · {{item.system.uses.value}}/{{item.system.uses.max}}</span>{{/if}}
+                {{#if item.system.hasLastUse}}<small>{{localize "CTHACK.AbilityUseLast"}} : {{item.system.uses.last}}</small>{{/if}}
+              </span>
+            </summary>
+            <div class="item-description" {{#if item.system.advantageGiven}}data-tooltip="{{localize 'CTHACK.AbilityAdvantageGiven'}} : {{item.system.advantageText}}"{{/if}}>{{{item.enrichedDescription}}}</div>
+          </details>
+        </div>
+      {{/each}}
+    </div>
+  {{/if}}
+
+  {{#if (or unlocked (gt magics.length 0))}}
+    <div class="cth-liste-entete">
+      <h3 class="cth-titre"><span>{{localize "CTHACK.Ui.Magic"}}</span></h3>
+      {{#if unlocked}}<a class="cth-ajout" data-action="createItem" data-tooltip="{{localize 'CTHACK.AddMagic'}}" data-type="magic"><i class="fas fa-plus"></i></a>{{/if}}
+    </div>
+    <div class="cth-fiches">
+      {{#each magics as |item id|}}
+        <div class="item cth-fiche magie character-contextmenu draggable" data-item-id="{{item._id}}">
+          <details>
+            <summary class="cth-objet-ligne">
+              {{#if item.hasImage}}<img class="cth-objet-img" src="{{item.img}}" alt=""/>{{/if}}
+              <span class="cth-objet-nom{{#if item.system.hasDescription}} has-description{{/if}}">{{{item.name}}}
+                <small>{{magicTypeToString item.system.subtype}}{{#if item.system.incantation}} · <em>{{item.system.incantation}}</em>{{/if}}</small>
+              </span>
+              <span class="cth-objet-des">
+                {{#if (isDiceRollable item.system.dice)}}
+                  <a class="rollable" data-action="rollSanity" data-tooltip="{{localize 'CTHACK.Roll.sanity'}}">{{cthDieFaces 20 "d20" "attaque"}}</a>
+                {{/if}}
+                {{#if item.system.dice}}<span data-tooltip="{{item.system.dice}}">{{cthDie item.system.dice}}</span>{{/if}}
+              </span>
+            </summary>
+            <div class="item-description">{{{item.enrichedDescription}}}</div>
+          </details>
+        </div>
+      {{/each}}
+    </div>
+  {{/if}}
+</section>
