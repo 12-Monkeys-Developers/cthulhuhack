@@ -147,7 +147,7 @@ export default class CtHackCharacter extends foundry.abstract.TypeDataModel {
   //#endregion
 
   /**
-   * Out of Action conditions which give a disadvantage to saves and weapon rolls (Mild concussion, Staggered, Winded).
+   * Out of Action conditions which give a disadvantage to saves, weapon, resource and sanity rolls (Mild concussion, Staggered, Winded).
    * Computed from the condition items, so that removing one condition keeps the disadvantage of another.
    * @type {boolean}
    */
@@ -170,7 +170,7 @@ export default class CtHackCharacter extends foundry.abstract.TypeDataModel {
   async roll(rollType, rollTarget, options = {}) {
     // "normal" : no advantage, as sent by roll requests created before 6.2.0
     let rollAdvantage = !options.rollAdvantage || options.rollAdvantage === "normal" ? "=" : options.rollAdvantage
-    if ((rollType === ROLL_TYPE.SAVE || rollType === ROLL_TYPE.WEAPON) && this.hasOutOfActionDisadvantage) {
+    if ([ROLL_TYPE.SAVE, ROLL_TYPE.WEAPON, ROLL_TYPE.RESOURCE, ROLL_TYPE.SANITY].includes(rollType) && this.hasOutOfActionDisadvantage) {
       rollAdvantage = CtHackRoll.addDisadvantage(rollAdvantage)
     }
     let rollValue, opponentTarget
