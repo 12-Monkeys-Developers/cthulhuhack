@@ -243,10 +243,23 @@ export default class CtHackCharacter extends foundry.abstract.TypeDataModel {
 
     // Perte de ressource pour un jet de ressource, de matériel ou de sanité : le dé perdu est affiché dans la carte
     let lostResource
+    let lostSanity
     if (failed && [ROLL_TYPE.RESOURCE, ROLL_TYPE.MATERIAL, ROLL_TYPE.SANITY].includes(rollType)) {
       const from = rollType === ROLL_TYPE.RESOURCE ? this.attributes[rollTarget].value : this.parent.items.get(rollTarget).system.dice
       lostResource = { from, to: CthackUtils.findLowerDice(from) }
       system.resource = lostResource
+
+      // Épuisement d'un sort (sortilège ou rituel) : le personnage perd un niveau de Santé mentale s'il le peut
+      if (rollType === ROLL_TYPE.SANITY && lostResource.to === "0") {
+        const sanityFrom = this.attributes.sanity.value
+        if (sanityFrom && sanityFrom !== "0") {
+          const sanityTo = CthackUtils.findLowerDice(sanityFrom)
+          if (sanityTo !== undefined) {
+            lostSanity = { from: sanityFrom, to: sanityTo }
+            system.sanityLost = lostSanity
+          }
+        }
+      }
     }
 
     // Attaque déclarée contre un Opposant : carte de combat, les dégâts (armés ou sans arme) sont lancés ensuite sur la même carte
@@ -286,6 +299,9 @@ export default class CtHackCharacter extends foundry.abstract.TypeDataModel {
     if (lostResource) {
       if (rollType === ROLL_TYPE.RESOURCE) await this.parent.update({ [`system.attributes.${rollTarget}.value`]: lostResource.to })
       else await this.parent.items.get(rollTarget).update({ "system.dice": lostResource.to })
+    }
+    if (lostSanity) {
+      await this.parent.update({ "system.attributes.sanity.value": lostSanity.to })
     }
     return roll
   }

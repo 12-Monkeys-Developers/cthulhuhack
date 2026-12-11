@@ -483,6 +483,7 @@
       "success": "Success",
       "failure": "Failure",
       "resourceLost": "Resource lost",
+      "sanityLost": "Sanity lost",
       "displayArmor": "{targetName} has an armor of {targetArmor}. Real damages : {realDamage}"
     },
     "Character": {

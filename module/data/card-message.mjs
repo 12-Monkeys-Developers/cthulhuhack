@@ -58,6 +58,11 @@ export default class CtHackCardMessage extends foundry.abstract.TypeDataModel {
         from: new fields.StringField({ required: true, blank: true, initial: "" }),
         to: new fields.StringField({ required: true, blank: true, initial: "" }),
       }),
+      // Sanity roll (magic) : character's Sanity dice lost when the spell or ritual reaches 0
+      sanityLost: new fields.SchemaField({
+        from: new fields.StringField({ required: true, blank: true, initial: "" }),
+        to: new fields.StringField({ required: true, blank: true, initial: "" }),
+      }),
       // Damage dealt : by the damage roll itself, or by the damage roll of a combat card
       damage: new fields.SchemaField(
         {

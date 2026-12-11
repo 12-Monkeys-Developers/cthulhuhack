@@ -483,6 +483,7 @@
       "success": "Réussite",
       "failure": "Echec",
       "resourceLost": "Ressource perdue",
+      "sanityLost": "Santé mentale perdue",
       "displayArmor": "{targetName} a une armure de {targetArmor}. Dégâts réels : {realDamage}"
     },
     "Character": {

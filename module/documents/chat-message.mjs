@@ -86,6 +86,7 @@ export default class CtHackChatMessage extends ChatMessage {
       // Sans adversité ni malus caché, le seuil se résume à la sauvegarde : pas de détail dépliable
       hasThresholdDetail: system.check.adversity !== 0 || (isGM && system.check.hiddenMalus !== null),
       resourceLost: system.isResource && system.result === "failure" && system.resource.from,
+      sanityLost: system.rollType === ROLL_TYPE.SANITY && system.result === "failure" && system.sanityLost.from,
       // Combat card : the damage step
       awaitingPlayer: status === COMBAT_STATUS.AWAITING_PLAYER,
       awaitingGm: status === COMBAT_STATUS.AWAITING_GM,

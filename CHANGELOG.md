@@ -1,3 +1,6 @@
+6.5.0
+- Magie : lorsqu'un sort (sortilège ou rituel) d'un personnage s'épuise (passe à 0), le personnage perd automatiquement un niveau de Santé mentale s'il lui en reste, et cette perte s'affiche sur la carte du jet. Corrige https://github.com/12-Monkeys-Developers/cthulhuhack/issues/21
+
 6.4.3
 - Correction : le comptage anonyme des mondes actifs, désactivé par erreur depuis la 4.0.0, fonctionne de nouveau. L'envoi ne bloque plus l'interface si le serveur ne répond pas
 
