@@ -36,7 +36,14 @@ export default class CtHackWeapon extends CommonItem {
       }),
       status: new fields.StringField({ required: true, choices: SYSTEM.SIZE, initial: SYSTEM.SIZE.equipped.id }),
     })
+    schema.advantageGiven = new fields.BooleanField({ required: true, nullable: false, initial: false })
+    schema.advantageText = new fields.StringField({ required: true, nullable: false, initial: "" })
     return schema
+  }
+
+  /** @type {boolean} Does the object give an advantage, offered as a modifier in the roll dialog */
+  get hasAdvantage() {
+    return this.advantageGiven && this.advantageText !== ""
   }
 
   get hasRange() {

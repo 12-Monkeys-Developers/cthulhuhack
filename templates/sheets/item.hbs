@@ -71,6 +71,20 @@
             {{/if}}
         {{/if}}
         
+        {{#if unlocked}}
+            <fieldset class="item-advantage">
+                <legend>{{localize "CTHACK.Advantage"}}</legend>
+                {{formGroup systemFields.advantageGiven value=systemSource.advantageGiven name="system.advantageGiven" localize=true}}
+                {{#if system.advantageGiven}}
+                    <div class="item-advantage-text">
+                        {{formGroup systemFields.advantageText value=systemSource.advantageText name="system.advantageText" localize=true}}
+                    </div>
+                {{/if}}
+            </fieldset>
+        {{else if system.hasAdvantage}}
+            <div class="item-advantage-summary">{{localize "CTHACK.Advantage"}} : {{system.advantageText}}</div>
+        {{/if}}
+
         <div class="item-description">
             {{#if unlocked}}
                 <fieldset>

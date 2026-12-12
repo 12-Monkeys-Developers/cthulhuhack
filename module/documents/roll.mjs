@@ -303,10 +303,13 @@ export default class CtHackRoll extends Roll {
 
     if (options.rollType === ROLL_TYPE.SAVE || options.rollType === ROLL_TYPE.WEAPON) {
       saveModifiers = game.actors.get(options.actorId).system.getSaveModifiers(options.rollTarget)
-    } else if (options.rollType === ROLL_TYPE.RESOURCE && !["hitDice", "sanity"].includes(options.rollTarget)) {
-      // Tests de Torche, Bagou, Richesse et Divers : métier et compétences seulement
+    } else if (options.rollType === ROLL_TYPE.RESOURCE) {
+      // Métier et compétences pour Torche, Bagou, Richesse et Divers ; objets et armes donnant un avantage pour toutes les ressources
       const actor = fromUuidSync(options.actorUuid ?? "") ?? game.actors.get(options.actorId)
-      if (actor?.type === "character") saveModifiers = actor.findOccupationAdvantages()
+      if (actor?.type === "character") {
+        const occupation = ["hitDice", "sanity"].includes(options.rollTarget) ? [] : actor.findOccupationAdvantages()
+        saveModifiers = [...occupation, ...actor.findItemAdvantages()]
+      }
     }
 
     // Mise en page d'une sauvegarde ou d'un jet d'arme : deux colonnes avec une cible, une seule colonne sans cible

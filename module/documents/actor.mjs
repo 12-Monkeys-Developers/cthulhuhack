@@ -2,7 +2,7 @@ import { CTHACK } from "../config.mjs"
 import { formatDate } from "../utils.mjs"
 import { CthackUtils } from "../utils.mjs"
 import { LOG_HEAD } from "../constants.mjs"
-import { ROLL_TYPE } from "../config/system.mjs"
+import { ROLL_TYPE, SYSTEM } from "../config/system.mjs"
 
 /**
  * @extends {Actor}
@@ -331,7 +331,21 @@ export default class CtHackActor extends Actor {
       advantages.push(...customAdvantages)
     }
 
+    advantages.push(...this.findItemAdvantages())
+
     return advantages
+  }
+
+  /**
+   * Advantages given by the objects and weapons of the character, offered for saves and resource rolls.
+   * With the Size setting, only the equipped ones.
+   * @returns {Array<{text: string, origin: string}>}
+   */
+  findItemAdvantages() {
+    const useSize = game.settings.get("cthack", "useSize")
+    return [...this.itemTypes.item, ...this.itemTypes.weapon]
+      .filter((item) => item.system.hasAdvantage && (!useSize || item.system.size.status === SYSTEM.SIZE.equipped.id))
+      .map((item) => ({ text: item.system.advantageText, origin: item.name }))
   }
 
   /**

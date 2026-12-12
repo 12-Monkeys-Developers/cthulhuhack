@@ -2117,6 +2117,29 @@ body.theme-light .cthack.sheet.actor.opponent .sheet-header .opponent-image .hov
   border: 0px;
   padding: 5px;
 }
+.cthack.sheet.item.object .object-content .item-section .item-advantage {
+  margin: 0 10px 6px 10px;
+  font-size: var(--cthack-fs-base);
+  color: var(--font-color-primary);
+}
+.cthack.sheet.item.object .object-content .item-section .item-advantage legend {
+  font-size: var(--cthack-fs-base);
+}
+.cthack.sheet.item.object .object-content .item-section .item-advantage .item-advantage-text {
+  padding: 4px 20px 0 20px;
+}
+.cthack.sheet.item.object .object-content .item-section .item-advantage .item-advantage-text .form-group {
+  flex-direction: column;
+}
+.cthack.sheet.item.object .object-content .item-section .item-advantage .item-advantage-text .form-group input {
+  text-align: center;
+}
+.cthack.sheet.item.object .object-content .item-section .item-advantage-summary {
+  padding: 0 20px 6px 20px;
+  font-size: var(--cthack-fs-base);
+  text-align: center;
+  color: var(--font-color-primary);
+}
 .cthack.sheet.item.object .object-content .item-section .item-description {
   display: flex;
   flex-direction: column;
@@ -2347,6 +2370,29 @@ body.theme-light .cthack.sheet.actor.opponent .sheet-header .opponent-image .hov
   text-align: center;
   border: 0px;
   padding: 5px;
+}
+.cthack.sheet.item.weapon .weapon-content .weapon-section .item-advantage {
+  margin: 0 10px 6px 10px;
+  font-size: var(--cthack-fs-base);
+  color: var(--font-color-primary);
+}
+.cthack.sheet.item.weapon .weapon-content .weapon-section .item-advantage legend {
+  font-size: var(--cthack-fs-base);
+}
+.cthack.sheet.item.weapon .weapon-content .weapon-section .item-advantage .item-advantage-text {
+  padding: 4px 20px 0 20px;
+}
+.cthack.sheet.item.weapon .weapon-content .weapon-section .item-advantage .item-advantage-text .form-group {
+  flex-direction: column;
+}
+.cthack.sheet.item.weapon .weapon-content .weapon-section .item-advantage .item-advantage-text .form-group input {
+  text-align: center;
+}
+.cthack.sheet.item.weapon .weapon-content .weapon-section .item-advantage-summary {
+  padding: 0 20px 6px 20px;
+  font-size: var(--cthack-fs-base);
+  text-align: center;
+  color: var(--font-color-primary);
 }
 .cthack.sheet.item.weapon .weapon-content .weapon-section .item-description {
   display: flex;

@@ -3,6 +3,9 @@ import CommonItem from "./common-item.mjs"
 import CtHackItem from "../documents/item.mjs"
 
 export default class CtHackItemData extends CommonItem {
+  /** @inheritdoc */
+  static LOCALIZATION_PREFIXES = ["CTHACK.ItemData"]
+
   static defineSchema() {
     const fields = foundry.data.fields
     const common = super.defineSchema()
@@ -26,7 +29,14 @@ export default class CtHackItemData extends CommonItem {
       }),
       status: new fields.StringField({ required: true, choices: SYSTEM.SIZE, initial: SYSTEM.SIZE.equipped.id }),
     })
+    schema.advantageGiven = new fields.BooleanField({ required: true, nullable: false, initial: false })
+    schema.advantageText = new fields.StringField({ required: true, nullable: false, initial: "" })
     return schema
+  }
+
+  /** @type {boolean} Does the object give an advantage, offered as a modifier in the roll dialog */
+  get hasAdvantage() {
+    return this.advantageGiven && this.advantageText !== ""
   }
 
   get isDice() {

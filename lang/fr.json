@@ -17,8 +17,24 @@
   },
 
   "CTHACK": {
+    "ItemData": {
+      "FIELDS": {
+        "advantageGiven": {
+          "label": "Donne un avantage"
+        },
+        "advantageText": {
+          "label": "Description avantage"
+        }
+      }
+    },
     "Weapon": {
       "FIELDS": {
+        "advantageGiven": {
+          "label": "Donne un avantage"
+        },
+        "advantageText": {
+          "label": "Description avantage"
+        },
         "range": {
           "label": "Portée"
         }

@@ -26,3 +26,30 @@
     }
   }
 }
+
+// Advantage given by an object or a weapon : edit mode fieldset, play mode summary line
+.item-advantage() {
+  .item-advantage {
+    margin: 0 10px 6px 10px;
+    font-size: var(--cthack-fs-base);
+    color: var(--font-color-primary);
+    legend {
+      font-size: var(--cthack-fs-base);
+    }
+    .item-advantage-text {
+      padding: 4px 20px 0 20px;
+      .form-group {
+        flex-direction: column;
+        input {
+          text-align: center;
+        }
+      }
+    }
+  }
+  .item-advantage-summary {
+    padding: 0 20px 6px 20px;
+    font-size: var(--cthack-fs-base);
+    text-align: center;
+    color: var(--font-color-primary);
+  }
+}
