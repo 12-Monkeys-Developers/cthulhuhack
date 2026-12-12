@@ -303,6 +303,10 @@ export default class CtHackRoll extends Roll {
 
     if (options.rollType === ROLL_TYPE.SAVE || options.rollType === ROLL_TYPE.WEAPON) {
       saveModifiers = game.actors.get(options.actorId).system.getSaveModifiers(options.rollTarget)
+    } else if (options.rollType === ROLL_TYPE.RESOURCE && !["hitDice", "sanity"].includes(options.rollTarget)) {
+      // Tests de Torche, Bagou, Richesse et Divers : métier et compétences seulement
+      const actor = fromUuidSync(options.actorUuid ?? "") ?? game.actors.get(options.actorId)
+      if (actor?.type === "character") saveModifiers = actor.findOccupationAdvantages()
     }
 
     // Mise en page d'une sauvegarde ou d'un jet d'arme : deux colonnes avec une cible, une seule colonne sans cible
@@ -816,6 +820,7 @@ export default class CtHackRoll extends Roll {
         modifiers: this.selectedModifiers ? this.selectedModifiers.split(", ").filter(Boolean) : [],
       }
     }
+    if (this.isResource) data.check = { modifiers: this.selectedModifiers ? this.selectedModifiers.split(", ").filter(Boolean) : [] }
     if (this.isDamage || this.type === ROLL_TYPE.ATTACK) {
       const side = this.isDamage ? "character" : "opponent"
       data.damage = CtHackRoll.computeDamage(this, { side, source: this._getCardLabel(), target })

@@ -270,7 +270,12 @@ export default class CtHackActor extends Actor {
     return advantages
   }
 
-  findSavesAdvantages(saveId) {
+  /**
+   * Advantages given by the occupation and, with the revised rules, by the skills.
+   * Offered for saves and for Flashlights, Smokes, Wealth and Miscellaneous resource rolls.
+   * @returns {Array<{text: string, origin: string}>}
+   */
+  findOccupationAdvantages() {
     const advantages = []
 
     // Occupation avantage
@@ -283,6 +288,11 @@ export default class CtHackActor extends Actor {
     if (skills && game.settings.get("cthack", "Revised")) {
       advantages.push({ text: skills, origin: game.i18n.localize("CTHACK.Skills") })
     }
+    return advantages
+  }
+
+  findSavesAdvantages(saveId) {
+    const advantages = this.findOccupationAdvantages()
 
     // Mapping of ability keys to their respective advantages
     const abilityAdvantages = {

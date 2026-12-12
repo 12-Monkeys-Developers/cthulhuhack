@@ -137,7 +137,8 @@
         <legend>{{localize "CTHACK.Label.ressource"}}</legend>
         <div class="dialog-resource" data-tooltip="{{resourceLabel}}" data-tooltip-direction="UP">{{formula}}</div>
       </fieldSet>
-      {{!-- Ressource : avantages après le dé de ressource, avant la visibilité --}}
+      {{!-- Ressource : modificateurs (Torche, Bagou, Richesse, Divers) et avantages après le dé de ressource, avant la visibilité --}}
+      {{> cthack-roll-modifiers}}
       {{> cthack-roll-avantages}}
     {{/if}}
     {{#if isMaterial}}
