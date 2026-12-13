@@ -15,6 +15,8 @@ The Cthulhu Hack is published in French by <a href="https://www.les12singes.com"
 
 The graphics used for Foundry VTT are produced by Maxime Plasse (https://www.maxsmaps.com/). They are provided for Foundry VTT use. Any other use or reproduction of images must obtain the agreement of ReSpell / Les XII Singes.
 
+Icons: [game-icons.net](https://game-icons.net), by Delapouite, Lorc, Skoll, DarkZaitzev, Sbed, Carl Olsen and Zeromancer, under the [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) license (Zeromancer: CC0), converted to PNG and webp.
+
 Join the Discord FR community: <a href='https://discord.gg/pPSDNJk'>Foundry VTT Discord FR</a>
 
 This system is developed by Kristov, with the contribution of Lightbringer for the compendiums and tests.

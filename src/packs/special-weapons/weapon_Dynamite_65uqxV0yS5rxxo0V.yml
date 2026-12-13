@@ -1,7 +1,7 @@
 _id: 65uqxV0yS5rxxo0V
 name: Dynamite
 type: weapon
-img: icons/svg/item-bag.svg
+img: systems/cthack/ui/icons/dynamite.png
 system:
   description: <p>Permet de faire exploser des pans de murs ou des bâtiments, Sauvegarde d’Intelligence pour les placer correctement. D20 dégâts si des personnages sont touchés.</p>
   locked: true

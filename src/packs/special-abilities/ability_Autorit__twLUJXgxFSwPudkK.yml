@@ -1,6 +1,6 @@
 name: Autorité
 type: ability
-img: icons/svg/item-bag.svg
+img: systems/cthack/ui/icons/pointing.png
 system:
   locked: true
   key: autorite

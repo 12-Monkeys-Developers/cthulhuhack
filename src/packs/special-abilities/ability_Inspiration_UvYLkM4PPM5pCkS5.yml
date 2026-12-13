@@ -1,6 +1,6 @@
 name: Inspiration
 type: ability
-img: icons/svg/item-bag.svg
+img: systems/cthack/ui/icons/team-idea.png
 system:
   locked: false
   key: inspiration

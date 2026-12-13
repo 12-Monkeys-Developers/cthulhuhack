@@ -1,6 +1,6 @@
 name: Polyvalent
 type: ability
-img: icons/svg/item-bag.svg
+img: systems/cthack/ui/icons/multi-directions.png
 system:
   locked: true
   key: polyvalent

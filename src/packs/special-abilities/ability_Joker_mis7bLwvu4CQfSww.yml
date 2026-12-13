@@ -1,6 +1,6 @@
 name: Joker
 type: ability
-img: icons/svg/item-bag.svg
+img: systems/cthack/ui/icons/card-joker.png
 system:
   locked: true
   key: joker

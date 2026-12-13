@@ -18,6 +18,8 @@ La marque Cthulhu Hack, le logo Cthulhu Hack, la marque Just Crunch Games, le lo
 
 Les visuels utilisés sur Foundry VTT sont réalisés par Maxime Plasse (https://www.maxsmaps.com/). Ils sont fournis pour l'utilisation de Foundry VTT. Toute autre utilisation ou reproduction d'image doit obtenir l'accord de ReSpell / Les XII Singes.
 
+Icônes : [game-icons.net](https://game-icons.net), par Delapouite, Lorc, Skoll, DarkZaitzev, Sbed, Carl Olsen et Zeromancer, sous licence [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) (Zeromancer : CC0), converties en PNG et webp.
+
 Rejoignez la communauté Discord FR : <a href='https://discord.gg/pPSDNJk'>Foundry VTT Discord FR</a>
 
 Ce système est développé par Kristov, avec la contribution de Lightbringer pour les compendiums et les tests.

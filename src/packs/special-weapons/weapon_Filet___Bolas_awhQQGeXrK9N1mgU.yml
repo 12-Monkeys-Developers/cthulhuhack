@@ -1,7 +1,7 @@
 _id: awhQQGeXrK9N1mgU
 name: Filet / Bolas
 type: weapon
-img: icons/svg/item-bag.svg
+img: systems/cthack/ui/icons/bolas.png
 system:
   description: <p>Jeté sur une cible de taille humaine (Sauvegarde de Dextérité), l’immobilise pendant 1d10 - [Malus au toucher de la cible] rounds. La cible peut esquiver et attaquer, mais elle ne peut plus se déplacer.</p>
   locked: true

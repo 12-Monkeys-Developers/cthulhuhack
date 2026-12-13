@@ -1,6 +1,6 @@
 name: Voyage onirique
 type: ability
-img: icons/svg/item-bag.svg
+img: systems/cthack/ui/icons/dream-catcher.png
 system:
   locked: true
   key: voyage-onirique

@@ -1,6 +1,6 @@
 name: Psychologue
 type: ability
-img: icons/svg/item-bag.svg
+img: systems/cthack/ui/icons/brain.png
 system:
   locked: true
   key: psychologue

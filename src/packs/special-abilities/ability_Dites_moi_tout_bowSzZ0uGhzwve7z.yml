@@ -1,6 +1,6 @@
 name: Dites-moi tout
 type: ability
-img: icons/svg/item-bag.svg
+img: systems/cthack/ui/icons/convince.png
 system:
   locked: true
   key: dites-moi-tout

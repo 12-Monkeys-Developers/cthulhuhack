@@ -1,6 +1,6 @@
 name: Sincérité
 type: ability
-img: icons/svg/item-bag.svg
+img: systems/cthack/ui/icons/shaking-hands.png
 system:
   locked: true
   key: sincerite

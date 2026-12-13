@@ -1,6 +1,6 @@
 name: Ce ne sont pas vos affaires
 type: ability
-img: icons/svg/item-bag.svg
+img: systems/cthack/ui/icons/closed-doors.png
 system:
   locked: true
   key: ce-ne-sont-pas-vos-affaires

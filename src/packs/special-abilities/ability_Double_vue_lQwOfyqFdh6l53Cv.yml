@@ -1,6 +1,6 @@
 name: Double-vue
 type: ability
-img: icons/svg/item-bag.svg
+img: systems/cthack/ui/icons/third-eye.png
 system:
   locked: true
   key: double-vue

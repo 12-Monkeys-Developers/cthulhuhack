@@ -1,6 +1,6 @@
 name: Goût du risque
 type: ability
-img: icons/svg/item-bag.svg
+img: systems/cthack/ui/icons/dice-fire.png
 system:
   locked: true
   key: gout-du-risque

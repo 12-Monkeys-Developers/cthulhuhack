@@ -1,6 +1,6 @@
 name: Chanceux
 type: ability
-img: icons/svg/item-bag.svg
+img: systems/cthack/ui/icons/clover.png
 system:
   locked: true
   key: chanceux

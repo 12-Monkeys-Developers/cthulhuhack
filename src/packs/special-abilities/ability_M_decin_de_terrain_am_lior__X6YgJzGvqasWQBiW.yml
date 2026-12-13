@@ -1,6 +1,6 @@
 name: Médecin de terrain amélioré
 type: ability
-img: icons/svg/item-bag.svg
+img: systems/cthack/ui/icons/stethoscope.png
 system:
   locked: true
   key: medecin-de-terrain-ameliore

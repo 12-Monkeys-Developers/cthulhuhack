@@ -1,6 +1,6 @@
 name: Chef d'équipe
 type: ability
-img: icons/svg/item-bag.svg
+img: systems/cthack/ui/icons/rally-the-troops.png
 system:
   locked: true
   key: chef-d'equipe
