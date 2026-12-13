@@ -8,7 +8,8 @@
       .item-header {
         display: flex;
         flex-direction: column;
-        input {
+        // Champ Nom seulement : la clé, plus bas dans l'en-tête, garde le style d'un champ normal
+        > input {
           width: auto;
           font-size: var(--cthack-fs-md);
           text-align: center;
@@ -16,21 +17,48 @@
           margin: 10px 0 0 0;
           padding: 0;
         }
+        // Icône, type et clé sur une seule ligne
         .item-header-row {
           display: flex;
           flex-direction: row;
+          flex-wrap: nowrap;
           justify-content: center;
           align-items: center;
-          padding: 10px 0 20px 0;
+          gap: 16px;
+          padding: 10px;
+          font-size: var(--cthack-fs-base);
+          color: var(--font-color-primary);
           .item-image {
             display: flex;
+            flex: 0 0 auto;
             justify-content: center;
             align-items: center;
             img {
               border: 0px;
-              max-height: 150px;
-              max-width: auto;
-              margin-right: 10px;
+              height: 48px;
+              width: 48px;
+              object-fit: contain;
+            }
+          }
+          // Libellé et valeur côte à côte : le cœur donne flex: 2 et flex-wrap: wrap aux enfants d'un form-group
+          .form-group {
+            display: flex;
+            flex: 0 0 auto;
+            flex-wrap: nowrap;
+            align-items: center;
+            gap: 6px;
+            > * {
+              flex: 0 0 auto;
+            }
+            label {
+              white-space: nowrap;
+            }
+            select {
+              width: auto;
+            }
+            input {
+              width: calc(8ch + 1rem);
+              text-align: center;
             }
           }
           .form-group.material {

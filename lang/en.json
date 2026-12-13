@@ -398,6 +398,12 @@
     "OpponentCombatTab": "Attacks, Abilities, Magic",
     "NbAttacks": "Number of attacks",
 
+    "DefinitionType": {
+      "OutOfAction": "Out of Action",
+      "TemporaryInsanity": "Temporary Insanity",
+      "Shock": "Shock"
+    },
+
     "OutOfAction": {
       "Dea": "Dead",
       "Bro": "Broken",

@@ -1,3 +1,4 @@
+import { SYSTEM } from "../config/system.mjs"
 import CommonItem from "./common-item.mjs"
 import CtHackItem from "../documents/item.mjs"
 
@@ -13,6 +14,12 @@ export default class CtHackDefinition extends CommonItem {
     schema.key = new fields.StringField({ required: true, nullable: false, initial: "" })
     schema.creationDate = new fields.StringField({ required: true, nullable: false, initial: "" })
     return schema
+  }
+
+  /** @type {string} The translated type of the definition, or the stored value when it is not a known type */
+  get typeLabel() {
+    const type = SYSTEM.DEFINITION_TYPE[this.definitionType]
+    return type ? game.i18n.localize(type.label) : this.definitionType
   }
 
   hasDefaultImage() {

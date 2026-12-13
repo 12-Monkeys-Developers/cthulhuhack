@@ -1,3 +1,4 @@
+import { SYSTEM } from "../../config/system.mjs"
 import CtHackItemSheet from "./item.mjs"
 
 export default class CtHackDefinitionSheet extends CtHackItemSheet {
@@ -5,6 +6,7 @@ export default class CtHackDefinitionSheet extends CtHackItemSheet {
   static DEFAULT_OPTIONS = {
     classes: ["definition"],
     position: {
+      width: 480,
       height: 200,
     },
     window: {
@@ -23,6 +25,7 @@ export default class CtHackDefinitionSheet extends CtHackItemSheet {
   async _prepareContext() {
     const context = await super._prepareContext()
     context.hasDefaultImage = this.document.system.hasDefaultImage()
+    context.definitionTypes = SYSTEM.DEFINITION_TYPE
     return context
   }
 }

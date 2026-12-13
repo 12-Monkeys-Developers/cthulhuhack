@@ -2237,7 +2237,7 @@ body.theme-light .cthack.sheet.actor.opponent .sheet-header .opponent-image .hov
   display: flex;
   flex-direction: column;
 }
-.cthack.sheet.item.definition .definition-content .definition-section .item-header input {
+.cthack.sheet.item.definition .definition-content .definition-section .item-header > input {
   width: auto;
   font-size: var(--cthack-fs-md);
   text-align: center;
@@ -2248,20 +2248,45 @@ body.theme-light .cthack.sheet.actor.opponent .sheet-header .opponent-image .hov
 .cthack.sheet.item.definition .definition-content .definition-section .item-header .item-header-row {
   display: flex;
   flex-direction: row;
+  flex-wrap: nowrap;
   justify-content: center;
   align-items: center;
-  padding: 10px 0 20px 0;
+  gap: 16px;
+  padding: 10px;
+  font-size: var(--cthack-fs-base);
+  color: var(--font-color-primary);
 }
 .cthack.sheet.item.definition .definition-content .definition-section .item-header .item-header-row .item-image {
   display: flex;
+  flex: 0 0 auto;
   justify-content: center;
   align-items: center;
 }
 .cthack.sheet.item.definition .definition-content .definition-section .item-header .item-header-row .item-image img {
   border: 0px;
-  max-height: 150px;
-  max-width: auto;
-  margin-right: 10px;
+  height: 48px;
+  width: 48px;
+  object-fit: contain;
+}
+.cthack.sheet.item.definition .definition-content .definition-section .item-header .item-header-row .form-group {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 6px;
+}
+.cthack.sheet.item.definition .definition-content .definition-section .item-header .item-header-row .form-group > * {
+  flex: 0 0 auto;
+}
+.cthack.sheet.item.definition .definition-content .definition-section .item-header .item-header-row .form-group label {
+  white-space: nowrap;
+}
+.cthack.sheet.item.definition .definition-content .definition-section .item-header .item-header-row .form-group select {
+  width: auto;
+}
+.cthack.sheet.item.definition .definition-content .definition-section .item-header .item-header-row .form-group input {
+  width: calc(8ch + 1rem);
+  text-align: center;
 }
 .cthack.sheet.item.definition .definition-content .definition-section .item-header .item-header-row .form-group.material {
   display: flex;

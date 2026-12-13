@@ -398,6 +398,12 @@
     "OpponentCombatTab": "Attaques, Capacités, Magie",
     "NbAttacks": "Nombre d'attaques",
 
+    "DefinitionType": {
+      "OutOfAction": "Hors jeu",
+      "TemporaryInsanity": "Folie passagère",
+      "Shock": "Choc"
+    },
+
     "OutOfAction": {
       "Dea": "Mort",
       "Bro": "Détruit",

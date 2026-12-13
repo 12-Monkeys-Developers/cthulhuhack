@@ -46,3 +46,21 @@ export const WEAPON_CATEGORY = Object.freeze({
     label: "CTHACK.WeaponCategory.explosive",
   },
 })
+
+/**
+ * Types of definitions (conditions) : the stored value is the id, kept as in the compendiums
+ */
+export const DEFINITION_TYPE = Object.freeze({
+  OutOfAction: {
+    id: "OutOfAction",
+    label: "CTHACK.DefinitionType.OutOfAction",
+  },
+  TemporaryInsanity: {
+    id: "TemporaryInsanity",
+    label: "CTHACK.DefinitionType.TemporaryInsanity",
+  },
+  Shock: {
+    id: "Shock",
+    label: "CTHACK.DefinitionType.Shock",
+  },
+})
