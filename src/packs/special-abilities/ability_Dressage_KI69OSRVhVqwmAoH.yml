@@ -19,9 +19,7 @@ ownership:
 system:
   htmlFields:
     - description
-  description: >-
-    <p>Vous b&eacute;n&eacute;ficiez d'un <strong>Avantage </strong>lorsque
-    votre personnage s'occupe, monte ou affronte un animal.</p>
+  description: <p>Le personnage bénéficie d’un <strong>Avantage</strong> lorsqu’il s’occupe, monte ou affronte un animal.</p>
   key: ANIHAN
   name: ''
   uses:

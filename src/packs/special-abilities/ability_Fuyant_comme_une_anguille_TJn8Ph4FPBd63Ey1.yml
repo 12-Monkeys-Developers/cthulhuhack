@@ -21,10 +21,7 @@ ownership:
 system:
   htmlFields:
     - description
-  description: >-
-    <p>Une fois par session le personnage peut r&eacute;percuter les
-    cons&eacute;quences d&rsquo;un &eacute;chec de Sauvegarde
-    d&rsquo;Intelligence ou Sagesse &agrave; quelqu&rsquo;un d&rsquo;autre.</p>
+  description: <p>Une fois par session le personnage peut répercuter les conséquences d’un échec de Sauvegarde d’Intelligence ou Sagesse sur quelqu’un d’autre.</p>
   key: SLICUS
   uses:
     value: 1

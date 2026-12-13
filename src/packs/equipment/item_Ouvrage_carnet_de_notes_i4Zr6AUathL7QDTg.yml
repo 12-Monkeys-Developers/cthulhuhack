@@ -1,0 +1,33 @@
+_id: i4Zr6AUathL7QDTg
+name: Ouvrage/carnet de notes
+type: item
+img: systems/cthack/ui/icons/inspiration.png
+system:
+  description: <p>Permet de consulter des informations avec un test de Torche avec Avantage ou de prendre des notes.</p>
+  locked: true
+  dice: ''
+  size:
+    equipped: 0
+    unequipped: 0
+    status: equipped
+  advantageGiven: true
+  advantageText: Test de Torche pour consulter des informations
+  category: accessory
+  armor: 0
+effects: []
+folder: SqddYRG0P4PxJIFc
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '14.371'
+  systemId: cthack
+  systemVersion: 7.0.0
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!items!i4Zr6AUathL7QDTg'

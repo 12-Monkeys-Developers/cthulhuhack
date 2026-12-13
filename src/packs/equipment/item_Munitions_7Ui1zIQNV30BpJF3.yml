@@ -1,0 +1,33 @@
+_id: 7Ui1zIQNV30BpJF3
+name: Munitions
+type: item
+img: systems/cthack/ui/icons/shotgun-rounds.png
+system:
+  description: <p>Utiliser les munitions permet de recharger une arme et de remonter d’un niveau son dé de Matériel. Lancer le dé de Matériel de Munitions à chaque usage.</p>
+  locked: true
+  dice: d8
+  size:
+    equipped: 0
+    unequipped: 0
+    status: equipped
+  advantageGiven: false
+  advantageText: ''
+  category: accessory
+  armor: 0
+effects: []
+folder: SqddYRG0P4PxJIFc
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '14.371'
+  systemId: cthack
+  systemVersion: 7.0.0
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!items!7Ui1zIQNV30BpJF3'

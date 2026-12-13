@@ -1,0 +1,33 @@
+_id: EscLhIRRXgTacWRC
+name: Spray au poivre
+type: item
+img: systems/cthack/ui/gear/aerosol.webp
+system:
+  description: <p>Protège contre les attaques (action défensive n’occasionnant pas de dégâts) avec un Avantage durant [[/r 1d3]] Moments. Dissimulable.</p>
+  locked: true
+  dice: d6
+  size:
+    equipped: 0
+    unequipped: 0
+    status: equipped
+  advantageGiven: true
+  advantageText: Se défendre contre les attaques (pendant 1d3 Moments)
+  category: accessory
+  armor: 0
+effects: []
+folder: SqddYRG0P4PxJIFc
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '14.371'
+  systemId: cthack
+  systemVersion: 7.0.0
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!items!EscLhIRRXgTacWRC'

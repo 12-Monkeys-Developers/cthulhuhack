@@ -1,0 +1,33 @@
+_id: 1xHHwK194DNjEzNT
+name: Matériel de premiers secours
+type: item
+img: systems/cthack/ui/icons/first-aid-kit.png
+system:
+  description: <p>Appliqué sur un personnage Hors Jeu en y consacrant un Moment, permet de lancer le dé sur la table Hors Jeu avec un Avantage, et de regagner deux fois [[/r 1d4]] Points de Vie.</p>
+  locked: true
+  dice: d6
+  size:
+    equipped: 0
+    unequipped: 0
+    status: equipped
+  advantageGiven: false
+  advantageText: ''
+  category: tool
+  armor: 0
+effects: []
+folder: 3XGkuUDt1eG5pL4T
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '14.371'
+  systemId: cthack
+  systemVersion: 7.0.0
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!items!1xHHwK194DNjEzNT'

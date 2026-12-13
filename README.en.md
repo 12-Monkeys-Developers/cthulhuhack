@@ -77,7 +77,7 @@ A **user guide** for the GM, in French and English, is provided in the "FR - Gui
 - Grouped in a Cthulhu Hack folder, with FR and EN subfolders
 - System guide (GM)
 - Archetypes (revised, with the Scholar's variations): drag onto the sheet to fill it in
-- Special weapons and standard special abilities
+- Special abilities, weapons and equipment of the reissue, sorted by type (FR); special weapons and special abilities of the first edition (EN)
 - Out of Action, Temporary Insanity and Shock tables, with their RollTables
 - Pregenerated characters: one per archetype
 - Creatures from the core book

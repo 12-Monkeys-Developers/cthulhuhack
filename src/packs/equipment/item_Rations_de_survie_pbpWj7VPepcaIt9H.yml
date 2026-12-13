@@ -1,0 +1,33 @@
+_id: pbpWj7VPepcaIt9H
+name: Rations de survie
+type: item
+img: systems/cthack/ui/gear/opened-food-can.webp
+system:
+  description: <p>Rations d’eau et de nourriture compactes, suffisantes pour un groupe de 3 à 6 personnes. Tester le dé de Matériel chaque jour.</p>
+  locked: true
+  dice: d8
+  size:
+    equipped: 0
+    unequipped: 0
+    status: equipped
+  advantageGiven: false
+  advantageText: ''
+  category: accessory
+  armor: 0
+effects: []
+folder: SqddYRG0P4PxJIFc
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '14.371'
+  systemId: cthack
+  systemVersion: 7.0.0
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!items!pbpWj7VPepcaIt9H'

@@ -1,0 +1,33 @@
+_id: bXl7U52oC5Gar0qa
+name: Taser
+type: item
+img: systems/cthack/ui/gear/electrical-resistance.webp
+system:
+  description: <p>Utilisé à la place d’occasionner des dégâts, fait perdre les deux prochaines actions à la cible.</p>
+  locked: true
+  dice: d6
+  size:
+    equipped: 0
+    unequipped: 0
+    status: equipped
+  advantageGiven: false
+  advantageText: ''
+  category: accessory
+  armor: 0
+effects: []
+folder: SqddYRG0P4PxJIFc
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '14.371'
+  systemId: cthack
+  systemVersion: 7.0.0
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!items!bXl7U52oC5Gar0qa'

@@ -1,0 +1,33 @@
+_id: Rj778Oagc30139ve
+name: Symbole sacré
+type: item
+img: systems/cthack/ui/gear/ankh.webp
+system:
+  description: <p>Rassure son porteur et octroie un Avantage aux tests de Santé mentale.</p>
+  locked: true
+  dice: d4
+  size:
+    equipped: 0
+    unequipped: 0
+    status: equipped
+  advantageGiven: true
+  advantageText: Tests de Santé mentale
+  category: accessory
+  armor: 0
+effects: []
+folder: SqddYRG0P4PxJIFc
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '14.371'
+  systemId: cthack
+  systemVersion: 7.0.0
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!items!Rj778Oagc30139ve'

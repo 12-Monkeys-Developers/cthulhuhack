@@ -80,7 +80,7 @@ Un **guide utilisateur** destiné au MJ, en français et en anglais, est fourni 
 - Rangés dans un dossier Cthulhu Hack, en sous-dossiers FR et EN
 - Guide du système (MJ)
 - Archétypes (révisés, avec les variantes du savant) : glisser sur la fiche pour la remplir
-- Armes spéciales et capacités spéciales standards
+- Capacités spéciales, armes et matériel de la réédition, rangés par type (FR) ; armes spéciales et capacités spéciales de la 1re édition (EN)
 - Tables Hors jeu, Folie passagère et Choc, avec leurs RollTables
 - Prétirés : un par archétype
 - Créatures du livre de base

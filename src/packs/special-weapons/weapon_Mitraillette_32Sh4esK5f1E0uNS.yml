@@ -1,31 +1,34 @@
+_id: 32Sh4esK5f1E0uNS
 name: Mitraillette
 type: weapon
-flags: {}
 img: systems/cthack/ui/weapons/ak47.png
+system:
+  description: '<p>Possibilité de tirer en rafale : la cible est automatiquement touchée, tester le dé de Matériel.</p>'
+  locked: true
+  dice: d8
+  range: near
+  size:
+    equipped: 0
+    unequipped: 0
+    status: equipped
+  advantageGiven: false
+  advantageText: ''
+  category: ranged
+  tool: false
 effects: []
-_id: 32Sh4esK5f1E0uNS
+folder: sw7AwSNdVM09ZoOY
+sort: 400000
+ownership:
+  default: 0
+flags: {}
 _stats:
-  coreVersion: '12.327'
-  systemId: null
-  systemVersion: null
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '14.371'
+  systemId: cthack
+  systemVersion: 7.0.0
   createdTime: null
   modifiedTime: null
   lastModifiedBy: null
-  compendiumSource: null
-  duplicateSource: null
-ownership:
-  default: 0
-  Q9eXSbNsJCeaMOSw: 3
-system:
-  htmlFields:
-    - description
-  description: >-
-    <p>Possibilit&eacute; de tirer en rafale : la cible est automatiquement
-    touch&eacute;e, jeter le d&eacute; de Mat&eacute;riel.</p>
-  dice: d8
-  range: near
-  locked: true
-folder: null
-sort: 0
 _key: '!items!32Sh4esK5f1E0uNS'
-

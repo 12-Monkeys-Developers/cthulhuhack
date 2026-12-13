@@ -1,0 +1,33 @@
+_id: 7aSYr6J3s9AyqLdC
+name: Porte-bonheur
+type: item
+img: systems/cthack/ui/gear/horseshoe.webp
+system:
+  description: <p>Permet au personnage qui le porte de réussir une Sauvegarde échouée d’1 point. Lancer le dé de Matériel à chaque usage.</p>
+  locked: true
+  dice: d4
+  size:
+    equipped: 0
+    unequipped: 0
+    status: equipped
+  advantageGiven: false
+  advantageText: ''
+  category: accessory
+  armor: 0
+effects: []
+folder: SqddYRG0P4PxJIFc
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '14.371'
+  systemId: cthack
+  systemVersion: 7.0.0
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!items!7aSYr6J3s9AyqLdC'

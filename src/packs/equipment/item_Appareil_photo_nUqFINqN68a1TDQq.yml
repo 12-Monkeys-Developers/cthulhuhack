@@ -1,0 +1,33 @@
+_id: nUqFINqN68a1TDQq
+name: Appareil photo
+type: item
+img: systems/cthack/ui/gear/photo-camera.webp
+system:
+  description: <p>Permet de prendre des photographies ou d’immortaliser des moments.</p>
+  locked: true
+  dice: d8
+  size:
+    equipped: 0
+    unequipped: 0
+    status: equipped
+  advantageGiven: false
+  advantageText: ''
+  category: tool
+  armor: 0
+effects: []
+folder: 3XGkuUDt1eG5pL4T
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '14.371'
+  systemId: cthack
+  systemVersion: 7.0.0
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!items!nUqFINqN68a1TDQq'

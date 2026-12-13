@@ -1,0 +1,33 @@
+_id: LMMGPhKIlbpqVTFk
+name: Masque filtrant
+type: item
+img: systems/cthack/ui/gear/gas-mask.webp
+system:
+  description: <p>Immunise contre la plupart des armes chimiques ou biologiques, contre les autres donne un Avantage au test de Constitution.</p>
+  locked: true
+  dice: d10
+  size:
+    equipped: 0
+    unequipped: 0
+    status: equipped
+  advantageGiven: true
+  advantageText: Test de Constitution contre les armes chimiques ou biologiques
+  category: tool
+  armor: 0
+effects: []
+folder: 3XGkuUDt1eG5pL4T
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '14.371'
+  systemId: cthack
+  systemVersion: 7.0.0
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!items!LMMGPhKIlbpqVTFk'

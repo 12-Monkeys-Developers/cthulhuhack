@@ -1,0 +1,33 @@
+_id: mgqsVZxNu7j6Vi70
+name: Bombe lacrymogène
+type: item
+img: systems/cthack/ui/gear/spray.webp
+system:
+  description: <p>Utilisée à la place d’occasionner des dégâts, octroie un Désavantage à la victime (ou un Avantage à ses adversaires) pendant [[/r 1d6]] rounds.</p>
+  locked: true
+  dice: d6
+  size:
+    equipped: 0
+    unequipped: 0
+    status: equipped
+  advantageGiven: false
+  advantageText: ''
+  category: accessory
+  armor: 0
+effects: []
+folder: SqddYRG0P4PxJIFc
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '14.371'
+  systemId: cthack
+  systemVersion: 7.0.0
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!items!mgqsVZxNu7j6Vi70'

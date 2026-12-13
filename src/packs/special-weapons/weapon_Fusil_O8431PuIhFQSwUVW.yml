@@ -1,0 +1,34 @@
+_id: O8431PuIhFQSwUVW
+name: Fusil
+type: weapon
+img: systems/cthack/ui/weapons/winchester-rifle.png
+system:
+  description: <p>Avec un trépied (nécessite d’y consacrer un Moment) amène la portée à Distant, et le dé de Dégât(s) armé à d10.</p>
+  locked: true
+  dice: d6
+  range: far
+  size:
+    equipped: 0
+    unequipped: 0
+    status: equipped
+  advantageGiven: false
+  advantageText: ''
+  category: ranged
+  tool: false
+effects: []
+folder: sw7AwSNdVM09ZoOY
+sort: 200000
+ownership:
+  default: 0
+flags: {}
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '14.371'
+  systemId: cthack
+  systemVersion: 7.0.0
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!items!O8431PuIhFQSwUVW'

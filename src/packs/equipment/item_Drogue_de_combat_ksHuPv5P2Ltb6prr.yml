@@ -1,0 +1,33 @@
+_id: ksHuPv5P2Ltb6prr
+name: Drogue de combat
+type: item
+img: systems/cthack/ui/gear/medicines.webp
+system:
+  description: <p>Augmente la résistance à la douleur et la concentration. Un personnage Hors Jeu regagne [[/r 1d4]] Points de Vie sans lancer les dés sur la table Hors Jeu.</p>
+  locked: true
+  dice: d6
+  size:
+    equipped: 0
+    unequipped: 0
+    status: equipped
+  advantageGiven: false
+  advantageText: ''
+  category: accessory
+  armor: 0
+effects: []
+folder: SqddYRG0P4PxJIFc
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '14.371'
+  systemId: cthack
+  systemVersion: 7.0.0
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!items!ksHuPv5P2Ltb6prr'

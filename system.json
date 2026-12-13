@@ -58,7 +58,7 @@
           "name": "FR",
           "sorting": "m",
           "color": "#59564c",
-          "packs": ["guide", "pregenerated", "archetypes", "abilities", "weapons", "opponents", "gametables", "outofaction", "temporaryinsanity", "shock", "macros"],
+          "packs": ["guide", "pregenerated", "archetypes", "abilities", "weapons", "equipment", "opponents", "gametables", "outofaction", "temporaryinsanity", "shock", "macros"],
           "folders": []
         },
         {
@@ -144,9 +144,21 @@
     },
     {
       "name": "weapons",
-      "label": "FR - Armes spéciales",
+      "label": "FR - Armes",
       "system": "cthack",
       "path": "packs/special-weapons",
+      "type": "Item",
+      "ownership": {
+        "PLAYER": "NONE",
+        "TRUSTED": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "equipment",
+      "label": "FR - Matériel",
+      "system": "cthack",
+      "path": "packs/equipment",
       "type": "Item",
       "ownership": {
         "PLAYER": "NONE",
