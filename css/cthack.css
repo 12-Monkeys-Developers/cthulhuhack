@@ -1080,14 +1080,20 @@ body.theme-light .cthack.sheet.actor.character .sidebar .image-container .hover-
   font-size: var(--cthack-fs-base);
   padding-left: 50px;
 }
+.cthack.sheet.actor.character .equipment .items-list .items-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 10px;
+  align-items: start;
+}
 .cthack.sheet.actor.character .equipment .items-list .item-line {
   display: grid;
 }
 .cthack.sheet.actor.character .equipment .items-list .item-line.weapon {
-  grid-template-columns: 4fr 1fr 2fr 2fr;
+  grid-template-columns: minmax(0, 3fr) auto minmax(0, 2fr) minmax(0, 2fr);
 }
 .cthack.sheet.actor.character .equipment .items-list .item-line.other {
-  grid-template-columns: 4fr 1fr 4fr;
+  grid-template-columns: minmax(0, 4fr) auto minmax(0, 3fr);
 }
 .cthack.sheet.actor.character .equipment .items-list .item-line .item-name-img {
   display: flex;
@@ -2154,6 +2160,28 @@ body.theme-light .cthack.sheet.actor.opponent .sheet-header .opponent-image .hov
 .cthack.sheet.item.object .object-content .item-section .item-advantage .item-advantage-text .form-group input {
   text-align: center;
 }
+.cthack.sheet.item.object .object-content .item-section .item-category-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 10px 0 10px;
+}
+.cthack.sheet.item.object .object-content .item-section .item-category-line select.item-category-select {
+  flex: 0 0 auto;
+  width: calc(10ch + 2rem);
+}
+.cthack.sheet.item.object .object-content .item-section .item-category-line label {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+.cthack.sheet.item.object .object-content .item-section .item-category-line input.item-armor-input {
+  flex: 0 0 auto;
+  width: calc(2ch + 1.25rem);
+  text-align: center;
+}
 .cthack.sheet.item.object .object-content .item-section .item-category-summary,
 .cthack.sheet.item.object .object-content .item-section .item-advantage-summary {
   padding: 0 20px 6px 20px;
@@ -2412,6 +2440,28 @@ body.theme-light .cthack.sheet.actor.opponent .sheet-header .opponent-image .hov
 }
 .cthack.sheet.item.weapon .weapon-content .weapon-section .item-category .item-advantage-text .form-group input,
 .cthack.sheet.item.weapon .weapon-content .weapon-section .item-advantage .item-advantage-text .form-group input {
+  text-align: center;
+}
+.cthack.sheet.item.weapon .weapon-content .weapon-section .item-category-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 10px 0 10px;
+}
+.cthack.sheet.item.weapon .weapon-content .weapon-section .item-category-line select.item-category-select {
+  flex: 0 0 auto;
+  width: calc(10ch + 2rem);
+}
+.cthack.sheet.item.weapon .weapon-content .weapon-section .item-category-line label {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+.cthack.sheet.item.weapon .weapon-content .weapon-section .item-category-line input.item-armor-input {
+  flex: 0 0 auto;
+  width: calc(2ch + 1.25rem);
   text-align: center;
 }
 .cthack.sheet.item.weapon .weapon-content .weapon-section .item-category-summary,

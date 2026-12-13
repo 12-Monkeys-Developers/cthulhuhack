@@ -89,8 +89,14 @@
         {{#if unlocked}}
             <fieldset class="item-category">
                 <legend>{{localize "CTHACK.ItemCategoryName"}}</legend>
-                {{formGroup systemFields.category value=systemSource.category name="system.category" localize=true blank="CTHACK.None"}}
-                {{formGroup systemFields.tool value=systemSource.tool name="system.tool" localize=true}}
+                {{!-- Type et case « Sert aussi d'outil », sur une seule ligne --}}
+                <div class="item-category-line">
+                    {{formInput systemFields.category value=systemSource.category name="system.category" localize=true blank="CTHACK.None" classes="item-category-select"}}
+                    <label class="item-tool">
+                        {{formInput systemFields.tool value=systemSource.tool name="system.tool"}}
+                        {{localize "CTHACK.Weapon.FIELDS.tool.label"}}
+                    </label>
+                </div>
             </fieldset>
         {{else if system.hasCategory}}
             <div class="item-category-summary">{{localize "CTHACK.ItemCategoryName"}} : {{system.categoryLabel}}</div>
@@ -99,7 +105,12 @@
         {{#if unlocked}}
             <fieldset class="item-advantage">
                 <legend>{{localize "CTHACK.Advantage"}}</legend>
-                {{formGroup systemFields.advantageGiven value=systemSource.advantageGiven name="system.advantageGiven" localize=true}}
+                <div class="item-category-line">
+                    <label class="item-advantage-given">
+                        {{formInput systemFields.advantageGiven value=systemSource.advantageGiven name="system.advantageGiven"}}
+                        {{localize "CTHACK.Weapon.FIELDS.advantageGiven.label"}}
+                    </label>
+                </div>
                 {{#if system.advantageGiven}}
                     <div class="item-advantage-text">
                         {{formGroup systemFields.advantageText value=systemSource.advantageText name="system.advantageText" localize=true}}

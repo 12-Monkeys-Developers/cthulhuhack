@@ -19,46 +19,48 @@
                     {{/if}}
                 </div>
             {{/if}}
-            {{#each weapons as |item id|}}
-                <div class="item character-contextmenu draggable" data-item-id="{{_id}}">
-                    <details>
-                        <summary class="item-line weapon">
-                            <div class="item-name-img {{#if system.hasDescription}}has-description{{/if}}">{{#if hasImage}}<img src="{{img}}" data-tooltip="{{name}}"/>{{/if}}{{name}}</div>
-                            <div class="item-dice">
-                                {{!-- d20 : jet d'attaque (FOR sans portée, DEX avec portée) ; dé de matériel : jet de matériel --}}
-                                <img class="dice-d20 weapon rollable" data-action="rollWeapon" data-tooltip="{{localize 'CTHACK.Dialog.titleWeapon'}}" src="systems/cthack/ui/dice/d20.webp">
-                                {{#if item.system.isDice}}
-                                    {{#if (isDiceRollable system.dice)}}
-                                        <img {{{getDiceImg item.system.dice}}} class="item-dice-select rollable" data-action="rollMaterial" data-tooltip="{{localize 'CTHACK.MaterialRollPromptTitle'}} ({{item.system.dice}})"/>
-                                    {{else}}
+            <div class="items-grid">
+                {{#each weapons as |item id|}}
+                    <div class="item character-contextmenu draggable" data-item-id="{{_id}}">
+                        <details>
+                            <summary class="item-line weapon">
+                                <div class="item-name-img {{#if system.hasDescription}}has-description{{/if}}">{{#if hasImage}}<img src="{{img}}" data-tooltip="{{name}}"/>{{/if}}{{name}}</div>
+                                <div class="item-dice">
+                                    {{!-- d20 : jet d'attaque (FOR sans portée, DEX avec portée) ; dé de matériel : jet de matériel --}}
+                                    <img class="dice-d20 weapon rollable" data-action="rollWeapon" data-tooltip="{{localize 'CTHACK.Dialog.titleWeapon'}}" src="systems/cthack/ui/dice/d20.webp">
+                                    {{#if item.system.isDice}}
+                                        {{#if (isDiceRollable system.dice)}}
+                                            <img {{{getDiceImg item.system.dice}}} class="item-dice-select rollable" data-action="rollMaterial" data-tooltip="{{localize 'CTHACK.MaterialRollPromptTitle'}} ({{item.system.dice}})"/>
+                                        {{else}}
+                                            <img {{{getDiceImg item.system.dice}}} class="item-dice-select" data-tooltip="{{item.system.dice}}"/>
+                                        {{/if}}
+                                    {{/if}}
+                                </div>
+                                <div class="item-range">{{#if (and (eq type "weapon")(eq system.hasRange true))}}{{localize "CTHACK.ItemRangeName"}} : {{localize (rangeDesc system.range)}}{{/if}}</div>
+                                <div class="item-category">{{system.categoryLabel}}</div>
+                            </summary>
+                            <div class="item-description">{{{enrichedDescription}}}</div>
+                        </details>
+                    </div>
+                {{/each}}
+                {{#each otheritems as |item id|}}
+                    <div class="item character-contextmenu draggable" data-item-id="{{_id}}">
+                        <details>
+                            <summary class="item-line other">
+                                <div class="item-name-img {{#if system.hasDescription}}has-description{{/if}}">{{#if hasImage}}<img src="{{img}}" data-tooltip="{{name}}"/>{{/if}}{{name}}</div>
+                                <div class="item-dice">
+                                    {{#if (isDiceRollable system.dice)}} <img class="dice-d20 otherItem rollable" data-action="rollMaterial" data-tooltip="{{localize 'CTHACK.MaterialRollPromptTitle'}}" src="systems/cthack/ui/dice/d20.webp"> {{/if}}
+                                    {{#if item.system.isDice}}
                                         <img {{{getDiceImg item.system.dice}}} class="item-dice-select" data-tooltip="{{item.system.dice}}"/>
                                     {{/if}}
-                                {{/if}}
-                            </div>
-                            <div class="item-range">{{#if (and (eq type "weapon")(eq system.hasRange true))}}{{localize "CTHACK.ItemRangeName"}} : {{localize (rangeDesc system.range)}}{{/if}}</div>
-                            <div class="item-category">{{system.categoryLabel}}</div>
-                        </summary>
-                        <div class="item-description">{{{enrichedDescription}}}</div>
-                    </details>
-                </div>
-            {{/each}}
-            {{#each otheritems as |item id|}}
-                <div class="item character-contextmenu draggable" data-item-id="{{_id}}">
-                    <details>
-                        <summary class="item-line other">
-                            <div class="item-name-img {{#if system.hasDescription}}has-description{{/if}}">{{#if hasImage}}<img src="{{img}}" data-tooltip="{{name}}"/>{{/if}}{{name}}</div>
-                            <div class="item-dice">
-                                {{#if (isDiceRollable system.dice)}} <img class="dice-d20 otherItem rollable" data-action="rollMaterial" data-tooltip="{{localize 'CTHACK.MaterialRollPromptTitle'}}" src="systems/cthack/ui/dice/d20.webp"> {{/if}}
-                                {{#if item.system.isDice}}
-                                    <img {{{getDiceImg item.system.dice}}} class="item-dice-select" data-tooltip="{{item.system.dice}}"/>
-                                {{/if}}
-                            </div>
-                            <div class="item-category">{{system.categoryLabel}}{{#if system.isProtection}} · <span data-tooltip="{{localize "CTHACK.ArmorPoints"}}">{{localize "CTHACK.ArmorPointsAbbr"}} {{system.armor}}</span>{{/if}}</div>
-                        </summary>
-                        <div class="item-description">{{{enrichedDescription}}}</div>
-                    </details>
-                </div>
-            {{/each}}
+                                </div>
+                                <div class="item-category">{{system.categoryLabel}}{{#if system.isProtection}} · <span data-tooltip="{{localize "CTHACK.ArmorPoints"}}">{{localize "CTHACK.ArmorPointsAbbr"}} {{system.armor}}</span>{{/if}}</div>
+                            </summary>
+                            <div class="item-description">{{{enrichedDescription}}}</div>
+                        </details>
+                    </div>
+                {{/each}}
+            </div>
         </div>
     {{/if}}
     <div class="misc">
