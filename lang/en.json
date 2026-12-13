@@ -30,6 +30,10 @@
         },
         "armor": {
           "label": "Armor Points"
+        },
+        "heavy": {
+          "label": "Heavy armor",
+          "hint": "Disadvantage to Dexterity saves if Strength is strictly lower than 15"
         }
       }
     },
@@ -68,6 +72,9 @@
     "ItemCategoryName": "Type",
     "ArmorPoints": "Armor Points",
     "ArmorPointsAbbr": "AP",
+    "ArmorBonus": "Temporary bonus",
+    "ArmorName": "Armor",
+    "HeavyArmorDisadvantage": "Heavy armor: Dexterity disadvantage (Strength below 15)",
     "Magic": {
       "FIELDS": {
         "subtype": {
@@ -526,6 +533,7 @@
       "failure": "Failure",
       "resourceLost": "Resource lost",
       "sanityLost": "Sanity lost",
+      "armorLost": "Armor points lost",
       "displayArmor": "{targetName} has an armor of {targetArmor}. Real damages : {realDamage}"
     },
     "Character": {

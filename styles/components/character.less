@@ -336,6 +336,9 @@
     .fight-4 {
       grid-template-columns: repeat(4, 1fr);
     }
+    .fight-5 {
+      grid-template-columns: repeat(5, 1fr);
+    }
     .resource {
       display: flex;
       flex-direction: column;
@@ -347,6 +350,26 @@
 
       &.hitpoints {
         justify-content: space-between;
+      }
+
+      &.armor {
+        .armor-content {
+          display: flex;
+          flex: 1;
+          gap: 6px;
+          justify-content: center;
+          align-items: center;
+          font-size: var(--cthack-fs-lg);
+        }
+        .armor-bonus {
+          display: flex;
+          align-items: center;
+          gap: 4px;
+          input {
+            width: 3rem;
+            text-align: center;
+          }
+        }
       }
 
       label {

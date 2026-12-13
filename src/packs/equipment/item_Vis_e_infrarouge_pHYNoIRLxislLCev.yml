@@ -14,6 +14,7 @@ system:
   advantageText: Sauvegarde de Dextérité pour attaquer avec l’arme
   category: tool
   armor: 0
+  heavy: false
 effects: []
 folder: 3XGkuUDt1eG5pL4T
 sort: 0

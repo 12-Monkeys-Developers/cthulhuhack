@@ -14,6 +14,7 @@ system:
   advantageText: Tests de Santé mentale
   category: accessory
   armor: 0
+  heavy: false
 effects: []
 folder: SqddYRG0P4PxJIFc
 sort: 0

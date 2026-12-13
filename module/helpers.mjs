@@ -117,7 +117,9 @@ export const registerHandlebarsHelpers = function () {
   Handlebars.registerHelper("getNbFightColumns", function () {
     const healthDisplay = game.settings.get("cthack", "HealthDisplay")
 
-    if (healthDisplay === "both") return "fight-4"
+    // Armure affichée avec les points de vie : une colonne de plus
+    if (healthDisplay === "both") return "fight-5"
+    if (healthDisplay === "hp") return "fight-4"
     return "fight-3"
   })
 

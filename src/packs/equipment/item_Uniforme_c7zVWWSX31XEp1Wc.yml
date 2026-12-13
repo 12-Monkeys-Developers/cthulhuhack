@@ -14,6 +14,7 @@ system:
   advantageText: Tests liés à l’uniforme en question
   category: clothing
   armor: 0
+  heavy: false
 effects: []
 folder: qBD1dJDJpBw4q5zV
 sort: 0

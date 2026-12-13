@@ -14,6 +14,7 @@ system:
   advantageText: ''
   category: protection
   armor: 3
+  heavy: true
 effects: []
 folder: 8XHshOZBZJUvrVCD
 sort: 0

@@ -832,7 +832,7 @@ export default class CtHackRoll extends Roll {
   }
 
   /**
-   * The damage dealt by a damage roll, taking into account the armor of an opponent hit by a character.
+   * The damage dealt by a damage roll, taking into account the armor of the victim : an opponent hit by a character, or a character hit by an opponent.
    * @param {Roll} roll The evaluated damage roll.
    * @param {Object} options
    * @param {"character"|"opponent"} options.side Who deals the damage.
@@ -841,7 +841,10 @@ export default class CtHackRoll extends Roll {
    * @returns {Object} The damage data of the card.
    */
   static computeDamage(roll, { side, source, target }) {
-    const armor = side === "character" && target?.type === "opponent" ? (target.armor ?? 0) : 0
+    let armor = 0
+    if (side === "character" && target?.type === "opponent") armor = target.armor ?? 0
+    // Armure du personnage blessé : sa meilleure protection portée et son bonus temporaire, lus au moment des dégâts
+    else if (side === "opponent" && target?.type === "character") armor = fromUuidSync(target.uuid)?.system.armor ?? 0
     return {
       side,
       source,

@@ -87,6 +87,7 @@ export default class CtHackChatMessage extends ChatMessage {
       hasThresholdDetail: system.check.adversity !== 0 || (isGM && system.check.hiddenMalus !== null),
       resourceLost: system.isResource && system.result === "failure" && system.resource.from,
       sanityLost: system.rollType === ROLL_TYPE.SANITY && system.result === "failure" && system.sanityLost.from,
+      armorLost: system.rollType === ROLL_TYPE.MATERIAL && system.result === "failure" && system.armorLost,
       // Combat card : the damage step
       awaitingPlayer: status === COMBAT_STATUS.AWAITING_PLAYER,
       awaitingGm: status === COMBAT_STATUS.AWAITING_GM,
@@ -131,9 +132,9 @@ export default class CtHackChatMessage extends ChatMessage {
       fromOpponent,
       victim,
       isGM,
-      // L'armure de l'Opposant et les dégâts réels ne sont connus que du MJ, comme auparavant
-      showArmor: isGM && damage.armor > 0,
-      showReal: isGM && damage.side === "character" && system.target?.type === "opponent",
+      // L'armure de l'Opposant et les dégâts réels ne sont connus que du MJ ; l'armure d'un personnage blessé est connue de tous
+      showArmor: damage.armor > 0 && (isGM || fromOpponent),
+      showReal: (isGM && damage.side === "character" && system.target?.type === "opponent") || (fromOpponent && damage.armor > 0),
       canApply: isGM && system.canApplyDamage && !damage.applied,
       // Santé en Dés de vie : le joueur du personnage blessé fait un jet de ressource de son Dé de vie
       usesHitDice: system.victimUsesHitDice,

@@ -14,6 +14,7 @@ system:
   advantageText: Test de Constitution contre les armes chimiques ou biologiques
   category: tool
   armor: 0
+  heavy: false
 effects: []
 folder: 3XGkuUDt1eG5pL4T
 sort: 0

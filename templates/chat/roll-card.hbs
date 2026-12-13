@@ -97,6 +97,12 @@
           <span class="dice-from">{{system.sanityLost.from}}</span><i class="fa-solid fa-arrow-right"></i><span class="dice-to">{{system.sanityLost.to}}</span>
         </div>
       {{/unless}}{{/if}}
+      {{#if armorLost}}{{#unless isPrivate}}
+        <div class="card-resource-lost">
+          {{localize "CTHACK.Roll.armorLost"}} :
+          <span class="dice-from">{{system.armorLost.from}}</span><i class="fa-solid fa-arrow-right"></i><span class="dice-to">{{system.armorLost.to}}</span>
+        </div>
+      {{/unless}}{{/if}}
     </section>
   {{/if}}
 

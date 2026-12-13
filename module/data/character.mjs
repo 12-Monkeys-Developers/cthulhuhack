@@ -88,6 +88,9 @@ export default class CtHackCharacter extends foundry.abstract.TypeDataModel {
       max: new fields.NumberField({ required: true, nullable: false, integer: true, initial: 10 }),
     })
 
+    // Bonus temporaire de Points d'Armure (Comme un roc, Loup solitaire, sorts), ajouté à la meilleure protection portée
+    schema.armorBonus = new fields.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0 })
+
     // Encombrement : géré via une option, utilisé pour le module Section 13
     schema.encumbrance = new fields.SchemaField({
       value: new fields.NumberField({ required: true, nullable: false, initial: 0, min: 0 }),
@@ -126,6 +129,50 @@ export default class CtHackCharacter extends foundry.abstract.TypeDataModel {
 
   get hasSkills() {
     return !!this.skills
+  }
+
+  /**
+   * Protections worn by the character : objects of type Protection, equipped when the Size setting is on.
+   * @type {Item[]}
+   */
+  get wornProtections() {
+    return this.parent.itemTypes.item.filter((item) => item.system.isProtection && item.system.isWorn)
+  }
+
+  /**
+   * The best protection worn : several armors do not add up, the strongest one is kept.
+   * @type {Item|null}
+   */
+  get bestProtection() {
+    return this.wornProtections.reduce((best, item) => (!best || item.system.armor > best.system.armor ? item : best), null)
+  }
+
+  /**
+   * Armor points of the character : the best protection worn plus the temporary bonus. Deducted from the damage taken.
+   * @type {number}
+   */
+  get armor() {
+    return (this.bestProtection?.system.armor ?? 0) + this.armorBonus
+  }
+
+  /**
+   * Detail of the armor points, for the tooltip of the sheet.
+   * @type {string}
+   */
+  get armorDetail() {
+    const parts = []
+    const best = this.bestProtection
+    if (best) parts.push(`${best.name} : ${best.system.armor}`)
+    if (this.armorBonus > 0) parts.push(`${game.i18n.localize("CTHACK.ArmorBonus")} : +${this.armorBonus}`)
+    return parts.join("<br>")
+  }
+
+  /**
+   * A heavy armor is worn while the Strength is strictly lower than 15 : disadvantage to the Dexterity saves.
+   * @type {boolean}
+   */
+  get hasHeavyArmorDisadvantage() {
+    return this.saves.str.value < 15 && this.wornProtections.some((item) => item.system.isHeavyArmor)
   }
 
   get infos() {
@@ -171,6 +218,10 @@ export default class CtHackCharacter extends foundry.abstract.TypeDataModel {
     // "normal" : no advantage, as sent by roll requests created before 6.2.0
     let rollAdvantage = !options.rollAdvantage || options.rollAdvantage === "normal" ? "=" : options.rollAdvantage
     if ([ROLL_TYPE.SAVE, ROLL_TYPE.WEAPON, ROLL_TYPE.RESOURCE, ROLL_TYPE.SANITY].includes(rollType) && this.hasOutOfActionDisadvantage) {
+      rollAdvantage = CtHackRoll.addDisadvantage(rollAdvantage)
+    }
+    // Armure lourde sans 15 en Force : Désavantage aux Sauvegardes de Dextérité, attaques à distance comprises
+    if ([ROLL_TYPE.SAVE, ROLL_TYPE.WEAPON].includes(rollType) && rollTarget === "dex" && this.hasHeavyArmorDisadvantage) {
       rollAdvantage = CtHackRoll.addDisadvantage(rollAdvantage)
     }
     let rollValue, opponentTarget
@@ -244,10 +295,18 @@ export default class CtHackCharacter extends foundry.abstract.TypeDataModel {
     // Perte de ressource pour un jet de ressource, de matériel ou de sanité : le dé perdu est affiché dans la carte
     let lostResource
     let lostSanity
+    let lostArmor
     if (failed && [ROLL_TYPE.RESOURCE, ROLL_TYPE.MATERIAL, ROLL_TYPE.SANITY].includes(rollType)) {
       const from = rollType === ROLL_TYPE.RESOURCE ? this.attributes[rollTarget].value : this.parent.items.get(rollTarget).system.dice
       lostResource = { from, to: CthackUtils.findLowerDice(from) }
       system.resource = lostResource
+
+      // Usure d'une protection : son dé de Matériel baisse d'un cran et elle perd 1 Point d'Armure
+      const item = rollType === ROLL_TYPE.MATERIAL ? this.parent.items.get(rollTarget) : null
+      if (item?.system.isProtection && item.system.armor > 0) {
+        lostArmor = { from: item.system.armor, to: item.system.armor - 1 }
+        system.armorLost = lostArmor
+      }
 
       // Épuisement d'un sort (sortilège ou rituel) : le personnage perd un niveau de Santé mentale s'il le peut
       if (rollType === ROLL_TYPE.SANITY && lostResource.to === "0") {
@@ -298,7 +357,7 @@ export default class CtHackCharacter extends foundry.abstract.TypeDataModel {
 
     if (lostResource) {
       if (rollType === ROLL_TYPE.RESOURCE) await this.parent.update({ [`system.attributes.${rollTarget}.value`]: lostResource.to })
-      else await this.parent.items.get(rollTarget).update({ "system.dice": lostResource.to })
+      else await this.parent.items.get(rollTarget).update({ "system.dice": lostResource.to, ...(lostArmor ? { "system.armor": lostArmor.to } : {}) })
     }
     if (lostSanity) {
       await this.parent.update({ "system.attributes.sanity.value": lostSanity.to })

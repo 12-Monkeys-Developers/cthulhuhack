@@ -39,6 +39,8 @@ export default class CtHackItemData extends CommonItem {
       initial: "",
     })
     schema.armor = new fields.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0 })
+    // Armure lourde : Désavantage aux Sauvegardes de Dextérité si la Force est strictement inférieure à 15
+    schema.heavy = new fields.BooleanField({ required: true, nullable: false, initial: false })
     return schema
   }
 
@@ -55,6 +57,16 @@ export default class CtHackItemData extends CommonItem {
   /** @type {boolean} Is the object a protection, which has armor points */
   get isProtection() {
     return this.category === SYSTEM.ITEM_CATEGORY.protection.id
+  }
+
+  /** @type {boolean} Is the object a heavy armor */
+  get isHeavyArmor() {
+    return this.isProtection && this.heavy
+  }
+
+  /** @type {boolean} Does the object count for its owner : always without the Size setting, else only when equipped */
+  get isWorn() {
+    return !game.settings.get("cthack", "useSize") || this.size.status === SYSTEM.SIZE.equipped.id
   }
 
   /** @type {boolean} Does the object give an advantage, offered as a modifier in the roll dialog */

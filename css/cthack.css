@@ -955,6 +955,9 @@ body.theme-light .cthack.sheet.actor.character .sidebar .image-container .hover-
 .cthack.sheet.actor.character .character-sheet-header .fight-4 {
   grid-template-columns: repeat(4, 1fr);
 }
+.cthack.sheet.actor.character .character-sheet-header .fight-5 {
+  grid-template-columns: repeat(5, 1fr);
+}
 .cthack.sheet.actor.character .character-sheet-header .resource {
   display: flex;
   flex-direction: column;
@@ -966,6 +969,23 @@ body.theme-light .cthack.sheet.actor.character .sidebar .image-container .hover-
 }
 .cthack.sheet.actor.character .character-sheet-header .resource.hitpoints {
   justify-content: space-between;
+}
+.cthack.sheet.actor.character .character-sheet-header .resource.armor .armor-content {
+  display: flex;
+  flex: 1;
+  gap: 6px;
+  justify-content: center;
+  align-items: center;
+  font-size: var(--cthack-fs-lg);
+}
+.cthack.sheet.actor.character .character-sheet-header .resource.armor .armor-bonus {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.cthack.sheet.actor.character .character-sheet-header .resource.armor .armor-bonus input {
+  width: 3rem;
+  text-align: center;
 }
 .cthack.sheet.actor.character .character-sheet-header .resource label {
   font-family: var(--font-secondary);

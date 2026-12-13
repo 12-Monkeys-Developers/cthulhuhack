@@ -14,6 +14,7 @@ system:
   advantageText: Tests visant à être discret en milieu sauvage
   category: clothing
   armor: 0
+  heavy: false
 effects: []
 folder: qBD1dJDJpBw4q5zV
 sort: 0

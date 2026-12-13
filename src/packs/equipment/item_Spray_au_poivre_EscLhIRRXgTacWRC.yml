@@ -14,6 +14,7 @@ system:
   advantageText: Se défendre contre les attaques (pendant 1d3 Moments)
   category: accessory
   armor: 0
+  heavy: false
 effects: []
 folder: SqddYRG0P4PxJIFc
 sort: 0

@@ -14,6 +14,7 @@ system:
   advantageText: Sauvegardes de Charisme ou tests de Bagou dans la haute société
   category: clothing
   armor: 0
+  heavy: false
 effects: []
 folder: qBD1dJDJpBw4q5zV
 sort: 0

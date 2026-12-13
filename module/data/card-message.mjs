@@ -63,6 +63,14 @@ export default class CtHackCardMessage extends foundry.abstract.TypeDataModel {
         from: new fields.StringField({ required: true, blank: true, initial: "" }),
         to: new fields.StringField({ required: true, blank: true, initial: "" }),
       }),
+      // Material roll of a protection (failure) : armor points lost
+      armorLost: new fields.SchemaField(
+        {
+          from: new fields.NumberField({ required: true, nullable: false, integer: true, min: 0, initial: 0 }),
+          to: new fields.NumberField({ required: true, nullable: false, integer: true, min: 0, initial: 0 }),
+        },
+        { nullable: true, initial: null },
+      ),
       // Damage dealt : by the damage roll itself, or by the damage roll of a combat card
       damage: new fields.SchemaField(
         {

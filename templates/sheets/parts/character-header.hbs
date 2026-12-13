@@ -126,6 +126,23 @@
         </div>
       {{/if}}
 
+      {{#if displayHP}}
+        <div class="resource armor">
+              <label class="resource-label" data-tooltip="{{localize 'CTHACK.ArmorPoints'}}">{{localize "CTHACK.ArmorName"}}</label>
+              <div class="armor-content">
+                  <span class="armor-value" {{#if system.armorDetail}}data-tooltip="{{system.armorDetail}}"{{/if}}>{{system.armor}}</span>
+                  {{#if system.hasHeavyArmorDisadvantage}}
+                    <i class="fa-solid fa-weight-hanging" data-tooltip="{{localize 'CTHACK.HeavyArmorDisadvantage'}}"></i>
+                  {{/if}}
+              </div>
+              {{#if unlocked}}
+                <div class="armor-bonus" data-tooltip="{{localize 'CTHACK.ArmorBonus'}}">
+                  + {{formInput systemFields.armorBonus value=system.armorBonus name="system.armorBonus"}}
+                </div>
+              {{/if}}
+        </div>
+      {{/if}}
+
       {{#if displayHD}}
         <div class="resource">
               <label class="resource-label resource-name {{#if (isDiceRollable system.attributes.hitDice.value)}}rollable{{/if}}" data-action="rollResource" data-resource="hitDice">{{localize "CTHACK.HitDice"}}</label>
