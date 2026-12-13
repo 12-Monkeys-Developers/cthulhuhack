@@ -26,11 +26,11 @@ pages:
             <li>@UUID[Compendium.cthack.guide.JournalEntry.LCgvsWO3juonkohy.JournalEntryPage.RU9sFGH6pljeJQi6]{Le Personnage} : la fiche des investigateurs, leurs ressources, leur équipement et leurs conditions.</li>
             <li>@UUID[Compendium.cthack.guide.JournalEntry.LCgvsWO3juonkohy.JournalEntryPage.8y6qQY3vl7DLJMWY]{L'Adversaire} : la fiche des créatures et des PNJ hostiles.</li>
             <li>@UUID[Compendium.cthack.guide.JournalEntry.LCgvsWO3juonkohy.JournalEntryPage.myQHUZRgImQ9cmj5]{Jets et messages} : la fenêtre de jet, les cartes du tchat et le combat.</li>
-            <li>@UUID[Compendium.cthack.guide.JournalEntry.LCgvsWO3juonkohy.JournalEntryPage.7BUnactZ8KvPfGhB]{Outils du MJ} : le gestionnaire de joueurs, la recherche, la Fortune et les macros.</li>
+            <li>@UUID[Compendium.cthack.guide.JournalEntry.LCgvsWO3juonkohy.JournalEntryPage.7BUnactZ8KvPfGhB]{Outils du MJ} : le gestionnaire de joueurs, la recherche et les macros.</li>
           </ul>
 
           <h3>Versions</h3>
-          <p>Ce guide décrit la version <strong>6.2.0</strong> du système, qui nécessite <strong>Foundry VTT V14</strong>.</p>
+          <p>Ce guide décrit la version <strong>7.0.0</strong> du système, qui nécessite <strong>Foundry VTT V14</strong>.</p>
 
           <h2>L'onglet Cthulhu Hack</h2>
           <div class="guide-row">
@@ -53,14 +53,14 @@ pages:
             <div class="guide-image guide-image-narrow"><img src="systems/cthack/ui/guide/fr/compendiums.webp" alt="Compendiums du système" /></div>
             <div>
               <p>
-                Les compendiums sont rangés dans un dossier <strong>Cthulhu Hack</strong>, avec un sous-dossier <strong>FR</strong> et un sous-dossier <strong>EN</strong> : chaque contenu
-                existe dans les deux langues.
+                Les compendiums sont rangés dans un dossier <strong>Cthulhu Hack</strong>, avec un sous-dossier <strong>FR</strong> et un sous-dossier <strong>EN</strong>. Les compendiums
+                français suivent la réédition ; les compendiums anglais suivent la 1re édition anglaise, et le Matériel n'existe qu'en français.
               </p>
               <ul>
                 <li><strong>Guide du système</strong> : ce guide.</li>
                 <li><strong>Prétirés</strong> : un investigateur prêt à jouer par archétype.</li>
                 <li><strong>Archétypes</strong> : à déposer sur une fiche pour l'initialiser.</li>
-                <li><strong>Capacités spéciales</strong> et <strong>Armes spéciales</strong> : les capacités et armes standard du jeu.</li>
+                <li><strong>Capacités spéciales</strong>, <strong>Armes</strong> et <strong>Matériel</strong> : les capacités, les armes et le matériel du livre, rangés par type.</li>
                 <li><strong>Adversaires</strong> : les créatures du livre de base.</li>
                 <li><strong>Tables aléatoires</strong> : les tables Hors jeu, Folie passagère et Choc.</li>
                 <li><strong>Hors jeu</strong>, <strong>Folie passagère</strong> et <strong>Choc</strong> : les conditions, à déposer sur une fiche.</li>
@@ -124,24 +124,16 @@ pages:
           </p>
           <div class="guide-image"><img src="systems/cthack/ui/guide/fr/reglages.webp" alt="Réglages du système" /></div>
 
-          <h3>Cthulhu Hack Réédition</h3>
-          <p>Active les règles de la réédition (activé par défaut). Concrètement, dans Foundry :</p>
-          <ul>
-            <li>les <strong>compétences</strong> du personnage sont proposées comme modificateur dans la fenêtre de jet ;</li>
-            <li>avec l'option Adrénaline, les deux jetons du personnage sont présentés comme des jetons de <strong>Fortune</strong> dans le gestionnaire de joueurs ;</li>
-            <li>la réserve commune de Fortune n'apparaît plus dans le gestionnaire de joueurs.</li>
-          </ul>
-
-          <h3>Option Adrénaline</h3>
+          <h3>Règles de la réédition</h3>
           <p>
-            Ajoute deux jetons sous les sauvegardes de chaque personnage. Un clic sur un jeton le fait passer du joueur au MJ, et inversement. Les jetons sont aussi visibles dans le
-            gestionnaire de joueurs.
+            Le système applique les règles de la réédition de Cthulhu Hack. En particulier, les <strong>compétences</strong> du personnage sont proposées comme modificateur dans la
+            fenêtre de jet, comme son métier.
           </p>
 
-          <h3>Option Fortune et Nb jetons Fortune</h3>
+          <h3>Option Fortune</h3>
           <p>
-            Active une réserve de jetons de Fortune commune à la table. Le nombre de jetons restants s'affiche sur toutes les fiches de personnage et se met à jour en direct. Vous le
-            réglez ici, ou directement depuis une fiche (voir @UUID[Compendium.cthack.guide.JournalEntry.LCgvsWO3juonkohy.JournalEntryPage.7BUnactZ8KvPfGhB]{Outils du MJ}).
+            Ajoute les deux jetons de <strong>Fortune</strong> de chaque personnage, sous ses sauvegardes. Un clic sur un jeton le fait passer du joueur au MJ, et inversement. Les
+            jetons sont aussi visibles dans le gestionnaire de joueurs.
           </p>
 
           <h3>Richesse</h3>
@@ -164,7 +156,7 @@ pages:
             <li><strong>Points et dés de vie</strong> (par défaut) : les deux sont affichés ; les dégâts se retirent des PV.</li>
           </ul>
 
-          <h3>Afficher le malus d'adversité (Version Réédition)</h3>
+          <h3>Afficher le malus d'adversité</h3>
           <p>Quand un joueur cible un Adversaire avant son jet :</p>
           <ul>
             <li><strong>activé</strong> (par défaut) : le malus de l'Adversaire est reporté automatiquement dans la fenêtre de jet et réduit le seuil ;</li>
@@ -249,7 +241,7 @@ pages:
           <h3>La colonne de gauche</h3>
           <ul>
             <li>Les six <strong>sauvegardes</strong> : cliquez sur un nom pour faire le jet (voir @UUID[Compendium.cthack.guide.JournalEntry.LCgvsWO3juonkohy.JournalEntryPage.myQHUZRgImQ9cmj5]{Jets et messages}).</li>
-            <li>La <strong>Fortune</strong> et les jetons d'<strong>Adrénaline</strong>, si ces options sont actives (voir @UUID[Compendium.cthack.guide.JournalEntry.LCgvsWO3juonkohy.JournalEntryPage.FOaRYBbzkJhYejtu]{Options du système}).</li>
+            <li>Les jetons de <strong>Fortune</strong>, si l'option est active (voir @UUID[Compendium.cthack.guide.JournalEntry.LCgvsWO3juonkohy.JournalEntryPage.FOaRYBbzkJhYejtu]{Options du système}).</li>
             <li>Les <strong>Conditions</strong> subies par le personnage (voir plus bas).</li>
           </ul>
 
@@ -268,7 +260,7 @@ pages:
           <h3>Armes et objets</h3>
           <p>
             Chaque arme ou objet peut avoir un <strong>dé de matériel</strong>, et le dé baisse d'un cran en cas d'échec au jet de matériel. Pour une arme, cliquez sur le dé de
-            matériel pour ce jet ; pour un objet, sur la petite icône de d20. Les armes affichent aussi leur <strong>portée</strong>.
+            matériel pour ce jet ; pour un objet, sur la petite icône de d20. Les armes affichent aussi leur <strong>portée</strong>. Fiche déverrouillée, choisissez le <strong>type</strong> : Outil, Protection, Vêtement ou Accessoire pour un objet ; Arme à distance, de contact, à distance et de contact, diverse ou Explosifs pour une arme, avec la case <strong>Sert aussi d'outil</strong> pour une arme comme la machette (affichée « Arme de contact / Outil »). Une Protection a des <strong>Points d'Armure</strong>, affichés dans l'équipement ; ils ne sont pas encore déduits des dégâts subis. Une arme ou un objet peut <strong>donner un avantage</strong> (case à cocher et description, fiche déverrouillée) : il est alors proposé comme modificateur des sauvegardes et des tests de ressource, s'il est équipé quand l'encombrement est actif.
           </p>
           <p>
             Pour attaquer avec une arme, cliquez sur la petite icône de d20 de sa ligne : c'est un jet d'attaque en Force pour une arme sans portée, en Dextérité sinon, comme avec la
@@ -341,7 +333,7 @@ pages:
           </p>
           <p>Certaines conditions sont appliquées automatiquement :</p>
           <ul>
-            <li><strong>Commotion</strong>, <strong>Titubant</strong> et <strong>Essoufflé</strong> : un désavantage sur les jets de sauvegarde ;</li>
+            <li><strong>Commotion</strong>, <strong>Titubant</strong> et <strong>Essoufflé</strong> : un désavantage sur les sauvegardes, les tests de ressource (dont le Dé de vie) et les tests de Santé mentale des sorts ;</li>
             <li><strong>Os brisés</strong> : −4 aux sauvegardes de Force, de Dextérité et de Constitution.</li>
           </ul>
           <p>Les autres servent de rappel : leurs effets restent à appliquer à la table. Pour retirer une condition, faites un clic droit dessus puis <strong>Supprimer</strong>.</p>
@@ -470,8 +462,8 @@ pages:
             <li><strong>Sauvegarde</strong> et <strong>Malus</strong> : la valeur de la sauvegarde et un malus de 0 à −10, prérempli avec celui de l'Adversaire ciblé.</li>
             <li><strong>Seuil final</strong> : le seuil à atteindre, mis à jour à chaque changement.</li>
             <li>
-              <strong>Modificateurs</strong> : le métier, les compétences (règles de la réédition), les capacités standard qui s'appliquent et les capacités personnelles qui donnent un
-              avantage. Cliquer sur un modificateur ajoute un cran d'avantage.
+              <strong>Modificateurs</strong> : le métier, les compétences, les capacités standard qui s'appliquent et les capacités personnelles qui donnent un
+              avantage. Cliquer sur un modificateur ajoute un cran d'avantage. Le métier et les compétences sont aussi proposés pour les tests de Torche, Bagou, Richesse et Divers ; les armes et objets qui donnent un avantage, pour toutes les sauvegardes et tous les tests de ressource.
             </li>
             <li><strong>Avantages et désavantages</strong> : un curseur à cinq crans, du double désavantage au double avantage.</li>
             <li><strong>Visibilité du lancer</strong> : public, privé pour le MJ, aveugle ou pour soi seul.</li>
@@ -615,8 +607,8 @@ pages:
           </p>
           <div class="guide-image"><img src="systems/cthack/ui/guide/fr/gestionnaire.webp" alt="Gestionnaire de joueurs" /></div>
           <p>
-            Elle affiche une ligne par joueur connecté et son personnage : ressources, dé de vie et points de vie selon les réglages, jetons d'Adrénaline (ou de Fortune avec la
-            réédition) et les six sauvegardes. Elle se met à jour en direct pendant la partie.
+            Elle affiche une ligne par joueur connecté et son personnage : ressources, dé de vie et points de vie selon les réglages, jetons de Fortune et les six
+            sauvegardes. Elle se met à jour en direct pendant la partie.
           </p>
           <ul>
             <li>Cliquez sur l'<strong>en-tête d'une colonne</strong> pour demander ce jet à <strong>tous</strong> les joueurs : un message « Jet de … pour tous ! » est publié.</li>
@@ -655,22 +647,6 @@ pages:
             </li>
             <li><strong>Nouveau round</strong> : quand tout le monde a joué, ou au bouton Round suivant, les Moments et les attaques utilisées sont remis à zéro.</li>
           </ul>
-
-          <h3>La Fortune</h3>
-          <div class="guide-row">
-            <div class="guide-image guide-image-narrow"><img src="systems/cthack/ui/guide/fr/fortune.webp" alt="Menu de la Fortune" /></div>
-            <div>
-              <p>
-                Avec l'option Fortune, chaque fiche de personnage affiche « Fortune : N », le nombre de jetons restants pour toute la table. Faites un <strong>clic droit</strong>
-                dessus (réservé au MJ) :
-              </p>
-              <ul>
-                <li><strong>Utiliser</strong> : retire un jeton et annonce dans le tchat qui l'a dépensé et combien il en reste ;</li>
-                <li><strong>Augmenter</strong> : ajoute un jeton à la réserve.</li>
-              </ul>
-              <p>Sans les règles de la réédition, le total est aussi rappelé en haut du gestionnaire de joueurs.</p>
-            </div>
-          </div>
 
           <h3>La recherche</h3>
           <p>

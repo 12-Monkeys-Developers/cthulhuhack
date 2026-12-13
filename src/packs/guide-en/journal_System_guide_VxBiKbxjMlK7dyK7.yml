@@ -26,11 +26,11 @@ pages:
             <li>@UUID[Compendium.cthack.guide-en.JournalEntry.VxBiKbxjMlK7dyK7.JournalEntryPage.jUW07znuDRrGJ0cm]{The Character}: the investigators' sheet, their resources, equipment and conditions.</li>
             <li>@UUID[Compendium.cthack.guide-en.JournalEntry.VxBiKbxjMlK7dyK7.JournalEntryPage.FjUQK4jDVqbQww0H]{The Opponent}: the sheet for creatures and hostile NPCs.</li>
             <li>@UUID[Compendium.cthack.guide-en.JournalEntry.VxBiKbxjMlK7dyK7.JournalEntryPage.MkpSqd2pzzBsYpRB]{Rolls and messages}: the roll dialog, the chat cards and combat.</li>
-            <li>@UUID[Compendium.cthack.guide-en.JournalEntry.VxBiKbxjMlK7dyK7.JournalEntryPage.Syeh6uaZWPJzq16a]{GM tools}: the players manager, search, Fortune and macros.</li>
+            <li>@UUID[Compendium.cthack.guide-en.JournalEntry.VxBiKbxjMlK7dyK7.JournalEntryPage.Syeh6uaZWPJzq16a]{GM tools}: the players manager, search and macros.</li>
           </ul>
 
           <h3>Versions</h3>
-          <p>This guide describes version <strong>6.2.0</strong> of the system, which requires <strong>Foundry VTT V14</strong>.</p>
+          <p>This guide describes version <strong>7.0.0</strong> of the system, which requires <strong>Foundry VTT V14</strong>.</p>
 
           <h2>The Cthulhu Hack tab</h2>
           <div class="guide-row">
@@ -53,14 +53,14 @@ pages:
             <div class="guide-image guide-image-narrow"><img src="systems/cthack/ui/guide/en/compendiums.webp" alt="System compendiums" /></div>
             <div>
               <p>
-                The compendiums are grouped in a <strong>Cthulhu Hack</strong> folder, with an <strong>FR</strong> subfolder and an <strong>EN</strong> subfolder: every content exists in
-                both languages.
+                The compendiums are grouped in a <strong>Cthulhu Hack</strong> folder, with an <strong>FR</strong> subfolder and an <strong>EN</strong> subfolder. The French compendiums
+                follow the reissue; the English ones follow the English first edition, and the Equipment compendium only exists in French.
               </p>
               <ul>
                 <li><strong>System guide</strong>: this guide.</li>
                 <li><strong>Example characters</strong>: one ready-to-play investigator per archetype.</li>
                 <li><strong>Archetypes</strong>: drop one on a sheet to set it up.</li>
-                <li><strong>Special abilities</strong> and <strong>Special weapons</strong>: the game's standard abilities and weapons.</li>
+                <li><strong>Special abilities</strong> and <strong>Special weapons</strong>: the game's standard abilities and weapons (the French version also has an Equipment compendium).</li>
                 <li><strong>Opponents</strong>: the creatures of the core book.</li>
                 <li><strong>Tables</strong>: the Out of Action, Temporary Insanity and Shock tables.</li>
                 <li><strong>Out of action</strong>, <strong>Temporary insanity</strong> and <strong>Shock</strong>: the conditions, to drop on a sheet.</li>
@@ -121,23 +121,16 @@ pages:
           </p>
           <div class="guide-image"><img src="systems/cthack/ui/guide/en/reglages.webp" alt="System settings" /></div>
 
-          <h3>Cthulhu Hack Reissue</h3>
-          <p>Turns on the rules of the reissue (on by default). In Foundry this means:</p>
-          <ul>
-            <li>the character's <strong>skills</strong> are offered as a modifier in the roll dialog;</li>
-            <li>with the Adrenaline option, the character's two tokens are shown as <strong>Fortune</strong> tokens in the players manager;</li>
-            <li>the shared Fortune pool is no longer shown in the players manager.</li>
-          </ul>
-
-          <h3>Adrenaline Option</h3>
+          <h3>Reissue rules</h3>
           <p>
-            Adds two tokens below the saves of each character. Clicking a token passes it from the player to the GM, and back. The tokens are also shown in the players manager.
+            The system applies the rules of the Cthulhu Hack reissue. In particular, the character's <strong>skills</strong> are offered as a modifier in the roll dialog, like their
+            occupation.
           </p>
 
-          <h3>Fortune Option and Fortune available</h3>
+          <h3>Fortune Option</h3>
           <p>
-            Turns on a pool of Fortune tokens shared by the whole table. The number of tokens left is shown on every character sheet and updates live. You set it here, or directly
-            from a sheet (see @UUID[Compendium.cthack.guide-en.JournalEntry.VxBiKbxjMlK7dyK7.JournalEntryPage.Syeh6uaZWPJzq16a]{GM tools}).
+            Adds the two <strong>Fortune</strong> tokens of each character, below their saves. Clicking a token passes it from the player to the GM, and back. The tokens are also
+            shown in the players manager.
           </p>
 
           <h3>Wealth</h3>
@@ -236,7 +229,7 @@ pages:
           <h3>The left column</h3>
           <ul>
             <li>The six <strong>saves</strong>: click a name to roll it (see @UUID[Compendium.cthack.guide-en.JournalEntry.VxBiKbxjMlK7dyK7.JournalEntryPage.MkpSqd2pzzBsYpRB]{Rolls and messages}).</li>
-            <li><strong>Fortune</strong> and the <strong>Adrenaline</strong> tokens, when these options are on (see @UUID[Compendium.cthack.guide-en.JournalEntry.VxBiKbxjMlK7dyK7.JournalEntryPage.KsksA2v9ze5O80AW]{System settings}).</li>
+            <li>The <strong>Fortune</strong> tokens, when the option is on (see @UUID[Compendium.cthack.guide-en.JournalEntry.VxBiKbxjMlK7dyK7.JournalEntryPage.KsksA2v9ze5O80AW]{System settings}).</li>
             <li>The <strong>Conditions</strong> the character suffers (see below).</li>
           </ul>
 
@@ -252,7 +245,7 @@ pages:
           <h3>Weapons and items</h3>
           <p>
             Each weapon or item can have a <strong>material die</strong>, which goes down one step when the material check fails. For a weapon, click the material die to roll
-            this check; for an item, click the small d20 icon. Weapons also show their <strong>range</strong>.
+            this check; for an item, click the small d20 icon. Weapons also show their <strong>range</strong>. On an unlocked sheet, choose the <strong>type</strong>: Tool, Protection, Clothing or Accessory for an item; ranged, melee, ranged and melee, miscellaneous weapon or Explosives for a weapon, with the <strong>Also a tool</strong> checkbox for a weapon such as a machete (shown as "Melee weapon / Tool"). A Protection has <strong>Armor Points</strong>, shown in the equipment; they are not yet deducted from the damage taken. A weapon or an item can <strong>give an advantage</strong> (checkbox and description, sheet unlocked): it is then offered as a modifier for saves and resource rolls, if equipped when encumbrance is enabled.
           </p>
           <p>
             To attack with a weapon, click the small d20 icon of its line: it is a Strength attack roll for a weapon without range, Dexterity otherwise, as with the weapon macro
@@ -320,7 +313,7 @@ pages:
           </p>
           <p>Some conditions are applied automatically:</p>
           <ul>
-            <li><strong>Mild Concussion</strong>, <strong>Staggered</strong> and <strong>Winded</strong>: a disadvantage on save rolls;</li>
+            <li><strong>Mild Concussion</strong>, <strong>Staggered</strong> and <strong>Winded</strong>: a disadvantage on saves, resource rolls (including the Hit Die) and spell sanity rolls;</li>
             <li><strong>Cracked Bones</strong>: −4 to the Strength, Dexterity and Constitution saves.</li>
           </ul>
           <p>The others are reminders: apply their effects at the table. To remove a condition, right-click it and choose <strong>Delete</strong>.</p>
@@ -445,8 +438,8 @@ pages:
             <li><strong>Save</strong> and <strong>Malus</strong>: the save value and a malus from 0 to −10, pre-filled with the targeted Opponent's malus.</li>
             <li><strong>Final threshold</strong>: the threshold to beat, updated on every change.</li>
             <li>
-              <strong>Modifiers</strong>: the occupation, the skills (reissue rules), the standard abilities that apply and the personal abilities that give an advantage. Clicking a
-              modifier adds one step of advantage.
+              <strong>Modifiers</strong>: the occupation, the skills, the standard abilities that apply and the personal abilities that give an advantage. Clicking a
+              modifier adds one step of advantage. The occupation and the skills are also offered for Flashlights, Smokes, Wealth and Miscellaneous rolls; weapons and items that give an advantage, for all saves and resource rolls.
             </li>
             <li><strong>Advantages and disadvantages</strong>: a five-step slider, from double disadvantage to double advantage.</li>
             <li><strong>Roll visibility</strong>: public, private to the GM, blind or self only.</li>
@@ -587,8 +580,8 @@ pages:
           </p>
           <div class="guide-image"><img src="systems/cthack/ui/guide/en/gestionnaire.webp" alt="Players manager" /></div>
           <p>
-            It shows one line per connected player and their character: resources, hit dice and hit points depending on the settings, Adrenaline tokens (or Fortune tokens with the
-            reissue) and the six saves. It updates live during the game.
+            It shows one line per connected player and their character: resources, hit dice and hit points depending on the settings, Fortune tokens and the six
+            saves. It updates live during the game.
           </p>
           <ul>
             <li>Click a <strong>column header</strong> to ask <strong>all</strong> players for that roll: a "Roll of … for all !" message is posted.</li>
@@ -622,21 +615,6 @@ pages:
             </li>
             <li><strong>New round</strong>: once everyone has acted, or with the Next round button, Moments and used attacks are reset.</li>
           </ul>
-
-          <h3>Fortune</h3>
-          <div class="guide-row">
-            <div class="guide-image guide-image-narrow"><img src="systems/cthack/ui/guide/en/fortune.webp" alt="Fortune menu" /></div>
-            <div>
-              <p>
-                With the Fortune option, every character sheet shows "Fortune : N", the number of tokens left for the whole table. <strong>Right-click</strong> it (GM only):
-              </p>
-              <ul>
-                <li><strong>Use</strong>: removes one token and announces in the chat who spent it and how many are left;</li>
-                <li><strong>Increase</strong>: adds one token to the pool.</li>
-              </ul>
-              <p>Without the reissue rules, the total is also shown at the top of the players manager.</p>
-            </div>
-          </div>
 
           <h3>Search</h3>
           <p>
