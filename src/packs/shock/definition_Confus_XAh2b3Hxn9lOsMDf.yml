@@ -21,9 +21,7 @@ ownership:
 system:
   htmlFields:
     - description
-  description: >-
-    <p>Les Sauvegardes mentales ont un D&eacute;savantage durant [[/roll 1d6]]
-    Moment.</p>
+  description: "<p>Les Sauvegardes d’Intelligence, Sagesse et Charisme ont un Désavantage durant [[/roll 1d6]] Moments.</p>"
   definitionType: Shock
   key: SK-VAG
   creationDate: ''

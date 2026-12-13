@@ -1,4 +1,4 @@
-name: Paranoia
+name: Paranoïa
 type: definition
 flags: {}
 img: systems/cthack/ui/icons/screaming.png
@@ -19,10 +19,7 @@ ownership:
 system:
   htmlFields:
     - description
-  description: >-
-    <p>L&rsquo;investigateur ne croit plus rien ni personne. Tout le monde a un
-    plan contre lui. La moindre action, le moindre mot ont des significations
-    cach&eacute;es.</p>
+  description: "<p>L’investigateur ne croit plus rien ni personne. Il devient méfiant, tendu, et pense que tout le monde complote contre lui. La moindre action, le moindre mot ont des significations cachées.</p><p>L’épisode de paranoïa dure <strong>[[/roll 1d10]] heures</strong>, pendant lesquelles les Sauvegardes liées à la perception sont lancées avec un Avantage – mais étant donné l’état d’esprit du personnage, il peut considérer que tout ce qu’il remarque, même inoffensif, est une menace.</p>"
   definitionType: TemporaryInsanity
   key: TI-PAA
   creationDate: ''

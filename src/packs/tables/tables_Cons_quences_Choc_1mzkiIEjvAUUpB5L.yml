@@ -19,8 +19,8 @@ results:
     img: icons/svg/book.svg
     weight: 1
     range:
-      - 1
-      - 1
+      - 2
+      - 2
     drawn: false
     documentCollection: cthack.shock
     documentId: XAh2b3Hxn9lOsMDf
@@ -32,8 +32,8 @@ results:
     img: icons/svg/book.svg
     weight: 1
     range:
-      - 2
-      - 2
+      - 5
+      - 5
     drawn: false
     documentCollection: cthack.shock
     documentId: I2p2PtGzmCWJuLxx
@@ -45,8 +45,8 @@ results:
     img: icons/svg/book.svg
     weight: 1
     range:
-      - 3
-      - 3
+      - 6
+      - 6
     drawn: false
     documentCollection: cthack.shock
     documentId: 23IXCbEI5pPIBoBP
@@ -58,8 +58,8 @@ results:
     img: icons/svg/book.svg
     weight: 1
     range:
-      - 4
-      - 4
+      - 3
+      - 3
     drawn: false
     documentCollection: cthack.shock
     documentId: E6WnmZ1GnYbtYLsA
@@ -71,8 +71,8 @@ results:
     img: icons/svg/book.svg
     weight: 1
     range:
-      - 5
-      - 5
+      - 4
+      - 4
     drawn: false
     documentCollection: cthack.shock
     documentId: bE6J5phXRLBiQMr7
@@ -84,8 +84,8 @@ results:
     img: icons/svg/book.svg
     weight: 1
     range:
-      - 6
-      - 6
+      - 1
+      - 1
     drawn: false
     documentCollection: cthack.shock
     documentId: hETYbMjsQTSNb7rf

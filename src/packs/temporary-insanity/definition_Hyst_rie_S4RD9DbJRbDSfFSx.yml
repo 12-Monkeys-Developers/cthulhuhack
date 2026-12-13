@@ -19,16 +19,7 @@ ownership:
 system:
   htmlFields:
     - description
-  description: >-
-    <p>L&rsquo;investigateur se met &agrave; hurler dans tous les sens,
-    incapable de faire face &agrave; ce qui a provoqu&eacute; son &eacute;tat.
-    L&rsquo;investigateur re&ccedil;oit 2 points de d&eacute;g&acirc;ts.</p>
-
-    <p>Quiconque est <strong>Au contact</strong> doit r&eacute;ussir une
-    <strong>Sauvegarde de Dext&eacute;rit&eacute;</strong> pour &eacute;viter de
-    recevoir <strong>1 point de d&eacute;g&acirc;t</strong>.</p>
-
-    <p>L&rsquo;Hyst&eacute;rie dure <strong>une Minute</strong>.</p>
+  description: "<p>Certaines fonctions sensorielles et motrices de l’investigateur s’arrêtent, submergées par la panique. Lancez [[/roll 1d8]] : [1-2] Lancez 1d6 + 2 deux fois et appliquez les deux ; [3] Vue ; [4] Équilibre ; [5] Ouïe ; [6] Voix ; [7] Toucher ; [8] Goût et odorat.</p><p>L’effet dure <strong>[[/roll 1d6]] heures</strong> et octroie un Désavantage à toutes les Sauvegardes en rapport avec le sens affecté.</p>"
   definitionType: TemporaryInsanity
   key: TI-HYS
   creationDate: ''

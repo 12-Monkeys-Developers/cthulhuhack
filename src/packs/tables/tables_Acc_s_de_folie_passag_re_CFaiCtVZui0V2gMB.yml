@@ -25,8 +25,8 @@ results:
     img: icons/svg/book.svg
     weight: 1
     range:
-      - 2
-      - 2
+      - 6
+      - 6
     drawn: false
     documentCollection: cthack.temporaryinsanity
     documentId: LBlk8Q4VsbYrBR33
@@ -34,12 +34,12 @@ results:
   - _id: MY0RVcvmqlsTKA3j
     flags: {}
     type: pack
-    text: Evanouissement
+    text: Évanouissement
     img: icons/svg/book.svg
     weight: 1
     range:
-      - 3
-      - 3
+      - 2
+      - 2
     drawn: false
     documentCollection: cthack.temporaryinsanity
     documentId: OccloUIsiGvu5LVA
@@ -73,12 +73,12 @@ results:
   - _id: 2j28QsXE0KodFwDK
     flags: {}
     type: pack
-    text: Paranoia
+    text: Paranoïa
     img: icons/svg/book.svg
     weight: 1
     range:
-      - 6
-      - 6
+      - 3
+      - 3
     drawn: false
     documentCollection: cthack.temporaryinsanity
     documentId: LK1hc5H8HmDQmXBf

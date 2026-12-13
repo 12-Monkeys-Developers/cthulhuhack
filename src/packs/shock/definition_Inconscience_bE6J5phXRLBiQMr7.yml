@@ -21,13 +21,7 @@ ownership:
 system:
   htmlFields:
     - description
-  description: >-
-    <p>Un autre personnage doit consacrer un Moment pour r&eacute;veiller le
-    personnage.</p>
-
-    <p>Apr&egrave;s le r&eacute;veil, le personnage subit un D&eacute;savantage
-    pour les Sauvegardes de Force, Dext&eacute;rit&eacute;, Intelligence durant
-    [[/roll 1d3]] Moments.</p>
+  description: "<p>Le personnage s’évanouit pendant [[/roll 1d2]] Moments. Un autre personnage doit consacrer un Moment pour réveiller le personnage.</p>"
   definitionType: Shock
   key: SK-FAI
   creationDate: ''

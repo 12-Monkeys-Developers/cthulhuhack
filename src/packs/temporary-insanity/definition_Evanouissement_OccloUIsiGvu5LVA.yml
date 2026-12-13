@@ -1,4 +1,4 @@
-name: Evanouissement
+name: Évanouissement
 type: definition
 flags: {}
 img: systems/cthack/ui/icons/screaming.png
@@ -19,13 +19,7 @@ ownership:
 system:
   htmlFields:
     - description
-  description: >-
-    <p>L&rsquo;investigateur s&rsquo;&eacute;vanouit. Il n&rsquo;a plus aucune
-    conscience de ce qui se d&eacute;roule durant cet &eacute;vanouissement. En
-    situation de stress (toute perte potentielle de Sant&eacute; mentale) durant
-    <strong>la prochaine Sc&egrave;ne</strong>, le personnage doit
-    r&eacute;ussir une <strong>Sauvegarde de Constitution</strong> ou
-    s&rsquo;&eacute;vanouir de nouveau.</p>
+  description: "<p>L’investigateur s’évanouit. Il n’a plus aucune conscience de ce qui se déroule durant cet évanouissement. Le joueur doit effectuer une <strong>Sauvegarde de Constitution</strong> pour éviter que son personnage s’étouffe (en cas d’échec, perte de 1 PV).</p><p>L’évanouissement dure <strong>[[/roll 1d20]] minutes</strong> (sur un 20, lancez un nouveau d20 et additionnez les résultats, et ainsi de suite), ou jusqu’à la fin de la scène (le plus long des deux).</p>"
   definitionType: TemporaryInsanity
   key: TI-BLA
   creationDate: ''
