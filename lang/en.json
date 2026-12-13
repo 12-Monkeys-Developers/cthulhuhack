@@ -331,8 +331,6 @@
     "AdvantageHAR": "You roll with Advantage when making Saves to avoid the harmful effects of poison, drugs, chemicals, or alcohol.",
 
     "Fortune": "Fortune",
-    "FortuneUse": "Spend",
-    "FortuneUseMessage": "One token of Fortune has been used by {name}.<br>The remaining total is {total}.",
     "None": "---",
     "Empty": "",
     "NO": "No",
@@ -572,7 +570,6 @@
     },
     "Manager": {
       "Title": "Players status",
-      "Adrenaline": "Adrenaline",
       "Player": "Player",
       "Character": "Character",
       "LetsRoll": "Let's roll",
@@ -619,12 +616,12 @@
   },
 
   "SETTINGS": {
-    "FortuneAvailableName": "Fortune Option",
-    "FortuneAvailableHint": "Allow Fortune option (V1)",
+    "FortuneAvailableName": "Shared Fortune pool (first edition)",
+    "FortuneAvailableHint": "First edition setting, kept hidden for existing worlds",
     "FortuneValueName": "Fortune available",
     "FortuneValueHint": "Fortune value available to players",
-    "AdrenalineName": "Adrenaline Option",
-    "AdrenalineHint": "Allow Adrenaline option (V1) or Fortune option (V2)",
+    "AdrenalineName": "Fortune Option",
+    "AdrenalineHint": "Adds the two Fortune tokens of each character",
     "WealthName": "Wealth",
     "WealthHint": "Choose how the wealth resource is managed",
     "WealthNone": "No wealth management",
@@ -640,7 +637,7 @@
     "MiscellaneousResourceName": "Miscellaneous Resource",
     "MiscellaneousResourceHint": "Allow to have a additional resource",
     "RevisedName": "Cthulhu Hack Reissue",
-    "RevisedHint": "Activate Cthulhu Hack reissue rules",
+    "RevisedHint": "Setting kept hidden for existing worlds: the reissue rules always apply",
     "displayOpponentMalus": "Display Opponent malus",
     "displayOpponentMalusHint": "Show the targeted Opponent's malus to the players. When off, the malus still applies, but only the GM sees it.",
     "simultaneousDamage": "Simultaneous damage",

@@ -4,15 +4,6 @@ import { formatDate } from "../../utils.mjs"
 const { ux } = foundry.applications
 
 export default class CtHackCharacterSheet extends CtHackActorSheet {
-  constructor(options) {
-    super(options)
-    Hooks.on("updateSetting", async (document, change, options, userId) => {
-      if (document.key === "cthack.FortuneValue") {
-        this.render()
-      }
-    })
-  }
-
   /** Width of the sheet in play mode. */
   static PLAY_WIDTH = 1100
 
@@ -175,7 +166,6 @@ export default class CtHackCharacterSheet extends CtHackActorSheet {
 
     // Context menus
     new foundry.applications.ux.ContextMenu.implementation(this.element, ".character-contextmenu", this._getCharacterEntryContextOptions(), { jQuery: false })
-    new foundry.applications.ux.ContextMenu.implementation(this.element, ".character-sidebar-contextmenu", this._getCharacterSidebarEntryContextOptions(), { jQuery: false })
   }
 
   /** @override */
@@ -406,41 +396,6 @@ export default class CtHackCharacterSheet extends CtHackActorSheet {
               await this.document.deleteEmbeddedDocuments("Item", [item.id])
               break
           }
-        },
-      },
-    ]
-  }
-
-  _getCharacterSidebarEntryContextOptions() {
-    return [
-      {
-        label: game.i18n.localize("CTHACK.ContextMenuUse"),
-        icon: '<i class="fas fa-check"></i>',
-        visible: (li) => {
-          const currentValue = game.settings.get("cthack", "FortuneValue")
-          return currentValue > 0 && game.user.isGM
-        },
-        onClick: (event, li) => {
-          const currentValue = game.settings.get("cthack", "FortuneValue")
-          const newValue = currentValue - 1
-          game.settings.set("cthack", "FortuneValue", newValue)
-          ChatMessage.create({
-            user: game.user.id,
-            speaker: ChatMessage.getSpeaker({ actor: this.document, scene: canvas.scene }),
-            content: game.i18n.format("CTHACK.FortuneUseMessage", { name: this.document.name, total: newValue }),
-          })
-        },
-      },
-      {
-        label: game.i18n.localize("CTHACK.ContextMenuIncreaseUse"),
-        icon: '<i class="fa-solid fa-plus"></i>',
-        visible: (li) => {
-          return game.user.isGM
-        },
-        onClick: (event, li) => {
-          const currentValue = game.settings.get("cthack", "FortuneValue")
-          const newValue = currentValue + 1
-          game.settings.set("cthack", "FortuneValue", newValue)
         },
       },
     ]

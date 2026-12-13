@@ -271,7 +271,7 @@ export default class CtHackActor extends Actor {
   }
 
   /**
-   * Advantages given by the occupation and, with the revised rules, by the skills.
+   * Advantages given by the occupation and by the skills.
    * Offered for saves and for Flashlights, Smokes, Wealth and Miscellaneous resource rolls.
    * @returns {Array<{text: string, origin: string}>}
    */
@@ -284,8 +284,8 @@ export default class CtHackActor extends Actor {
       advantages.push({ text: occupation, origin: game.i18n.localize("CTHACK.Occupation") })
     }
 
-    // Skills avantage : V2 only
-    if (skills && game.settings.get("cthack", "Revised")) {
+    // Skills avantage
+    if (skills) {
       advantages.push({ text: skills, origin: game.i18n.localize("CTHACK.Skills") })
     }
     return advantages

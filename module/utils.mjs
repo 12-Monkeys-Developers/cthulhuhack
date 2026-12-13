@@ -84,6 +84,9 @@ export class CthackUtils {
     return opponent.itemTypes.attack.filter((a) => a.system.hasDamage)
   }
 
+  /**
+   * Shared Fortune pool (first edition): no longer sent since 7.0.0, still handled for clients not yet updated.
+   */
   static _handleMsgUseFortune(data) {
     game.settings.set("cthack", "FortuneValue", data.value)
   }

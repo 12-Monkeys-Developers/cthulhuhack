@@ -2,12 +2,6 @@
   <div>
   {{!log 'gm-manager' this}}
 
-  {{#unless isV2}}
-    {{#if (isEnabled "FortuneAvailable")}}
-      <label class="resource-label">{{localize "CTHACK.Fortune"}} : {{getFortuneValue}}</label>
-    {{/if}}
-  {{/unless}}
-
   <table>
     <thead>
       <tr>
@@ -20,7 +14,7 @@
         {{#if hasMisc}}<th data-action="resourceAll" data-resource="miscellaneous">{{getMiscellaneousValue}}</th>{{/if}}
         {{#if hasHD}}<th data-action="resourceAll" data-resource="hitDice">{{localize "CTHACK.HitDice"}}</th>{{/if}}
         {{#if hasHP}}<th>{{localize "CTHACK.HitPoints"}}</th>{{/if}}        
-        {{#if (isEnabled "Adrenaline")}}<th>{{#if isV2}}{{localize "CTHACK.Manager.Fortune"}}{{else}}{{localize "CTHACK.Manager.Adrenaline"}}{{/if}}</th>{{/if}}
+        {{#if (isEnabled "Adrenaline")}}<th>{{localize "CTHACK.Manager.Fortune"}}</th>{{/if}}
         <th data-action="saveAll" data-save="str">{{localize "CTHACK.SaveStrAbbr"}}</th>
         <th data-action="saveAll" data-save="dex">{{localize "CTHACK.SaveDexAbbr"}}</th>
         <th data-action="saveAll" data-save="con">{{localize "CTHACK.SaveConAbbr"}}</th>

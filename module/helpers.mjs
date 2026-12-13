@@ -36,10 +36,6 @@ export const registerHandlebarsHelpers = function () {
     return true
   })
 
-  Handlebars.registerHelper("getFortuneValue", function () {
-    return game.settings.get("cthack", "FortuneValue")
-  })
-
   Handlebars.registerHelper("getMiscellaneousValue", function () {
     return game.settings.get("cthack", "MiscellaneousResource")
   })

@@ -1,19 +1,23 @@
 export const registerSystemSettings = function () {
   /**
    * Revised option
+   * Since 7.0.0 the revised rules always apply: the setting is no longer read nor shown, but it stays registered
+   * so that world macros and modules reading it do not throw.
    */
   game.settings.register("cthack", "Revised", {
     name: "SETTINGS.RevisedName",
     hint: "SETTINGS.RevisedHint",
     scope: "world",
-    config: true,
+    config: false,
     type: Boolean,
     default: true,
     requiresReload: true,
   })
 
   /**
-   * Adrenaline option
+   * Fortune option: two tokens per character (revised rules)
+   * The key stays "Adrenaline" and the tokens stay in system.attributes.adrenaline1/adrenaline2, so that existing worlds
+   * keep their setting and their tokens.
    */
   game.settings.register("cthack", "Adrenaline", {
     name: "SETTINGS.AdrenalineName",
@@ -26,26 +30,29 @@ export const registerSystemSettings = function () {
   })
 
   /**
-   * Fortune option
+   * Shared Fortune pool (first edition)
+   * Since 7.0.0 the pool is no longer shown: the setting stays registered, hidden, so that world macros and modules
+   * reading it do not throw.
    */
   game.settings.register("cthack", "FortuneAvailable", {
     name: "SETTINGS.FortuneAvailableName",
     hint: "SETTINGS.FortuneAvailableHint",
     scope: "world",
-    config: true,
+    config: false,
     type: Boolean,
     default: false,
     requiresReload: true,
   })
 
   /**
-   * Track the fortune value
+   * Value of the shared Fortune pool (first edition)
+   * Hidden since 7.0.0, kept registered for the same reason as FortuneAvailable.
    */
   game.settings.register("cthack", "FortuneValue", {
     name: "SETTINGS.FortuneValueName",
     hint: "SETTINGS.FortuneValueHint",
     scope: "world",
-    config: true,
+    config: false,
     type: Number,
     default: 0,
     requiresReload: false,

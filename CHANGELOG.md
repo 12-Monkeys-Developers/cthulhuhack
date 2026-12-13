@@ -1,4 +1,7 @@
-6.5.0
+7.0.0
+- Le système applique désormais uniquement les règles de la réédition. Le réglage « Cthulhu Hack Réédition » disparaît des réglages : les compétences du personnage sont toujours proposées comme modificateur des jets, comme son métier
+- L'option Adrénaline devient l'option Fortune : les deux jetons de chaque personnage s'appellent Fortune, sur la fiche comme dans le gestionnaire de joueurs. Un monde qui avait activé l'option la garde activée, et les jetons des personnages sont conservés
+- La réserve de Fortune commune à la table (règles de la 1re édition) est retirée : les réglages « Option Fortune » et « Nb jetons Fortune » disparaissent, ainsi que le total sur les fiches de personnage, son menu Utiliser / Augmenter et son rappel dans le gestionnaire de joueurs. Les trois réglages restent enregistrés, masqués, pour que les macros et modules qui les lisent continuent de fonctionner
 - Magie : lorsqu'un sort (sortilège ou rituel) d'un personnage s'épuise (passe à 0), le personnage perd automatiquement un niveau de Santé mentale s'il lui en reste, et cette perte s'affiche sur la carte du jet. Corrige https://github.com/12-Monkeys-Developers/cthulhuhack/issues/21
 - Commotion, Titubant et Essoufflé : désavantage étendu aux tests de Ressource (dont Divers et le Dé de vie) et aux tests de Santé mentale des sorts. Corrige https://github.com/12-Monkeys-Developers/cthulhuhack/issues/23
 - Métier et Compétences proposés comme modificateurs des tests de Torche, Bagou, Richesse et Divers. Corrige https://github.com/12-Monkeys-Developers/cthulhuhack/issues/25

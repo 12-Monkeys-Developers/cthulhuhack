@@ -51,7 +51,7 @@ Un **guide utilisateur** destiné au MJ, en français et en anglais, est fourni 
 
 ### Jets de dés
 - Sauvegardes, ressources, matériel, sanité, dégâts et attaques
-- Fenêtre de jet unique : cible, attaque Armée / Sans arme, malus de 0 à −10, seuil final, modificateurs cliquables (métier, compétences en réédition, capacités), avantage et désavantage simples ou doubles, visibilité du lancer
+- Fenêtre de jet unique : cible, attaque Armée / Sans arme, malus de 0 à −10, seuil final, modificateurs cliquables (métier, compétences, capacités), avantage et désavantage simples ou doubles, visibilité du lancer
 - Malus de l'Adversaire ciblé reporté automatiquement (option)
 - Cartes de jet : jetons de l'acteur et de sa cible, dés écartés grisés, détail du seuil, bandeau Réussite / Échec, ressource perdue
 - Combat sur une seule carte contre un Adversaire ciblé : dégâts du personnage en cas de réussite (automatiques avec l'option Dégâts simultanés), riposte choisie par le MJ en cas d'échec, bouton MJ « Appliquer » qui retire les dégâts des PV (armure déduite) ou jet de Dé de vie
@@ -64,7 +64,6 @@ Un **guide utilisateur** destiné au MJ, en français et en anglais, est fourni 
 ### Outils du MJ
 - Onglet Cthulhu Hack dans la barre latérale : version, liens d'aide, gestionnaire de joueurs et recherche
 - Gestionnaire de joueurs : ressources et sauvegardes des joueurs connectés, demande de jet à tous ou à un joueur
-- Fortune : clic droit sur la Fortune d'une fiche pour l'utiliser (annonce dans le tchat) ou l'augmenter
 - Recherche dans les journaux, les acteurs et les objets du monde, avec surlignage
 
 ### Barre de macros
@@ -72,7 +71,7 @@ Un **guide utilisateur** destiné au MJ, en français et en anglais, est fourni 
 - Les macros d'objet, d'arme, de capacité, de sort et d'attaque agissent sur le token sélectionné
 
 ### Options
-- Réédition, Fortune et Adrénaline
+- Règles de la réédition ; jetons de Fortune des personnages
 - Points de vie, dés de vie ou les deux ; richesse et ressource diverse
 - Encombrement, malus d'adversité, dégâts simultanés
 - Style CSS personnalisable par un module

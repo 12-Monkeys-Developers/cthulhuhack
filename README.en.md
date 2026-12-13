@@ -48,7 +48,7 @@ A **user guide** for the GM, in French and English, is provided in the "FR - Gui
 
 ### Dice rolls
 - Saves, resources, material, sanity, damage and attacks
-- Single roll dialog: target, Armed / Unarmed attack, malus from 0 to −10, final threshold, clickable modifiers (occupation, skills with the reissue, abilities), single or double advantage and disadvantage, roll visibility
+- Single roll dialog: target, Armed / Unarmed attack, malus from 0 to −10, final threshold, clickable modifiers (occupation, skills, abilities), single or double advantage and disadvantage, roll visibility
 - Targeted Opponent's malus filled in automatically (option)
 - Roll cards: actor and target tokens, discarded dice greyed out, threshold breakdown, Success / Failure banner, lost resource
 - Combat on a single card against a targeted Opponent: the character's damage on a success (automatic with the Simultaneous damage option), counter-attack chosen by the GM on a failure, GM "Apply" button that removes the damage from HP (armour deducted) or Hit Dice roll
@@ -61,7 +61,6 @@ A **user guide** for the GM, in French and English, is provided in the "FR - Gui
 ### GM tools
 - Cthulhu Hack sidebar tab: version, help links, players manager and search
 - Players manager: resources and saves of connected players, ask one or all players for a roll
-- Fortune: right-click the Fortune on a sheet to use it (announced in chat) or increase it
 - Search in the world's journals, actors and items, with highlighting
 
 ### Macro bar
@@ -69,7 +68,7 @@ A **user guide** for the GM, in French and English, is provided in the "FR - Gui
 - Item, weapon, ability, spell and attack macros act on the selected token
 
 ### Options
-- Reissue, Fortune and Adrenaline
+- Reissue rules; characters' Fortune tokens
 - Hit points, hit dice or both; wealth and miscellaneous resource
 - Encumbrance, opponent malus, simultaneous damage
 - CSS style customizable by a module
