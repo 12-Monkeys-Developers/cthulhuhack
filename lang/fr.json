@@ -24,6 +24,12 @@
         },
         "advantageText": {
           "label": "Description avantage"
+        },
+        "category": {
+          "label": "Type"
+        },
+        "armor": {
+          "label": "Points d'Armure"
         }
       }
     },
@@ -37,9 +43,31 @@
         },
         "range": {
           "label": "Portée"
+        },
+        "category": {
+          "label": "Type"
+        },
+        "tool": {
+          "label": "Sert aussi d'outil"
         }
       }
     },
+    "ItemCategory": {
+      "tool": "Outil",
+      "protection": "Protection",
+      "clothing": "Vêtement",
+      "accessory": "Accessoire"
+    },
+    "WeaponCategory": {
+      "ranged": "Arme à distance",
+      "melee": "Arme de contact",
+      "rangedMelee": "Arme à distance et de contact",
+      "misc": "Arme diverse",
+      "explosive": "Explosifs"
+    },
+    "ItemCategoryName": "Type",
+    "ArmorPoints": "Points d'Armure",
+    "ArmorPointsAbbr": "PA",
     "Magic": {
       "FIELDS": {
         "subtype": {

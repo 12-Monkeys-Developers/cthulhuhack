@@ -36,6 +36,7 @@
                                 {{/if}}
                             </div>
                             <div class="item-range">{{#if (and (eq type "weapon")(eq system.hasRange true))}}{{localize "CTHACK.ItemRangeName"}} : {{localize (rangeDesc system.range)}}{{/if}}</div>
+                            <div class="item-category">{{system.categoryLabel}}</div>
                         </summary>
                         <div class="item-description">{{{enrichedDescription}}}</div>
                     </details>
@@ -52,6 +53,7 @@
                                     <img {{{getDiceImg item.system.dice}}} class="item-dice-select" data-tooltip="{{item.system.dice}}"/>
                                 {{/if}}
                             </div>
+                            <div class="item-category">{{system.categoryLabel}}{{#if system.isProtection}} · <span data-tooltip="{{localize "CTHACK.ArmorPoints"}}">{{localize "CTHACK.ArmorPointsAbbr"}} {{system.armor}}</span>{{/if}}</div>
                         </summary>
                         <div class="item-description">{{{enrichedDescription}}}</div>
                     </details>

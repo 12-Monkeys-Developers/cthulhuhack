@@ -1,0 +1,48 @@
+/**
+ * Types of equipment (objects), as listed in the revised rulebook
+ */
+export const ITEM_CATEGORY = Object.freeze({
+  tool: {
+    id: "tool",
+    label: "CTHACK.ItemCategory.tool",
+  },
+  protection: {
+    id: "protection",
+    label: "CTHACK.ItemCategory.protection",
+  },
+  clothing: {
+    id: "clothing",
+    label: "CTHACK.ItemCategory.clothing",
+  },
+  accessory: {
+    id: "accessory",
+    label: "CTHACK.ItemCategory.accessory",
+  },
+})
+
+/**
+ * Types of weapons, as listed in the revised rulebook.
+ * A weapon that can also be used as a tool (Machette, Pied de biche) has the "tool" field checked instead of a dedicated type.
+ */
+export const WEAPON_CATEGORY = Object.freeze({
+  ranged: {
+    id: "ranged",
+    label: "CTHACK.WeaponCategory.ranged",
+  },
+  melee: {
+    id: "melee",
+    label: "CTHACK.WeaponCategory.melee",
+  },
+  rangedMelee: {
+    id: "rangedMelee",
+    label: "CTHACK.WeaponCategory.rangedMelee",
+  },
+  misc: {
+    id: "misc",
+    label: "CTHACK.WeaponCategory.misc",
+  },
+  explosive: {
+    id: "explosive",
+    label: "CTHACK.WeaponCategory.explosive",
+  },
+})

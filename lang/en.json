@@ -24,6 +24,12 @@
         },
         "advantageText": {
           "label": "Advantage description"
+        },
+        "category": {
+          "label": "Type"
+        },
+        "armor": {
+          "label": "Armor Points"
         }
       }
     },
@@ -37,9 +43,31 @@
         },
         "range": {
           "label": "Range"
+        },
+        "category": {
+          "label": "Type"
+        },
+        "tool": {
+          "label": "Also a tool"
         }
       }
     },
+    "ItemCategory": {
+      "tool": "Tool",
+      "protection": "Protection",
+      "clothing": "Clothing",
+      "accessory": "Accessory"
+    },
+    "WeaponCategory": {
+      "ranged": "Ranged weapon",
+      "melee": "Melee weapon",
+      "rangedMelee": "Ranged and melee weapon",
+      "misc": "Miscellaneous weapon",
+      "explosive": "Explosives"
+    },
+    "ItemCategoryName": "Type",
+    "ArmorPoints": "Armor Points",
+    "ArmorPointsAbbr": "AP",
     "Magic": {
       "FIELDS": {
         "subtype": {

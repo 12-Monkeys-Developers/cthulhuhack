@@ -72,6 +72,20 @@
         {{/if}}
         
         {{#if unlocked}}
+            <fieldset class="item-category">
+                <legend>{{localize "CTHACK.ItemCategoryName"}}</legend>
+                {{formGroup systemFields.category value=systemSource.category name="system.category" localize=true blank="CTHACK.None"}}
+                {{#if system.isProtection}}
+                    {{formGroup systemFields.armor value=systemSource.armor name="system.armor" localize=true}}
+                {{/if}}
+            </fieldset>
+        {{else if system.hasCategory}}
+            <div class="item-category-summary">
+                {{localize "CTHACK.ItemCategoryName"}} : {{system.categoryLabel}}{{#if system.isProtection}} · {{localize "CTHACK.ArmorPoints"}} : {{system.armor}}{{/if}}
+            </div>
+        {{/if}}
+
+        {{#if unlocked}}
             <fieldset class="item-advantage">
                 <legend>{{localize "CTHACK.Advantage"}}</legend>
                 {{formGroup systemFields.advantageGiven value=systemSource.advantageGiven name="system.advantageGiven" localize=true}}

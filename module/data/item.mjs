@@ -31,7 +31,30 @@ export default class CtHackItemData extends CommonItem {
     })
     schema.advantageGiven = new fields.BooleanField({ required: true, nullable: false, initial: false })
     schema.advantageText = new fields.StringField({ required: true, nullable: false, initial: "" })
+    schema.category = new fields.StringField({
+      required: true,
+      nullable: false,
+      blank: true,
+      choices: SYSTEM.ITEM_CATEGORY,
+      initial: "",
+    })
+    schema.armor = new fields.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0 })
     return schema
+  }
+
+  /** @type {boolean} Has the object a type (Outil, Protection, Vêtement, Accessoire) */
+  get hasCategory() {
+    return this.category !== ""
+  }
+
+  /** @type {string} Localized type of the object, empty if none */
+  get categoryLabel() {
+    return this.hasCategory ? game.i18n.localize(SYSTEM.ITEM_CATEGORY[this.category].label) : ""
+  }
+
+  /** @type {boolean} Is the object a protection, which has armor points */
+  get isProtection() {
+    return this.category === SYSTEM.ITEM_CATEGORY.protection.id
   }
 
   /** @type {boolean} Does the object give an advantage, offered as a modifier in the roll dialog */

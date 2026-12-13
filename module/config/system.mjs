@@ -4,6 +4,7 @@ import * as ABILITY from "./ability.mjs"
 import * as MAGIC from "./magic.mjs"
 import * as ATTACK from "./attack.mjs"
 import * as WEAPON from "./weapon.mjs"
+import * as ITEM from "./item.mjs"
 
 export const SYSTEM_ID = "cthack"
 
@@ -43,5 +44,7 @@ export const SYSTEM = {
   ATTACK_DAMAGE_DICE: ATTACK.DAMAGE_DICE,
   SIZE: WEAPON.SIZE,
   RANGE: WEAPON.RANGE,
+  ITEM_CATEGORY: ITEM.ITEM_CATEGORY,
+  WEAPON_CATEGORY: ITEM.WEAPON_CATEGORY,
   SEARCH_MAX_RESULTS,
 }

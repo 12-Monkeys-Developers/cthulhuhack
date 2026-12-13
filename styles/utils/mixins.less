@@ -27,8 +27,9 @@
   }
 }
 
-// Advantage given by an object or a weapon : edit mode fieldset, play mode summary line
+// Type of an object or a weapon, and advantage it gives : edit mode fieldset, play mode summary line
 .item-advantage() {
+  .item-category,
   .item-advantage {
     margin: 0 10px 6px 10px;
     font-size: var(--cthack-fs-base);
@@ -46,6 +47,7 @@
       }
     }
   }
+  .item-category-summary,
   .item-advantage-summary {
     padding: 0 20px 6px 20px;
     font-size: var(--cthack-fs-base);
