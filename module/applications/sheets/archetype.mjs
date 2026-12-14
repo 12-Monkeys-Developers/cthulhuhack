@@ -5,7 +5,7 @@ export default class CtHackArchetypeSheet extends CtHackItemSheet {
   static DEFAULT_OPTIONS = {
     classes: ["archetype"],
     position: {
-      width: 800,
+      width: 640,
     },
     window: {
       contentClasses: ["archetype-content"],

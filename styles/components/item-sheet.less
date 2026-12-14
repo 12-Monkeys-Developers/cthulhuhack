@@ -1,0 +1,335 @@
+// Fiches de tous les types d'item : en-tête (image, type, nom et valeur clé), lignes libellé / valeur, puis description
+&.sheet.item {
+  .window-content {
+    background:
+      linear-gradient(var(--cthack-sheet-veil), var(--cthack-sheet-veil)),
+      var(--background-image-standard) center / 100% 100% no-repeat;
+    padding: 20px 20px 18px;
+    font-family: var(--font-sans);
+    color: var(--cthack-sheet-text-color);
+  }
+
+  .item-sheet {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  // Libellés en petites capitales : surtitre, valeur clé, lignes, section
+  .sheet-eyebrow,
+  .sheet-stat-label,
+  .sheet-label,
+  .sheet-props .form-group > label,
+  .sheet-section {
+    font-family: var(--font-sans);
+    font-size: var(--cthack-fs-xs);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cthack-sheet-label-color);
+  }
+
+  // Champs de saisie communs
+  .sheet-head,
+  .sheet-props {
+    input[type="text"],
+    input[type="number"],
+    select {
+      width: auto;
+      height: 30px;
+      padding: 0 8px;
+      font-family: var(--font-sans);
+      font-size: 0.9375rem;
+      text-align: left;
+      text-align-last: auto;
+      color: var(--cthack-sheet-text-color);
+      background: var(--cthack-field-background);
+      border: 1px solid var(--cthack-field-border);
+      border-radius: 3px;
+      appearance: auto;
+      &:disabled {
+        color: var(--cthack-field-disabled-color);
+        border-style: dashed;
+      }
+    }
+    input[type="number"],
+    input.sheet-field-number {
+      width: 52px;
+      padding: 0;
+      text-align: center;
+    }
+    input[type="checkbox"] {
+      flex: none;
+      margin: 0;
+    }
+    .sheet-field-grow {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+  }
+
+  .sheet-head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 16px;
+    border-bottom: var(--border-standard);
+
+    .sheet-portrait {
+      flex: none;
+      width: 88px;
+      height: 88px;
+      object-fit: contain;
+      border: 0;
+      &.editable-image {
+        border: var(--cthack-field-border-dashed);
+      }
+    }
+
+    .sheet-title {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .sheet-eyebrow {
+      margin: 0 0 4px;
+      letter-spacing: 0.12em;
+    }
+
+    .sheet-name {
+      margin: 0;
+      font-family: var(--font-primary);
+      font-size: 1.875rem;
+      font-weight: 500;
+      line-height: 1.05;
+      color: var(--cthack-sheet-text-color);
+      border: 0;
+      overflow-wrap: anywhere;
+    }
+
+    input.sheet-name {
+      width: 100%;
+      height: auto;
+      padding: 0 0 2px;
+      font-family: var(--font-primary);
+      font-size: 1.875rem;
+      background: transparent;
+      border: 0;
+      border-bottom: var(--cthack-field-border-dashed);
+      border-radius: 0;
+    }
+
+    // Valeur clé : dé de matériel ou de Sanité, utilisations restantes, dégâts
+    .sheet-stat {
+      flex: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-width: 88px;
+      min-height: 88px;
+    }
+
+    .sheet-stat-dice {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+      border: 0;
+    }
+
+    .sheet-stat-value {
+      font-size: 1.875rem;
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    .sheet-stat-of {
+      font-size: 1.0625rem;
+      font-weight: 400;
+      color: var(--cthack-sheet-label-color);
+    }
+
+    select.sheet-stat-select {
+      width: 64px;
+      height: 40px;
+      font-size: var(--cthack-fs-md);
+      text-align: center;
+    }
+
+    .sheet-stat-uses {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 1.0625rem;
+      color: var(--cthack-sheet-label-color);
+      input.sheet-field-number {
+        width: 38px;
+      }
+    }
+
+    .sheet-pips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px;
+      max-width: 88px;
+    }
+
+    .sheet-pip {
+      width: 9px;
+      height: 9px;
+      border: 1px solid var(--cthack-sheet-pip-color);
+      border-radius: 50%;
+      box-sizing: border-box;
+      &.on {
+        background: var(--cthack-sheet-pip-color);
+      }
+    }
+  }
+
+  // Lignes libellé / valeur, sur une grille commune pour aligner les valeurs ; les form-group du cœur s'y fondent
+  .sheet-props {
+    display: grid;
+    grid-template-columns: minmax(112px, max-content) minmax(0, 1fr);
+    column-gap: 12px;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: var(--cthack-sheet-divider);
+
+    &:not(:has(> *)) {
+      display: none;
+    }
+
+    // Archétype : deux colonnes de lignes
+    &.two-columns {
+      grid-template-columns: repeat(2, minmax(112px, max-content) minmax(0, 1fr));
+    }
+
+    .sheet-row,
+    .form-group {
+      display: contents;
+    }
+
+    .sheet-label,
+    .form-group > label {
+      display: flex;
+      align-items: center;
+      min-height: 36px;
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .sheet-value,
+    .form-group > .form-fields {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 8px;
+      min-width: 0;
+      min-height: 36px;
+      font-size: 0.9375rem;
+      line-height: 1.35;
+    }
+
+    .form-group > .hint {
+      grid-column: 2 / -1;
+      margin: 0 0 4px;
+    }
+
+    .form-group.grow input {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .sheet-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .sheet-key {
+      font-family: var(--font-monospace);
+      font-size: 0.875rem;
+      color: var(--cthack-sheet-label-color);
+    }
+  }
+
+  // Mode jeu des fiches à champs désactivés (attaque, archétype) : la valeur se lit comme du texte
+  .item-sheet.is-locked .sheet-props {
+    input:disabled,
+    select:disabled {
+      padding: 0;
+      color: var(--cthack-sheet-text-color);
+      background: none;
+      border: 0;
+      appearance: none;
+      opacity: 1;
+      cursor: default;
+    }
+    input[type="number"]:disabled {
+      width: auto;
+      text-align: left;
+    }
+  }
+
+  .sheet-desc {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+    padding-top: 12px;
+
+    .sheet-section {
+      display: flex;
+      align-items: center;
+      min-height: 32px;
+      margin: 0;
+      border: 0;
+    }
+
+    .description-content {
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 auto;
+      min-height: 0;
+      font-size: 0.9375rem;
+      line-height: 1.5;
+      prose-mirror {
+        flex: 1 1 auto;
+        overflow: auto;
+        // Fenêtre en hauteur auto : la description prend la hauteur de son texte, ascenseur au-delà du plafond
+        min-height: 3em;
+        max-height: 40vh;
+        // Boutons du menu de l'éditeur en clair sur le fond sombre, quel que soit le thème de Foundry (le thème clair les passe en noir)
+        button,
+        button i,
+        button span {
+          --button-text-color: var(--cthack-sheet-text-color);
+          --button-hover-text-color: var(--cthack-sheet-text-color);
+          --color-form-label-hover: var(--cthack-sheet-text-color);
+          color: var(--cthack-sheet-text-color);
+        }
+        menu {
+          --color-control-hover: rgba(255, 255, 255, 0.15);
+        }
+        // Bouton d'édition toujours visible, et non au seul survol
+        button.toggle:enabled {
+          display: block;
+          width: 30px;
+          height: 30px;
+          color: var(--cthack-sheet-text-color);
+          background: var(--cthack-field-background);
+          border: var(--border-standard);
+          border-radius: 3px;
+        }
+        .editor-content {
+          padding-right: 36px;
+        }
+      }
+    }
+  }
+}

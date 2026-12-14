@@ -5,10 +5,6 @@ export default class CtHackDefinitionSheet extends CtHackItemSheet {
   /** @override */
   static DEFAULT_OPTIONS = {
     classes: ["definition"],
-    position: {
-      width: 480,
-      height: 200,
-    },
     window: {
       contentClasses: ["definition-content"],
     },
@@ -24,7 +20,6 @@ export default class CtHackDefinitionSheet extends CtHackItemSheet {
   /** @override */
   async _prepareContext() {
     const context = await super._prepareContext()
-    context.hasDefaultImage = this.document.system.hasDefaultImage()
     context.definitionTypes = SYSTEM.DEFINITION_TYPE
     return context
   }

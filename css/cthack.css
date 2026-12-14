@@ -17,6 +17,16 @@
   --context-menu-background-color: #37372d;
   --context-menu-color: #fff;
   --content-link-color: #fff;
+  /* Fiches d'item : voile sur le fond, libellés, texte et champs */
+  --cthack-sheet-veil: rgba(14, 13, 11, 0.6);
+  --cthack-sheet-label-color: #cbbfa8;
+  --cthack-sheet-text-color: #f3ece0;
+  --cthack-sheet-pip-color: #e8dcc4;
+  --cthack-sheet-divider: 1px solid rgba(120, 46, 34, 0.6);
+  --cthack-field-background: rgba(0, 0, 0, 0.35);
+  --cthack-field-border: #6b6455;
+  --cthack-field-border-dashed: 1px dashed #8a8270;
+  --cthack-field-disabled-color: #a79d8a;
   /* Échelle typographique */
   --cthack-fs-xs: 0.75rem;
   /* 12 px — liens auxiliaires, menus ProseMirror, sheet-lock */
@@ -1778,998 +1788,302 @@ body.theme-light .cthack.sheet.actor.opponent .sheet-header .opponent-image .hov
 .cthack.sheet.actor.opponent .sheet-body .abilities .grid-opponent-abilities .has-description {
   font-style: italic;
 }
-.cthack.sheet.item.archetype .archetype-content .archetype-section .archetype-header {
-  display: flex;
-  grid-gap: 10px;
-  padding: 0 20px 0 20px;
+.cthack.sheet.item .window-content {
+  background: linear-gradient(var(--cthack-sheet-veil), var(--cthack-sheet-veil)), var(--background-image-standard) center / 100% 100% no-repeat;
+  padding: 20px 20px 18px;
+  font-family: var(--font-sans);
+  color: var(--cthack-sheet-text-color);
 }
-.cthack.sheet.item.archetype .archetype-content .archetype-section .archetype-header .archetype-header-left img {
-  height: 350px;
-  width: 150px;
-  border: none;
-}
-.cthack.sheet.item.archetype .archetype-content .archetype-section .archetype-header .archetype-header-right {
+.cthack.sheet.item .item-sheet {
   display: flex;
   flex-direction: column;
-  flex: 1;
+  flex: 1 1 auto;
+  min-height: 0;
 }
-.cthack.sheet.item.archetype .archetype-content .archetype-section .archetype-header .archetype-header-right .item-description {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  margin-top: 0;
-  margin-bottom: 10px;
-}
-.cthack.sheet.item.archetype .archetype-content .archetype-section .archetype-header .archetype-header-right .item-description .description-content {
-  font-size: var(--cthack-fs-base);
-  display: flex;
-  flex: 1;
-}
-.cthack.sheet.item.archetype .archetype-content .archetype-section .archetype-header .archetype-header-right .item-description .description-content prose-mirror {
-  flex: 1;
-  overflow: auto;
-}
-.cthack.sheet.item.archetype .archetype-content .archetype-section .archetype-header .archetype-header-right .item-description .description-content prose-mirror button {
-  color: white;
-}
-.cthack.sheet.item.archetype .archetype-content .archetype-section .archetype-grid {
-  padding-top: 20px;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  padding-left: 20px;
-  padding-right: 20px;
-  font-size: var(--cthack-fs-base);
-  text-align: center;
-  color: var(--font-color-primary);
-}
-.cthack.sheet.item.archetype .archetype-content .archetype-section .archetype-grid .data-group {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-}
-.cthack.sheet.item.archetype .archetype-content .archetype-section .archetype-grid .data-group .field-name {
+.cthack.sheet.item .sheet-eyebrow,
+.cthack.sheet.item .sheet-stat-label,
+.cthack.sheet.item .sheet-label,
+.cthack.sheet.item .sheet-props .form-group > label,
+.cthack.sheet.item .sheet-section {
+  font-family: var(--font-sans);
+  font-size: var(--cthack-fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  margin-bottom: 5px;
+  color: var(--cthack-sheet-label-color);
 }
-.cthack.sheet.item.archetype .archetype-content .archetype-section .archetype-grid .data-group input,
-.cthack.sheet.item.archetype .archetype-content .archetype-section .archetype-grid .data-group select {
-  height: 40px;
+.cthack.sheet.item .sheet-head input[type="text"],
+.cthack.sheet.item .sheet-props input[type="text"],
+.cthack.sheet.item .sheet-head input[type="number"],
+.cthack.sheet.item .sheet-props input[type="number"],
+.cthack.sheet.item .sheet-head select,
+.cthack.sheet.item .sheet-props select {
+  width: auto;
+  height: 30px;
+  padding: 0 8px;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  text-align: left;
+  text-align-last: auto;
+  color: var(--cthack-sheet-text-color);
+  background: var(--cthack-field-background);
+  border: 1px solid var(--cthack-field-border);
+  border-radius: 3px;
+  appearance: auto;
+}
+.cthack.sheet.item .sheet-head input[type="text"]:disabled,
+.cthack.sheet.item .sheet-props input[type="text"]:disabled,
+.cthack.sheet.item .sheet-head input[type="number"]:disabled,
+.cthack.sheet.item .sheet-props input[type="number"]:disabled,
+.cthack.sheet.item .sheet-head select:disabled,
+.cthack.sheet.item .sheet-props select:disabled {
+  color: var(--cthack-field-disabled-color);
+  border-style: dashed;
+}
+.cthack.sheet.item .sheet-head input[type="number"],
+.cthack.sheet.item .sheet-props input[type="number"],
+.cthack.sheet.item .sheet-head input.sheet-field-number,
+.cthack.sheet.item .sheet-props input.sheet-field-number {
+  width: 52px;
   padding: 0;
+  text-align: center;
 }
-.cthack.sheet.item.archetype .archetype-content .archetype-section .archetype-grid .data-group input[type="checkbox"] {
+.cthack.sheet.item .sheet-head input[type="checkbox"],
+.cthack.sheet.item .sheet-props input[type="checkbox"] {
   flex: none;
-}
-.cthack.sheet.item.archetype .archetype-content .archetype-section .archetype-grid input {
-  text-align: center;
-}
-.cthack.sheet.item.archetype .archetype-content .archetype-section .archetype-grid select {
-  width: auto;
-  text-align: center;
-}
-.cthack.sheet.item.magic .magic-content .magic-section {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  overflow: hidden;
-}
-.cthack.sheet.item.magic .magic-content .magic-section .item-header {
-  display: flex;
-  flex-direction: column;
-}
-.cthack.sheet.item.magic .magic-content .magic-section .item-header input {
-  width: auto;
-  font-size: var(--cthack-fs-md);
-  text-align: center;
-  border: 0px;
-  margin: 10px 0 0 0;
-  padding: 0;
-}
-.cthack.sheet.item.magic .magic-content .magic-section .item-header .item-header-row {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-around;
-  align-items: center;
-  padding: 10px 0 20px 0;
-}
-.cthack.sheet.item.magic .magic-content .magic-section .item-header .item-header-row .item-image {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.cthack.sheet.item.magic .magic-content .magic-section .item-header .item-header-row .item-image img {
-  border: 0px;
-  max-height: 150px;
-  max-width: auto;
-  margin-right: 10px;
-}
-.cthack.sheet.item.magic .magic-content .magic-section .item-header .item-header-row .form-group.material {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  align-items: center;
-  font-size: var(--cthack-fs-md);
-}
-.cthack.sheet.item.magic .magic-content .magic-section .item-header .item-header-row .form-group.material img {
-  max-height: 80px;
-}
-.cthack.sheet.item.magic .magic-content .magic-section .item-properties.grid-2 {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  padding-left: 20px;
-  padding-right: 20px;
-  font-size: var(--cthack-fs-base);
-  text-align: center;
-  color: var(--font-color-primary);
-}
-.cthack.sheet.item.magic .magic-content .magic-section .item-properties.grid-2.readonly label {
-  margin-right: 20px;
-}
-.cthack.sheet.item.magic .magic-content .magic-section .item-properties.grid-2 select {
-  width: auto;
-}
-.cthack.sheet.item.magic .magic-content .magic-section .item-properties.grid-2 input {
-  text-align: center;
-}
-.cthack.sheet.item.magic .magic-content .magic-section .item-description {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  margin-top: 0;
-  margin-bottom: 10px;
-  overflow: hidden;
-  min-height: 0;
-}
-.cthack.sheet.item.magic .magic-content .magic-section .item-description fieldset {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  margin-top: 10px;
-  min-height: 0;
-  overflow: hidden;
-}
-.cthack.sheet.item.magic .magic-content .magic-section .item-description fieldset legend {
-  font-size: var(--cthack-fs-base);
-  flex-shrink: 0;
-}
-.cthack.sheet.item.magic .magic-content .magic-section .item-description fieldset .description-content {
-  font-size: var(--cthack-fs-base);
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-height: 0;
-  overflow: hidden;
-}
-.cthack.sheet.item.magic .magic-content .magic-section .item-description fieldset .description-content prose-mirror {
-  flex: 1;
-  overflow: auto;
-  min-height: 0;
-}
-.cthack.sheet.item.magic .magic-content .magic-section .item-description fieldset .description-content prose-mirror button {
-  color: white;
-}
-.cthack.sheet.item.ability .ability-content .ability-section {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  overflow: hidden;
-}
-.cthack.sheet.item.ability .ability-content .ability-section .item-header {
-  display: flex;
-  flex-direction: column;
-}
-.cthack.sheet.item.ability .ability-content .ability-section .item-header input {
-  width: auto;
-  font-size: var(--cthack-fs-md);
-  text-align: center;
-  border: 0px;
-  margin: 10px 0 0 0;
-  padding: 0;
-}
-.cthack.sheet.item.ability .ability-content .ability-section .item-header .item-header-row {
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
-  padding: 10px 0 20px 0;
-}
-.cthack.sheet.item.ability .ability-content .ability-section .item-header .item-header-row .item-image {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.cthack.sheet.item.ability .ability-content .ability-section .item-header .item-header-row .item-image img {
-  border: 0px;
-  max-height: 100px;
-  max-width: auto;
-  margin-right: 10px;
-}
-.cthack.sheet.item.ability .ability-content .ability-section .item-header .item-header-row .form-group.material {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  font-size: var(--cthack-fs-md);
-}
-.cthack.sheet.item.ability .ability-content .ability-section .item-header .item-header-row .form-group.material img {
-  max-height: 70px;
-}
-.cthack.sheet.item.ability .ability-content .ability-section .item-properties.grid-3 {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  padding-left: 20px;
-  padding-right: 20px;
-  font-size: var(--cthack-fs-base);
-  text-align: center;
-  color: var(--font-color-primary);
-}
-.cthack.sheet.item.ability .ability-content .ability-section .item-properties.grid-3 select {
-  width: auto;
-}
-.cthack.sheet.item.ability .ability-content .ability-section .item-properties.grid-3 input {
-  text-align: center;
-}
-.cthack.sheet.item.ability .ability-content .ability-section .ability-group {
-  margin: 0 10px 6px 10px;
-  font-size: var(--cthack-fs-base);
-  color: var(--font-color-primary);
-}
-.cthack.sheet.item.ability .ability-content .ability-section .ability-group legend {
-  font-size: var(--cthack-fs-base);
-}
-.cthack.sheet.item.ability .ability-content .ability-section .ability-group .ability-summary-line,
-.cthack.sheet.item.ability .ability-content .ability-section .ability-group .ability-advantage-text {
-  padding: 4px 20px 0 20px;
-  text-align: center;
-}
-.cthack.sheet.item.ability .ability-content .ability-section .ability-group .ability-advantage-text .form-group {
-  flex-direction: column;
-}
-.cthack.sheet.item.ability .ability-content .ability-section .ability-group .ability-advantage-text .form-group input {
-  text-align: center;
-}
-.cthack.sheet.item.ability .ability-content .ability-section .ability-summary {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  font-size: var(--cthack-fs-base);
-  color: var(--font-color-primary);
-}
-.cthack.sheet.item.ability .ability-content .ability-section .item-description {
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-  margin-top: 0;
-  margin-bottom: 10px;
-  overflow: hidden;
-  min-height: 0;
-}
-.cthack.sheet.item.ability .ability-content .ability-section .item-description fieldset {
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-  margin-top: 10px;
-  min-height: 0;
-  overflow: hidden;
-}
-.cthack.sheet.item.ability .ability-content .ability-section .item-description fieldset legend {
-  font-size: var(--cthack-fs-base);
-  flex-shrink: 0;
-}
-.cthack.sheet.item.ability .ability-content .ability-section .item-description fieldset .description-content {
-  font-size: var(--cthack-fs-base);
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow: hidden;
-}
-.cthack.sheet.item.ability .ability-content .ability-section .item-description fieldset .description-content prose-mirror {
-  flex: 1 1 auto;
-  overflow: auto;
-  min-height: 3em;
-  max-height: 40vh;
-}
-.cthack.sheet.item.ability .ability-content .ability-section .item-description fieldset .description-content prose-mirror button {
-  color: white;
-}
-.cthack.sheet.item.object .object-content .item-section {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  overflow: hidden;
-}
-.cthack.sheet.item.object .object-content .item-section .item-header {
-  display: flex;
-  flex-direction: column;
-}
-.cthack.sheet.item.object .object-content .item-section .item-header input {
-  width: auto;
-  font-size: var(--cthack-fs-md);
-  text-align: center;
-  border: 0px;
-  margin: 10px 0 0 0;
-  padding: 0;
-}
-.cthack.sheet.item.object .object-content .item-section .item-header .item-header-row {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-around;
-  align-items: center;
-  padding: 10px 0 20px 0;
-}
-.cthack.sheet.item.object .object-content .item-section .item-header .item-header-row .item-image {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.cthack.sheet.item.object .object-content .item-section .item-header .item-header-row .item-image img {
-  border: 0px;
-  max-height: 100px;
-  max-width: auto;
-}
-.cthack.sheet.item.object .object-content .item-section .item-header .item-header-row .form-group.material {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  align-items: center;
-  font-size: var(--cthack-fs-md);
-}
-.cthack.sheet.item.object .object-content .item-section .item-header .item-header-row .form-group.material img {
-  max-height: 70px;
-}
-.cthack.sheet.item.object .object-content .item-section .item-properties.grid-1 {
-  display: grid;
-  grid-template-columns: repeat(1, 1fr);
-  padding-left: 20px;
-  padding-right: 20px;
-  font-size: var(--cthack-fs-base);
-  text-align: center;
-  color: var(--font-color-primary);
-}
-.cthack.sheet.item.object .object-content .item-section .item-properties.grid-1 .item-size {
-  display: flex;
-  flex-direction: column;
-}
-.cthack.sheet.item.object .object-content .item-section .item-properties.grid-1 .item-size select {
-  width: auto;
-  font-size: var(--cthack-fs-base);
-  text-align: center;
-  border: 0px;
-  padding: 5px;
-}
-.cthack.sheet.item.object .object-content .item-section .item-category,
-.cthack.sheet.item.object .object-content .item-section .item-advantage {
-  margin: 0 10px 6px 10px;
-  font-size: var(--cthack-fs-base);
-  color: var(--font-color-primary);
-}
-.cthack.sheet.item.object .object-content .item-section .item-category legend,
-.cthack.sheet.item.object .object-content .item-section .item-advantage legend {
-  font-size: var(--cthack-fs-base);
-}
-.cthack.sheet.item.object .object-content .item-section .item-category .item-advantage-text,
-.cthack.sheet.item.object .object-content .item-section .item-advantage .item-advantage-text {
-  padding: 4px 20px 0 20px;
-}
-.cthack.sheet.item.object .object-content .item-section .item-category .item-advantage-text .form-group,
-.cthack.sheet.item.object .object-content .item-section .item-advantage .item-advantage-text .form-group {
-  flex-direction: column;
-}
-.cthack.sheet.item.object .object-content .item-section .item-category .item-advantage-text .form-group input,
-.cthack.sheet.item.object .object-content .item-section .item-advantage .item-advantage-text .form-group input {
-  text-align: center;
-}
-.cthack.sheet.item.object .object-content .item-section .item-category-line {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 4px 10px 0 10px;
-}
-.cthack.sheet.item.object .object-content .item-section .item-category-line select.item-category-select {
-  flex: 0 0 auto;
-  width: calc(10ch + 2rem);
-}
-.cthack.sheet.item.object .object-content .item-section .item-category-line label {
-  display: flex;
-  flex: 0 0 auto;
-  align-items: center;
-  gap: 4px;
-  white-space: nowrap;
-}
-.cthack.sheet.item.object .object-content .item-section .item-category-line input.item-armor-input {
-  flex: 0 0 auto;
-  width: calc(2ch + 1.25rem);
-  text-align: center;
-}
-.cthack.sheet.item.object .object-content .item-section .item-category-summary,
-.cthack.sheet.item.object .object-content .item-section .item-advantage-summary {
-  padding: 0 20px 6px 20px;
-  font-size: var(--cthack-fs-base);
-  text-align: center;
-  color: var(--font-color-primary);
-}
-.cthack.sheet.item.object .object-content .item-section .item-description {
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-  margin-top: 0;
-  margin-bottom: 10px;
-  overflow: hidden;
-  min-height: 0;
-}
-.cthack.sheet.item.object .object-content .item-section .item-description fieldset {
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
   margin: 0;
-  min-height: 0;
-  overflow: hidden;
 }
-.cthack.sheet.item.object .object-content .item-section .item-description fieldset legend {
-  font-size: var(--cthack-fs-base);
-  flex-shrink: 0;
-}
-.cthack.sheet.item.object .object-content .item-section .item-description fieldset .description-content {
-  font-size: var(--cthack-fs-base);
-  display: flex;
-  flex-direction: column;
+.cthack.sheet.item .sheet-head .sheet-field-grow,
+.cthack.sheet.item .sheet-props .sheet-field-grow {
   flex: 1 1 auto;
-  min-height: 0;
-  overflow: hidden;
+  min-width: 0;
 }
-.cthack.sheet.item.object .object-content .item-section .item-description fieldset .description-content prose-mirror {
-  flex: 1 1 auto;
-  overflow: auto;
-  min-height: 3em;
-  max-height: 40vh;
-}
-.cthack.sheet.item.object .object-content .item-section .item-description fieldset .description-content prose-mirror button {
-  color: white;
-}
-.cthack.sheet.item.definition .definition-content .definition-section {
+.cthack.sheet.item .sheet-head {
   display: flex;
-  flex-direction: column;
-  height: 100%;
-  overflow: hidden;
-}
-.cthack.sheet.item.definition .definition-content .definition-section .item-header {
-  display: flex;
-  flex-direction: column;
-}
-.cthack.sheet.item.definition .definition-content .definition-section .item-header > input {
-  width: auto;
-  font-size: var(--cthack-fs-md);
-  text-align: center;
-  border: 0px;
-  margin: 10px 0 0 0;
-  padding: 0;
-}
-.cthack.sheet.item.definition .definition-content .definition-section .item-header .item-header-row {
-  display: flex;
-  flex-direction: row;
-  flex-wrap: nowrap;
-  justify-content: center;
   align-items: center;
   gap: 16px;
-  padding: 10px;
-  font-size: var(--cthack-fs-base);
-  color: var(--font-color-primary);
+  padding-bottom: 16px;
+  border-bottom: var(--border-standard);
 }
-.cthack.sheet.item.definition .definition-content .definition-section .item-header .item-header-row .item-image {
-  display: flex;
-  flex: 0 0 auto;
-  justify-content: center;
-  align-items: center;
-}
-.cthack.sheet.item.definition .definition-content .definition-section .item-header .item-header-row .item-image img {
-  border: 0px;
-  height: 48px;
-  width: 48px;
+.cthack.sheet.item .sheet-head .sheet-portrait {
+  flex: none;
+  width: 88px;
+  height: 88px;
   object-fit: contain;
+  border: 0;
 }
-.cthack.sheet.item.definition .definition-content .definition-section .item-header .item-header-row .form-group {
+.cthack.sheet.item .sheet-head .sheet-portrait.editable-image {
+  border: var(--cthack-field-border-dashed);
+}
+.cthack.sheet.item .sheet-head .sheet-title {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.cthack.sheet.item .sheet-head .sheet-eyebrow {
+  margin: 0 0 4px;
+  letter-spacing: 0.12em;
+}
+.cthack.sheet.item .sheet-head .sheet-name {
+  margin: 0;
+  font-family: var(--font-primary);
+  font-size: 1.875rem;
+  font-weight: 500;
+  line-height: 1.05;
+  color: var(--cthack-sheet-text-color);
+  border: 0;
+  overflow-wrap: anywhere;
+}
+.cthack.sheet.item .sheet-head input.sheet-name {
+  width: 100%;
+  height: auto;
+  padding: 0 0 2px;
+  font-family: var(--font-primary);
+  font-size: 1.875rem;
+  background: transparent;
+  border: 0;
+  border-bottom: var(--cthack-field-border-dashed);
+  border-radius: 0;
+}
+.cthack.sheet.item .sheet-head .sheet-stat {
+  flex: none;
   display: flex;
-  flex: 0 0 auto;
-  flex-wrap: nowrap;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 88px;
+  min-height: 88px;
+}
+.cthack.sheet.item .sheet-head .sheet-stat-dice {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  border: 0;
+}
+.cthack.sheet.item .sheet-head .sheet-stat-value {
+  font-size: 1.875rem;
+  font-weight: 600;
+  line-height: 1;
+}
+.cthack.sheet.item .sheet-head .sheet-stat-of {
+  font-size: 1.0625rem;
+  font-weight: 400;
+  color: var(--cthack-sheet-label-color);
+}
+.cthack.sheet.item .sheet-head select.sheet-stat-select {
+  width: 64px;
+  height: 40px;
+  font-size: var(--cthack-fs-md);
+  text-align: center;
+}
+.cthack.sheet.item .sheet-head .sheet-stat-uses {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 1.0625rem;
+  color: var(--cthack-sheet-label-color);
+}
+.cthack.sheet.item .sheet-head .sheet-stat-uses input.sheet-field-number {
+  width: 38px;
+}
+.cthack.sheet.item .sheet-head .sheet-pips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  max-width: 88px;
+}
+.cthack.sheet.item .sheet-head .sheet-pip {
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--cthack-sheet-pip-color);
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+.cthack.sheet.item .sheet-head .sheet-pip.on {
+  background: var(--cthack-sheet-pip-color);
+}
+.cthack.sheet.item .sheet-props {
+  display: grid;
+  grid-template-columns: minmax(112px, max-content) minmax(0, 1fr);
+  column-gap: 12px;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: var(--cthack-sheet-divider);
+}
+.cthack.sheet.item .sheet-props:not(:has(> *)) {
+  display: none;
+}
+.cthack.sheet.item .sheet-props.two-columns {
+  grid-template-columns: repeat(2, minmax(112px, max-content) minmax(0, 1fr));
+}
+.cthack.sheet.item .sheet-props .sheet-row,
+.cthack.sheet.item .sheet-props .form-group {
+  display: contents;
+}
+.cthack.sheet.item .sheet-props .sheet-label,
+.cthack.sheet.item .sheet-props .form-group > label {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  margin: 0;
+  line-height: 1.2;
+}
+.cthack.sheet.item .sheet-props .sheet-value,
+.cthack.sheet.item .sheet-props .form-group > .form-fields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  min-width: 0;
+  min-height: 36px;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+.cthack.sheet.item .sheet-props .form-group > .hint {
+  grid-column: -2;
+  margin: 0 0 4px;
+}
+.cthack.sheet.item .sheet-props .form-group.grow input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.cthack.sheet.item .sheet-props .sheet-inline {
+  display: inline-flex;
   align-items: center;
   gap: 6px;
-}
-.cthack.sheet.item.definition .definition-content .definition-section .item-header .item-header-row .form-group > * {
-  flex: 0 0 auto;
-}
-.cthack.sheet.item.definition .definition-content .definition-section .item-header .item-header-row .form-group label {
   white-space: nowrap;
 }
-.cthack.sheet.item.definition .definition-content .definition-section .item-header .item-header-row .form-group select {
+.cthack.sheet.item .sheet-props .sheet-key {
+  font-family: var(--font-monospace);
+  font-size: 0.875rem;
+  color: var(--cthack-sheet-label-color);
+}
+.cthack.sheet.item .item-sheet.is-locked .sheet-props input:disabled,
+.cthack.sheet.item .item-sheet.is-locked .sheet-props select:disabled {
+  padding: 0;
+  color: var(--cthack-sheet-text-color);
+  background: none;
+  border: 0;
+  appearance: none;
+  opacity: 1;
+  cursor: default;
+}
+.cthack.sheet.item .item-sheet.is-locked .sheet-props input[type="number"]:disabled {
   width: auto;
+  text-align: left;
 }
-.cthack.sheet.item.definition .definition-content .definition-section .item-header .item-header-row .form-group input {
-  width: calc(8ch + 1rem);
-  text-align: center;
-}
-.cthack.sheet.item.definition .definition-content .definition-section .item-header .item-header-row .form-group.material {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  font-size: var(--cthack-fs-md);
-}
-.cthack.sheet.item.definition .definition-content .definition-section .item-header .item-header-row .form-group.material img {
-  max-height: 80px;
-}
-.cthack.sheet.item.definition .definition-content .definition-section .item-properties.grid-2 {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  padding-left: 20px;
-  padding-right: 20px;
-  font-size: var(--cthack-fs-base);
-  text-align: center;
-  color: var(--font-color-primary);
-}
-.cthack.sheet.item.definition .definition-content .definition-section .item-properties.grid-2.readonly label {
-  margin-right: 20px;
-}
-.cthack.sheet.item.definition .definition-content .definition-section .item-properties.grid-2 select {
-  width: auto;
-}
-.cthack.sheet.item.definition .definition-content .definition-section .item-properties.grid-2 input {
-  text-align: center;
-}
-.cthack.sheet.item.definition .definition-content .definition-section .item-description {
+.cthack.sheet.item .sheet-desc {
   display: flex;
   flex-direction: column;
-  flex: 1;
-  margin-top: 0;
-  margin-bottom: 10px;
-  overflow: auto;
+  flex: 1 1 auto;
   min-height: 0;
+  padding-top: 12px;
 }
-.cthack.sheet.item.definition .definition-content .definition-section .item-description fieldset {
+.cthack.sheet.item .sheet-desc .sheet-section {
   display: flex;
-  flex-direction: column;
-  flex: 1;
+  align-items: center;
+  min-height: 32px;
   margin: 0;
-  min-height: 0;
-  overflow: hidden;
+  border: 0;
 }
-.cthack.sheet.item.definition .definition-content .definition-section .item-description fieldset legend {
-  font-size: var(--cthack-fs-base);
-}
-.cthack.sheet.item.definition .definition-content .definition-section .item-description fieldset .description-content {
-  font-size: var(--cthack-fs-base);
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-height: 0;
-  overflow: hidden;
-}
-.cthack.sheet.item.definition .definition-content .definition-section .item-description fieldset .description-content prose-mirror {
-  flex: 1;
-  overflow: auto;
-}
-.cthack.sheet.item.definition .definition-content .definition-section .item-description fieldset .description-content prose-mirror button {
-  color: white;
-}
-.cthack.sheet.item.weapon .weapon-content .weapon-section {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  overflow: hidden;
-}
-.cthack.sheet.item.weapon .weapon-content .weapon-section .item-header {
-  display: flex;
-  flex-direction: column;
-}
-.cthack.sheet.item.weapon .weapon-content .weapon-section .item-header input {
-  width: auto;
-  font-size: var(--cthack-fs-md);
-  text-align: center;
-  border: 0px;
-  margin: 10px 0 0 0;
-  padding: 0;
-}
-.cthack.sheet.item.weapon .weapon-content .weapon-section .item-header .item-header-row {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-around;
-  align-items: center;
-  padding: 10px 0 20px 0;
-}
-.cthack.sheet.item.weapon .weapon-content .weapon-section .item-header .item-header-row .item-image {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.cthack.sheet.item.weapon .weapon-content .weapon-section .item-header .item-header-row .item-image img {
-  border: 0px;
-  max-height: 100px;
-  max-width: auto;
-  margin-right: 10px;
-}
-.cthack.sheet.item.weapon .weapon-content .weapon-section .item-header .item-header-row .form-group.material {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  align-items: center;
-  font-size: var(--cthack-fs-md);
-}
-.cthack.sheet.item.weapon .weapon-content .weapon-section .item-header .item-header-row .form-group.material img {
-  max-height: 70px;
-  max-width: 150px;
-}
-.cthack.sheet.item.weapon .weapon-content .weapon-section .item-properties.grid-1 {
-  display: grid;
-  grid-template-columns: repeat(1, 1fr);
-  padding-left: 20px;
-  padding-right: 20px;
-  font-size: var(--cthack-fs-base);
-  text-align: center;
-  color: var(--font-color-primary);
-}
-.cthack.sheet.item.weapon .weapon-content .weapon-section .item-properties.grid-2 {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  padding-left: 20px;
-  padding-right: 20px;
-  font-size: var(--cthack-fs-base);
-  text-align: center;
-  color: var(--font-color-primary);
-}
-.cthack.sheet.item.weapon .weapon-content .weapon-section .item-properties.grid-2.readonly label {
-  margin-right: 20px;
-}
-.cthack.sheet.item.weapon .weapon-content .weapon-section .item-properties.grid-2 .item-size {
-  display: flex;
-  flex-direction: column;
-}
-.cthack.sheet.item.weapon .weapon-content .weapon-section .item-properties.grid-2 .item-size select {
-  width: auto;
-  font-size: var(--cthack-fs-base);
-  text-align: center;
-  border: 0px;
-  padding: 5px;
-}
-.cthack.sheet.item.weapon .weapon-content .weapon-section .item-properties .item-range {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.cthack.sheet.item.weapon .weapon-content .weapon-section .item-properties .item-range label {
-  font-size: var(--cthack-fs-base);
-  margin-right: 10px;
-}
-.cthack.sheet.item.weapon .weapon-content .weapon-section .item-properties .item-range .select-range {
-  width: auto;
-  font-size: var(--cthack-fs-base);
-  text-align: center;
-  border: 0px;
-  padding: 5px;
-}
-.cthack.sheet.item.weapon .weapon-content .weapon-section .item-category,
-.cthack.sheet.item.weapon .weapon-content .weapon-section .item-advantage {
-  margin: 0 10px 6px 10px;
-  font-size: var(--cthack-fs-base);
-  color: var(--font-color-primary);
-}
-.cthack.sheet.item.weapon .weapon-content .weapon-section .item-category legend,
-.cthack.sheet.item.weapon .weapon-content .weapon-section .item-advantage legend {
-  font-size: var(--cthack-fs-base);
-}
-.cthack.sheet.item.weapon .weapon-content .weapon-section .item-category .item-advantage-text,
-.cthack.sheet.item.weapon .weapon-content .weapon-section .item-advantage .item-advantage-text {
-  padding: 4px 20px 0 20px;
-}
-.cthack.sheet.item.weapon .weapon-content .weapon-section .item-category .item-advantage-text .form-group,
-.cthack.sheet.item.weapon .weapon-content .weapon-section .item-advantage .item-advantage-text .form-group {
-  flex-direction: column;
-}
-.cthack.sheet.item.weapon .weapon-content .weapon-section .item-category .item-advantage-text .form-group input,
-.cthack.sheet.item.weapon .weapon-content .weapon-section .item-advantage .item-advantage-text .form-group input {
-  text-align: center;
-}
-.cthack.sheet.item.weapon .weapon-content .weapon-section .item-category-line {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 4px 10px 0 10px;
-}
-.cthack.sheet.item.weapon .weapon-content .weapon-section .item-category-line select.item-category-select {
-  flex: 0 0 auto;
-  width: calc(10ch + 2rem);
-}
-.cthack.sheet.item.weapon .weapon-content .weapon-section .item-category-line label {
-  display: flex;
-  flex: 0 0 auto;
-  align-items: center;
-  gap: 4px;
-  white-space: nowrap;
-}
-.cthack.sheet.item.weapon .weapon-content .weapon-section .item-category-line input.item-armor-input {
-  flex: 0 0 auto;
-  width: calc(2ch + 1.25rem);
-  text-align: center;
-}
-.cthack.sheet.item.weapon .weapon-content .weapon-section .item-category-summary,
-.cthack.sheet.item.weapon .weapon-content .weapon-section .item-advantage-summary {
-  padding: 0 20px 6px 20px;
-  font-size: var(--cthack-fs-base);
-  text-align: center;
-  color: var(--font-color-primary);
-}
-.cthack.sheet.item.weapon .weapon-content .weapon-section .item-description {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  margin-top: 0;
-  margin-bottom: 10px;
-  overflow: hidden;
-  min-height: 0;
-}
-.cthack.sheet.item.weapon .weapon-content .weapon-section .item-description fieldset {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  margin-top: 10px;
-  min-height: 0;
-  overflow: hidden;
-}
-.cthack.sheet.item.weapon .weapon-content .weapon-section .item-description fieldset legend {
-  font-size: var(--cthack-fs-base);
-  flex-shrink: 0;
-}
-.cthack.sheet.item.weapon .weapon-content .weapon-section .item-description fieldset .description-content {
-  font-size: var(--cthack-fs-base);
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-height: 0;
-  overflow: hidden;
-}
-.cthack.sheet.item.weapon .weapon-content .weapon-section .item-description fieldset .description-content prose-mirror {
-  flex: 1;
-  overflow: auto;
-  min-height: 0;
-}
-.cthack.sheet.item.weapon .weapon-content .weapon-section .item-description fieldset .description-content prose-mirror button {
-  color: white;
-}
-.cthack.sheet.item.attack .attack-content .attack-section {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  overflow: hidden;
-}
-.cthack.sheet.item.attack .attack-content .attack-section .item-header {
-  display: flex;
-  flex-direction: column;
-}
-.cthack.sheet.item.attack .attack-content .attack-section .item-header input {
-  width: auto;
-  font-size: var(--cthack-fs-md);
-  text-align: center;
-  border: 0px;
-  margin: 10px 0 0 0;
-  padding: 0;
-}
-.cthack.sheet.item.attack .attack-content .attack-section .item-header .item-header-row {
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
-  padding: 10px 0 20px 0;
-}
-.cthack.sheet.item.attack .attack-content .attack-section .item-header .item-header-row .item-image {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.cthack.sheet.item.attack .attack-content .attack-section .item-header .item-header-row .item-image img {
-  border: 0px;
-  max-height: 150px;
-  max-width: auto;
-  margin-right: 10px;
-}
-.cthack.sheet.item.attack .attack-content .attack-section .item-header .item-header-row .form-group.material {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  font-size: var(--cthack-fs-md);
-}
-.cthack.sheet.item.attack .attack-content .attack-section .item-header .item-header-row .form-group.material img {
-  max-height: 80px;
-}
-.cthack.sheet.item.attack .attack-content .attack-section .item-properties.grid-3 {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  padding-left: 20px;
-  padding-right: 20px;
-  font-size: var(--cthack-fs-base);
-  text-align: center;
-  color: var(--font-color-primary);
-}
-.cthack.sheet.item.attack .attack-content .attack-section .item-properties.grid-3.readonly label {
-  margin-right: 20px;
-}
-.cthack.sheet.item.attack .attack-content .attack-section .item-properties.grid-3 select {
-  width: auto;
-}
-.cthack.sheet.item.attack .attack-content .attack-section .item-properties.grid-3 input {
-  text-align: center;
-}
-.cthack.sheet.item.attack .attack-content .attack-section .item-description {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  margin-top: 0;
-  margin-bottom: 10px;
-  overflow: auto;
-  min-height: 0;
-}
-.cthack.sheet.item.attack .attack-content .attack-section .item-description fieldset {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  margin: 0;
-  min-height: 0;
-  overflow: hidden;
-}
-.cthack.sheet.item.attack .attack-content .attack-section .item-description fieldset legend {
-  font-size: var(--cthack-fs-base);
-}
-.cthack.sheet.item.attack .attack-content .attack-section .item-description fieldset .description-content {
-  font-size: var(--cthack-fs-base);
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-height: 0;
-  overflow: hidden;
-}
-.cthack.sheet.item.attack .attack-content .attack-section .item-description fieldset .description-content prose-mirror {
-  flex: 1;
-  overflow: auto;
-}
-.cthack.sheet.item.attack .attack-content .attack-section .item-description fieldset .description-content prose-mirror button {
-  color: white;
-}
-.cthack.sheet.item.opponent-ability .opponent-ability-content .opponent-ability-section {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  overflow: hidden;
-}
-.cthack.sheet.item.opponent-ability .opponent-ability-content .opponent-ability-section .item-header {
-  display: flex;
-  flex-direction: column;
-}
-.cthack.sheet.item.opponent-ability .opponent-ability-content .opponent-ability-section .item-header input {
-  width: auto;
-  font-size: var(--cthack-fs-md);
-  text-align: center;
-  border: 0px;
-  margin: 10px 0 0 0;
-  padding: 0;
-}
-.cthack.sheet.item.opponent-ability .opponent-ability-content .opponent-ability-section .item-header .item-header-row {
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
-  padding: 10px 0 20px 0;
-}
-.cthack.sheet.item.opponent-ability .opponent-ability-content .opponent-ability-section .item-header .item-header-row .item-image {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.cthack.sheet.item.opponent-ability .opponent-ability-content .opponent-ability-section .item-header .item-header-row .item-image img {
-  border: 0px;
-  max-height: 100px;
-  max-width: auto;
-  margin-right: 10px;
-}
-.cthack.sheet.item.opponent-ability .opponent-ability-content .opponent-ability-section .item-header .item-header-row .form-group.material {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  font-size: var(--cthack-fs-md);
-}
-.cthack.sheet.item.opponent-ability .opponent-ability-content .opponent-ability-section .item-header .item-header-row .form-group.material img {
-  max-height: 70px;
-}
-.cthack.sheet.item.opponent-ability .opponent-ability-content .opponent-ability-section .item-properties.grid-3 {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  padding-left: 20px;
-  padding-right: 20px;
-  font-size: var(--cthack-fs-base);
-  text-align: center;
-  color: var(--font-color-primary);
-}
-.cthack.sheet.item.opponent-ability .opponent-ability-content .opponent-ability-section .item-properties.grid-3 select {
-  width: auto;
-}
-.cthack.sheet.item.opponent-ability .opponent-ability-content .opponent-ability-section .item-properties.grid-3 input {
-  text-align: center;
-}
-.cthack.sheet.item.opponent-ability .opponent-ability-content .opponent-ability-section .item-properties.grid-2 {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  padding-left: 20px;
-  padding-right: 20px;
-  font-size: var(--cthack-fs-base);
-  text-align: center;
-  color: var(--font-color-primary);
-}
-.cthack.sheet.item.opponent-ability .opponent-ability-content .opponent-ability-section .item-properties.grid-2 select {
-  width: auto;
-}
-.cthack.sheet.item.opponent-ability .opponent-ability-content .opponent-ability-section .item-properties.grid-2 input {
-  text-align: center;
-}
-.cthack.sheet.item.opponent-ability .opponent-ability-content .opponent-ability-section .ability-group {
-  margin: 0 10px 6px 10px;
-  font-size: var(--cthack-fs-base);
-  color: var(--font-color-primary);
-}
-.cthack.sheet.item.opponent-ability .opponent-ability-content .opponent-ability-section .ability-group legend {
-  font-size: var(--cthack-fs-base);
-}
-.cthack.sheet.item.opponent-ability .opponent-ability-content .opponent-ability-section .ability-group .ability-summary-line,
-.cthack.sheet.item.opponent-ability .opponent-ability-content .opponent-ability-section .ability-group .ability-advantage-text {
-  padding: 4px 20px 0 20px;
-  text-align: center;
-}
-.cthack.sheet.item.opponent-ability .opponent-ability-content .opponent-ability-section .ability-group .ability-advantage-text .form-group {
-  flex-direction: column;
-}
-.cthack.sheet.item.opponent-ability .opponent-ability-content .opponent-ability-section .ability-group .ability-advantage-text .form-group input {
-  text-align: center;
-}
-.cthack.sheet.item.opponent-ability .opponent-ability-content .opponent-ability-section .ability-summary {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  font-size: var(--cthack-fs-base);
-  color: var(--font-color-primary);
-}
-.cthack.sheet.item.opponent-ability .opponent-ability-content .opponent-ability-section .item-description {
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-  margin-top: 0;
-  margin-bottom: 10px;
-  overflow: hidden;
-  min-height: 0;
-}
-.cthack.sheet.item.opponent-ability .opponent-ability-content .opponent-ability-section .item-description fieldset {
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-  margin-top: 10px;
-  min-height: 0;
-  overflow: hidden;
-}
-.cthack.sheet.item.opponent-ability .opponent-ability-content .opponent-ability-section .item-description fieldset legend {
-  font-size: var(--cthack-fs-base);
-  flex-shrink: 0;
-}
-.cthack.sheet.item.opponent-ability .opponent-ability-content .opponent-ability-section .item-description fieldset .description-content {
-  font-size: var(--cthack-fs-base);
+.cthack.sheet.item .sheet-desc .description-content {
   display: flex;
   flex-direction: column;
   flex: 1 1 auto;
   min-height: 0;
-  overflow: hidden;
+  font-size: 0.9375rem;
+  line-height: 1.5;
 }
-.cthack.sheet.item.opponent-ability .opponent-ability-content .opponent-ability-section .item-description fieldset .description-content prose-mirror {
+.cthack.sheet.item .sheet-desc .description-content prose-mirror {
   flex: 1 1 auto;
   overflow: auto;
   min-height: 3em;
   max-height: 40vh;
 }
-.cthack.sheet.item.opponent-ability .opponent-ability-content .opponent-ability-section .item-description fieldset .description-content prose-mirror button {
-  color: white;
+.cthack.sheet.item .sheet-desc .description-content prose-mirror button,
+.cthack.sheet.item .sheet-desc .description-content prose-mirror button i,
+.cthack.sheet.item .sheet-desc .description-content prose-mirror button span {
+  --button-text-color: var(--cthack-sheet-text-color);
+  --button-hover-text-color: var(--cthack-sheet-text-color);
+  --color-form-label-hover: var(--cthack-sheet-text-color);
+  color: var(--cthack-sheet-text-color);
+}
+.cthack.sheet.item .sheet-desc .description-content prose-mirror menu {
+  --color-control-hover: rgba(255, 255, 255, 0.15);
+}
+.cthack.sheet.item .sheet-desc .description-content prose-mirror button.toggle:enabled {
+  display: block;
+  width: 30px;
+  height: 30px;
+  color: var(--cthack-sheet-text-color);
+  background: var(--cthack-field-background);
+  border: var(--border-standard);
+  border-radius: 3px;
+}
+.cthack.sheet.item .sheet-desc .description-content prose-mirror .editor-content {
+  padding-right: 36px;
 }
 .application.dialog.cthack {
   color: var(--color-light-1);

@@ -1,0 +1,41 @@
+{{!-- Ligne Encombrement des objets et des armes, seulement si le réglage Encombrement est actif --}}
+{{#if useSize}}
+  {{#if unlocked}}
+    <div class="sheet-row">
+      <span class="sheet-label">{{localize "CTHACK.ItemSizeName"}}</span>
+      <div class="sheet-value">
+        <label class="sheet-inline">
+          {{localize "CTHACK.Equipped"}}
+          {{formInput systemFields.size.fields.equipped name="system.size.equipped" value=systemSource.size.equipped classes="sheet-field sheet-field-number"}}
+        </label>
+        <label class="sheet-inline">
+          {{localize "CTHACK.Unequipped"}}
+          {{formInput systemFields.size.fields.unequipped name="system.size.unequipped" value=systemSource.size.unequipped classes="sheet-field sheet-field-number"}}
+        </label>
+      </div>
+    </div>
+    <div class="sheet-row">
+      <span class="sheet-label">{{localize "CTHACK.Status"}}</span>
+      <div class="sheet-value">
+        {{formInput systemFields.size.fields.status name="system.size.status" value=systemSource.size.status localize=true classes="sheet-field" aria=(object label=(localize "CTHACK.Status"))}}
+      </div>
+    </div>
+  {{else}}
+    <div class="sheet-row">
+      <span class="sheet-label">{{localize "CTHACK.ItemSizeName"}}</span>
+      <div class="sheet-value">
+        <span data-tooltip="{{localize 'CTHACK.Equipped'}}">{{system.size.equipped}}</span>
+        {{#if hasSizeUnequipped}}
+          <span data-tooltip="{{localize 'CTHACK.Unequipped'}}">({{system.size.unequipped}})</span>
+        {{/if}}
+        {{#if (eq system.size.status "equipped")}}
+          <i class="fa-solid fa-user-shield" data-tooltip="{{localize 'CTHACK.Status'}} {{localize 'CTHACK.Equipped'}}"></i>
+        {{else if (eq system.size.status "unequipped")}}
+          <i class="fa-solid fa-suitcase" data-tooltip="{{localize 'CTHACK.Status'}} {{localize 'CTHACK.Unequipped'}}"></i>
+        {{else if (eq system.size.status "home")}}
+          <i class="fa-solid fa-house" data-tooltip="{{localize 'CTHACK.Status'}} {{localize 'CTHACK.Home'}}"></i>
+        {{/if}}
+      </div>
+    </div>
+  {{/if}}
+{{/if}}

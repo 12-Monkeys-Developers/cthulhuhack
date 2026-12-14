@@ -4,6 +4,22 @@ const { sheets, ux } = foundry.applications
 
 export default class CtHackItemSheet extends CtHackDocumentSheetMixin(sheets.ItemSheetV2) {
   /**
+   * Partials shared by the item sheets : header (image, type, name and an optional value slot), description, size, advantage and usage rows, uses of the abilities.
+   * @type {Record<string, string>}
+   */
+  static ITEM_PARTIALS = {
+    "cthack.item-header": "systems/cthack/templates/sheets/parts/item-header.hbs",
+    "cthack.item-description": "systems/cthack/templates/sheets/parts/item-description.hbs",
+    "cthack.item-size": "systems/cthack/templates/sheets/parts/item-size.hbs",
+    "cthack.item-advantage": "systems/cthack/templates/sheets/parts/item-advantage.hbs",
+    "cthack.item-uses": "systems/cthack/templates/sheets/parts/item-uses.hbs",
+    "cthack.item-usage": "systems/cthack/templates/sheets/parts/item-usage.hbs",
+  }
+
+  /** @type {Promise|undefined} */
+  static #partialsLoaded
+
+  /**
    * Different sheet modes.
    * @enum {number}
    */
@@ -38,7 +54,7 @@ export default class CtHackItemSheet extends CtHackDocumentSheetMixin(sheets.Ite
   static DEFAULT_OPTIONS = {
     classes: ["item"],
     position: {
-      width: 400,
+      width: 480,
       height: "auto",
     },
     form: {
@@ -60,6 +76,8 @@ export default class CtHackItemSheet extends CtHackDocumentSheetMixin(sheets.Ite
   /** @override */
   async _prepareContext(options) {
     const context = await super._prepareContext(options)
+    CtHackItemSheet.#partialsLoaded ??= foundry.applications.handlebars.loadTemplates(CtHackItemSheet.ITEM_PARTIALS)
+    await CtHackItemSheet.#partialsLoaded
 
     Object.assign(context, {
       fields: this.document.schema.fields,
@@ -74,8 +92,21 @@ export default class CtHackItemSheet extends CtHackDocumentSheetMixin(sheets.Ite
       diceValues: SYSTEM.DICE_VALUES,
       diceMaxValues: SYSTEM.DICE_MAX_VALUES,
       diceDamageValues: SYSTEM.DICE_DAMAGE_VALUES,
+      typeLabel: game.i18n.localize(CONFIG.Item.typeLabels[this.document.type]),
+      hasDefaultImage: this.document.system.hasDefaultImage?.() ?? false,
+      showDescription: this.isEditMode || this.document.system.hasDescription,
     })
     return context
+  }
+
+  /**
+   * Pips of the uses of an ability, one per maximum use, filled while the use is still available.
+   * @returns {boolean[]|null} The pips, or null when the maximum is 0 or too high to draw them
+   */
+  _prepareUsePips() {
+    const { value, max } = this.document.system.uses
+    if (max < 1 || max > 10) return null
+    return Array.from({ length: max }, (_, index) => index < value)
   }
 
   /**

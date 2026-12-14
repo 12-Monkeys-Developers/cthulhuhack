@@ -174,7 +174,7 @@
           "label": "Multiple"
         },
         "isCustom": {
-          "label": "Custom"
+          "label": "Personnalisée"
         },
         "advantageGiven": {
           "label": "Donne un avantage"
@@ -286,6 +286,9 @@
     "AbilityIsCustom": "Custom",
     "AbilitySettings": "Paramètres",
     "AbilityUses": "Utilisations",
+    "AbilityRemaining": "Restantes",
+    "AbilityOptions": "Options",
+    "AdvantagePlaceholder": "Sur quels tests ?",
     "AbilityAdvantageGiven": "Donne un avantage",
     "AbilityAdvantageText": "Description avantage",
 

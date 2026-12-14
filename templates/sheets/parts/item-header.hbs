@@ -1,0 +1,19 @@
+{{!-- En-tête commun des fiches d'item : image, type et nom, puis la valeur clé passée en bloc par la fiche (dé, utilisations, dégâts). Toujours l'appeler en bloc, vide au besoin : un test {{#if @partial-block}} perd les blocs imbriqués --}}
+<header class="sheet-head">
+  {{#if unlocked}}
+    <img class="sheet-portrait editable-image" data-action="editImage" data-uuid="{{item.uuid}}" src="{{item.img}}" data-edit="img" data-tooltip="{{localize 'TOOLTIPS.SelectImage'}}" alt="{{localize 'TOOLTIPS.SelectImage'}}" />
+  {{else}}
+    {{#unless hasDefaultImage}}
+      <img class="sheet-portrait" src="{{item.img}}" alt="" />
+    {{/unless}}
+  {{/if}}
+  <div class="sheet-title">
+    <p class="sheet-eyebrow">{{typeLabel}}</p>
+    {{#if unlocked}}
+      <input class="sheet-name" name="name" type="text" value="{{item.name}}" aria-label="{{localize 'CTHACK.Name'}}" />
+    {{else}}
+      <h1 class="sheet-name">{{item.name}}</h1>
+    {{/if}}
+  </div>
+  {{> @partial-block}}
+</header>

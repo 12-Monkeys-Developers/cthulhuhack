@@ -286,6 +286,9 @@
     "AbilityIsCustom": "Custom",
     "AbilitySettings": "Settings",
     "AbilityUses": "Uses",
+    "AbilityRemaining": "Remaining",
+    "AbilityOptions": "Options",
+    "AdvantagePlaceholder": "On which tests?",
     "AbilityAdvantageGiven": "Advantage given",
     "AbilityAdvantageText": "Advantage description",
 

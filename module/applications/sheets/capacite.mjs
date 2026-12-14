@@ -4,9 +4,6 @@ export default class CtHackCapaciteSheet extends CtHackItemSheet {
   /** @override */
   static DEFAULT_OPTIONS = {
     classes: ["ability"],
-    position: {
-      width: 800,
-    },
     window: {
       contentClasses: ["ability-content"],
     },
@@ -23,8 +20,7 @@ export default class CtHackCapaciteSheet extends CtHackItemSheet {
   async _prepareContext() {
     const context = await super._prepareContext()
     context.usage = SYSTEM.ABILITY_USAGE
-    context.hasDefaultImage = this.document.system.hasDefaultImage()
-    context.hasAdvantage = this.document.system.advantageGiven && this.document.system.advantageText !== ""
+    context.usePips = this._prepareUsePips()
     return context
   }
 }

@@ -28,6 +28,11 @@ export default class CtHackAbility extends CommonItem {
     return this.parent.img === CtHackItem.DEFAULT_ICON
   }
 
+  /** @type {boolean} Does the ability give an advantage, offered as a modifier in the roll dialog */
+  get hasAdvantage() {
+    return this.advantageGiven && this.advantageText !== ""
+  }
+
   get hasUse() {
     return this.uses.per !== "Permanent"
   }

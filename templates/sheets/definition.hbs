@@ -1,51 +1,22 @@
 {{!log "Cthulhu Hack | definition" this}}
-<section class="definition-section">
-    <div class="item-header">
-        <input name="name" type="text" value="{{item.name}}"{{#if locked}} disabled{{/if}} />
-        {{!-- Icône, type et clé sur une seule ligne --}}
-        <div class="item-header-row">
-            <div class="item-image">
-                {{#if unlocked}}
-                    <img class="editable-image" data-action="editImage" data-uuid="{{item.uuid}}" src="{{item.img}}" data-edit="img" data-tooltip="{{localize 'TOOLTIPS.SelectImage'}}" />
-                {{else}}
-                    {{#unless hasDefaultImage}}
-                        <img src="{{item.img}}" />
-                    {{/unless}}
-                {{/if}}
-            </div>
-            {{#if unlocked}}
-                {{formGroup systemFields.definitionType name="system.definitionType" value=systemSource.definitionType choices=definitionTypes localize=true}}
-                {{formGroup systemFields.key name="system.key" value=systemSource.key localize=true}}
-            {{else}}
-                <div class="form-group">
-                    <label>{{localize "CTHACK.Definition.FIELDS.definitionType.label"}}</label>
-                    <div class="form-fields">{{system.typeLabel}}</div>
-                </div>
-                <div class="form-group">
-                    <label>{{localize "CTHACK.Definition.FIELDS.key.label"}}</label>
-                    <div class="form-fields">{{system.key}}</div>
-                </div>
-            {{/if}}
-        </div>
-    </div>
+<section class="item-sheet definition-section">
+  {{#> cthack.item-header}}{{/cthack.item-header}}
 
-  <div class="item-description">
+  <div class="sheet-props">
     {{#if unlocked}}
-      <fieldset>
-        <legend>{{localize "CTHACK.Description"}}</legend>
-        <div class="description-content">
-          {{formInput systemFields.description enriched=enrichedDescription value=system.description name="system.description" toggled=true}}
-        </div>
-      </fieldset>
+      {{formGroup systemFields.definitionType name="system.definitionType" value=systemSource.definitionType choices=definitionTypes localize=true}}
+      {{formGroup systemFields.key name="system.key" value=systemSource.key localize=true}}
     {{else}}
-      {{#if system.hasDescription}}
-        <fieldset>
-          <legend>{{localize "CTHACK.Description"}}</legend>
-          <div class="description-content">
-            {{formInput systemFields.description enriched=enrichedDescription value=system.description name="system.description" toggled=true}}
-          </div>
-        </fieldset>
-      {{/if}}
+      <div class="sheet-row">
+        <span class="sheet-label">{{systemFields.definitionType.label}}</span>
+        <div class="sheet-value">{{system.typeLabel}}</div>
+      </div>
+      <div class="sheet-row">
+        <span class="sheet-label">{{systemFields.key.label}}</span>
+        <div class="sheet-value sheet-key">{{system.key}}</div>
+      </div>
     {{/if}}
   </div>
+
+  {{> cthack.item-description}}
 </section>

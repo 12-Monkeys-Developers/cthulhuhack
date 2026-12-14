@@ -1,0 +1,15 @@
+{{!-- Ligne Avantage des objets, des armes et des capacités : case et texte sur une ligne en édition, texte seul en jeu --}}
+{{#if unlocked}}
+  <div class="sheet-row">
+    <span class="sheet-label">{{localize "CTHACK.Advantage"}}</span>
+    <div class="sheet-value">
+      {{formInput systemFields.advantageGiven value=systemSource.advantageGiven name="system.advantageGiven" aria=(object label=systemFields.advantageGiven.label)}}
+      {{formInput systemFields.advantageText value=systemSource.advantageText name="system.advantageText" disabled=(not system.advantageGiven) placeholder=(localize "CTHACK.AdvantagePlaceholder") classes="sheet-field sheet-field-grow" aria=(object label=systemFields.advantageText.label)}}
+    </div>
+  </div>
+{{else if system.hasAdvantage}}
+  <div class="sheet-row">
+    <span class="sheet-label">{{localize "CTHACK.Advantage"}}</span>
+    <div class="sheet-value">{{system.advantageText}}</div>
+  </div>
+{{/if}}

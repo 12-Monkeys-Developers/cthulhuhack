@@ -1,62 +1,12 @@
 {{!log "Cthulhu Hack | opponent-ability" this}}
-<section class="opponent-ability-section">
-  <div class="item-header">
-      <input name="name" type="text" value="{{item.name}}"{{#if locked}} disabled{{/if}} />
-      <div class="item-header-row">
-          <div class="item-image">
-              {{#if unlocked}}
-                  <img class="editable-image" data-action="editImage" data-uuid="{{item.uuid}}" src="{{item.img}}" data-edit="img" data-tooltip="{{localize 'TOOLTIPS.SelectImage'}}" />
-              {{else}}
-                  {{#unless hasDefaultImage}}
-                      <img src="{{item.img}}" />
-                  {{/unless}}                        
-              {{/if}}
-          </div>
-      </div>
+<section class="item-sheet opponent-ability-section">
+  {{#> cthack.item-header}}
+    {{> cthack.item-uses}}
+  {{/cthack.item-header}}
+
+  <div class="sheet-props">
+    {{> cthack.item-usage}}
   </div>
 
-  {{#if unlocked}}
-    <fieldset class="ability-group">
-      <legend>{{localize "CTHACK.AbilityUses"}}</legend>
-      <div class="item-properties grid-3">
-        {{formGroup systemFields.uses.fields.per name="system.uses.per" value=systemSource.uses.per localize=true}}
-        {{#if system.hasUse}}
-          {{formGroup systemFields.uses.fields.max name="system.uses.max" value=systemSource.uses.max localize=true}}
-          {{formGroup systemFields.uses.fields.value name="system.uses.value" value=systemSource.uses.value localize=true}}
-        {{/if}}
-      </div>
-      {{#if system.hasLastUse}}
-        <div class="ability-summary-line">{{localize "CTHACK.AbilityUseLast"}} : {{system.uses.last}}</div>
-      {{/if}}
-    </fieldset>
-  {{else}}
-    <div class="ability-summary">
-      {{#if system.hasUse}}
-        <div class="ability-summary-line">{{localize "CTHACK.AbilityUseValue"}} ({{abilityPeriodToString system.uses.per}}) : {{system.uses.value}}/{{system.uses.max}}</div>
-      {{/if}}
-      {{#if system.hasLastUse}}
-        <div class="ability-summary-line">{{localize "CTHACK.AbilityUseLast"}} : {{system.uses.last}}</div>
-      {{/if}}
-    </div>
-  {{/if}}
-
-  <div class="item-description">
-    {{#if unlocked}}
-      <fieldset>
-        <legend>{{localize "CTHACK.Description"}}</legend>
-        <div class="description-content">
-          {{formInput systemFields.description enriched=enrichedDescription value=system.description name="system.description" toggled=true}}
-        </div>
-      </fieldset>
-    {{else}}
-      {{#if system.hasDescription}}
-        <fieldset>
-          <legend>{{localize "CTHACK.Description"}}</legend>
-          <div class="description-content">
-            {{formInput systemFields.description enriched=enrichedDescription value=system.description name="system.description" toggled=true}}
-          </div>
-        </fieldset>
-      {{/if}}
-    {{/if}}
-  </div>
+  {{> cthack.item-description}}
 </section>

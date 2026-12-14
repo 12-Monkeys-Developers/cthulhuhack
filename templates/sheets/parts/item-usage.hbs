@@ -1,0 +1,15 @@
+{{!-- Lignes Type d'usage et Dernier usage des capacités et des capacités d'adversaire --}}
+{{#if unlocked}}
+  {{formGroup systemFields.uses.fields.per value=systemSource.uses.per name="system.uses.per" localize=true}}
+{{else if system.hasUse}}
+  <div class="sheet-row">
+    <span class="sheet-label">{{systemFields.uses.fields.per.label}}</span>
+    <div class="sheet-value">{{abilityPeriodToString system.uses.per}}</div>
+  </div>
+{{/if}}
+{{#if system.hasLastUse}}
+  <div class="sheet-row">
+    <span class="sheet-label">{{localize "CTHACK.AbilityUseLast"}}</span>
+    <div class="sheet-value">{{system.uses.last}}</div>
+  </div>
+{{/if}}
