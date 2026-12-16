@@ -286,6 +286,7 @@ export default class CtHackCharacter extends foundry.abstract.TypeDataModel {
       rollAdvantage,
       itemName: rollOptions.itemName ? rollOptions.itemName : undefined,
       isDefense: !!rollOptions.defenseAttack,
+      defenseAttack: rollOptions.defenseAttack,
     })
     if (!roll) return null
 

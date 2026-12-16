@@ -1,0 +1,13 @@
+{{!-- Les cinq niveaux, de 1 (double désavantage) à 5 (double avantage) --}}
+<fieldset class="dialog-section dialog-avantages">
+  <legend>{{localize "CTHACK.Roll.avantagesDesavantages"}}</legend>
+  <div class="choices">
+    {{#each choices as |choice|}}
+      <label class="choice">
+        <input type="radio" name="avantages" value="{{choice.value}}" {{checked choice.checked}}>
+        <span>{{choice.label}}</span>
+      </label>
+    {{/each}}
+  </div>
+  <p class="dialog-hint" data-roll-hint>{{hint}}</p>
+</fieldset>

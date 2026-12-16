@@ -1,4 +1,5 @@
 import { ROLL_TYPE } from "../config/system.mjs"
+import { RollDialog } from "../applications/roll-dialog.mjs"
 import { CTHACK } from "../config.mjs"
 import { CthackUtils } from "../utils.mjs"
 
@@ -185,7 +186,7 @@ export default class CtHackRoll extends Roll {
    * a weapon roll is armed by default, a Strength or Dexterity save is not an attack by default.
    * @param {Object} options The options of the prompt.
    * @param {Object|null} targetInfo The target of the roll.
-   * @returns {Array<{value: string, label: string, checked: boolean}>|null} The choices, or null when the dialog does not offer them.
+   * @returns {Array<{value: string, label: string, dice: string, img: string|null, checked: boolean}>|null} The choices, or null when the dialog does not offer them.
    */
   static _getAttackChoices(options, targetInfo) {
     // Une défense contre une attaque d'Opposant n'est pas une attaque du personnage
@@ -197,7 +198,7 @@ export default class CtHackRoll extends Roll {
     if (actor?.type !== "character") return null
     const attack = (value, labelKey) => {
       const dice = actor.system.attributes[value].value
-      return { value, label: `${game.i18n.localize(labelKey)} (${dice})`, checked: false }
+      return { value, label: game.i18n.localize(labelKey), dice, img: RollDialog.getDieImage(dice), checked: false }
     }
     const choices = [attack("armedDamage", "CTHACK.Card.attackArmed"), attack("unarmedDamage", "CTHACK.Card.attackUnarmed")]
     if (isAttackSave) choices.unshift({ value: "", label: game.i18n.localize("CTHACK.Card.attackNone"), checked: false })
@@ -220,6 +221,7 @@ export default class CtHackRoll extends Roll {
    * @param {Object} options.data Additional data for the roll.
    * @param {Object} options.rollAdvantage Default advantage for the roll : =, + , ++, -, --
    * @param {boolean} [options.isDefense] A save asked by the GM to defend against an opponent's attack : the target is the opponent, whatever the targets of the user.
+   * @param {Item} [options.defenseAttack] The attack of the opponent the save defends against, described in the dialog.
    *
    * @returns {Promise<Object|null>} The roll result or null if the dialog was cancelled.
    */
@@ -237,19 +239,6 @@ export default class CtHackRoll extends Roll {
 
     const rollModes = CONFIG.ChatMessage.modes
     const defaultRollMode = game.settings.get("core", "messageMode") ?? CONST.DICE_ROLL_MODES.PUBLIC
-    const fieldRollMode = new foundry.data.fields.StringField({
-      choices: rollModes,
-      blank: false,
-      default: defaultRollMode,
-    })
-
-    const choiceAvantage = {
-      normal: "Normal",
-      avantage: "Avantage",
-      desavantage: "Désavantage",
-      doubleAvantage: "Double avantage",
-      doubleDesavantage: "Double désavantage",
-    }
     const choiceModificateur = {
       0: "0",
       "-1": "-1",
@@ -312,10 +301,6 @@ export default class CtHackRoll extends Roll {
       }
     }
 
-    // Mise en page d'une sauvegarde ou d'un jet d'arme : deux colonnes avec une cible, une seule colonne sans cible
-    let checkLayout
-    if (isCheckRoll) checkLayout = targetInfo ? "target" : "single"
-
     let avantages = 3
     if (options.rollAdvantage) {
       switch (options.rollAdvantage) {
@@ -338,64 +323,74 @@ export default class CtHackRoll extends Roll {
       }
     }
 
-    let dialogContext = {
-      isSave: options.rollType === ROLL_TYPE.SAVE,
-      isWeapon: options.rollType === ROLL_TYPE.WEAPON,
-      isResource: options.rollType === ROLL_TYPE.RESOURCE,
-      isDamage: options.rollType === ROLL_TYPE.DAMAGE,
-      isAttack: options.rollType === ROLL_TYPE.ATTACK,
-      isMaterial: options.rollType === ROLL_TYPE.MATERIAL,
-      isSanity: options.rollType === ROLL_TYPE.SANITY,
+    // Sauvegarde et arme : un d20 ; sinon le dé de la ressource, de l'objet ou des dégâts
+    const die = isCheckRoll ? "d20" : String(formula)
+    const diceToRoll = (level) => (isDamageRoll ? die.replace(/^d/, "1d") : RollDialog.getDice(die, level))
+    const showTargetMalus = isCheckRoll && targetInfo?.type === "opponent" && (displayOpponentMalus || game.user.isGM)
+    const showTargetArmor = options.rollType === ROLL_TYPE.DAMAGE && targetInfo?.type === "opponent" && game.user.isGM
+    // Malus caché par le réglage : le seuil affiché n'est pas le seuil réel, la phrase ne l'annonce pas
+    const isMalusHidden = isCheckRoll && targetInfo?.type === "opponent" && !displayOpponentMalus
+    const describe = (level, adversity) => {
+      const parts = [RollDialog.describeRoll(die, level, isCheckRoll)]
+      if (isCheckRoll) {
+        if (!isMalusHidden) parts.push(game.i18n.format("CTHACK.Roll.hintThreshold", { threshold: options.rollValue + adversity }))
+      } else {
+        const lower = CthackUtils.findLowerDice(die)
+        parts.push(!lower || lower === "0" ? game.i18n.localize("CTHACK.Roll.hintExhausted") : game.i18n.format("CTHACK.Roll.hintLower", { dice: lower }))
+      }
+      return parts.join(" ")
+    }
+
+    // Les précisions sous le nom de la cible
+    const targetStats = []
+    if (showTargetMalus && targetInfo.malus) targetStats.push(`${game.i18n.localize("CTHACK.Roll.adversite")} : ${targetInfo.malus.signedString()}`)
+    if (showTargetArmor) targetStats.push(`${game.i18n.localize("CTHACK.Card.armor")} : ${targetInfo.armor}`)
+
+    // Défense : l'attaque subie, et ce que coûte un échec selon la gestion de la santé
+    let defense
+    if (options.isDefense && options.defenseAttack) {
+      const damageFormula = options.defenseAttack.system.damageFormula
+      defense = { name: options.defenseAttack.name, damage: { formula: damageFormula, img: RollDialog.getDieImage(damageFormula) } }
+      const usesHitDice = game.settings.get("cthack", "HealthDisplay") === "hd"
+      targetStats.push(game.i18n.localize(usesHitDice ? "CTHACK.Defense.failureHitDice" : "CTHACK.Defense.failureDamage"))
+    }
+
+    const dialogContext = {
+      isCheck: isCheckRoll,
+      header: CtHackRoll._getDialogHeader(options),
+      die: { img: isCheckRoll ? null : RollDialog.getDieImage(die), formula: die },
       rollModes,
-      fieldRollMode,
       defaultRollMode,
-      choiceAvantage,
       choiceModificateur,
-      damageDice,
       formula,
-      hasTarget: options.hasTarget,
       malus,
-      targetName,
-      targetArmor,
       saveModifiers,
-      avantages,
-      selectAvantages: CtHackRoll._convertAvantages(avantages),
+      hasAdvantages: !isDamageRoll,
+      advantageChoices: RollDialog.getAdvantageChoices(avantages),
+      hint: isDamageRoll ? "" : describe(avantages, parseInt(malus, 10)),
       initialAvantages: avantages,
-      isGM: game.user.isGM,
       // Sauvegarde et arme sans cible : pas de bloc Cible
       showTarget: (isCheckRoll && !!targetInfo) || isDamageRoll,
-      isTargetLayout: checkLayout === "target",
-      isSingleLayout: checkLayout === "single",
       target: targetInfo,
-      showTargetMalus: isCheckRoll && targetInfo?.type === "opponent" && (displayOpponentMalus || game.user.isGM),
-      showTargetArmor: options.rollType === ROLL_TYPE.DAMAGE && targetInfo?.type === "opponent" && game.user.isGM,
+      targetStats,
+      defense,
       multipleTargets: !options.isDefense && game.user.targets.size > 1,
       threshold: isCheckRoll ? options.rollValue + parseInt(malus, 10) : undefined,
-      // Nom de la caractéristique, en infobulle de la valeur de sauvegarde
-      saveLabel: isCheckRoll ? game.i18n.localize(`CTHACK.Character.saves.${options.rollTarget}`) : undefined,
-      // Nom de la ressource (Divers : nom défini dans les réglages), en infobulle de la valeur de ressource
-      resourceLabel:
-        options.rollType !== ROLL_TYPE.RESOURCE
-          ? undefined
-          : options.rollTarget === "miscellaneous"
-            ? game.settings.get("cthack", "MiscellaneousResource")
-            : game.i18n.localize(`CTHACK.Character.resources.${options.rollTarget}`),
       attackChoices,
     }
 
-    const content = await foundry.applications.handlebars.renderTemplate("systems/cthack/templates/roll-dialog-v2.hbs", dialogContext)
+    const content = await RollDialog.renderContent("systems/cthack/templates/roll-dialog-v2.hbs", dialogContext)
 
     const title = CtHackRoll.createTitle(options)
-    const buttonLabel = game.i18n.localize("CTHACK.Roll.roll")
+    const buttonLabel = (level) => `${game.i18n.localize("CTHACK.Roll.roll")} ${diceToRoll(level)}`
     const rollContext = await foundry.applications.api.DialogV2.wait({
       window: { title: title },
-      classes: ["cthack"],
-      // Sauvegarde et arme : fenêtre sur deux colonnes avec une cible, sur une colonne sans cible
-      ...(isCheckRoll ? { position: { width: checkLayout === "single" ? 340 : 640 } } : {}),
+      classes: RollDialog.CLASSES,
+      position: { width: RollDialog.WIDTH },
       content,
       buttons: [
         {
-          label: buttonLabel,
+          label: buttonLabel(avantages),
           callback: (event, button, dialog) => {
             const output = Array.from(button.form.elements).reduce((obj, input) => {
               // Boutons radio : seul le choix coché est retenu
@@ -404,6 +399,7 @@ export default class CtHackRoll extends Roll {
               return obj
             }, {})
             // Avantages
+            if (output.avantages) output.selectAvantages = this._convertAvantages(parseInt(output.avantages, 10))
             switch (output.avantages) {
               case "1":
                 output.avantages = "doubleDesavantage"
@@ -431,63 +427,51 @@ export default class CtHackRoll extends Roll {
         // Initialisation de la valeur du select Visibilité
         const visibilitySelect = dialog.element.querySelector('select[name="visibility"]')
         if (visibilitySelect) visibilitySelect.value = defaultRollMode
-        // Aperçu du seuil final selon l'adversité choisie
+        const button = dialog.element.querySelector(".form-footer button")
+        // La visibilité à côté du bouton, qui porte l'image du dé lancé
+        button.before(dialog.element.querySelector(".dialog-visibility"))
+        const dieImage = RollDialog.getDieImage(die)
+        if (dieImage) {
+          const image = document.createElement("img")
+          image.src = dieImage
+          image.alt = ""
+          button.prepend(image)
+        }
+
         const modifierSelect = dialog.element.querySelector('select[name="modificateur"]')
-        if (modifierSelect) {
-          modifierSelect.addEventListener("change", (event) => {
-            const adversity = parseInt(event.target.value, 10) || 0
-            dialog.element.querySelector("[data-preview-threshold]").textContent = options.rollValue + adversity
-          })
-        }
-        // Gestion du sélecteur Avantages et désavantages
-        const rangeInput = dialog.element.querySelector('input[name="avantages"]')
-        if (rangeInput) {
-          rangeInput.addEventListener("change", (event) => {
-            event.preventDefault()
-            event.stopPropagation()
-            // Reset de tous les choix de Modificateur
-            const allModifiers = dialog.element.querySelectorAll(".bonus")
-            allModifiers.forEach((element) => {
-              if (element.classList.contains("checked")) element.classList.toggle("checked")
-            })
-            const readOnly = dialog.element.querySelector('input[name="selectAvantages"]')
-            readOnly.value = this._convertAvantages(parseInt(event.target.value))
-          })
-        }
-
-        // Gestion des Modificateurs
+        const levels = dialog.element.querySelectorAll('input[name="avantages"]')
         const bonusElements = dialog.element.querySelectorAll(".bonus")
-        // Ajoute un event listener à chaque élément
+        const selectedModifiersInput = dialog.element.querySelector('input[name="selectedModifiers"]')
+
+        // Seuil, phrase d'explication et bouton suivent les choix
+        const refresh = () => {
+          const adversity = parseInt(modifierSelect?.value, 10) || 0
+          if (modifierSelect) dialog.element.querySelector("[data-preview-threshold]").textContent = options.rollValue + adversity
+          if (!levels.length) return
+          const level = parseInt(Array.from(levels).find((input) => input.checked).value, 10)
+          dialog.element.querySelector("[data-roll-hint]").textContent = describe(level, adversity)
+          button.querySelector("span").textContent = buttonLabel(level)
+        }
+        modifierSelect?.addEventListener("change", refresh)
+
+        // Choix direct d'un niveau d'avantage : les modificateurs sont remis à zéro
+        levels.forEach((input) =>
+          input.addEventListener("change", () => {
+            bonusElements.forEach((element) => element.setAttribute("aria-pressed", "false"))
+            selectedModifiersInput.value = ""
+            refresh()
+          }),
+        )
+
+        // Chaque modificateur choisi monte d'un niveau, à partir de l'avantage initial
         bonusElements.forEach((element) => {
-          element.addEventListener("click", (event) => {
-            event.preventDefault()
-            event.stopPropagation()
-            let bonus = event.currentTarget.closest(".bonus")
-            bonus.classList.toggle("checked")
-
-            // Avantage initial
-            const initialAdvantage = dialog.element.querySelector('input[name="initialAvantages"]')
-            let avantages = parseInt(initialAdvantage.value)
-
-            let nbChecked = 0
-            // Parcours de tous les éléments pour vérifier tous ceux qui sont checked
-            let selectedModifiers = []
-            const selectedModifiersInput = dialog.element.querySelector('input[name="selectedModifiers"]')
-            const allModifiers = dialog.element.querySelectorAll(".bonus")
-            allModifiers.forEach((element) => {
-              if (element.classList.contains("checked")) {
-                nbChecked++
-                selectedModifiers.push(element.textContent.trim())
-              }
-            })
-            selectedModifiersInput.value = selectedModifiers.join(", ")
-            let value = avantages + nbChecked
-            if (value <= 0) value = 0
-            if (value > 5) value = 5
-
-            rangeInput.value = value
-            const readOnly = dialog.element.querySelector('input[name="selectAvantages"]')
-            readOnly.value = this._convertAvantages(value)
+          element.addEventListener("click", () => {
+            element.setAttribute("aria-pressed", String(element.getAttribute("aria-pressed") !== "true"))
+            const selected = Array.from(bonusElements).filter((bonus) => bonus.getAttribute("aria-pressed") === "true")
+            selectedModifiersInput.value = selected.map((bonus) => bonus.dataset.modifier).join(", ")
+            const level = Math.min(avantages + selected.length, 5)
+            levels.forEach((input) => (input.checked = parseInt(input.value, 10) === level))
+            refresh()
           })
         })
       },
@@ -637,6 +621,37 @@ export default class CtHackRoll extends Roll {
     if (Hooks.call("cthack.Roll", options, rollData, roll) === false) return
 
     return roll
+  }
+
+  /**
+   * The header of the roll dialog : the kind of roll and the name of what is rolled.
+   * @param {Object} options The options of the prompt.
+   * @returns {{kind: string, name: string}}
+   */
+  static _getDialogHeader(options) {
+    const label = (key) => game.i18n.localize(key)
+    const target = options.rollTarget
+    switch (options.rollType) {
+      case ROLL_TYPE.SAVE:
+        return { kind: label("CTHACK.Label.sauvegarde"), name: label(`CTHACK.Character.saves.${target}`) }
+      case ROLL_TYPE.WEAPON:
+        return { kind: `${label("CTHACK.Card.attack")} · ${label(`CTHACK.Character.saves.${target}`)}`, name: options.itemName ?? "" }
+      case ROLL_TYPE.RESOURCE:
+        return {
+          kind: label("CTHACK.Label.ressource"),
+          name: target === "miscellaneous" ? game.settings.get("cthack", "MiscellaneousResource") : label(`CTHACK.Character.resources.${target}`),
+        }
+      case ROLL_TYPE.DAMAGE:
+        return { kind: label("CTHACK.Label.degats"), name: label(target === "armedDamage" ? "CTHACK.Card.attackArmed" : "CTHACK.Card.attackUnarmed") }
+      case ROLL_TYPE.ATTACK:
+        return { kind: label("CTHACK.Card.attack"), name: target }
+      case ROLL_TYPE.MATERIAL:
+        return { kind: label("CTHACK.Label.material"), name: target }
+      case ROLL_TYPE.SANITY:
+        return { kind: label("CTHACK.Label.sanity"), name: target }
+      default:
+        return { kind: "", name: label("CTHACK.Dialog.titleStandard") }
+    }
   }
 
   /**

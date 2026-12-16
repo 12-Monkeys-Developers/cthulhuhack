@@ -196,45 +196,6 @@ a.inline-roll {
   color: black;
   filter: none;
 }
-.cthack.dialog-roll input.field-value {
-  border: var(--border-standard);
-}
-.cthack.dialog-roll .dialog-buttons {
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  justify-content: flex-start;
-  justify-content: space-around;
-}
-.cthack.dialog-roll .dialog-buttons > * {
-  flex: 1;
-}
-.cthack.dialog-roll .dialog-buttons > .flex0 {
-  display: block;
-  flex: 0;
-}
-.cthack.dialog-roll .dialog-buttons > .flex1 {
-  flex: 1;
-}
-.cthack.dialog-roll .dialog-buttons > .flex2 {
-  flex: 2;
-}
-.cthack.dialog-roll .dialog-buttons > .flex3 {
-  flex: 3;
-}
-.cthack.dialog-roll .dialog-buttons button {
-  background: rgba(0, 0, 0, 0.1);
-  border: 2px groove var(--color-border-light-highlight);
-  margin: 0 5px 0 0;
-  color: var(--font-color-primary);
-}
-.cthack.dialog-roll .dialog-buttons button:last-child {
-  margin-right: 0;
-}
-.cthack.dialog-roll .dialog-buttons button.default {
-  background: rgba(0, 0, 0, 0.05);
-  border: 2px groove var(--color-border-light-secondary);
-}
 /* Guide du système : pages de journal des compendiums « Guide du système » / « System guide » */
 :root {
   --cthack-guide-accent: #782e22;
@@ -1751,275 +1712,368 @@ a.inline-roll {
   padding-right: 36px;
 }
 .application.dialog.cthack {
-  color: var(--color-light-1);
+  max-height: calc(100vh - 20px);
 }
-.application.dialog.cthack input,
-.application.dialog.cthack select {
-  background-color: rgba(0, 0, 0, 0.1);
-  border-color: var(--color-light-1);
-  color: var(--color-light-1);
-  font-size: var(--cthack-fs-md);
+.application.dialog.cthack .window-content {
+  padding: 18px 20px 20px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  background: linear-gradient(var(--cthack-sheet-veil), var(--cthack-sheet-veil)), var(--background-image-standard) center / 100% 100% no-repeat;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  color: var(--cthack-sheet-text-color);
 }
-.application.dialog.cthack legend {
-  letter-spacing: 1px;
-}
-.application.dialog.cthack .cthack-roll-dialog.two-columns {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0 12px;
-  align-items: stretch;
-}
-.application.dialog.cthack .cthack-roll-dialog.two-columns .dialog-column {
+.application.dialog.cthack .dialog-form,
+.application.dialog.cthack .dialog-content,
+.application.dialog.cthack .cthack-roll-dialog {
   display: flex;
   flex-direction: column;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+}
+.application.dialog.cthack .sheet-label,
+.application.dialog.cthack legend {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--cthack-fs-xs);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cthack-sheet-label-color);
+}
+.application.dialog.cthack select,
+.application.dialog.cthack input[type="text"],
+.application.dialog.cthack input[type="number"] {
+  height: 34px;
+  padding: 0 6px;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--cthack-sheet-text-color);
+  background: var(--cthack-field-background);
+  border: 1px solid var(--cthack-field-border);
+  border-radius: 3px;
+}
+.application.dialog.cthack select {
+  appearance: auto;
+  text-align: left;
+}
+.application.dialog.cthack select option {
+  background: var(--select-background-color);
+}
+.application.dialog.cthack .dialog-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: var(--border-standard);
+}
+.application.dialog.cthack .dialog-header .identity {
+  flex: 1;
   min-width: 0;
 }
-.application.dialog.cthack .cthack-roll-dialog.two-columns .dialog-fill {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+.application.dialog.cthack .dialog-header .name {
+  margin: 3px 0 0;
+  font-family: var(--font-primary);
+  font-size: 1.875rem;
+  font-weight: 500;
+  line-height: 1.05;
+  color: var(--cthack-sheet-text-color);
+  border: 0;
+  overflow-wrap: anywhere;
 }
-.application.dialog.cthack .cthack-roll-dialog.two-columns .dialog-attack {
-  display: grid;
-  align-content: center;
-  justify-content: center;
-  justify-items: start;
-}
-.application.dialog.cthack .cthack-roll-dialog.two-columns .dialog-avantages input[type="range"] {
-  width: 100%;
-}
-.application.dialog.cthack .cthack-roll-dialog.single-column .dialog-avantages input[type="range"] {
-  width: 100%;
-}
-.application.dialog.cthack .cthack-roll-dialog fieldset {
-  margin: 10px 0 0 0;
-  padding: 5px;
-}
-.application.dialog.cthack .cthack-roll-dialog .select {
-  width: 100px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.application.dialog.cthack .cthack-roll-dialog .dialog-aide-gene {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.application.dialog.cthack .cthack-roll-dialog .dialog-aide-gene select {
-  border: none;
-  background-color: rgba(0, 0, 0, 0.1);
-  color: var(--color-light-1);
+.application.dialog.cthack .dialog-die {
+  flex: none;
   width: 60px;
-  text-align: center;
+  height: 60px;
+  object-fit: contain;
+  border: 0;
 }
-.application.dialog.cthack .cthack-roll-dialog .dialog-avantages {
+.application.dialog.cthack .dialog-stat {
+  flex: none;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
+  gap: 5px;
 }
-.application.dialog.cthack .cthack-roll-dialog .dialog-avantages #selectAvantages {
-  background-color: inherit;
-  font-family: var(--font-secondary);
-  font-size: var(--cthack-fs-md);
-}
-.application.dialog.cthack .cthack-roll-dialog .dialog-avantages input[type="range"] {
-  width: 300px;
-  margin-top: 5px;
-  border: 2px solid var(--color-light-1);
-  --range-track-color: var(--color-light-1);
-  --range-thumb-background-color: rgba(11, 10, 19, 0.9);
-  --range-thumb-border-color: var(--color-light-1);
-}
-.application.dialog.cthack .cthack-roll-dialog .dialog-avantages input[name="selectAvantages"] {
-  border: none;
-  text-align: center;
-}
-.application.dialog.cthack .cthack-roll-dialog .dialog-bonus {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-.application.dialog.cthack .cthack-roll-dialog .dialog-bonus .bonus.checked {
-  background: var(--color-dark-4);
-}
-.application.dialog.cthack .cthack-roll-dialog .dialog-modificateur {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-}
-.application.dialog.cthack .cthack-roll-dialog .dialog-modificateur select {
-  border: none;
-  background-color: rgba(0, 0, 0, 0.1);
-  color: var(--color-light-1);
-  width: 60px;
-  height: auto;
-  font-family: var(--font-secondary);
-  font-size: var(--cthack-fs-xl);
-  text-align: center;
-}
-.application.dialog.cthack .cthack-roll-dialog .dialog-visibility {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.application.dialog.cthack .cthack-roll-dialog .dialog-visibility select {
-  border: none;
-  background-color: rgba(0, 0, 0, 0.1);
-  color: var(--color-light-1);
-  width: 100%;
-  text-align: center;
-}
-.application.dialog.cthack .cthack-roll-dialog .dialog-row {
-  display: flex;
-  gap: 10px;
-}
-.application.dialog.cthack .cthack-roll-dialog .dialog-row > fieldset {
-  flex: 1;
-}
-.application.dialog.cthack .cthack-roll-dialog .dialog-target .target-row {
+.application.dialog.cthack .dialog-stat .stat-value {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 10px;
+  gap: 6px;
+  min-height: 34px;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1;
 }
-.application.dialog.cthack .cthack-roll-dialog .dialog-target .target-img {
-  width: 48px;
-  height: 48px;
-  object-fit: cover;
-  border: 2px solid var(--color-light-1);
-  border-radius: 50%;
+.application.dialog.cthack .dialog-stat .stat-value img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  border: 0;
 }
-.application.dialog.cthack .cthack-roll-dialog .dialog-target .target-info {
-  display: flex;
-  flex-direction: column;
+.application.dialog.cthack .dialog-stat .stat-big {
+  min-height: 34px;
+  font-size: 2.75rem;
+  font-weight: 600;
+  line-height: 34px;
 }
-.application.dialog.cthack .cthack-roll-dialog .dialog-target .target-name {
-  font-family: var(--font-secondary);
-  font-size: var(--cthack-fs-md);
+.application.dialog.cthack .dialog-stat select {
+  width: 62px;
+  font-size: 1.0625rem;
+  font-weight: 600;
 }
-.application.dialog.cthack .cthack-roll-dialog .dialog-target .target-stat {
-  font-size: var(--cthack-fs-sm);
-  opacity: 0.8;
+.application.dialog.cthack .dialog-threshold {
+  min-width: 66px;
+  padding-left: 18px;
+  border-left: var(--border-standard);
 }
-.application.dialog.cthack .cthack-roll-dialog .dialog-target .target-warning {
-  margin: 6px 0 0;
-  font-size: var(--cthack-fs-sm);
-  color: #e8c26a;
+.application.dialog.cthack .dialog-threshold .stat-big {
+  cursor: help;
 }
-.application.dialog.cthack .cthack-roll-dialog .dialog-target .no-target {
+.application.dialog.cthack .dialog-section {
+  display: block;
+  min-width: 0;
   margin: 0;
-  font-style: italic;
-  opacity: 0.7;
-  text-align: center;
+  padding: 0;
+  background: none;
+  border: 0;
 }
-.application.dialog.cthack .cthack-roll-dialog .dialog-attack {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 4px 12px;
+.application.dialog.cthack .dialog-section legend {
+  width: 100%;
+  margin-bottom: 9px;
+  padding: 0 0 7px;
+  color: var(--cthack-sheet-text-color);
+  border-bottom: var(--border-standard);
 }
-.application.dialog.cthack .cthack-roll-dialog .dialog-attack .attack-choice {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  cursor: pointer;
-}
-.application.dialog.cthack .cthack-roll-dialog .dialog-threshold .threshold-formula {
-  display: flex;
-  justify-content: center;
-  align-items: baseline;
-  gap: 8px;
-  font-family: var(--font-secondary);
-  font-size: var(--cthack-fs-lg);
-}
-.application.dialog.cthack .cthack-roll-dialog .dialog-threshold .threshold-formula strong {
-  cursor: help;
-  font-size: var(--cthack-fs-xl);
-}
-.application.dialog.cthack .cthack-roll-dialog .dialog-damage,
-.application.dialog.cthack .cthack-roll-dialog .dialog-resource,
-.application.dialog.cthack .cthack-roll-dialog .dialog-save {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-family: var(--font-secondary);
-  font-size: var(--cthack-fs-xl);
-  color: var(--color-light-1);
-}
-.application.dialog.cthack .cthack-roll-dialog .dialog-save[data-tooltip],
-.application.dialog.cthack .cthack-roll-dialog .dialog-resource[data-tooltip] {
-  cursor: help;
-}
-.application.dialog.cthack .cthack-choose-attack-dialog .duel {
+.application.dialog.cthack .participant {
   display: flex;
   align-items: center;
-  justify-content: center;
   gap: 12px;
-  margin-bottom: 6px;
 }
-.application.dialog.cthack .cthack-choose-attack-dialog .participant {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  font-family: var(--font-secondary);
-}
-.application.dialog.cthack .cthack-choose-attack-dialog .participant img {
+.application.dialog.cthack .participant .target-img {
+  flex: none;
   width: 48px;
   height: 48px;
-  object-fit: cover;
-  border: 2px solid var(--color-light-1);
-  border-radius: 50%;
+  object-fit: contain;
+  border: 0;
+  border-radius: 4px;
 }
-.application.dialog.cthack .cthack-choose-attack-dialog .duel-arrow {
-  opacity: 0.7;
-}
-.application.dialog.cthack .cthack-choose-attack-dialog .attack-list {
+.application.dialog.cthack .participant .target-info {
+  flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 2px;
 }
-.application.dialog.cthack .cthack-choose-attack-dialog .attack-choice {
+.application.dialog.cthack .participant .target-title {
+  font-size: var(--cthack-fs-base);
+  font-weight: 600;
+}
+.application.dialog.cthack .participant .target-stat {
+  font-size: var(--cthack-fs-sm);
+  color: var(--cthack-sheet-label-color);
+}
+.application.dialog.cthack .participant .attack-damage {
+  gap: 0;
+}
+.application.dialog.cthack .target-warning {
+  margin: 8px 0 0;
+  font-size: var(--cthack-fs-sm);
+  color: var(--cthack-sheet-star-color);
+}
+.application.dialog.cthack .no-target,
+.application.dialog.cthack .dialog-hint {
+  margin: 0;
+  font-size: var(--cthack-fs-sm);
+  line-height: 1.4;
+  color: var(--cthack-sheet-label-color);
+}
+.application.dialog.cthack .dialog-hint {
+  margin-top: 8px;
+}
+.application.dialog.cthack .choices {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 6px;
+}
+.application.dialog.cthack .choice,
+.application.dialog.cthack .attack-choice {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 4px 6px;
-  border: 1px solid transparent;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  margin: 0;
+  padding: 4px;
+  font-size: var(--cthack-fs-sm);
+  font-weight: 600;
+  line-height: 1.15;
+  text-align: center;
+  color: var(--cthack-sheet-text-color);
+  background: var(--cthack-field-background);
+  border: var(--border-standard);
   border-radius: 4px;
   cursor: pointer;
 }
-.application.dialog.cthack .cthack-choose-attack-dialog .attack-choice:has(input:checked) {
-  border-color: var(--color-light-1);
-  background: var(--color-dark-4);
+.application.dialog.cthack .choice input[type="radio"],
+.application.dialog.cthack .attack-choice input[type="radio"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
 }
-.application.dialog.cthack .cthack-choose-attack-dialog .attack-choice img {
-  width: 32px;
-  height: 32px;
-  border: none;
+.application.dialog.cthack .choice img,
+.application.dialog.cthack .attack-choice img {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  border: 0;
 }
-.application.dialog.cthack .cthack-choose-attack-dialog .attack-choice .attack-name {
+.application.dialog.cthack .choice small,
+.application.dialog.cthack .attack-choice small {
+  font-size: var(--cthack-fs-sm);
+  font-weight: 400;
+}
+.application.dialog.cthack .choice:hover,
+.application.dialog.cthack .attack-choice:hover {
+  border-color: var(--cthack-sheet-accent);
+}
+.application.dialog.cthack .choice:has(input:checked),
+.application.dialog.cthack .attack-choice:has(input:checked) {
+  background: #782e22;
+  border-color: var(--cthack-sheet-accent);
+}
+.application.dialog.cthack .choice:has(input:focus-visible),
+.application.dialog.cthack .attack-choice:has(input:focus-visible) {
+  outline: 2px solid var(--cthack-sheet-text-color);
+  outline-offset: 1px;
+}
+.application.dialog.cthack .dialog-attack .choice {
+  min-height: 54px;
+  font-size: 0.875rem;
+}
+.application.dialog.cthack .dialog-attack .choice small {
+  display: block;
+  margin-top: 2px;
+}
+.application.dialog.cthack .dialog-attack .choice:has(img) {
+  text-align: left;
+}
+.application.dialog.cthack .attack-list .attack-choice {
+  justify-content: flex-start;
+  min-height: 52px;
+  margin-top: 8px;
+  padding: 6px 14px;
+  font-size: var(--cthack-fs-base);
+}
+.application.dialog.cthack .attack-list .attack-choice .attack-name {
   flex: 1;
-  font-family: var(--font-secondary);
-  font-size: var(--cthack-fs-md);
+  text-align: left;
 }
-.application.dialog.cthack .cthack-choose-attack-dialog .attack-choice .attack-nb {
-  opacity: 0.7;
-}
-.application.dialog.cthack .cthack-choose-attack-dialog .attack-choice .attack-formula {
-  font-weight: bold;
+.application.dialog.cthack .attack-list .attack-choice .attack-formula {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 1.375rem;
   white-space: nowrap;
 }
-.application.dialog.cthack button {
-  border-color: var(--color-light-1);
-  color: var(--color-light-1);
-  font-size: var(--cthack-fs-md);
+.application.dialog.cthack .dialog-bonus {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
-.application.dialog.cthack button:hover {
-  background: var(--color-dark-3);
+.application.dialog.cthack .bonus {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  width: auto;
+  height: auto;
+  min-height: 44px;
+  padding: 4px 14px;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: left;
+  white-space: normal;
+  color: var(--cthack-sheet-text-color);
+  background: var(--cthack-field-background);
+  border: 1px solid var(--cthack-field-border);
+  border-radius: 4px;
+  box-shadow: none;
+}
+.application.dialog.cthack .bonus small {
+  font-size: var(--cthack-fs-xs);
+  font-weight: 400;
+  color: var(--cthack-sheet-label-color);
+}
+.application.dialog.cthack .bonus:hover {
+  border-color: var(--cthack-sheet-accent);
+  background: rgba(120, 46, 34, 0.3);
+}
+.application.dialog.cthack .bonus[aria-pressed="true"] {
+  border-color: var(--cthack-sheet-accent);
+  background: rgba(120, 46, 34, 0.55);
+}
+.application.dialog.cthack .bonus[aria-pressed="true"] small {
+  color: var(--cthack-sheet-text-color);
+}
+.application.dialog.cthack .form-footer {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+}
+.application.dialog.cthack .form-footer button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 50px;
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: #fff;
+  background: #782e22;
+  border: 1px solid var(--cthack-sheet-accent);
+  border-radius: 4px;
+  box-shadow: none;
+}
+.application.dialog.cthack .form-footer button:hover {
+  background: #933a2b;
+}
+.application.dialog.cthack .form-footer button img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  border: 0;
+}
+.application.dialog.cthack .dialog-visibility {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 170px;
+}
+.application.dialog.cthack .dialog-visibility select {
+  width: 100%;
+  height: 50px;
+}
+.application.dialog.cthack button:focus-visible,
+.application.dialog.cthack select:focus-visible {
+  outline: 2px solid var(--cthack-sheet-text-color);
+  outline-offset: 1px;
 }
 .dice-roll {
   flex-direction: column;

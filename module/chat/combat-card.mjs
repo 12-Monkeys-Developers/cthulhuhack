@@ -3,6 +3,7 @@ import { CthackUtils } from "../utils.mjs"
 import { COMBAT_STATUS } from "../data/card-message.mjs"
 import { SYSTEM } from "../config/system.mjs"
 import CtHackCombat from "../documents/combat.mjs"
+import { RollDialog } from "../applications/roll-dialog.mjs"
 
 /**
  * Actions of the chat cards : roll the damage of a combat card, apply damage to an opponent, ask a character to defend against an opponent's attack.
@@ -10,7 +11,7 @@ import CtHackCombat from "../documents/combat.mjs"
  */
 export class CombatCard {
   /**
-   * The advantages of the slider, from 1 (double disadvantage) to 5 (double advantage).
+   * The advantages of the dialog, from 1 (double disadvantage) to 5 (double advantage).
    * @type {string[]}
    */
   static ADVANTAGES = ["--", "-", "=", "+", "++"]
@@ -161,16 +162,16 @@ export class CombatCard {
    */
   static async chooseDefense(context) {
     const saves = ["dex", "str"].map((id, index) => ({ id, label: game.i18n.localize(SYSTEM.SAVES[id].label), checked: index === 0 }))
-    const content = await foundry.applications.handlebars.renderTemplate("systems/cthack/templates/dialog/request-defense.hbs", {
+    const content = await RollDialog.renderContent("systems/cthack/templates/dialog/request-defense.hbs", {
       ...context,
       saves,
-      avantages: 3,
-      selectAvantages: CtHackRoll._convertAvantages(3),
+      victimStats: [game.i18n.localize("CTHACK.Defense.victimSaves")],
+      advantageChoices: RollDialog.getAdvantageChoices(),
     })
     return foundry.applications.api.DialogV2.wait({
       window: { title: game.i18n.localize("CTHACK.Defense.title"), icon: "fa-solid fa-shield-halved" },
-      classes: ["cthack", "cthack-choose-attack"],
-      position: { width: 420 },
+      classes: [...RollDialog.CLASSES, "cthack-choose-attack"],
+      position: { width: RollDialog.WIDTH },
       content,
       buttons: [
         {
@@ -184,12 +185,6 @@ export class CombatCard {
           }),
         },
       ],
-      // Libellé de la glissière mis à jour en direct, comme dans la fenêtre de jet
-      render: (event, dialog) => {
-        const range = dialog.element.querySelector('input[name="avantages"]')
-        const label = dialog.element.querySelector('input[name="selectAvantages"]')
-        range.addEventListener("input", () => (label.value = CtHackRoll._convertAvantages(parseInt(range.value, 10))))
-      },
       rejectClose: false,
     })
   }
@@ -207,14 +202,16 @@ export class CombatCard {
       ui.notifications.warn(game.i18n.format("CTHACK.Card.noDamagingAttack", { name: opponent?.name ?? "" }))
       return null
     }
-    const content = await foundry.applications.handlebars.renderTemplate("systems/cthack/templates/dialog/choose-attack.hbs", {
+    const content = await RollDialog.renderContent("systems/cthack/templates/dialog/choose-attack.hbs", {
       opponent: CthackUtils.getActorInfo(opponent),
       victim,
+      victimStats: [game.i18n.localize("CTHACK.Defense.victimHurt")],
       attacks: attacks.map((a, index) => ({
         id: a.id,
         name: a.name,
         img: a.img,
         formula: a.system.damageFormula,
+        dieImg: RollDialog.getDieImage(a.system.damageFormula),
         isFixed: !a.system.hasDamageDice,
         nb: a.system.nb,
         checked: index === 0,
@@ -222,18 +219,25 @@ export class CombatCard {
     })
     const attackId = await foundry.applications.api.DialogV2.wait({
       window: { title: game.i18n.localize("CTHACK.Dialog.chooseOpponentAttack"), icon: "fa-solid fa-skull" },
-      classes: ["cthack", "cthack-choose-attack"],
-      position: { width: 420 },
+      classes: [...RollDialog.CLASSES, "cthack-choose-attack"],
+      position: { width: RollDialog.WIDTH },
       content,
       buttons: [
         {
           action: "roll",
-          label: game.i18n.localize("CTHACK.Card.chooseAttack"),
+          label: game.i18n.format("CTHACK.Defense.useAttack", { attack: attacks[0].name }),
           icon: "fa-solid fa-dice",
           default: true,
           callback: (event, button) => button.form.elements.attackId.value,
         },
       ],
+      // Le bouton nomme l'attaque choisie
+      render: (event, dialog) => {
+        const label = dialog.element.querySelector(".form-footer button span")
+        dialog.element
+          .querySelectorAll('input[name="attackId"]')
+          .forEach((input) => input.addEventListener("change", () => (label.textContent = game.i18n.format("CTHACK.Defense.useAttack", { attack: input.dataset.name }))))
+      },
       rejectClose: false,
     })
     return attacks.find((a) => a.id === attackId) ?? null
