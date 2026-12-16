@@ -105,12 +105,6 @@
   }
 
   .item-line {
-    // Début de la description, remplacé par le texte entier quand la ligne est ouverte
-    .item-summary {
-      overflow: hidden;
-      white-space: nowrap;
-      text-overflow: ellipsis;
-    }
     > img {
       flex: none;
       width: 34px;
@@ -124,8 +118,33 @@
     }
   }
 
-  details[open] .item-summary {
-    display: none;
+  // Dégâts en grand, nombre d'attaques dans une pastille pleine
+  .attack-use {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    height: 32px;
+    border-radius: 16px;
+    strong {
+      font-size: 1.25rem;
+      line-height: 1;
+    }
+    &:has(.attack-nb) {
+      padding-right: 4px;
+    }
+  }
+
+  .attack-nb {
+    flex: none;
+    min-width: 24px;
+    padding: 0 7px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 22px;
+    text-align: center;
+    color: #fff;
+    background: #782e22;
+    border-radius: 11px;
   }
 
   .attack-fields {

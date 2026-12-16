@@ -325,6 +325,8 @@ export default class CtHackRoll extends Roll {
 
     // Sauvegarde et arme : un d20 ; sinon le dé de la ressource, de l'objet ou des dégâts
     const die = isCheckRoll ? "d20" : String(formula)
+    // Dégâts fixes d'un Opposant : il n'y a pas de dé à lancer
+    const isFixedDamage = isDamageRoll && !/d\d/.test(die)
     const diceToRoll = (level) => (isDamageRoll ? die.replace(/^d/, "1d") : RollDialog.getDice(die, level))
     const showTargetMalus = isCheckRoll && targetInfo?.type === "opponent" && (displayOpponentMalus || game.user.isGM)
     const showTargetArmor = options.rollType === ROLL_TYPE.DAMAGE && targetInfo?.type === "opponent" && game.user.isGM
@@ -358,7 +360,11 @@ export default class CtHackRoll extends Roll {
     const dialogContext = {
       isCheck: isCheckRoll,
       header: CtHackRoll._getDialogHeader(options),
-      die: { img: isCheckRoll ? null : RollDialog.getDieImage(die), formula: die },
+      die: {
+        img: isCheckRoll ? null : RollDialog.getDieImage(die),
+        formula: die,
+        label: isFixedDamage ? "CTHACK.Card.fixedDamage" : options.rollType === ROLL_TYPE.ATTACK ? "CTHACK.Label.degats" : "CTHACK.Roll.die",
+      },
       rollModes,
       defaultRollMode,
       choiceModificateur,
@@ -382,7 +388,7 @@ export default class CtHackRoll extends Roll {
     const content = await RollDialog.renderContent("systems/cthack/templates/roll-dialog-v2.hbs", dialogContext)
 
     const title = CtHackRoll.createTitle(options)
-    const buttonLabel = (level) => `${game.i18n.localize("CTHACK.Roll.roll")} ${diceToRoll(level)}`
+    const buttonLabel = (level) => (isFixedDamage ? game.i18n.localize("CTHACK.Roll.showDamage") : `${game.i18n.localize("CTHACK.Roll.roll")} ${diceToRoll(level)}`)
     const rollContext = await foundry.applications.api.DialogV2.wait({
       window: { title: title },
       classes: RollDialog.CLASSES,
@@ -644,7 +650,7 @@ export default class CtHackRoll extends Roll {
       case ROLL_TYPE.DAMAGE:
         return { kind: label("CTHACK.Label.degats"), name: label(target === "armedDamage" ? "CTHACK.Card.attackArmed" : "CTHACK.Card.attackUnarmed") }
       case ROLL_TYPE.ATTACK:
-        return { kind: label("CTHACK.Card.attack"), name: target }
+        return { kind: `${label("CTHACK.Card.attack")} · ${options.actorName}`, name: target }
       case ROLL_TYPE.MATERIAL:
         return { kind: label("CTHACK.Label.material"), name: target }
       case ROLL_TYPE.SANITY:

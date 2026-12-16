@@ -150,15 +150,21 @@ export default class CtHackCardMessage extends foundry.abstract.TypeDataModel {
 
   /**
    * Is the health of the victim managed with its Hit Dice instead of its hit points :
-   * a character, when the "HealthDisplay" setting only displays the Hit Dice.
+   * a character, when the "HealthDisplay" setting only displays the Hit Dice, unless the armor absorbs all the damage.
    * @type {boolean}
    */
   get victimUsesHitDice() {
-    return this.victim?.type === "character" && game.settings.get("cthack", "HealthDisplay") === "hd"
+    return this.victim?.type === "character" && !this.isDamageAbsorbed && game.settings.get("cthack", "HealthDisplay") === "hd"
+  }
+
+  /** @type {boolean} The armor absorbs all the damage : nothing to apply */
+  get isDamageAbsorbed() {
+    return !!this.damage && this.damage.real <= 0
   }
 
   /** @type {boolean} The victim is a character or an opponent whose hit points can be reduced */
   get canApplyDamage() {
+    if (this.isDamageAbsorbed) return false
     const victim = this.victim
     return !!victim?.uuid && ["character", "opponent"].includes(victim.type) && !this.victimUsesHitDice
   }

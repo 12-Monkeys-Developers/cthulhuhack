@@ -59,7 +59,6 @@ export default class CtHackOpponentSheet extends CtHackActorSheet {
       attack.enrichedDescription = await ux.TextEditor.implementation.enrichHTML(attack.system.description, {
         async: true,
       })
-      attack.summary = this._summarize(attack.enrichedDescription)
       context.attacks.push(attack)
     }
 
@@ -78,7 +77,6 @@ export default class CtHackOpponentSheet extends CtHackActorSheet {
       ability.enrichedDescription = await ux.TextEditor.implementation.enrichHTML(ability.system.description, {
         async: true,
       })
-      ability.summary = this._summarize(ability.enrichedDescription)
       context.opponentAbilities.push(ability)
     }
 
@@ -96,16 +94,6 @@ export default class CtHackOpponentSheet extends CtHackActorSheet {
     await super._onFirstRender(context, options)
     this._createItemContextMenu(".opponent-contextmenu")
     this.element.addEventListener("change", this.#onChangeItemField.bind(this), { capture: true })
-  }
-
-  /**
-   * Start of a description, in plain text, shown on the line of the item.
-   * @param {string} html
-   * @returns {string}
-   */
-  _summarize(html) {
-    const text = new DOMParser().parseFromString(html, "text/html").body.textContent
-    return text.replace(/\s+/g, " ").trim().slice(0, 200)
   }
 
   /**

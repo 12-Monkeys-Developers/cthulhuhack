@@ -16,7 +16,6 @@
               <span class="item-img">{{#if item.hasImage}}<img src="{{item.img}}" alt=""/>{{/if}}</span>
               <span class="item-text">
                 <span class="item-name">{{item.name}}</span>
-                {{#if item.summary}}<span class="item-sub item-summary">{{item.summary}}</span>{{/if}}
               </span>
               {{#if @root.unlocked}}
                 {{!-- Sans attribut name : ces champs modifient l'attaque, pas l'adversaire --}}
@@ -27,9 +26,9 @@
                   <input type="number" min="1" step="1" value="{{item.system.nb}}" data-item-field="system.nb" data-tooltip="{{localize 'CTHACK.AttacksPerRound'}}" aria-label="{{localize 'CTHACK.AttacksPerRound'}} : {{item.name}}"/>
                 </span>
               {{else if item.system.hasDamage}}
-                <button type="button" class="use" data-action="requestDefense" data-tooltip="{{localize 'CTHACK.Defense.use'}}" aria-label="{{localize 'CTHACK.Defense.use'}} : {{item.name}}">{{localize "CTHACK.Damage"}} {{item.system.damageFormula}}{{#if (gt item.system.nb 1)}} × {{item.system.nb}}{{/if}}</button>
+                <button type="button" class="use attack-use" data-action="requestDefense" data-tooltip="{{localize 'CTHACK.Defense.use'}}" aria-label="{{localize 'CTHACK.Defense.use'}} : {{item.name}}">{{localize "CTHACK.Damage"}} <strong>{{item.system.damageFormula}}</strong>{{#if (gt item.system.nb 1)}}<span class="attack-nb">×{{item.system.nb}}</span>{{/if}}</button>
               {{else if (gt item.system.nb 1)}}
-                <span class="item-sub">× {{item.system.nb}}</span>
+                <span class="attack-nb">×{{item.system.nb}}</span>
               {{/if}}
             </summary>
             <div class="item-description">{{{item.enrichedDescription}}}</div>
@@ -55,7 +54,6 @@
               <span class="item-text">
                 <span class="item-name">{{item.name}}</span>
                 {{#if item.system.hasUse}}<span class="item-sub">{{abilityPeriodToString item.system.uses.per}}{{#if item.system.hasLastUse}} · {{localize "CTHACK.AbilityUseLast"}} : {{item.system.uses.last}}{{/if}}</span>{{/if}}
-                {{#if item.summary}}<span class="item-sub item-summary">{{item.summary}}</span>{{/if}}
               </span>
               {{#if item.system.hasUse}}
                 <button type="button" class="use" data-action="useAbility" {{disabled (not item.system.isUsable)}} data-tooltip="{{localize 'CTHACK.ContextMenuUse'}}" aria-label="{{localize 'CTHACK.ContextMenuUse'}} : {{item.name}} ({{item.system.uses.value}}/{{item.system.uses.max}})">{{item.system.uses.value}}/{{item.system.uses.max}}</button>

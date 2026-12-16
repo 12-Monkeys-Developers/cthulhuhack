@@ -474,7 +474,7 @@
     },
     "Defense": {
       "title": "Utiliser une attaque",
-      "use": "Utiliser contre le personnage ciblé (il fait une Sauvegarde)",
+      "use": "Utiliser contre le personnage ciblé (il fait une Sauvegarde) ; sans cible, lancer les dégâts",
       "save": "Sauvegarde du personnage",
       "advantage": {
         "++": "Double avantage",
@@ -486,7 +486,6 @@
       "send": "Demander la Sauvegarde",
       "saveToMake": "Sauvegarde de {save} pour éviter l'attaque",
       "defend": "Se défendre",
-      "noTarget": "Ciblez le personnage attaqué.",
       "noToken": "{name} n'a pas de token sur la scène.",
       "attackReceived": "Attaque subie",
       "attackOf": "Attaque · {name}",
@@ -551,6 +550,7 @@
       "adversite": "Adversité",
       "malus": "Malus",
       "value": "Valeur",
+      "showDamage": "Afficher les dégâts",
       "die": "Dé",
       "visibiliteCourt": "Visibilité",
       "hintNormal": "Lance {dice}.",

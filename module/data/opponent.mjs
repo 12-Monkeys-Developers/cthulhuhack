@@ -29,7 +29,7 @@ export default class CtHackOpponent extends foundry.abstract.DataModel {
   }
 
   /**
-   * Use an attack against the targeted character : the players of the character roll a save to avoid it (the GM never rolls the dice).
+   * Use an attack against the targeted character : the players of the character roll a save to avoid it. Without a target, the damage is rolled.
    * Kept with this signature for the macros and the modules (Token Action HUD).
    * @param {string} rollValue Unused : the damage of the attack is read from the attack.
    * @param {string} rollTarget The name of the attack.

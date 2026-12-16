@@ -1,7 +1,7 @@
 import CtHackRoll from "../documents/roll.mjs"
 import { CthackUtils } from "../utils.mjs"
 import { COMBAT_STATUS } from "../data/card-message.mjs"
-import { SYSTEM } from "../config/system.mjs"
+import { ROLL_TYPE, SYSTEM } from "../config/system.mjs"
 import CtHackCombat from "../documents/combat.mjs"
 import { RollDialog } from "../applications/roll-dialog.mjs"
 
@@ -110,6 +110,7 @@ export class CombatCard {
   /**
    * The GM uses an attack of an opponent against the targeted character : the attack is used for the round,
    * and the players of the character are asked to roll the save chosen by the GM to avoid it.
+   * Without a targeted character, the damage of the attack is rolled.
    * @param {Actor} opponent The opponent.
    * @param {Item} attack The attack of the opponent.
    * @returns {Promise<ChatMessage|null>} The request message.
@@ -117,10 +118,8 @@ export class CombatCard {
   static async requestDefense(opponent, attack) {
     if (!game.user.isGM || !attack?.system.hasDamage) return null
     const character = game.user.targets.first()?.actor
-    if (character?.type !== "character") {
-      ui.notifications.warn(game.i18n.localize("CTHACK.Defense.noTarget"))
-      return null
-    }
+    // Sans personnage ciblé : un simple jet de dégâts, comme pour un personnage
+    if (character?.type !== "character") return CombatCard.rollAttackDamage(opponent, attack)
     // Le token de l'Opposant : celui de la fiche, sinon un token contrôlé, sinon le premier de la scène (tokens non liés compris)
     const tokenDocument = opponent.token ?? canvas.tokens?.controlled.find((t) => t.actor?.id === opponent.id)?.document ?? opponent.getActiveTokens(false, true)[0]
     if (!tokenDocument) {
@@ -153,6 +152,29 @@ export class CombatCard {
       }),
       flags: { cthack: { typeMessage: "askDefense" } },
     })
+  }
+
+  /**
+   * Roll the damage of an opponent's attack without a targeted character. In combat, the attack is used for the round.
+   * @param {Actor} opponent The opponent.
+   * @param {Item} attack The attack of the opponent.
+   * @returns {Promise<ChatMessage|null>} The damage card, or null if the dialog is closed.
+   */
+  static async rollAttackDamage(opponent, attack) {
+    const roll = await CtHackRoll.prompt({
+      rollType: ROLL_TYPE.ATTACK,
+      rollTarget: attack.name,
+      rollValue: attack.system.damageFormula,
+      actorId: opponent.id,
+      actorUuid: opponent.uuid,
+      actorName: opponent.name,
+      actorImage: opponent.img,
+      hasTarget: false,
+    })
+    if (!roll) return null
+    const message = await roll.toMessage({}, { messageMode: roll.options.rollMode })
+    await CtHackCombat.useOpponentAction(opponent)
+    return message
   }
 
   /**

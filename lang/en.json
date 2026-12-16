@@ -474,7 +474,7 @@
     },
     "Defense": {
       "title": "Use an attack",
-      "use": "Use against the targeted character (they make a save)",
+      "use": "Use against the targeted character (they make a save); without a target, roll the damage",
       "save": "Character's save",
       "advantage": {
         "++": "Double Advantage",
@@ -486,7 +486,6 @@
       "send": "Ask for the save",
       "saveToMake": "{save} save to avoid the attack",
       "defend": "Defend",
-      "noTarget": "Target the attacked character.",
       "noToken": "{name} has no token on the scene.",
       "attackReceived": "Incoming attack",
       "attackOf": "Attack · {name}",
@@ -551,6 +550,7 @@
       "adversite": "Opponent",
       "malus": "Malus",
       "value": "Value",
+      "showDamage": "Show the damage",
       "die": "Die",
       "visibiliteCourt": "Visibility",
       "hintNormal": "Rolls {dice}.",
