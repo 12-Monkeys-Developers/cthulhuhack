@@ -11,7 +11,8 @@ export default (base) => {
   return class CtHackDocumentSheet extends HandlebarsApplicationMixin(base) {
     /** @inheritdoc */
     static DEFAULT_OPTIONS = {
-      classes: ["cthack"],
+      // Always the dark theme of Foundry, whatever the preference of the user: the background of the sheets is dark in both themes
+      classes: ["cthack", "themed", "theme-dark"],
       form: {
         submitOnChange: true,
         closeOnSubmit: false,

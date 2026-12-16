@@ -4,12 +4,6 @@ import { formatDate } from "../../utils.mjs"
 const { ux } = foundry.applications
 
 export default class CtHackCharacterSheet extends CtHackActorSheet {
-  /** Width of the sheet in play mode. */
-  static PLAY_WIDTH = 1100
-
-  /** Width of the sheet in edit mode. */
-  static EDIT_WIDTH = 1300
-
   /** @override */
   static DEFAULT_OPTIONS = {
     classes: ["character"],
@@ -18,7 +12,7 @@ export default class CtHackCharacterSheet extends CtHackActorSheet {
     },
     position: {
       width: 1100,
-      height: 860,
+      height: 745,
     },
     actions: {
       createItem: CtHackCharacterSheet.#onCreateItem,
@@ -29,42 +23,39 @@ export default class CtHackCharacterSheet extends CtHackActorSheet {
       rollWeapon: CtHackCharacterSheet.#onWeaponRoll,
       rollSanity: CtHackCharacterSheet.#onSanityRoll,
       toggleAdrenaline: CtHackCharacterSheet.#onToggleAdrenaline,
+      togglePrimarySave: CtHackCharacterSheet.#onTogglePrimarySave,
+      adjustHp: CtHackCharacterSheet.#onAdjustHp,
+      useAbility: CtHackCharacterSheet.#onUseAbility,
     },
   }
 
   /** @override */
   static PARTS = {
-    sidebar: {
-      template: "systems/cthack/templates/sheets/parts/character-sidebar.hbs",
-    },
     header: {
       template: "systems/cthack/templates/sheets/parts/character-header.hbs",
     },
-    tabs: {
-      template: "templates/generic/tab-navigation.hbs",
+    equipment: {
+      template: "systems/cthack/templates/sheets/parts/character-main.hbs",
+      scrollable: [".column-equipment", ".column-abilities"],
     },
     description: {
       template: "systems/cthack/templates/sheets/parts/character-description.hbs",
-    },
-    equipment: {
-      template: "systems/cthack/templates/sheets/parts/character-equipment.hbs",
-    },
-    abilities: {
-      template: "systems/cthack/templates/sheets/parts/character-abilities.hbs",
     },
     notes: {
       template: "systems/cthack/templates/sheets/parts/character-notes.hbs",
     },
   }
 
-  /** @override */
+  /**
+   * Pages of the sheet: the navigation is drawn by the buttons of the header, not by a tab bar.
+   * @override
+   */
   static TABS = {
     primary: {
       tabs: [
-        { id: "description", icon: "", label: "CTHACK.Description" },
-        { id: "equipment", icon: "", label: "CTHACK.Items" },
-        { id: "abilities", icon: "", label: "CTHACK.AbilitiesAndMagic" },
-        { id: "notes", icon: "", label: "CTHACK.Notes" },
+        { id: "equipment", icon: "fa-solid fa-suitcase", label: "CTHACK.EquipmentAndAbilities" },
+        { id: "description", icon: "fa-solid fa-user", label: "CTHACK.Description" },
+        { id: "notes", icon: "fa-solid fa-book-open", label: "CTHACK.Notes" },
       ],
       initial: "equipment",
     },
@@ -80,6 +71,7 @@ export default class CtHackCharacterSheet extends CtHackActorSheet {
       item.enrichedDescription = await ux.TextEditor.implementation.enrichHTML(item.system.description, { async: true })
       context.abilities.push(item)
     }
+    context.hasUses = context.abilities.some((item) => item.system.hasUse)
 
     context.magics = []
     for (const item of this.document.itemTypes.magic.toSorted((a, b) => a.sort - b.sort)) {
@@ -92,14 +84,12 @@ export default class CtHackCharacterSheet extends CtHackActorSheet {
       item.enrichedDescription = await ux.TextEditor.implementation.enrichHTML(item.system.description, { async: true })
       context.weapons.push(item)
     }
-    context.nbWeapons = context.weapons.length
 
     context.otheritems = []
     for (const item of this.document.itemTypes.item.toSorted((a, b) => a.sort - b.sort)) {
       item.enrichedDescription = await ux.TextEditor.implementation.enrichHTML(item.system.description, { async: true })
       context.otheritems.push(item)
     }
-    context.nbOtherItems = context.otheritems.length
 
     context.conditions = []
     for (const item of this.document.itemTypes.definition.toSorted((a, b) => a.sort - b.sort)) {
@@ -126,20 +116,12 @@ export default class CtHackCharacterSheet extends CtHackActorSheet {
       context.displayHP = false
     }
 
-    // Resource flags
-    context.isWealthAsResource = game.settings.get("cthack", "Wealth") === "resource"
-    context.hasLostFlashlights = this.document.system.attributes.flashlights.value !== this.document.system.attributes.flashlights.max
-    context.hasLostSmokes = this.document.system.attributes.smokes.value !== this.document.system.attributes.smokes.max
-    context.hasLostSanity = this.document.system.attributes.sanity.value !== this.document.system.attributes.sanity.max
-    context.hasLostMiscellaneous = this.document.system.attributes.miscellaneous.value !== this.document.system.attributes.miscellaneous.max
-    context.hasLostHitDice = this.document.system.attributes.hitDice.value !== this.document.system.attributes.hitDice.max
-    context.hasLostWealthDice = this.document.system.attributes.wealthDice.value !== this.document.system.attributes.wealthDice.max
+    // End of the tooltip of the dice, for the users allowed to change them
+    context.dieHint = this.isEditable ? ` — ${game.i18n.localize("CTHACK.DieHint")}` : ""
+    context.diceGroups = this._prepareDiceGroups(context)
 
     // Encumbrance
     context.isEncumbranceEnabled = game.settings.get("cthack", "useSize")
-    if (context.isEncumbranceEnabled) {
-      context.encumbrance = this.document.system.encumbrance.value
-    }
 
     // Pre-computed saves context for formInput (Handlebars can't do dynamic schema lookups)
     // The input shows the source value: the displayed value includes active effects (e.g. -4 from a condition),
@@ -148,34 +130,110 @@ export default class CtHackCharacterSheet extends CtHackActorSheet {
     const savesSource = this.document._source.system.saves
     context.savesContext = Object.entries(this.document.system.saves).map(([key, save]) => ({
       key,
+      label: SYSTEM.SAVES[key].label,
       value: save.value,
       sourceValue: savesSource[key].value,
       advantage: save.advantage,
       valueField: savesSchema[key].fields.value,
-      advantageField: savesSchema[key].fields.advantage,
       valueName: `system.saves.${key}.value`,
-      advantageName: `system.saves.${key}.advantage`,
     }))
 
     return context
   }
 
-  /** @override */
-  async _onRender(context, options) {
-    await super._onRender(context, options)
+  /**
+   * Dice of the header, in two groups of tiles: the resources, then the fight dice. The tiles depend on the world settings.
+   * @param {object} context The render context, read for displayHD and dieHint
+   * @returns {{id: string, label: string, tiles: object[]}[]}
+   */
+  _prepareDiceGroups({ displayHD, dieHint }) {
+    const attributes = this.document.system.attributes
+    const fields = this.document.system.schema.fields.attributes.fields
+    const wealth = game.settings.get("cthack", "Wealth")
+    const miscellaneous = game.settings.get("cthack", "MiscellaneousResource")
 
-    // Context menus
-    new foundry.applications.ux.ContextMenu.implementation(this.element, ".character-contextmenu", this._getCharacterEntryContextOptions(), { jQuery: false })
+    const faces = (die) => Number(die?.replace("d", "") || 0)
+    const tile = (key, label, { damage = false, fixed = false, tooltip = "" } = {}) => {
+      const { value, max } = attributes[key]
+      return {
+        key,
+        label: game.i18n.localize(label),
+        tooltip: `${game.i18n.localize(tooltip || label)}${dieHint}`,
+        value,
+        max,
+        img: `systems/cthack/ui/dice/${value || 0}.webp`,
+        valueField: fields[key].fields.value,
+        maxField: damage || fixed ? null : fields[key].fields.max,
+        choices: damage ? SYSTEM.DICE_DAMAGE_VALUES : SYSTEM.DICE_VALUES,
+        rollable: !fixed && !["", "0", "1"].includes(value),
+        lost: !damage && !fixed && faces(value) < faces(max),
+        action: damage ? "rollDamage" : "rollResource",
+        dragType: damage ? "damage" : "resource",
+      }
+    }
+
+    const resources = [
+      tile("flashlights", "CTHACK.FlashLights", { tooltip: "CTHACK.FlashLightsDesc" }),
+      tile("smokes", "CTHACK.Smokes", { tooltip: "CTHACK.SmokesDesc" }),
+      tile("sanity", "CTHACK.Sanity", { tooltip: "CTHACK.SanityDesc" }),
+    ]
+    if (wealth !== "none") resources.push(tile("wealthDice", "CTHACK.Wealth", { fixed: wealth !== "resource" }))
+    if (miscellaneous !== "" && (this.isEditMode || attributes.miscellaneous.value)) resources.push(tile("miscellaneous", miscellaneous))
+
+    const fight = [tile("armedDamage", "CTHACK.ArmedDamage", { damage: true }), tile("unarmedDamage", "CTHACK.UnarmedDamage", { damage: true })]
+    if (displayHD) fight.unshift(tile("hitDice", "CTHACK.HitDice"))
+
+    return [
+      { id: "resources", label: "CTHACK.Resources", tiles: resources },
+      { id: "fight", label: "CTHACK.Fight", tiles: fight },
+    ]
   }
 
   /** @override */
-  async _onSheetChangeLock(event) {
-    const modes = this.constructor.SHEET_MODES
-    const isCurrentlyEdit = this._sheetMode === modes.EDIT
-    await super._onSheetChangeLock(event)
-    // Resize width based on new mode
-    const newWidth = isCurrentlyEdit ? this.constructor.PLAY_WIDTH : this.constructor.EDIT_WIDTH
-    this.setPosition({ width: newWidth })
+  async _onFirstRender(context, options) {
+    await super._onFirstRender(context, options)
+    // Before the menu of the items: on a die, the first menu to match stops the event
+    this.#createDieMenu()
+    this._createItemContextMenu(".character-contextmenu")
+  }
+
+  /**
+   * Create the menu opened by a right click on a die: all the values it can take, in play as in edit mode.
+   */
+  #createDieMenu() {
+    const menu = new foundry.applications.ux.ContextMenu.implementation(this.element, "[data-die]", [], {
+      jQuery: false,
+      fixed: true,
+      classes: ["cthack-context-menu", "die-menu"],
+      onOpen: (target) => (menu.menuItems = this._getDieMenuItems(target)),
+    })
+  }
+
+  /**
+   * Values proposed for a die of the sheet. A resource can not go beyond its maximum, which shows how high it can be raised.
+   * @param {HTMLElement} target Element of the die: data-die is the key of an attribute, or "item" for the die of an item
+   * @returns {ContextMenuEntry[]}
+   */
+  _getDieMenuItems(target) {
+    if (!this.isEditable) return []
+    const key = target.dataset.die
+    const isItem = key === "item"
+    const document = isItem ? this.document.items.get(target.closest("[data-item-id]").dataset.itemId) : this.document
+    const path = isItem ? "system.dice" : `system.attributes.${key}.value`
+    const current = foundry.utils.getProperty(document, path)
+
+    const faces = (die) => Number(String(die).replace("d", ""))
+    const isCapped = !isItem && !(key in SYSTEM.DAMAGES) && !(key === "wealthDice" && game.settings.get("cthack", "Wealth") === "fixed")
+    const max = (isCapped && faces(this.document.system.attributes[key].max)) || Infinity
+    const choices = key in SYSTEM.DAMAGES ? SYSTEM.DICE_DAMAGE_VALUES : SYSTEM.DICE_VALUES
+
+    return Object.keys(choices)
+      .filter((die) => faces(die) <= max)
+      .map((die) => ({
+        label: die,
+        classes: die === current ? "is-current" : "",
+        onClick: () => document.update({ [path]: die }),
+      }))
   }
 
   /** @override */
@@ -246,6 +304,16 @@ export default class CtHackCharacterSheet extends CtHackActorSheet {
     }
   }
 
+  /**
+   * Update data setting the primary save of the character, marked by a star. The field is named "advantage" because the primary save
+   * gives an advantage to the experience roll made between two scenarios, not to the saves.
+   * @param {string|null} primary Key of the primary save, null for none
+   * @returns {Record<string, boolean>}
+   */
+  _primarySaveUpdate(primary) {
+    return Object.fromEntries(Object.keys(SYSTEM.SAVES).map((key) => [`system.saves.${key}.advantage`, key === primary]))
+  }
+
   // #region Drop handlers
 
   async _onDropStandardItem(data) {
@@ -262,6 +330,7 @@ export default class CtHackCharacterSheet extends CtHackActorSheet {
 
   _onDropArchetypeItem(itemData) {
     this.document.update({
+      ...this._primarySaveUpdate(itemData.system.primarysave),
       "system.archetype": itemData.name,
       "system.attributes.flashlights": { value: itemData.system.flashlights, max: itemData.system.flashlights },
       "system.attributes.smokes": { value: itemData.system.smokes, max: itemData.system.smokes },
@@ -286,123 +355,6 @@ export default class CtHackCharacterSheet extends CtHackActorSheet {
 
   // #endregion
 
-  // #region Context menus
-
-  _getCharacterEntryContextOptions() {
-    return [
-      {
-        label: game.i18n.localize("CTHACK.ContextMenuSendToChatAll"),
-        icon: '<i class="fa-solid fa-users"></i>',
-        visible: (li) => {
-          const item = this.document.items.get(li.dataset.itemId)
-          return item.isOwner && item.system.hasDescription
-        },
-        onClick: async (event, li) => {
-          const item = this.document.items.get(li.dataset.itemId)
-          ChatMessage.create({
-            user: game.user.id,
-            speaker: ChatMessage.getSpeaker({ actor: this.document, scene: canvas.scene }),
-            content: await foundry.applications.handlebars.renderTemplate(`systems/cthack/templates/chat/item-description.hbs`, {
-              item: item,
-            }),
-          })
-        },
-      },
-      {
-        label: game.i18n.localize("CTHACK.ContextMenuSendToChatGM"),
-        icon: '<i class="fa-solid fa-user"></i>',
-        visible: (li) => {
-          const item = this.document.items.get(li.dataset.itemId)
-          return item.isOwner && item.system.hasDescription && !game.user.isGM
-        },
-        onClick: async (event, li) => {
-          const item = this.document.items.get(li.dataset.itemId)
-          ChatMessage.create({
-            user: game.user.id,
-            speaker: ChatMessage.getSpeaker({ actor: this.document, scene: canvas.scene }),
-            whisper: ChatMessage.getWhisperRecipients("GM").map((u) => u.id),
-            content: await foundry.applications.handlebars.renderTemplate(`systems/cthack/templates/chat/item-description.hbs`, {
-              item: item,
-            }),
-          })
-        },
-      },
-      {
-        label: game.i18n.localize("CTHACK.ContextMenuUse"),
-        icon: '<i class="fas fa-check"></i>',
-        visible: (li) => {
-          const item = this.document.items.get(li.dataset.itemId)
-          return item.isOwner && item.type === "ability" && item.system.isUsable
-        },
-        onClick: (event, li) => {
-          const item = this.document.items.get(li.dataset.itemId)
-          item.system.use()
-          this.render()
-        },
-      },
-      {
-        label: game.i18n.localize("CTHACK.ContextMenuResetUse"),
-        icon: '<i class="fa-solid fa-0"></i>',
-        visible: (li) => {
-          const item = this.document.items.get(li.dataset.itemId)
-          return item.isOwner && item.type === "ability" && item.system.isResetable
-        },
-        onClick: (event, li) => {
-          const item = this.document.items.get(li.dataset.itemId)
-          item.system.resetUse()
-          this.render()
-        },
-      },
-      {
-        label: game.i18n.localize("CTHACK.ContextMenuIncreaseUse"),
-        icon: '<i class="fa-solid fa-plus"></i>',
-        visible: (li) => {
-          const item = this.document.items.get(li.dataset.itemId)
-          return item.isOwner && item.type === "ability" && item.system.isIncreaseable
-        },
-        onClick: (event, li) => {
-          const item = this.document.items.get(li.dataset.itemId)
-          item.system.increase()
-          this.render()
-        },
-      },
-      {
-        label: game.i18n.localize("CTHACK.ContextMenuEdit"),
-        icon: '<i class="fas fa-edit"></i>',
-        visible: (li) => {
-          const item = this.document.items.get(li.dataset.itemId)
-          return item.isOwner
-        },
-        onClick: (event, li) => {
-          const item = this.document.items.get(li.dataset.itemId)
-          item.sheet.render(true)
-        },
-      },
-      {
-        label: game.i18n.localize("CTHACK.ContextMenuDelete"),
-        icon: '<i class="fas fa-trash"></i>',
-        visible: (li) => {
-          const item = this.document.items.get(li.dataset.itemId)
-          return item.isOwner
-        },
-        onClick: async (event, li) => {
-          const item = this.document.items.get(li.dataset.itemId)
-          switch (item.type) {
-            case "definition":
-              await this.document.deleteEffectFromItem(item)
-              await this.document.deleteEmbeddedDocuments("Item", [item.id])
-              break
-            default:
-              await this.document.deleteEmbeddedDocuments("Item", [item.id])
-              break
-          }
-        },
-      },
-    ]
-  }
-
-  // #endregion
-
   // #region Action handlers
 
   /**
@@ -412,8 +364,7 @@ export default class CtHackCharacterSheet extends CtHackActorSheet {
    */
   static async #onCreateItem(event, target) {
     event.stopPropagation()
-    let type
-    event?.shiftKey ? (type = target.dataset.altType) : (type = target.dataset.type)
+    const type = target.dataset.type
     const name = game.i18n.format("CTHACK.ItemNew", { type: game.i18n.localize(`CTHACK.ItemType${type.capitalize()}`) })
     const itemData = { name, type }
     return await this.document.createEmbeddedDocuments("Item", [itemData], { renderSheet: true })
@@ -511,6 +462,38 @@ export default class CtHackCharacterSheet extends CtHackActorSheet {
       const newValue = value === "pj" ? "mj" : "pj"
       this.document.update({ "system.attributes.adrenaline2.value": newValue })
     }
+  }
+
+  /**
+   * Handle choosing the primary save: only one at a time, a click on the current one removes it.
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static async #onTogglePrimarySave(event, target) {
+    const key = target.closest("[data-save]").dataset.save
+    const isPrimary = this.document.system.saves[key].advantage
+    await this.document.update(this._primarySaveUpdate(isPrimary ? null : key))
+  }
+
+  /**
+   * Handle removing or adding one hit point.
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static async #onAdjustHp(event, target) {
+    const { value, max } = this.document.system.hp
+    const delta = Number(target.dataset.delta)
+    if (delta > 0 && value >= max) return
+    await this.document.update({ "system.hp.value": Math.max(0, value + delta) })
+  }
+
+  /**
+   * Handle spending one use of an ability.
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static async #onUseAbility(event, target) {
+    await this.document.items.get(target.closest("[data-item-id]").dataset.itemId)?.system.use()
   }
 
   // #endregion

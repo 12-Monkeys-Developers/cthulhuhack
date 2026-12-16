@@ -89,11 +89,9 @@ export default class CtHackOpponentSheet extends CtHackActorSheet {
   }
 
   /** @override */
-  async _onRender(context, options) {
-    await super._onRender(context, options)
-
-    // Context menu for opponent items
-    new foundry.applications.ux.ContextMenu.implementation(this.element, ".opponent-contextmenu", this._getEntryContextOptions(), { jQuery: false })
+  async _onFirstRender(context, options) {
+    await super._onFirstRender(context, options)
+    this._createItemContextMenu(".opponent-contextmenu")
   }
 
   /** @override */
@@ -124,78 +122,6 @@ export default class CtHackOpponentSheet extends CtHackActorSheet {
       submitData.system.malus = -1 * (newHitDice - 1)
     }
     return submitData
-  }
-
-  /**
-   * Context menu options for opponent items.
-   * @returns {Array}
-   */
-  _getEntryContextOptions() {
-    return [
-      {
-        label: game.i18n.localize("CTHACK.ContextMenuUse"),
-        icon: '<i class="fas fa-check"></i>',
-        visible: (li) => {
-          const item = this.document.items.get(li.dataset.itemId)
-          return item.isOwner && item.type === "opponentAbility" && item.system.isUsable
-        },
-        onClick: (event, li) => {
-          const item = this.document.items.get(li.dataset.itemId)
-          item.system.use()
-          this.render()
-        },
-      },
-      {
-        label: game.i18n.localize("CTHACK.ContextMenuResetUse"),
-        icon: '<i class="fa-solid fa-0"></i>',
-        visible: (li) => {
-          const item = this.document.items.get(li.dataset.itemId)
-          return item.isOwner && item.type === "opponentAbility" && item.system.isResetable
-        },
-        onClick: (event, li) => {
-          const item = this.document.items.get(li.dataset.itemId)
-          item.system.resetUse()
-          this.render()
-        },
-      },
-      {
-        label: game.i18n.localize("CTHACK.ContextMenuIncreaseUse"),
-        icon: '<i class="fa-solid fa-plus"></i>',
-        visible: (li) => {
-          const item = this.document.items.get(li.dataset.itemId)
-          return item.isOwner && item.type === "opponentAbility" && item.system.isIncreaseable
-        },
-        onClick: (event, li) => {
-          const item = this.document.items.get(li.dataset.itemId)
-          item.system.increase()
-          this.render()
-        },
-      },
-      {
-        label: game.i18n.localize("CTHACK.ContextMenuEdit"),
-        icon: '<i class="fas fa-edit"></i>',
-        visible: (li) => {
-          const item = this.document.items.get(li.dataset.itemId)
-          return item.isOwner
-        },
-        onClick: (event, li) => {
-          const item = this.document.items.get(li.dataset.itemId)
-          item.sheet.render(true)
-        },
-      },
-      {
-        label: game.i18n.localize("CTHACK.ContextMenuDelete"),
-        icon: '<i class="fas fa-trash"></i>',
-        visible: (li) => {
-          const item = this.document.items.get(li.dataset.itemId)
-          return item.isOwner
-        },
-        onClick: async (event, li) => {
-          const item = this.document.items.get(li.dataset.itemId)
-          await this.document.deleteEmbeddedDocuments("Item", [item.id])
-        },
-      },
-    ]
   }
 
   /**

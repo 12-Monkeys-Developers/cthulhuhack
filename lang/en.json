@@ -254,7 +254,6 @@
     "Conditions": "Conditions",
     "Items": "Equipment",
     "Abilities": "Special",
-    "AbilitiesAndMagic": "Abilities & Magic",
     "Damage": "Damage",
     "DamageDice": "Damage Dice",
     "Type": "Type",
@@ -336,6 +335,17 @@
     "WealthStart": "Starting Wealth",
     "WealthStartSpecial": "Special",
     "PrimarySave": "Primary Save",
+    "PrimarySaveHint": "Primary Save: it improves more easily than the others. Advantage on the experience roll between two scenarios, not on Saves in play.",
+    "Saves": "Saves",
+    "Resources": "Resources",
+    "Fight": "Combat",
+    "EquipmentAndAbilities": "Equipment & Abilities",
+    "DieHint": "right click to change the value",
+    "OtherEquipment": "Other equipment",
+    "Encumbrance": "Encumbrance",
+    "HitPointsMax": "Maximum Hit Points",
+    "HitPointsAdd": "Add 1 Hit Point",
+    "HitPointsRemove": "Remove 1 Hit Point",
     "SecondarySave1": "Other Save",
     "SecondarySave2": "Other Save",
 
@@ -351,7 +361,6 @@
     "AddMagic": "Add a spell or a ritual",
     "AddAttack": "Add an attack",
     "AddOpponentAbility": "Add an Opponent Ability",
-    "AddEquipment": "Left click to add a weapon, SHIFT + left click to add an object",
 
     "Attributes": "Attributes",
 
@@ -376,7 +385,6 @@
 
     "ItemDiceName": "Material Dice",
     "ItemSizeName": "Encumbrance",
-    "EncumbranceCurrent": "Current encumbrance",
     "EncumbranceMax": "Maximum encumbrance",
     "ItemSizeEquipped": "Encumbrance equipped",
     "ItemSizeUnequipped": "Encumbrance unequipped",
@@ -438,11 +446,11 @@
     },
     "ContextMenuEdit": "Edit",
     "ContextMenuDelete": "Delete",
-    "ContextMenuUse": "Use",
-    "ContextMenuResetUse": "Reset",
-    "ContextMenuIncreaseUse": "Increase",
-    "ContextMenuSendToChatAll": "Send to chat for all",
-    "ContextMenuSendToChatGM": "Send to chat for GM",
+    "ContextMenuUse": "Spend one use",
+    "ContextMenuResetUse": "Recover all uses",
+    "ContextMenuIncreaseUse": "Recover one use",
+    "ContextMenuSendToChatAll": "Send to chat",
+    "ContextMenuSendToChatGM": "Send to the GM only",
     "Notifications": {
       "AbilityHasAlready": "The ability {abilityName} has not the multiple property and already exists."
     },

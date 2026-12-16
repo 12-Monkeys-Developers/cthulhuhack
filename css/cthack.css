@@ -17,11 +17,14 @@
   --context-menu-background-color: #37372d;
   --context-menu-color: #fff;
   --content-link-color: #fff;
-  /* Fiches d'item : voile sur le fond, libellés, texte et champs */
+  /* Fiches d'item et de personnage : voile sur le fond, libellés, texte et champs */
   --cthack-sheet-veil: rgba(14, 13, 11, 0.6);
   --cthack-sheet-label-color: #cbbfa8;
   --cthack-sheet-text-color: #f3ece0;
   --cthack-sheet-pip-color: #e8dcc4;
+  --cthack-sheet-accent: #c4553b;
+  --cthack-sheet-lost-color: #e8957c;
+  --cthack-sheet-star-color: #e9bd5a;
   --cthack-sheet-divider: 1px solid rgba(120, 46, 34, 0.6);
   --cthack-field-background: rgba(0, 0, 0, 0.35);
   --cthack-field-border: #6b6455;
@@ -548,6 +551,81 @@ a.inline-roll {
   color: var(--color-text-secondary);
   font-size: var(--font-size-11);
 }
+#context-menu.cthack-context-menu {
+  min-width: 220px;
+  padding: 4px 0;
+  font-family: var(--font-sans);
+  color: var(--cthack-sheet-text-color);
+  background: #1b1916;
+  border: 1px solid #782e22;
+  border-radius: 4px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.7);
+}
+#context-menu.cthack-context-menu .context-group {
+  margin: 0;
+  padding: 4px 0;
+  border-bottom: var(--cthack-sheet-divider);
+}
+#context-menu.cthack-context-menu .context-group:last-child {
+  border-bottom: 0;
+}
+#context-menu.cthack-context-menu .context-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px;
+  font-size: 0.875rem;
+  line-height: 1.2;
+  border: 0;
+}
+#context-menu.cthack-context-menu .context-item > i {
+  width: 20px;
+  margin: 0;
+  font-size: 0.9375rem;
+  text-align: center;
+  color: var(--cthack-sheet-star-color);
+}
+#context-menu.cthack-context-menu .context-item:hover {
+  color: #fff;
+  background: rgba(120, 46, 34, 0.6);
+}
+#context-menu.cthack-context-menu .context-item.is-danger,
+#context-menu.cthack-context-menu .context-item.is-danger > i {
+  color: var(--cthack-sheet-lost-color);
+}
+#context-menu.cthack-context-menu .context-item.is-danger:hover,
+#context-menu.cthack-context-menu .context-item.is-danger:hover > i {
+  color: #fff;
+}
+#context-menu.cthack-context-menu.die-menu {
+  min-width: 0;
+  max-width: none;
+  padding: 4px;
+}
+#context-menu.cthack-context-menu.die-menu .context-items {
+  display: flex;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+}
+#context-menu.cthack-context-menu.die-menu .context-item {
+  justify-content: center;
+  min-width: 40px;
+  height: 34px;
+  padding: 0 8px;
+  font-weight: 600;
+  background: var(--cthack-field-background);
+  border: 1px solid var(--cthack-field-border);
+  border-radius: 4px;
+}
+#context-menu.cthack-context-menu.die-menu .context-item:hover {
+  background: rgba(120, 46, 34, 0.6);
+  border-color: var(--cthack-sheet-accent);
+}
+#context-menu.cthack-context-menu.die-menu .context-item.is-current {
+  color: var(--cthack-sheet-star-color);
+  border-color: var(--cthack-sheet-star-color);
+}
 /* Styles limited to cthack sheets */
 .cthack .window-content {
   background: var(--background-standard);
@@ -571,10 +649,6 @@ a.inline-roll {
 .cthack .input-extralarge,
 .cthack .select-extralarge {
   width: 150px;
-}
-.cthack #context-menu {
-  background: var(--context-menu-background-color);
-  color: var(--context-menu-color);
 }
 .cthack nav.tabs.vertical [data-tab].active {
   border-bottom-color: var(--color-shadow-primary);
@@ -660,627 +734,605 @@ a.inline-roll {
   min-width: 960px;
 }
 .cthack.sheet.actor.character .character-content {
-  display: grid;
-  grid-template-columns: 240px 1fr;
-  grid-template-rows: auto auto 1fr;
-  grid-template-areas: "sidebar header" "sidebar tabs" "sidebar content";
-  column-gap: 10px;
+  display: flex;
+  flex-direction: column;
   min-height: 0;
   overflow: hidden;
-  padding: 0;
+  padding: 18px 20px;
+  background: linear-gradient(var(--cthack-sheet-veil), var(--cthack-sheet-veil)), var(--background-image-standard) center / 100% 100% no-repeat;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  color: var(--cthack-sheet-text-color);
 }
-.cthack.sheet.actor.character .character-content > .tab:not(.active) {
-  display: none;
+.cthack.sheet.actor.character .sheet-label,
+.cthack.sheet.actor.character .sheet-section {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--cthack-fs-xs);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cthack-sheet-label-color);
 }
-.cthack.sheet.actor.character .character-content > .tab.active {
-  grid-area: content;
-  min-height: 0;
-  overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: var(--primary) transparent;
-  padding: 10px 30px 10px 10px;
-  width: 100%;
-  min-width: 0;
-}
-.cthack.sheet.actor.character .character-content > .tab.biography.active,
-.cthack.sheet.actor.character .character-content > .tab.character-notes.active {
+.cthack.sheet.actor.character .sheet-section {
   display: flex;
-  flex-direction: column;
-  overflow-y: auto;
-}
-.cthack.sheet.actor.character .character-content > .tab.biography.active > prose-mirror,
-.cthack.sheet.actor.character .character-content > .tab.character-notes.active > prose-mirror {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-}
-.cthack.sheet.actor.character .character-content > .tab.biography.active > prose-mirror > .editor-content,
-.cthack.sheet.actor.character .character-content > .tab.character-notes.active > prose-mirror > .editor-content {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-}
-.cthack.sheet.actor.character select {
-  color: var(--font-color-primary);
+  align-items: center;
+  min-height: 30px;
+  color: var(--cthack-sheet-text-color);
+  border: 0;
+  border-bottom: var(--border-standard);
 }
 .cthack.sheet.actor.character .rollable {
   cursor: pointer;
 }
 .cthack.sheet.actor.character .rollable:hover,
-.cthack.sheet.actor.character .rollable:focus {
+.cthack.sheet.actor.character .rollable:focus-visible {
   color: var(--rollable-color);
   text-shadow: 0 0 10px #eea3a3;
 }
-.cthack.sheet.actor.character .no-dice {
-  color: var(--font-color-primary);
+.cthack.sheet.actor.character img.rollable:hover {
+  filter: drop-shadow(0 0 5px var(--rollable-color));
 }
-.cthack.sheet.actor.character .dice-d4 {
-  background-image: url("systems/cthack/ui/dice/d4-grey.svg");
+.cthack.sheet.actor.character input[type="text"],
+.cthack.sheet.actor.character input[type="number"],
+.cthack.sheet.actor.character select {
+  height: 28px;
+  padding: 0 6px;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  color: var(--cthack-sheet-text-color);
+  background: var(--cthack-field-background);
+  border: 1px solid var(--cthack-field-border);
+  border-radius: 3px;
 }
-.cthack.sheet.actor.character .dice-d6 {
-  background-image: url("systems/cthack/ui/dice/d6-grey.svg");
-}
-.cthack.sheet.actor.character .dice-d8 {
-  background-image: url("systems/cthack/ui/dice/d8-grey.svg");
-}
-.cthack.sheet.actor.character .dice-d10 {
-  background-image: url("systems/cthack/ui/dice/d10-grey.svg");
-}
-.cthack.sheet.actor.character .dice-d12 {
-  background-image: url("systems/cthack/ui/dice/d12-grey.svg");
-}
-.cthack.sheet.actor.character nav#context-menu {
-  text-align: left;
-  width: auto;
-}
-.cthack.sheet.actor.character nav.sheet-tabs {
-  grid-area: tabs;
-  border-top: 0;
-  border-bottom: 1px solid var(--nav-active-color);
-  margin: 25px 10px 0 5px;
-  display: flex;
-  flex-direction: row;
-  gap: 4px;
-  overflow-x: auto;
-  overflow-y: hidden;
-  scrollbar-width: thin;
-}
-.cthack.sheet.actor.character nav.sheet-tabs [data-tab] {
-  flex: 0 0 auto;
-  height: 40px;
-  line-height: 40px;
-  font-weight: bold;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  white-space: nowrap;
-  padding: 0 12px;
-}
-.cthack.sheet.actor.character nav.sheet-tabs [data-tab]:hover {
-  color: var(--nav-active-color);
-  text-shadow: 0 0 10px var(--nav-active-shadow-color);
-}
-.cthack.sheet.actor.character nav.sheet-tabs [data-tab].active {
-  color: var(--nav-active-color);
-  font-weight: bold;
-  border-top: 1px solid var(--nav-active-color);
-  border-right: 1px solid var(--nav-active-color);
-  border-left: 1px solid var(--nav-active-color);
-  border-radius: 10px 10px 0 0;
-  box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.5);
-  padding: 0 12px;
-  text-shadow: 0 0 10px var(--nav-active-shadow-color);
-}
-.cthack.sheet.actor.character .sidebar {
-  grid-area: sidebar;
-  margin: 30px 10px 0 20px;
-  padding: 0 10px 10px 10px;
-  min-height: 0;
-  overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: var(--primary) transparent;
-}
-.cthack.sheet.actor.character .sidebar .image-container img.editable-image {
-  border: none;
-  max-width: 100%;
-  border-radius: 10px;
-}
-.cthack.sheet.actor.character .sidebar .image-container img.actor-image {
-  border: none;
-  max-width: 100%;
-  min-width: 150px;
-  border-radius: 10px;
-}
-.cthack.sheet.actor.character .sidebar .image-container .hover-icon {
-  visibility: hidden;
-  position: absolute;
-  top: 32px;
-  left: 32px;
-  font-size: var(--cthack-fs-base);
-  color: black;
-}
-body.theme-light .cthack.sheet.actor.character .sidebar .image-container .hover-icon {
-  top: 70px;
-}
-.cthack.sheet.actor.character .sidebar .image-container:hover .hover-icon {
-  visibility: visible;
-}
-.cthack.sheet.actor.character .sidebar .sidebar-section {
-  display: flex;
-  flex-direction: row;
-  width: 100%;
-  align-items: center;
-  gap: 0.5rem;
-  padding-top: 2px;
-}
-.cthack.sheet.actor.character .sidebar .sidebar-section label {
-  flex: 1;
-  font-weight: bold;
-  font-family: var(--font-secondary);
-}
-.cthack.sheet.actor.character .sidebar .sidebar-section input[type="text"],
-.cthack.sheet.actor.character .sidebar .sidebar-section input[type="number"] {
-  flex: 0 0 auto;
-  width: 2.5rem;
+.cthack.sheet.actor.character input[type="number"] {
+  padding: 0;
   text-align: center;
 }
-.cthack.sheet.actor.character .sidebar .adrenaline {
-  display: flex;
-  justify-content: center;
-  gap: 10px;
+.cthack.sheet.actor.character .step,
+.cthack.sheet.actor.character .add-item,
+.cthack.sheet.actor.character .use {
+  flex: none;
+  width: auto;
+  min-height: 0;
+  font-family: var(--font-sans);
+  color: var(--cthack-sheet-text-color);
+  background: var(--cthack-field-background);
+  border: var(--border-standard);
+  border-radius: 4px;
+  box-shadow: none;
 }
-.cthack.sheet.actor.character .sidebar .adrenaline .adrenaline-img {
-  height: 30px;
-  width: 30px;
-  border: none;
+.cthack.sheet.actor.character .step:hover:enabled,
+.cthack.sheet.actor.character .add-item:hover:enabled,
+.cthack.sheet.actor.character .use:hover:enabled {
+  border-color: var(--cthack-sheet-accent);
+  background: rgba(120, 46, 34, 0.5);
 }
-.cthack.sheet.actor.character .sidebar .conditions {
-  display: flex;
-  flex-direction: column;
-  margin-top: 10px;
-}
-.cthack.sheet.actor.character .sidebar .conditions .conditions-title {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.cthack.sheet.actor.character .sidebar .conditions .items-list {
-  display: flex;
-  flex-direction: column;
-}
-.cthack.sheet.actor.character .sidebar .conditions .items-list .item-line {
-  display: grid;
-  grid-template-columns: 1fr;
-}
-.cthack.sheet.actor.character .sidebar .conditions .items-list .item-line .item-name-img {
-  display: flex;
-  align-items: center;
-}
-.cthack.sheet.actor.character .sidebar .conditions .items-list .item-line .item-name-img img {
-  width: 30px;
-  height: 30px;
-  margin: 0 5px 0 5px;
-}
-.cthack.sheet.actor.character .sidebar .conditions .items-list .item-line .has-description {
-  font-style: italic;
-}
-.cthack.sheet.actor.character .sidebar .conditions .items-list .item-summary {
+.cthack.sheet.actor.character .add-item {
+  height: 24px;
+  padding: 0 8px;
+  gap: 5px;
   font-size: var(--cthack-fs-sm);
 }
 .cthack.sheet.actor.character .character-sheet-header {
-  grid-area: header;
-  max-height: 300px;
-  margin: 30px 30px 0 0;
+  flex: none;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 100px minmax(0, 1fr);
+  gap: 10px 20px;
+  padding-bottom: 14px;
+  border-bottom: var(--border-standard);
 }
-.cthack.sheet.actor.character .character-sheet-header .name {
-  margin-left: 10px;
-  font-size: var(--cthack-fs-lg);
-  font-weight: bold;
+.cthack.sheet.actor.character .character-sheet-header .image-container {
+  position: relative;
 }
-.cthack.sheet.actor.character .character-sheet-header .header-occupation {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-}
-.cthack.sheet.actor.character .character-sheet-header .header-occupation .occupation-archetype {
-  text-align: left;
-}
-.cthack.sheet.actor.character .character-sheet-header .occupation {
-  display: flex;
-  flex-direction: row;
-  padding: 10px 10px 10px 0;
-}
-.cthack.sheet.actor.character .character-sheet-header .occupation label {
-  margin-left: 20px;
-  margin-right: 10px;
-}
-.cthack.sheet.actor.character .character-sheet-header .occupation input[name="system.occupation"] {
-  border: 1px solid;
-  width: 150px;
-}
-.cthack.sheet.actor.character .character-sheet-header .occupation input[name="system.skills"] {
-  border: 1px solid;
-  width: 250px;
-}
-.cthack.sheet.actor.character .character-sheet-header .archetype {
-  display: flex;
-  flex-direction: row;
-  padding: 10px 0 10px 0;
-}
-.cthack.sheet.actor.character .character-sheet-header .archetype label {
-  margin-right: 20px;
-}
-.cthack.sheet.actor.character .character-sheet-header .archetype input {
-  border: 1px solid;
-  width: 200px;
-}
-.cthack.sheet.actor.character .character-sheet-header .short-description {
-  grid-column-start: 1;
-  grid-column-end: 3;
-  font-style: italic;
-  padding-left: 50px;
-}
-.cthack.sheet.actor.character .character-sheet-header .short-description input {
-  border: 1px solid;
+.cthack.sheet.actor.character .character-sheet-header .image-container img {
+  display: block;
   width: 100%;
-  font-style: italic;
+  max-height: 150px;
+  object-fit: contain;
+  object-position: top;
+  border: 0;
+  border-radius: 4px;
 }
-.cthack.sheet.actor.character .character-sheet-header .resources {
-  grid-column-start: 1;
-  grid-column-end: 3;
-  margin: 5px 0 5px 0;
-  display: grid;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid;
-  border-radius: 10px;
-  box-shadow: 5px 5px 20px rgba(0, 0, 0, 0.5);
+.cthack.sheet.actor.character .character-sheet-header .image-container img.editable-image {
+  border: var(--cthack-field-border-dashed);
 }
-.cthack.sheet.actor.character .character-sheet-header .resources-3 {
-  grid-template-columns: repeat(3, 1fr);
+.cthack.sheet.actor.character .character-sheet-header .image-container .hover-icon {
+  visibility: hidden;
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  padding: 3px;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 3px;
 }
-.cthack.sheet.actor.character .character-sheet-header .resources-4 {
-  grid-template-columns: repeat(4, 1fr);
+.cthack.sheet.actor.character .character-sheet-header .image-container:hover .hover-icon {
+  visibility: visible;
 }
-.cthack.sheet.actor.character .character-sheet-header .resources-5 {
-  grid-template-columns: repeat(5, 1fr);
-}
-.cthack.sheet.actor.character .character-sheet-header .fight {
-  margin-top: 10px;
-  grid-column-start: 1;
-  grid-column-end: 3;
-  display: grid;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid;
-  border-radius: 10px;
-  box-shadow: 5px 5px 20px rgba(0, 0, 0, 0.5);
-}
-.cthack.sheet.actor.character .character-sheet-header .fight-3 {
-  grid-template-columns: repeat(3, 1fr);
-}
-.cthack.sheet.actor.character .character-sheet-header .fight-4 {
-  grid-template-columns: repeat(4, 1fr);
-}
-.cthack.sheet.actor.character .character-sheet-header .fight-5 {
-  grid-template-columns: repeat(5, 1fr);
-}
-.cthack.sheet.actor.character .character-sheet-header .resource {
+.cthack.sheet.actor.character .character-sheet-header .header-main {
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
-  align-items: center;
-  text-align: center;
-  padding: 5px;
-  font-weight: bold;
+  gap: 10px;
 }
-.cthack.sheet.actor.character .character-sheet-header .resource.hitpoints {
-  justify-content: space-between;
-}
-.cthack.sheet.actor.character .character-sheet-header .resource.armor .armor-content {
+.cthack.sheet.actor.character .character-sheet-header .header-top {
   display: flex;
-  flex: 1;
-  gap: 6px;
-  justify-content: center;
+  align-items: flex-start;
+  gap: 22px;
+}
+.cthack.sheet.actor.character .character-sheet-header .identity {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.cthack.sheet.actor.character .character-sheet-header .identity p {
+  margin: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.cthack.sheet.actor.character .character-sheet-header .identity .name {
+  margin: 2px 0;
+  font-family: var(--font-primary);
+  font-size: 1.875rem;
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--cthack-sheet-text-color);
+  border: 0;
+  overflow-wrap: anywhere;
+}
+.cthack.sheet.actor.character .character-sheet-header .identity input.name {
+  height: auto;
+  padding: 0 0 2px;
+  background: transparent;
+  border-bottom: var(--cthack-field-border-dashed);
+  border-radius: 0;
+}
+.cthack.sheet.actor.character .character-sheet-header .identity .short-description {
+  font-size: 0.875rem;
+  font-style: italic;
+  color: var(--cthack-sheet-label-color);
+}
+.cthack.sheet.actor.character .character-sheet-header .identity .skills {
+  margin-top: 4px;
+  font-size: 0.875rem;
+}
+.cthack.sheet.actor.character .character-sheet-header .identity-fields {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr 1fr 2fr;
+  gap: 12px;
+}
+.cthack.sheet.actor.character .character-sheet-header .identity-fields label {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.cthack.sheet.actor.character .character-sheet-header .stat {
+  flex: none;
+  display: flex;
+  flex-direction: column;
   align-items: center;
+  gap: 4px;
+}
+.cthack.sheet.actor.character .character-sheet-header .stat-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 40px;
+  font-size: 1.875rem;
+  font-weight: 600;
+  line-height: 1;
+}
+.cthack.sheet.actor.character .character-sheet-header .stat-content input[type="number"] {
+  width: 52px;
+  height: 36px;
+  font-size: 1.375rem;
+  font-weight: 600;
+}
+.cthack.sheet.actor.character .character-sheet-header .stat-of {
+  font-size: 1.0625rem;
+  font-weight: 400;
+  color: var(--cthack-sheet-label-color);
+}
+.cthack.sheet.actor.character .character-sheet-header .step {
+  width: 32px;
+  height: 32px;
+  padding: 0;
   font-size: var(--cthack-fs-lg);
 }
-.cthack.sheet.actor.character .character-sheet-header .resource.armor .armor-bonus {
+.cthack.sheet.actor.character .character-sheet-header .armor-content i {
+  font-size: var(--cthack-fs-base);
+}
+.cthack.sheet.actor.character .character-sheet-header .armor-bonus {
   display: flex;
   align-items: center;
   gap: 4px;
 }
-.cthack.sheet.actor.character .character-sheet-header .resource.armor .armor-bonus input {
-  width: 3rem;
-  text-align: center;
-}
-.cthack.sheet.actor.character .character-sheet-header .resource label {
-  font-family: var(--font-secondary);
-  margin-bottom: 8px;
-}
-.cthack.sheet.actor.character .character-sheet-header .resource .resource-content {
-  display: flex;
-  flex: 1;
-  justify-content: center;
-  align-items: center;
-}
-.cthack.sheet.actor.character .character-sheet-header .resource .resource-content select {
-  color: var(--font-color-primary);
-}
-.cthack.sheet.actor.character .character-sheet-header .resource .resource-content option {
-  color: var(--font-color-primary);
-  background: var(--select-background-color);
-}
-.cthack.sheet.actor.character .character-sheet-header .resource .resource-content img {
-  border: none;
-  width: 80px;
-  height: 80px;
-}
-.cthack.sheet.actor.character .character-sheet-header .resource .resource-content.resource-lost select {
-  text-shadow: 0 0 10px red;
-}
-.cthack.sheet.actor.character .character-sheet-header .resource .hitpoints-content {
-  display: flex;
-  flex: 1;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-}
-.cthack.sheet.actor.character .character-sheet-header .resource .hitpoints-content input {
-  height: 40px;
+.cthack.sheet.actor.character .character-sheet-header .armor-bonus input[type="number"] {
   width: 40px;
-  text-align: center;
-  color: #fff;
 }
-.cthack.sheet.actor.character .editor {
-  min-height: 150px;
-}
-.cthack.sheet.actor.character .editor-container {
-  flex: 1;
-  position: relative;
-  margin: 0;
-  min-height: 200px;
-}
-.cthack.sheet.actor.character .editor-content {
-  margin: 0px 5px;
-  font-weight: normal;
-  font-size: var(--cthack-fs-md);
-}
-.cthack.sheet.actor.character .prosemirror menu {
-  font-size: var(--cthack-fs-xs);
-}
-.cthack.sheet.actor.character .prosemirror menu li {
-  margin: 0px 0px;
-}
-.cthack.sheet.actor.character .prosemirror menu button {
-  color: var(--font-color-primary);
-}
-.cthack.sheet.actor.character .prosemirror menu button:hover {
-  box-shadow: none;
-  background: lightslategray;
-  color: var(--font-color-primary);
-}
-.cthack.sheet.actor.character .prosemirror menu button.active {
-  box-shadow: none;
-  background: grey;
-  color: var(--font-color-primary);
-}
-.cthack.sheet.actor.character .equipment {
-  display: grid;
-  grid-template-columns: 1fr;
-  align-content: start;
-}
-.cthack.sheet.actor.character .equipment .items-list {
-  display: flex;
-  flex-direction: column;
-}
-.cthack.sheet.actor.character .equipment .items-list div.title {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.cthack.sheet.actor.character .equipment .items-list div.title input {
+.cthack.sheet.actor.character .character-sheet-header .adrenaline-img {
   width: 30px;
+  height: 30px;
+  border: 0;
+  cursor: pointer;
 }
-.cthack.sheet.actor.character .equipment .items-list div.title i {
-  padding: 10px 20px 0 0;
-  font-size: var(--cthack-fs-base);
-  padding-left: 50px;
+.cthack.sheet.actor.character .character-sheet-header .sheet-views {
+  flex: none;
+  display: flex;
+  gap: 8px;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0 0 0 20px;
+  border: 0;
+  border-left: var(--cthack-sheet-divider);
 }
-.cthack.sheet.actor.character .equipment .items-list .items-grid {
+.cthack.sheet.actor.character .character-sheet-header .sheet-views [data-tab] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  font-size: var(--cthack-fs-md);
+  color: var(--cthack-sheet-text-color);
+  background: var(--cthack-field-background);
+  border: var(--border-standard);
+  border-radius: 4px;
+}
+.cthack.sheet.actor.character .character-sheet-header .sheet-views [data-tab]:hover {
+  border-color: var(--cthack-sheet-accent);
+  text-shadow: none;
+}
+.cthack.sheet.actor.character .character-sheet-header .sheet-views [data-tab].active {
+  background: #782e22;
+  border-color: var(--cthack-sheet-accent);
+}
+.cthack.sheet.actor.character .character-sheet-header .conditions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.cthack.sheet.actor.character .character-sheet-header .condition {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 22px;
+  padding: 1px 9px;
+  font-size: var(--cthack-fs-sm);
+  font-weight: 600;
+  background: rgba(120, 46, 34, 0.45);
+  border: 1px solid var(--cthack-sheet-accent);
+  border-radius: 11px;
+}
+.cthack.sheet.actor.character .character-sheet-header .condition img {
+  width: 16px;
+  height: 16px;
+  border: 0;
+}
+.cthack.sheet.actor.character .character-sheet-header .header-groups {
+  display: flex;
+  gap: 24px;
+}
+.cthack.sheet.actor.character .character-sheet-header .saves {
+  flex: 0 0 320px;
+}
+.cthack.sheet.actor.character .character-sheet-header .saves-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 10px;
-  align-items: start;
+  column-gap: 16px;
+  padding-top: 2px;
 }
-.cthack.sheet.actor.character .equipment .items-list .item-line {
+.cthack.sheet.actor.character .character-sheet-header .save {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 33px;
+  border-bottom: var(--cthack-sheet-divider);
+}
+.cthack.sheet.actor.character .character-sheet-header .save .save-name {
+  flex: 1 1 auto;
+}
+.cthack.sheet.actor.character .character-sheet-header .save .save-value {
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+.cthack.sheet.actor.character .character-sheet-header .save input[type="number"] {
+  flex: none;
+  width: 36px;
+  height: 26px;
+}
+.cthack.sheet.actor.character .character-sheet-header .primary-save {
+  flex: none;
+  color: var(--cthack-sheet-star-color);
+}
+.cthack.sheet.actor.character .character-sheet-header button.primary-save {
+  width: 24px;
+  height: 24px;
+  min-height: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+.cthack.sheet.actor.character .character-sheet-header button.primary-save:hover:enabled i {
+  filter: drop-shadow(0 0 4px var(--cthack-sheet-star-color));
+}
+.cthack.sheet.actor.character .character-sheet-header button.primary-save i {
+  margin: 0;
+  color: var(--cthack-sheet-star-color);
+}
+.cthack.sheet.actor.character .character-sheet-header .dice-group {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.cthack.sheet.actor.character .character-sheet-header .tiles {
   display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 6px;
+  padding-top: 8px;
 }
-.cthack.sheet.actor.character .equipment .items-list .item-line.weapon {
-  grid-template-columns: minmax(0, 3fr) auto minmax(0, 2fr) minmax(0, 2fr);
-}
-.cthack.sheet.actor.character .equipment .items-list .item-line.other {
-  grid-template-columns: minmax(0, 4fr) auto minmax(0, 3fr);
-}
-.cthack.sheet.actor.character .equipment .items-list .item-line .item-name-img {
+.cthack.sheet.actor.character .character-sheet-header .tile {
   display: flex;
+  flex-direction: column;
   align-items: center;
+  justify-content: flex-start;
+  gap: 3px;
+  height: 108px;
+  padding: 6px 3px 0;
+  text-align: center;
+  color: var(--cthack-sheet-text-color);
+  background: rgba(0, 0, 0, 0.25);
+  border: var(--border-standard);
+  border-radius: 4px;
 }
-.cthack.sheet.actor.character .equipment .items-list .item-line .item-name-img img {
-  width: 30px;
-  height: 30px;
-  margin: 0 5px 0 5px;
+.cthack.sheet.actor.character .character-sheet-header .tile.rollable:hover {
+  background: rgba(120, 46, 34, 0.35);
+  border-color: var(--cthack-sheet-accent);
 }
-.cthack.sheet.actor.character .equipment .items-list .item-line .item-dice {
-  display: flex;
-  align-items: center;
+.cthack.sheet.actor.character .character-sheet-header .tile.is-fixed {
+  border-style: dashed;
 }
-.cthack.sheet.actor.character .equipment .items-list .item-line .item-dice img {
-  border: none;
-  width: 50px;
-  height: 50px;
+.cthack.sheet.actor.character .character-sheet-header .tile.resource-lost {
+  border-color: var(--cthack-sheet-accent);
+  box-shadow: inset 0 0 0 1px var(--cthack-sheet-accent);
 }
-.cthack.sheet.actor.character .equipment .items-list .item-line .item-dice img.dice-d20 {
-  width: 30px;
-  height: 30px;
+.cthack.sheet.actor.character .character-sheet-header .tile img {
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+  border: 0;
 }
-.cthack.sheet.actor.character .equipment .items-list .item-line .item-range,
-.cthack.sheet.actor.character .equipment .items-list .item-line .item-category {
+.cthack.sheet.actor.character .character-sheet-header .tile-label {
   display: flex;
   align-items: center;
   justify-content: center;
+  height: 2.2em;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.1;
 }
-.cthack.sheet.actor.character .equipment .items-list .item-line .has-description {
-  font-style: italic;
+.cthack.sheet.actor.character .character-sheet-header .tile-max {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--cthack-sheet-lost-color);
 }
-.cthack.sheet.actor.character .equipment .items-list .item-description {
+.cthack.sheet.actor.character .character-sheet-header .tile-fields {
   display: flex;
   align-items: center;
-  justify-content: left;
-  text-align: left;
+  gap: 2px;
 }
-.cthack.sheet.actor.character .equipment .items-list .item-summary {
+.cthack.sheet.actor.character .character-sheet-header .tile-fields select {
+  width: 27px;
+  height: 24px;
+  min-height: 0;
+  padding: 0;
+  font-size: var(--cthack-fs-sm);
+  line-height: 22px;
+}
+.cthack.sheet.actor.character .character-sheet-header .tile-fields .stat-of {
+  font-size: var(--cthack-fs-xs);
+}
+.cthack.sheet.actor.character .character-sheet-header .tile:has(.tile-fields) img {
+  width: 32px;
+  height: 32px;
+}
+.cthack.sheet.actor.character .character-sheet-header .tile:has(.tile-fields) .tile-label {
   font-size: var(--cthack-fs-sm);
 }
-.cthack.sheet.actor.character .abilities-magic {
+.cthack.sheet.actor.character .character-content > .tab.active {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding-top: 10px;
+}
+.cthack.sheet.actor.character .tab.biography.active,
+.cthack.sheet.actor.character .tab.character-notes.active {
   display: flex;
   flex-direction: column;
 }
-.cthack.sheet.actor.character .abilities-magic .abilities {
+.cthack.sheet.actor.character .tab.biography.active > prose-mirror,
+.cthack.sheet.actor.character .tab.character-notes.active > prose-mirror {
+  flex: 1;
+  min-height: 0;
+}
+.cthack.sheet.actor.character .tab.biography.active .biography-content,
+.cthack.sheet.actor.character .tab.character-notes.active .biography-content,
+.cthack.sheet.actor.character .tab.biography.active .notes-content,
+.cthack.sheet.actor.character .tab.character-notes.active .notes-content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 10px 6px 0 0;
+  line-height: 1.5;
+}
+.cthack.sheet.actor.character .tab.equipment.active {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
+  gap: 28px;
+}
+.cthack.sheet.actor.character .sheet-column {
+  min-height: 0;
+  padding-right: 6px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.cthack.sheet.actor.character .section-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  border-bottom: var(--border-standard);
+}
+.cthack.sheet.actor.character .section-head .sheet-section {
+  flex: 1 1 auto;
+  border: 0;
+}
+.cthack.sheet.actor.character .section-head .slot {
+  font-size: 0.6875rem;
+}
+.cthack.sheet.actor.character .encumbrance {
+  white-space: nowrap;
+  font-size: var(--cthack-fs-sm);
+  color: var(--cthack-sheet-label-color);
+}
+.cthack.sheet.actor.character .encumbrance b {
+  font-size: 0.9375rem;
+  color: var(--cthack-sheet-text-color);
+}
+.cthack.sheet.actor.character .encumbrance input[type="number"] {
+  width: 36px;
+  height: 24px;
+}
+.cthack.sheet.actor.character .slot {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  text-align: center;
+}
+.cthack.sheet.actor.character .slot img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  border: 0;
+}
+.cthack.sheet.actor.character .slot img.dice-d20 {
+  width: 30px;
+  height: 30px;
+}
+.cthack.sheet.actor.character .item-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  cursor: pointer;
+  list-style: none;
+  border-bottom: var(--cthack-sheet-divider);
+}
+.cthack.sheet.actor.character .item-line .item-img {
+  flex: none;
+  width: 32px;
+  height: 32px;
+}
+.cthack.sheet.actor.character .item-line .item-img img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  border: 0;
+}
+.cthack.sheet.actor.character .item-line .item-text {
+  flex: 1 1 auto;
+  min-width: 0;
   display: flex;
   flex-direction: column;
 }
-.cthack.sheet.actor.character .abilities-magic .abilities .title {
-  border: none;
-  font-size: var(--cthack-fs-md);
-  font-weight: bold;
-  margin: 5px 0 5px 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+.cthack.sheet.actor.character .item-line .item-name,
+.cthack.sheet.actor.character .item-line .item-name-img {
+  font-weight: 600;
+  line-height: 1.25;
 }
-.cthack.sheet.actor.character .abilities-magic .abilities .title a {
-  padding-left: 10px;
-  font-size: var(--cthack-fs-xs);
-  display: flex;
-  justify-content: center;
-  align-items: center;
+.cthack.sheet.actor.character .item-line .item-sub {
+  font-size: var(--cthack-fs-sm);
+  line-height: 1.25;
+  color: var(--cthack-sheet-label-color);
 }
-.cthack.sheet.actor.character .abilities-magic .magics {
-  display: flex;
-  flex-direction: column;
+.cthack.sheet.actor.character .item-dice.is-empty {
+  opacity: 0.5;
 }
-.cthack.sheet.actor.character .abilities-magic .magics .title {
-  border: none;
-  font-size: var(--cthack-fs-md);
-  font-weight: bold;
-  margin: 5px 0 5px 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+.cthack.sheet.actor.character .tile.context {
+  border-color: var(--cthack-sheet-accent);
 }
-.cthack.sheet.actor.character .abilities-magic .magics .title a {
-  padding-left: 10px;
-  font-size: var(--cthack-fs-xs);
-  display: flex;
-  justify-content: center;
-  align-items: center;
+.cthack.sheet.actor.character .item.context .item-line {
+  background: rgba(120, 46, 34, 0.35);
 }
-.cthack.sheet.actor.character .abilities-magic .grid-abilities {
-  display: grid;
-  grid-template-columns: 1fr;
-  grid-gap: 5px;
-  padding-left: 10px;
-  align-items: center;
-  font-size: var(--cthack-fs-base);
+.cthack.sheet.actor.character .use {
+  height: 26px;
+  padding: 0 12px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border: 1px solid var(--cthack-sheet-pip-color);
+  border-radius: 13px;
 }
-.cthack.sheet.actor.character .abilities-magic .grid-abilities .item-line {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  height: 40px;
+.cthack.sheet.actor.character .use:disabled {
+  color: var(--cthack-field-disabled-color);
+  border-style: dashed;
+  opacity: 1;
 }
-.cthack.sheet.actor.character .abilities-magic .grid-abilities .item-line .item-name {
-  font-weight: bold;
-  display: flex;
-  align-items: center;
+.cthack.sheet.actor.character .item-description {
+  padding: 6px 8px 8px 40px;
+  font-size: 0.875rem;
+  line-height: 1.45;
 }
-.cthack.sheet.actor.character .abilities-magic .grid-abilities .item-line .item-name img {
+.cthack.sheet.actor.character .item-description p {
+  margin: 0 0 6px;
+}
+.cthack.sheet.actor.character .misc,
+.cthack.sheet.actor.character .magics {
+  padding-top: 14px;
+}
+.cthack.sheet.actor.character .equipment-content {
+  padding-top: 6px;
+  line-height: 1.45;
+}
+.cthack.sheet.actor.character .misc prose-mirror {
+  min-height: 110px;
+}
+.cthack.sheet.actor.character prose-mirror button,
+.cthack.sheet.actor.character prose-mirror button i,
+.cthack.sheet.actor.character prose-mirror button span {
+  --button-text-color: var(--cthack-sheet-text-color);
+  --button-hover-text-color: var(--cthack-sheet-text-color);
+  --color-form-label-hover: var(--cthack-sheet-text-color);
+  color: var(--cthack-sheet-text-color);
+}
+.cthack.sheet.actor.character prose-mirror menu {
+  --color-control-hover: rgba(255, 255, 255, 0.15);
+}
+.cthack.sheet.actor.character prose-mirror button.toggle:enabled {
+  display: block;
   width: 30px;
   height: 30px;
-  margin: 0 5px 0 5px;
+  background: var(--cthack-field-background);
+  border: var(--border-standard);
+  border-radius: 3px;
 }
-.cthack.sheet.actor.character .abilities-magic .grid-abilities .item-line .item-use {
-  display: flex;
-  align-items: center;
-}
-.cthack.sheet.actor.character .abilities-magic .grid-abilities .item-line .item-use-last {
-  display: flex;
-  align-items: center;
-}
-.cthack.sheet.actor.character .abilities-magic .grid-abilities .has-description {
-  font-style: italic;
-}
-.cthack.sheet.actor.character .abilities-magic .grid-magics {
-  display: grid;
-  grid-template-columns: 1fr;
-  grid-gap: 5px;
-  padding-left: 10px;
-  align-items: center;
-  font-size: var(--cthack-fs-base);
-}
-.cthack.sheet.actor.character .abilities-magic .grid-magics .item-line {
-  display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr;
-  height: 40px;
-}
-.cthack.sheet.actor.character .abilities-magic .grid-magics .item-line select {
-  height: 40px;
-}
-.cthack.sheet.actor.character .abilities-magic .grid-magics .item-line .item-name {
-  font-weight: bold;
-  display: flex;
-  align-items: center;
-}
-.cthack.sheet.actor.character .abilities-magic .grid-magics .item-line .item-name img {
-  width: 30px;
-  height: 30px;
-  margin: 0 5px 0 5px;
-}
-.cthack.sheet.actor.character .abilities-magic .grid-magics .item-line .item-dice {
-  display: flex;
-  align-items: center;
-}
-.cthack.sheet.actor.character .abilities-magic .grid-magics .item-line .item-dice img {
-  border: none;
-  width: 50px;
-  height: 50px;
-}
-.cthack.sheet.actor.character .abilities-magic .grid-magics .item-line .item-dice img.dice-d20 {
-  width: 30px;
-  height: 30px;
-}
-.cthack.sheet.actor.character .abilities-magic .grid-magics .item-line .item-subtype {
-  display: flex;
-  align-items: center;
-}
-.cthack.sheet.actor.character .abilities-magic .grid-magics .item-line .item-incantation {
-  display: flex;
-  align-items: center;
-}
-.cthack.sheet.actor.character .abilities-magic .grid-magics .has-description {
-  font-style: italic;
+.cthack.sheet.actor.character prose-mirror .editor-content {
+  padding: 6px 36px 0 0;
+  line-height: 1.5;
 }
 .cthack.sheet.actor.opponent {
   display: flex;
   flex-direction: column;
   height: 100%;
-}
-.cthack.sheet.actor.opponent #context-menu {
-  width: 50px;
-  text-align: left;
 }
 .cthack.sheet.actor.opponent .window-content {
   display: flex;
@@ -1289,10 +1341,6 @@ body.theme-light .cthack.sheet.actor.character .sidebar .image-container .hover-
   min-height: 0;
   overflow: hidden;
   padding: 20px;
-}
-.cthack.sheet.actor.opponent nav#context-menu {
-  text-align: left;
-  width: auto;
 }
 .cthack.sheet.actor.opponent nav.sheet-tabs {
   border-top: 0;

@@ -55,6 +55,43 @@ export default class CtHackActorSheet extends CtHackDocumentSheetMixin(sheets.Ac
     },
   }
 
+  /**
+   * Parts not refreshed because a text was being written in them.
+   * @type {Set<string>}
+   */
+  #skippedParts = new Set()
+
+  /**
+   * Do not refresh a part whose text editor is open : it would be replaced and the text being written lost, for example when the
+   * character takes damage meanwhile. The part is refreshed when the editor closes.
+   * @override
+   */
+  _configureRenderOptions(options) {
+    super._configureRenderOptions(options)
+    if (options.isFirstRender) return
+    options.parts = options.parts.filter((partId) => {
+      const isWriting = !!this.parts[partId]?.querySelector("prose-mirror[open]")
+      if (isWriting) this.#skippedParts.add(partId)
+      return !isWriting
+    })
+  }
+
+  /** @override */
+  async _onFirstRender(context, options) {
+    await super._onFirstRender(context, options)
+    this.#skippedParts.clear()
+    // A click on a die or a button of an item line does not open its description
+    this.element.addEventListener("click", (event) => {
+      if (event.target.closest("summary :is([data-action], [data-die])")) event.preventDefault()
+    })
+    this.element.addEventListener("close", (event) => {
+      if (event.target.tagName !== "PROSE-MIRROR" || !this.#skippedParts.size) return
+      const parts = [...this.#skippedParts]
+      this.#skippedParts.clear()
+      this.render({ parts })
+    })
+  }
+
   /** @override */
   async _onRender(context, options) {
     await super._onRender(context, options)
@@ -80,6 +117,106 @@ export default class CtHackActorSheet extends CtHackDocumentSheetMixin(sheets.Ac
       locked: this.isPlayMode,
     })
     return context
+  }
+
+  /**
+   * Create the context menu of the items of the sheet. To call once, on the first render: the menu listens to the element of the sheet,
+   * which is kept from one render to the next.
+   * @param {string} selector CSS selector of the items, which must have a data-item-id attribute
+   * @protected
+   */
+  _createItemContextMenu(selector) {
+    new ux.ContextMenu.implementation(this.element, selector, this._getItemContextOptions(), {
+      jQuery: false,
+      fixed: true, // Positioned at the cursor, outside the sheet: the scrolling columns do not crop it
+      classes: ["cthack-context-menu"],
+    })
+  }
+
+  /**
+   * Entries of the context menu of an item, in three groups: uses of an ability, chat, then management of the item.
+   * @returns {ContextMenuEntry[]}
+   * @protected
+   */
+  _getItemContextOptions() {
+    const getItem = (li) => this.document.items.get(li.dataset.itemId)
+    const entry = (group, label, icon, isVisible, onClick, classes = "") => ({
+      group,
+      label,
+      icon: `fa-solid ${icon}`,
+      classes,
+      visible: (li) => {
+        const item = getItem(li)
+        return !!item?.isOwner && !!isVisible(item)
+      },
+      onClick: (event, li) => onClick(getItem(li)),
+    })
+    const hasChat = (item) => this.document.type === "character" && item.system.hasDescription
+
+    return [
+      entry(
+        "uses",
+        "CTHACK.ContextMenuUse",
+        "fa-bolt",
+        (item) => item.system.isUsable,
+        (item) => item.system.use(),
+      ),
+      // With a single use, recovering one is the same as recovering all
+      entry(
+        "uses",
+        "CTHACK.ContextMenuIncreaseUse",
+        "fa-rotate-left",
+        (item) => item.system.isIncreaseable && item.system.uses.max !== 1,
+        (item) => item.system.increase(),
+      ),
+      entry(
+        "uses",
+        "CTHACK.ContextMenuResetUse",
+        "fa-battery-full",
+        (item) => item.system.isResetable,
+        (item) => item.system.resetUse(),
+      ),
+      entry("chat", "CTHACK.ContextMenuSendToChatAll", "fa-comments", hasChat, (item) => this.#sendItemToChat(item)),
+      entry(
+        "chat",
+        "CTHACK.ContextMenuSendToChatGM",
+        "fa-user-secret",
+        (item) => hasChat(item) && !game.user.isGM,
+        (item) => this.#sendItemToChat(item, { whisper: ChatMessage.getWhisperRecipients("GM").map((u) => u.id) }),
+      ),
+      entry(
+        "manage",
+        "CTHACK.ContextMenuEdit",
+        "fa-pen-to-square",
+        () => true,
+        (item) => item.sheet.render({ force: true }),
+      ),
+      entry(
+        "manage",
+        "CTHACK.ContextMenuDelete",
+        "fa-trash-can",
+        () => true,
+        async (item) => {
+          if (item.type === "definition") await this.document.deleteEffectFromItem(item)
+          await this.document.deleteEmbeddedDocuments("Item", [item.id])
+        },
+        "is-danger",
+      ),
+    ]
+  }
+
+  /**
+   * Send the description of an item to the chat.
+   * @param {CtHackItem} item
+   * @param {object} [messageData] Additional data of the message, such as its recipients
+   */
+  async #sendItemToChat(item, messageData = {}) {
+    await ChatMessage.create({
+      user: game.user.id,
+      speaker: ChatMessage.getSpeaker({ actor: this.document, scene: canvas.scene }),
+      content: await foundry.applications.handlebars.renderTemplate("systems/cthack/templates/chat/item-description.hbs", { item }),
+      ...messageData,
+    })
   }
 
   /**
@@ -138,6 +275,8 @@ export default class CtHackActorSheet extends CtHackDocumentSheetMixin(sheets.Ac
     event.preventDefault()
     const modes = this.constructor.SHEET_MODES
     this._sheetMode = this.isEditMode ? modes.PLAY : modes.EDIT
+    // Closing an editor saves its text
+    for (const editor of this.element.querySelectorAll("prose-mirror[open]")) editor.open = false
     await this.submit()
     this.render()
   }

@@ -1,0 +1,82 @@
+// Menu du clic droit des fiches : Foundry l'ajoute à la fin de la page, hors de la fiche
+#context-menu.cthack-context-menu {
+  min-width: 220px;
+  padding: 4px 0;
+  font-family: var(--font-sans);
+  color: var(--cthack-sheet-text-color);
+  background: #1b1916;
+  border: 1px solid #782e22;
+  border-radius: 4px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.7);
+
+  .context-group {
+    margin: 0;
+    padding: 4px 0;
+    border-bottom: var(--cthack-sheet-divider);
+    &:last-child {
+      border-bottom: 0;
+    }
+  }
+
+  .context-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 14px;
+    font-size: 0.875rem;
+    line-height: 1.2;
+    border: 0;
+    > i {
+      width: 20px;
+      margin: 0;
+      font-size: 0.9375rem;
+      text-align: center;
+      color: var(--cthack-sheet-star-color);
+    }
+    &:hover {
+      color: #fff;
+      background: rgba(120, 46, 34, 0.6);
+    }
+    &.is-danger,
+    &.is-danger > i {
+      color: var(--cthack-sheet-lost-color);
+    }
+    &.is-danger:hover,
+    &.is-danger:hover > i {
+      color: #fff;
+    }
+  }
+}
+
+// Choix de la valeur d'un dé : une rangée de boutons, la valeur actuelle en évidence
+#context-menu.cthack-context-menu.die-menu {
+  min-width: 0;
+  max-width: none;
+  padding: 4px;
+
+  .context-items {
+    display: flex;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+  }
+
+  .context-item {
+    justify-content: center;
+    min-width: 40px;
+    height: 34px;
+    padding: 0 8px;
+    font-weight: 600;
+    background: var(--cthack-field-background);
+    border: 1px solid var(--cthack-field-border);
+    border-radius: 4px;
+    &:hover {
+      background: rgba(120, 46, 34, 0.6);
+      border-color: var(--cthack-sheet-accent);
+    }
+    &.is-current {
+      color: var(--cthack-sheet-star-color);
+      border-color: var(--cthack-sheet-star-color);
+    }
+  }
+}

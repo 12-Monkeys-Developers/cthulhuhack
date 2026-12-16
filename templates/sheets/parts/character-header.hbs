@@ -1,185 +1,151 @@
+{{!-- En-tête de la fiche de personnage, visible sur toutes les pages : identité, santé, Fortune, navigation, conditions, sauvegardes et dés --}}
 <header class="character-sheet-header">
-    <div class="name" data-name="{{actor.name}}">
-      {{#if unlocked}}
-        {{formInput fields.name value=actor.name}}
-      {{else}}
-        <div data-action="searchName" data-name="{{actor.name}}" data-tooltip="{{localize 'TOOLTIPS.SearchName'}}">{{actor.name}}</div>
-      {{/if}}
-    </div>
+  <div class="image-container">
+    {{#if unlocked}}
+      <img class="editable-image" src="{{actor.img}}" data-action="editImage" data-edit="img" data-uuid="{{actor.uuid}}" data-tooltip="{{localize 'TOOLTIPS.SelectImage'}}" alt="{{localize 'TOOLTIPS.SelectImage'}}"/>
+    {{else}}
+      <img class="actor-image" src="{{actor.img}}" alt="{{actor.name}}"/>
+      <a class="hover-icon" data-action="shareImage" data-tooltip="{{localize 'TOOLTIPS.ShowImage'}}" data-image="{{actor.img}}" data-name="{{actor.name}}"><i class="fas fa-image fa-fw"></i></a>
+    {{/if}}
+  </div>
 
-    <div class="header-occupation">
-      <div class="occupation-archetype" data-tooltip="{{#if system.hasArchetype}} Archetype {{system.archetype}}{{/if}}">
-        {{#if system.hasOccupation}}{{system.occupation}} {{#if system.hasSkills}}({{system.skills}}){{/if}}{{/if}}
-      </div>
-    </div>
-
-    {{#unless unlocked}}
-        {{#if system.hasShortDescription}}
-          <div class="short-description">
-            {{system.shortDescription}}
-          </div>
+  <div class="header-main">
+    <div class="header-top">
+      <div class="identity">
+        {{#if unlocked}}
+          <input class="name" name="name" type="text" value="{{actor.name}}" aria-label="{{localize 'CTHACK.Name'}}"/>
+        {{else}}
+          {{#if (or system.hasArchetype system.hasOccupation)}}
+            <p class="sheet-label">{{system.archetype}}{{#if (and system.hasArchetype system.hasOccupation)}} · {{/if}}{{system.occupation}}</p>
+          {{/if}}
+          <h1 class="name" data-action="searchName" data-name="{{actor.name}}" data-tooltip="{{localize 'TOOLTIPS.SearchName'}}">{{actor.name}}</h1>
+          {{#if system.hasShortDescription}}<p class="short-description">{{system.shortDescription}}</p>{{/if}}
+          {{#if system.hasSkills}}<p class="skills"><span class="sheet-label">{{localize "CTHACK.Skills"}}</span> {{system.skills}}</p>{{/if}}
         {{/if}}
-    {{/unless}}
+      </div>
+
+      {{#if displayHP}}
+        <div class="stat hitpoints">
+          <span class="sheet-label">{{localize "CTHACK.HitPoints"}}</span>
+          <div class="stat-content hitpoints-content">
+            {{#if locked}}<button type="button" class="step" data-action="adjustHp" data-delta="-1" aria-label="{{localize 'CTHACK.HitPointsRemove'}}">−</button>{{/if}}
+            {{formInput systemFields.hp.fields.value value=system.hp.value name="system.hp.value" aria=(object label=(localize "CTHACK.HitPoints"))}}
+            <span class="stat-of">/</span>
+            {{#if unlocked}}
+              {{formInput systemFields.hp.fields.max value=system.hp.max name="system.hp.max" aria=(object label=(localize "CTHACK.HitPointsMax"))}}
+            {{else}}
+              <span class="stat-of">{{system.hp.max}}</span>
+              <button type="button" class="step" data-action="adjustHp" data-delta="1" aria-label="{{localize 'CTHACK.HitPointsAdd'}}">+</button>
+            {{/if}}
+          </div>
+        </div>
+
+        <div class="stat armor">
+          <span class="sheet-label" data-tooltip="{{localize 'CTHACK.ArmorPoints'}}">{{localize "CTHACK.ArmorName"}}</span>
+          <div class="stat-content armor-content">
+            <span class="armor-value" {{#if system.armorDetail}}data-tooltip="{{system.armorDetail}}"{{/if}}>{{system.armor}}</span>
+            {{#if system.hasHeavyArmorDisadvantage}}
+              <i class="fa-solid fa-weight-hanging" data-tooltip="{{localize 'CTHACK.HeavyArmorDisadvantage'}}"></i>
+            {{/if}}
+            {{#if unlocked}}
+              <span class="armor-bonus" data-tooltip="{{localize 'CTHACK.ArmorBonus'}}">
+                <span class="stat-of">+</span>
+                {{formInput systemFields.armorBonus value=system.armorBonus name="system.armorBonus" aria=(object label=(localize "CTHACK.ArmorBonus"))}}
+              </span>
+            {{/if}}
+          </div>
+        </div>
+      {{/if}}
+
+      {{#if (isEnabled "Adrenaline")}}
+        <div class="stat fortune">
+          <span class="sheet-label">{{localize "CTHACK.Fortune"}}</span>
+          <div class="stat-content adrenaline">
+            <img class="adrenaline-img" data-action="toggleAdrenaline" data-adrenaline="1" src="{{getAdrenalineImage system.attributes.adrenaline1.value}}" alt="{{localize 'CTHACK.Adrenaline1'}}"/>
+            <img class="adrenaline-img" data-action="toggleAdrenaline" data-adrenaline="2" src="{{getAdrenalineImage system.attributes.adrenaline2.value}}" alt="{{localize 'CTHACK.Adrenaline2'}}"/>
+          </div>
+        </div>
+      {{/if}}
+
+      {{!-- Des liens et non des <button> : Foundry désactive les boutons d'une fiche en lecture seule. L'icône est inerte : l'onglet se lit sur la cible du clic --}}
+      <nav class="sheet-views tabs" aria-label="{{localize 'SHEETS.FormNavLabel'}}">
+        {{#each tabs as |tab|}}
+          <a class="{{tab.cssClass}}" role="button" data-action="tab" data-group="{{tab.group}}" data-tab="{{tab.id}}" data-tooltip="{{tab.label}}" aria-label="{{localize tab.label}}"><i class="{{tab.icon}}" inert></i></a>
+        {{/each}}
+      </nav>
+    </div>
 
     {{#if unlocked}}
-      <div class="occupation">
-        <label>{{localize "CTHACK.Occupation"}}</label>
-        {{formInput systemFields.occupation value=system.occupation}}
-        <label>{{localize "CTHACK.Skills"}}</label>
-        {{formInput systemFields.skills value=system.skills}}
-      </div>
-      <div class="archetype">
-        <label>{{localize "CTHACK.Archetype"}}</label>
-        {{formInput systemFields.archetype value=system.archetype}}
-      </div>
-      <div class="short-description">
-        {{formInput systemFields.shortDescription value=system.shortDescription name="system.shortDescription" elementType="input" placeholder=(localize "CTHACK.ShortDescription")}}
+      <div class="identity-fields">
+        <label><span class="sheet-label">{{localize "CTHACK.Occupation"}}</span>{{formInput systemFields.occupation value=system.occupation}}</label>
+        <label><span class="sheet-label">{{localize "CTHACK.Skills"}}</span>{{formInput systemFields.skills value=system.skills}}</label>
+        <label><span class="sheet-label">{{localize "CTHACK.Archetype"}}</span>{{formInput systemFields.archetype value=system.archetype}}</label>
+        <label><span class="sheet-label">{{localize "CTHACK.ShortDescription"}}</span>{{formInput systemFields.shortDescription value=system.shortDescription name="system.shortDescription" elementType="input"}}</label>
       </div>
     {{/if}}
-    <div class="resources {{getNbRessources}}">
-      <div class="resource draggable" data-drag="true" data-drag-type="resource" data-drag-target="flashlights" data-drag-value="{{system.attributes.flashlights.value}}">
-          <label class="resource-label resource-name {{#if (isDiceRollable system.attributes.flashlights.value)}}rollable{{/if}}" data-action="rollResource" data-resource="flashlights" data-tooltip="{{localize 'CTHACK.FlashLightsDesc'}}" data-tooltip-direction="UP">{{localize "CTHACK.FlashLights"}}</label>
-          <div class="resource-content {{#if hasLostFlashlights}}resource-lost{{/if}}">
-              {{#if unlocked}}
-                {{formInput systemFields.attributes.fields.flashlights.fields.value value=system.attributes.flashlights.value choices=diceValues}}
-                (
-                {{formInput systemFields.attributes.fields.flashlights.fields.max value=system.attributes.flashlights.max choices=diceMaxValues}}
-                )
-              {{else}}
-                <img src="{{ concat 'systems/cthack/ui/dice/' system.attributes.flashlights.value '.webp'}}" data-tooltip="{{localize "TOOLTIPS.Max"}} {{system.attributes.flashlights.max}}"/>
-              {{/if}}
-          </div>
-      </div>
-      <div class="resource draggable" data-drag="true" data-drag-type="resource" data-drag-target="smokes" data-drag-value="{{system.attributes.smokes.value}}">
-          <label class="resource-label resource-name {{#if (isDiceRollable system.attributes.smokes.value)}}rollable{{/if}}" data-action="rollResource" data-resource="smokes" data-tooltip="{{localize 'CTHACK.SmokesDesc'}}" data-tooltip-direction="UP">{{localize "CTHACK.Smokes"}}</label>
-          <div class="resource-content {{#if hasLostSmokes}}resource-lost{{/if}}">
-              {{#if unlocked}}
-                {{formInput systemFields.attributes.fields.smokes.fields.value value=system.attributes.smokes.value choices=diceValues}}
-                (
-                {{formInput systemFields.attributes.fields.smokes.fields.max value=system.attributes.smokes.max choices=diceMaxValues}}
-                )
-                {{else}}
-                <img src="{{ concat 'systems/cthack/ui/dice/' system.attributes.smokes.value '.webp'}}" data-tooltip="{{localize "TOOLTIPS.Max"}} {{system.attributes.smokes.max}}"/>
-              {{/if}}
-          </div>
-      </div>
-      <div class="resource draggable" data-drag="true" data-drag-type="resource" data-drag-target="sanity" data-drag-value="{{system.attributes.sanity.value}}">
-          <label class="resource-label resource-name {{#if (isDiceRollable system.attributes.sanity.value)}}rollable{{/if}}" data-action="rollResource" data-resource="sanity" data-tooltip="{{localize 'CTHACK.SanityDesc'}}" data-tooltip-direction="UP">{{localize "CTHACK.Sanity"}}</label>
-          <div class="resource-content {{#if hasLostSanity}}resource-lost{{/if}}">
-              {{#if unlocked}}
-                {{formInput systemFields.attributes.fields.sanity.fields.value value=system.attributes.sanity.value choices=diceValues}}
-                (
-                {{formInput systemFields.attributes.fields.sanity.fields.max value=system.attributes.sanity.max choices=diceMaxValues}}
-                )
-              {{else}}
-                <img src="{{ concat 'systems/cthack/ui/dice/' system.attributes.sanity.value '.webp'}}" data-tooltip="{{localize "TOOLTIPS.Max"}} {{system.attributes.sanity.max}}"/>
-              {{/if}}
-          </div>
-      </div>
 
-      {{#if (isEnabled "Wealth")}}
-        <div class="resource draggable" data-drag="true" data-drag-type="resource" data-drag-target="wealthDice" data-drag-value="{{system.attributes.wealthDice.value}}">
-            <label for="wealthDice.value" class="resource-label wealth-name {{#if isWealthAsResource}}rollable{{/if}}" data-action="rollResource" data-resource="wealthDice">{{localize "CTHACK.Wealth"}}</label>
-            <div class="resource-content {{#if hasLostWealthDice}}resource-lost{{/if}}">
-                {{#if unlocked}}
-                  {{#if isWealthAsResource}}
-                    {{formInput systemFields.attributes.fields.wealthDice.fields.value value=system.attributes.wealthDice.value choices=diceValues}}
-                      (
-                      {{formInput systemFields.attributes.fields.wealthDice.fields.max value=system.attributes.wealthDice.max choices=diceMaxValues}}
-                      )
-                  {{else}}
-                    {{formInput systemFields.attributes.fields.wealthDice.fields.value value=system.attributes.wealthDice.value choices=diceValues}}
-                  {{/if}}
-                {{else}}
-                  <img src="{{ concat 'systems/cthack/ui/dice/' system.attributes.wealthDice.value '.webp'}}" data-tooltip="{{localize "TOOLTIPS.Max"}} {{system.attributes.wealthDice.max}}"/>
-                {{/if}}
+    {{#if conditions.length}}
+      <div class="conditions">
+        <span class="sheet-label">{{localize "CTHACK.Conditions"}}</span>
+        {{#each conditions as |condition|}}
+          <span class="condition item character-contextmenu" data-item-id="{{condition.id}}" data-tooltip="{{condition.enrichedDescription}}">{{#if condition.hasImage}}<img src="{{condition.img}}" alt=""/>{{/if}}{{condition.name}}</span>
+        {{/each}}
+      </div>
+    {{/if}}
+
+    <div class="header-groups">
+      <section class="saves">
+        <h2 class="sheet-section">{{localize "CTHACK.Saves"}}</h2>
+        <div class="saves-grid">
+          {{#each savesContext as |save|}}
+            <div class="save draggable" data-save="{{save.key}}" data-drag="true" data-drag-type="save" data-drag-target="{{save.key}}" data-drag-value="{{save.value}}">
+              <a class="save-name rollable" data-action="rollSave" data-tooltip="{{localize (toDesc save.key)}}" data-tooltip-direction="UP" data-tooltip-class="tooltip-save">{{localize save.label}}</a>
+              {{#if @root.unlocked}}
+                <button type="button" class="primary-save" data-action="togglePrimarySave" data-tooltip="CTHACK.PrimarySaveHint" aria-label="{{localize 'CTHACK.PrimarySave'}} : {{localize save.label}}" aria-pressed="{{save.advantage}}"><i class="{{#if save.advantage}}fa-solid{{else}}fa-regular{{/if}} fa-star" inert></i></button>
+                {{formInput save.valueField value=save.sourceValue name=save.valueName}}
+              {{else}}
+                {{#if save.advantage}}<i class="primary-save fa-solid fa-star" data-tooltip="CTHACK.PrimarySaveHint" role="img" aria-label="{{localize 'CTHACK.PrimarySave'}}"></i>{{/if}}
+                <b class="save-value">{{save.value}}</b>
+              {{/if}}
             </div>
+          {{/each}}
         </div>
-      {{/if}}
+      </section>
 
-      {{#if (and (isEnabled "MiscellaneousResource") (or unlocked system.attributes.miscellaneous.value))}}
-          <div class="resource draggable" data-drag="true" data-drag-type="resource" data-drag-target="miscellaneous" data-drag-value="{{system.attributes.miscellaneous.value}}">
-              <label for="miscellaneous.value" class="resource-label miscellaneous-name {{#if (isDiceRollable system.attributes.miscellaneous.value)}}rollable{{/if}} {{#if hasLostMiscellaneous}}resource-lost{{/if}}" data-action="rollResource" data-resource="miscellaneous">{{getMiscellaneousValue}}</label>
-              <div class="resource-content {{#if hasLostMiscellaneous}}resource-lost{{/if}}">
-                  {{#if unlocked}}
-                    {{formInput systemFields.attributes.fields.miscellaneous.fields.value value=system.attributes.miscellaneous.value choices=diceValues}}
-                    (
-                    {{formInput systemFields.attributes.fields.miscellaneous.fields.max value=system.attributes.miscellaneous.max choices=diceMaxValues}}
-                    )
-                  {{else}}
-                    <img src="{{ concat 'systems/cthack/ui/dice/' system.attributes.miscellaneous.value '.webp'}}" data-tooltip="{{localize "TOOLTIPS.Max"}} {{system.attributes.miscellaneous.max}}"/>
-                  {{/if}}
-              </div>
-          </div>
-      {{/if}}
-
-    </div>
-    <div class="fight {{getNbFightColumns}}">
-      {{#if displayHP}}
-        <div class="resource hitpoints">
-              <label class="resource-label">{{localize "CTHACK.HitPoints"}}</label>
-              <div class="hitpoints-content">
-                  {{formInput systemFields.hp.fields.value value=system.hp.value name="system.hp.value"}}
-                  /
-                  {{formInput systemFields.hp.fields.max value=system.hp.max name="system.hp.max" disabled=locked}}
-              </div>
-        </div>
-      {{/if}}
-
-      {{#if displayHP}}
-        <div class="resource armor">
-              <label class="resource-label" data-tooltip="{{localize 'CTHACK.ArmorPoints'}}">{{localize "CTHACK.ArmorName"}}</label>
-              <div class="armor-content">
-                  <span class="armor-value" {{#if system.armorDetail}}data-tooltip="{{system.armorDetail}}"{{/if}}>{{system.armor}}</span>
-                  {{#if system.hasHeavyArmorDisadvantage}}
-                    <i class="fa-solid fa-weight-hanging" data-tooltip="{{localize 'CTHACK.HeavyArmorDisadvantage'}}"></i>
-                  {{/if}}
-              </div>
-              {{#if unlocked}}
-                <div class="armor-bonus" data-tooltip="{{localize 'CTHACK.ArmorBonus'}}">
-                  + {{formInput systemFields.armorBonus value=system.armorBonus name="system.armorBonus"}}
+      {{#each diceGroups as |group|}}
+        <section class="dice-group {{group.id}}" style="flex-grow: {{group.tiles.length}}">
+          <h2 class="sheet-section">{{localize group.label}}</h2>
+          <div class="tiles">
+            {{#each group.tiles as |tile|}}
+              {{#if @root.unlocked}}
+                <div class="tile {{#if tile.lost}}resource-lost{{/if}}">
+                  <img src="{{tile.img}}" alt=""/>
+                  <span class="tile-label">{{tile.label}}</span>
+                  <span class="tile-fields">
+                    {{formInput tile.valueField value=tile.value choices=tile.choices aria=(object label=tile.label)}}
+                    {{#if tile.maxField}}
+                      <span class="stat-of">/</span>
+                      {{formInput tile.maxField value=tile.max choices=@root.diceMaxValues aria=(object label=(concat tile.label " (max)"))}}
+                    {{/if}}
+                  </span>
+                </div>
+              {{else if tile.rollable}}
+                <a class="tile rollable draggable {{#if tile.lost}}resource-lost{{/if}}" data-action="{{tile.action}}" data-resource="{{tile.key}}" data-die="{{tile.key}}" data-drag="true" data-drag-type="{{tile.dragType}}" data-drag-target="{{tile.key}}" data-drag-value="{{tile.value}}" {{#if tile.tooltip}}data-tooltip="{{tile.tooltip}}" data-tooltip-direction="UP"{{/if}}>
+                  <img src="{{tile.img}}" alt="{{tile.value}}"/>
+                  <span class="tile-label">{{tile.label}}</span>
+                  {{#if tile.lost}}<span class="tile-max">max {{tile.max}}</span>{{/if}}
+                </a>
+              {{else}}
+                <div class="tile is-fixed {{#if tile.lost}}resource-lost{{/if}}" data-die="{{tile.key}}" {{#if tile.tooltip}}data-tooltip="{{tile.tooltip}}" data-tooltip-direction="UP"{{/if}}>
+                  <img src="{{tile.img}}" alt="{{tile.value}}"/>
+                  <span class="tile-label">{{tile.label}}</span>
+                  {{#if tile.lost}}<span class="tile-max">max {{tile.max}}</span>{{/if}}
                 </div>
               {{/if}}
-        </div>
-      {{/if}}
-
-      {{#if displayHD}}
-        <div class="resource">
-              <label class="resource-label resource-name {{#if (isDiceRollable system.attributes.hitDice.value)}}rollable{{/if}}" data-action="rollResource" data-resource="hitDice">{{localize "CTHACK.HitDice"}}</label>
-              <div class="resource-content {{#if hasLostHitDice}}resource-lost{{/if}}">
-                  {{#if unlocked}}
-                    {{formInput systemFields.attributes.fields.hitDice.fields.value value=system.attributes.hitDice.value choices=diceValues}}
-                    (
-                    {{formInput systemFields.attributes.fields.hitDice.fields.max value=system.attributes.hitDice.max choices=diceMaxValues}}
-                    )
-                  {{else}}
-                    <img src="{{ concat 'systems/cthack/ui/dice/' system.attributes.hitDice.value '.webp'}}" data-tooltip="{{localize "TOOLTIPS.Max"}} {{system.attributes.hitDice.max}}"/>
-                  {{/if}}
-              </div>
-        </div>
-      {{/if}}
-
-      <div class="resource draggable" data-drag="true" data-drag-type="damage" data-drag-target="armedDamage" data-drag-value="{{system.attributes.armedDamage.value}}">
-          <label for="armedDamage.value" class="resource-label damage {{#if (isDiceRollable system.attributes.armedDamage.value)}}rollable{{/if}}" data-action="rollDamage" data-resource="armedDamage">{{localize "CTHACK.ArmedDamage"}}</label>
-          <div class="resource-content">
-            {{#if unlocked}}
-              {{formInput systemFields.attributes.fields.armedDamage.fields.value value=system.attributes.armedDamage.value choices=diceDamageValues}}
-            {{else}}
-              <img class="img-damage-armed" src="{{ concat 'systems/cthack/ui/dice/' system.attributes.armedDamage.value '.webp'}}"/>
-            {{/if}}
+            {{/each}}
           </div>
-      </div>
-
-      <div class="resource draggable" data-drag="true" data-drag-type="damage" data-drag-target="unarmedDamage" data-drag-value="{{system.attributes.unarmedDamage.value}}">
-          <label for="unarmedDamage.value" class="resource-label damage {{#if (isDiceRollable system.attributes.unarmedDamage.value)}}rollable{{/if}}" data-action="rollDamage" data-resource="unarmedDamage">{{localize "CTHACK.UnarmedDamage"}}</label>
-          <div class="resource-content">
-            {{#if unlocked}}
-              {{formInput systemFields.attributes.fields.unarmedDamage.fields.value value=system.attributes.unarmedDamage.value choices=diceDamageValues}}
-            {{else}}
-              <img class="img-damage-unarmed" src="{{ concat 'systems/cthack/ui/dice/' system.attributes.unarmedDamage.value '.webp'}}"/>
-            {{/if}}
-          </div>
-      </div>
-
+        </section>
+      {{/each}}
     </div>
-  </header>
+  </div>
+</header>

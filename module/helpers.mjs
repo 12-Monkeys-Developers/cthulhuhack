@@ -16,12 +16,6 @@ export const registerHandlebarsHelpers = function () {
     return modifier !== null && modifier < 0
   })
 
-  Handlebars.registerHelper("getSaveLabel", function (key, save) {
-    let label = game.i18n.localize(SAVES[key].label)
-    if (save.advantage) label = label.concat(" *")
-    return label
-  })
-
   Handlebars.registerHelper("toDesc", function (save) {
     return SAVES[save].description
   })
@@ -104,23 +98,6 @@ export const registerHandlebarsHelpers = function () {
     if (value === undefined) return
     if (value === "" || value == 0 || value == 1) return
     return `src="systems/cthack/ui/dice/${value}.webp"`
-  })
-
-  Handlebars.registerHelper("getNbRessources", function () {
-    const wealthEnabled = game.settings.get("cthack", "Wealth") !== "none" ? true : false
-    const miscellaneousEnabled = game.settings.get("cthack", "MiscellaneousResource") !== "" ? true : false
-    if (wealthEnabled && miscellaneousEnabled) return "resources-5"
-    if (wealthEnabled || miscellaneousEnabled) return "resources-4"
-    return "resources-3"
-  })
-
-  Handlebars.registerHelper("getNbFightColumns", function () {
-    const healthDisplay = game.settings.get("cthack", "HealthDisplay")
-
-    // Armure affichée avec les points de vie : une colonne de plus
-    if (healthDisplay === "both") return "fight-5"
-    if (healthDisplay === "hp") return "fight-4"
-    return "fight-3"
   })
 
   Handlebars.registerHelper("getRangeLabel", function (value) {

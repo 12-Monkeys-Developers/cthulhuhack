@@ -78,50 +78,61 @@ Hooks.once("init", function () {
   CONFIG.Macro.compendiumBanner = "systems/cthack/ui/cthulhu-hack-banner.webp"
 
   // Register sheet application classes
+  // themes: null : pas de choix de thème dans la configuration des fiches, elles imposent le thème sombre (document-sheet-mixin.mjs)
   foundry.documents.collections.Actors.unregisterSheet("core", foundry.applications.sheets.ActorSheetV2)
   foundry.documents.collections.Actors.registerSheet(SYSTEM_NAME, applications.PersonnageSheet, {
     types: ["character"],
     label: "CTHACK.SheetClassCharacter",
     makeDefault: true,
+    themes: null,
   })
   foundry.documents.collections.Actors.registerSheet(SYSTEM_NAME, applications.AdversaireSheet, {
     types: ["opponent"],
     label: "CTHACK.SheetClassOpponent",
     makeDefault: true,
+    themes: null,
   })
 
   foundry.documents.collections.Items.unregisterSheet("core", foundry.appv1.sheets.ItemSheet)
   foundry.documents.collections.Items.registerSheet(SYSTEM_NAME, applications.CapaciteSheet, {
     types: ["ability"],
     makeDefault: true,
+    themes: null,
   })
   foundry.documents.collections.Items.registerSheet(SYSTEM_NAME, applications.ObjetSheet, {
     types: ["item"],
     makeDefault: true,
+    themes: null,
   })
   foundry.documents.collections.Items.registerSheet(SYSTEM_NAME, applications.ArmeSheet, {
     types: ["weapon"],
     makeDefault: true,
+    themes: null,
   })
   foundry.documents.collections.Items.registerSheet(SYSTEM_NAME, applications.MagieSheet, {
     types: ["magic"],
     makeDefault: true,
+    themes: null,
   })
   foundry.documents.collections.Items.registerSheet(SYSTEM_NAME, applications.ArchetypeSheet, {
     types: ["archetype"],
     makeDefault: true,
+    themes: null,
   })
   foundry.documents.collections.Items.registerSheet(SYSTEM_NAME, applications.AttaqueSheet, {
     types: ["attack"],
     makeDefault: true,
+    themes: null,
   })
   foundry.documents.collections.Items.registerSheet(SYSTEM_NAME, applications.AdversaireCapaciteSheet, {
     types: ["opponentAbility"],
     makeDefault: true,
+    themes: null,
   })
   foundry.documents.collections.Items.registerSheet(SYSTEM_NAME, applications.DefinitionSheet, {
     types: ["definition"],
     makeDefault: true,
+    themes: null,
   })
 
   // Dice system configuration
