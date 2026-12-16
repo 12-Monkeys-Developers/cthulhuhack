@@ -465,33 +465,17 @@ export default class CtHackActor extends Actor {
   }
 
   /**
-   * @name getAvailableAttributes
-   * @description Get attributes for an actor
-   *              Depends on settings
-   * 				Don't return adrenaline1 and adrenaline2
-   * 				Used for the module Token Action HUD
-   * @public
-   *
-   * @returns 	An array (key/values) of available attributes
+   * The attributes of the actor which are used in the world, depending on the settings : the same ones as the dice of the character sheet.
+   * The Fortune tokens are not returned. Used by the module Token Action HUD.
+   * @returns {Array<[string, Object]>} The keys and the values of the available attributes.
    */
   getAvailableAttributes() {
-    let availableAttributes = Object.entries(this.system.attributes).filter(function (a) {
-      if (a[0] === "adrenaline1" || a[0] === "adrenaline2") {
-        return false
-      }
-      if (a[0] === "hitDice" && !game.settings.get("cthack", "HitDiceResource")) {
-        return false
-      }
-      if (a[0] === "wealthDice" && (!game.settings.get("cthack", "Wealth") || game.settings.get("cthack", "MiscellaneousResource") !== "")) {
-        return false
-      }
-      if (a[0] === "miscellaneous" && game.settings.get("cthack", "MiscellaneousResource") === "") {
-        return false
-      }
-      return true
-    })
-
-    return availableAttributes
+    const unavailable = new Set(["adrenaline1", "adrenaline2"])
+    if (game.settings.get("cthack", "HealthDisplay") === "hp") unavailable.add("hitDice")
+    // Une Richesse fixe ne se lance pas
+    if (game.settings.get("cthack", "Wealth") !== "resource") unavailable.add("wealthDice")
+    if (game.settings.get("cthack", "MiscellaneousResource") === "") unavailable.add("miscellaneous")
+    return Object.entries(this.system.attributes).filter(([id]) => !unavailable.has(id))
   }
 
   get isUnlocked() {
