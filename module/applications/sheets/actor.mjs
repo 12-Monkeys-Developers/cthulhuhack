@@ -48,6 +48,8 @@ export default class CtHackActorSheet extends CtHackDocumentSheetMixin(sheets.Ac
     actions: {
       editImage: CtHackActorSheet.#onEditImage,
       shareImage: CtHackActorSheet.#onShareImage,
+      adjustHp: CtHackActorSheet.#onAdjustHp,
+      useAbility: CtHackActorSheet.#onUseAbility,
       searchName: {
         handler: CtHackActorSheet.#onSearchName,
         buttons: [2],
@@ -115,6 +117,8 @@ export default class CtHackActorSheet extends CtHackDocumentSheetMixin(sheets.Ac
       diceDamageValues: SYSTEM.DICE_DAMAGE_VALUES,
       unlocked: this.isEditMode,
       locked: this.isPlayMode,
+      // End of the tooltip of the dice, for the users allowed to change them
+      dieHint: this.isEditable ? ` — ${game.i18n.localize("CTHACK.DieHint")}` : "",
     })
     return context
   }
@@ -126,11 +130,52 @@ export default class CtHackActorSheet extends CtHackDocumentSheetMixin(sheets.Ac
    * @protected
    */
   _createItemContextMenu(selector) {
+    // Before the menu of the items: on a die, the first menu to match stops the event
+    this.#createDieMenu()
     new ux.ContextMenu.implementation(this.element, selector, this._getItemContextOptions(), {
       jQuery: false,
       fixed: true, // Positioned at the cursor, outside the sheet: the scrolling columns do not crop it
       classes: ["cthack-context-menu"],
     })
+  }
+
+  /**
+   * Create the menu opened by a right click on a die: all the values it can take, in play as in edit mode.
+   */
+  #createDieMenu() {
+    const menu = new ux.ContextMenu.implementation(this.element, "[data-die]", [], {
+      jQuery: false,
+      fixed: true,
+      classes: ["cthack-context-menu", "die-menu"],
+      onOpen: (target) => (menu.menuItems = this._getDieMenuItems(target)),
+    })
+  }
+
+  /**
+   * Values proposed for a die of the sheet. A resource can not go beyond its maximum, which shows how high it can be raised.
+   * @param {HTMLElement} target Element of the die: data-die is the key of an attribute, or "item" for the die of an item
+   * @returns {ContextMenuEntry[]}
+   */
+  _getDieMenuItems(target) {
+    if (!this.isEditable) return []
+    const key = target.dataset.die
+    const isItem = key === "item"
+    const document = isItem ? this.document.items.get(target.closest("[data-item-id]").dataset.itemId) : this.document
+    const path = isItem ? "system.dice" : `system.attributes.${key}.value`
+    const current = foundry.utils.getProperty(document, path)
+
+    const faces = (die) => Number(String(die).replace("d", ""))
+    const isCapped = !isItem && !(key in SYSTEM.DAMAGES) && !(key === "wealthDice" && game.settings.get("cthack", "Wealth") === "fixed")
+    const max = (isCapped && faces(this.document.system.attributes[key].max)) || Infinity
+    const choices = key in SYSTEM.DAMAGES ? SYSTEM.DICE_DAMAGE_VALUES : SYSTEM.DICE_VALUES
+
+    return Object.keys(choices)
+      .filter((die) => faces(die) <= max)
+      .map((die) => ({
+        label: die,
+        classes: die === current ? "is-current" : "",
+        onClick: () => document.update({ [path]: die }),
+      }))
   }
 
   /**
@@ -265,6 +310,27 @@ export default class CtHackActorSheet extends CtHackDocumentSheetMixin(sheets.Ac
     let search = await new SearchChat().create(name)
     await search.searchWorld()
     await search.display()
+  }
+
+  /**
+   * Handle removing or adding one hit point.
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static async #onAdjustHp(event, target) {
+    const { value, max } = this.document.system.hp
+    const delta = Number(target.dataset.delta)
+    if (delta > 0 && value >= max) return
+    await this.document.update({ "system.hp.value": Math.max(0, value + delta) })
+  }
+
+  /**
+   * Handle spending one use of an ability.
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static async #onUseAbility(event, target) {
+    await this.document.items.get(target.closest("[data-item-id]").dataset.itemId)?.system.use()
   }
 
   /**

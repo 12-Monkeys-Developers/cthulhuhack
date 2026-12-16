@@ -1,602 +1,140 @@
+// Fiche d'adversaire : identité et valeurs à gauche, une page à la fois à droite, choisie par les boutons de la colonne de gauche
 &.sheet.actor.opponent {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
+  min-width: 620px;
 
-  .window-content {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    min-height: 0;
-    overflow: hidden;
-    padding: 20px;
-  }
-
-  nav {
-    &.sheet-tabs {
-      border-top: 0;
-      border-bottom: 1px solid var(--nav-active-color);
-      margin: 10px 10px 0 10px;
-      display: flex;
-      flex-direction: row;
-      [data-tab] {
-        flex: 1;
-        height: 40px;
-        line-height: 40px;
-        font-weight: bold;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 0 5px;
-        &:hover {
-          color: var(--nav-active-color);
-          text-shadow: 0 0 10px var(--nav-active-shadow-color);
-        }
-        &.active {
-          color: var(--nav-active-color);
-          font-weight: bold;
-          border-top: 1px solid var(--nav-active-color);
-          border-right: 1px solid var(--nav-active-color);
-          border-left: 1px solid var(--nav-active-color);
-          border-radius: 10px 10px 0 0;
-          box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.5);
-          padding: 0 5px 0 5px;
-          text-shadow: 0 0 10px var(--nav-active-shadow-color);
-        }
-      }
-    }
-  }
-
-  .rollable {
-    cursor: pointer;
-
-    &:hover,
-    &:focus {
-      color: var(--rollable-color);
-      text-shadow: 0 0 10px rgb(238, 163, 163);
-    }
-  }
-
-  .opponent-section {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    min-height: 0;
-
-    .tab.active {
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      min-height: 0;
-    }
+  .opponent-content {
+    display: grid;
+    grid-template-columns: 290px minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    gap: 28px;
   }
 
   .sheet-header {
-    display: grid;
-    margin-bottom: 10px;
-
-    &.grid-image {
-      grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr;
-      grid-template-rows: 1fr 0.5fr 1fr;
-
-      .character {
-        grid-row-start: 1;
-        grid-row-end: 2;
-        grid-column-start: 2;
-        grid-column-end: 6;
-      }
-
-      .short-description {
-        grid-row-start: 2;
-        grid-row-end: 3;
-        grid-column-start: 2;
-        grid-column-end: 6;
-      }
-
-      .hitdice {
-        grid-row-start: 3;
-        grid-row-end: 4;
-        grid-column-start: 2;
-        grid-column-end: 3;
-      }
-
-      .hp {
-        grid-row-start: 3;
-        grid-row-end: 4;
-        grid-column-start: 3;
-        grid-column-end: 4;
-      }
-
-      .armor {
-        grid-row-start: 3;
-        grid-row-end: 4;
-        grid-column-start: 4;
-        grid-column-end: 5;
-      }
-
-      .malus {
-        grid-row-start: 3;
-        grid-row-end: 4;
-        grid-column-start: 5;
-        grid-column-end: 6;
-      }
-    }
-
-    &.grid-noimage {
-      grid-template-columns: 1fr 1fr 1fr 1fr;
-
-      .character {
-        grid-row-start: 1;
-        grid-row-end: 2;
-        grid-column-start: 1;
-        grid-column-end: 5;
-      }
-
-      .short-description {
-        grid-row-start: 2;
-        grid-row-end: 3;
-        grid-column-start: 1;
-        grid-column-end: 5;
-      }
-
-      .hitdice {
-        grid-row-start: 3;
-        grid-row-end: 4;
-        grid-column-start: 1;
-        grid-column-end: 2;
-      }
-
-      .hp {
-        grid-row-start: 3;
-        grid-row-end: 4;
-        grid-column-start: 2;
-        grid-column-end: 3;
-      }
-
-      .armor {
-        grid-row-start: 3;
-        grid-row-end: 4;
-        grid-column-start: 3;
-        grid-column-end: 4;
-      }
-
-      .malus {
-        grid-row-start: 3;
-        grid-row-end: 4;
-        grid-column-start: 4;
-        grid-column-end: 5;
-      }
-    }
-
-    .opponent-image {
-      grid-row-start: 1;
-      grid-row-end: 4;
-      grid-column-start: 1;
-      grid-column-end: 2;
-      display: flex;
-      padding-left: 10px;
-
-      .editable-image {
-        border: none;
-        height: 200px;
-        border-radius: 10px;
-      }
-
-      img.actor-image {
-        border: none;
-        height: 150px;
-        border-radius: 10px;
-      }
-
-      .hover-icon {
-        visibility: hidden;
-        position: absolute;
-        top: 22px;
-        left: 32px;
-        font-size: var(--cthack-fs-base);
-        color: black;
-
-        body.theme-light & {
-          top: 60px;
-        }
-      }
-
-      &:hover {
-        .hover-icon {
-          visibility: visible;
-        }
-      }
-    }
-
-    .sheet-lock {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding-left: 15px;
-      font-size: var(--cthack-fs-xs);
-    }
-
-    .character {
-      display: flex;
-      justify-content: center;
-      text-align: center;
-      border-top: 2px solid #000;
-      border-bottom: 2px solid #000;
-      padding: 5px 0 5px 0;
-      margin-right: 20px;
-    }
-
-    .data-group {
-      border: none;
-      font-size: var(--cthack-fs-base);
-
-      label {
-        font-weight: bold;
-        padding-right: 5px;
-      }
-
-      input {
-        border: var(--border-standard);
-        width: 30px;
-        text-align: center;
-        margin-right: 5px;
-      }
-    }
-
-    .short-description {
-      display: flex;
-      justify-content: center;
-      text-align: center;
-      padding: 5px 0 10px 0;
-      font-style: italic;
-
-      input {
-        border: var(--border-standard);
-        margin-right: 20px;
-      }
-    }
-
-    .hitdice {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-
-      select {
-        color: #fff;
-      }
-
-      .selectHitDice {
-        border: var(--border-standard);
-        width: 30px;
-        height: var(--form-field-height);
-        text-align: center;
-      }
-    }
-
-    .hp {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-
-      .hp-input {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-
-        input {
-          width: 45px;
-        }
-
-        .hp-max {
-          width: 45px;
-          text-align: center;
-        }
-      }
-    }
-
-    .armor {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-
-      input {
-        width: 40px;
-      }
-    }
-
-    .malus {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-
-      label {
-        text-transform: lowercase;
-
-        &::first-letter {
-          text-transform: uppercase;
-        }
-      }
-
-      input {
-        width: 40px;
-      }
-    }
-  }
-
-  .sheet-body {
     display: flex;
     flex-direction: column;
-    flex: 1;
+    gap: 14px;
     min-height: 0;
     overflow-y: auto;
     scrollbar-width: thin;
-    scrollbar-color: var(--primary) transparent;
-    margin: 10px 0 10px 0;
-    padding: 0 10px 10px 10px;
+  }
 
-    &::-webkit-scrollbar {
-      display: block;
-      width: 6px;
+  .opponent-identity {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    .image-container {
+      flex: 0 0 88px;
+      img {
+        max-height: 110px;
+      }
     }
-
-    &::-webkit-scrollbar-thumb {
-      background-color: var(--primary);
-      border-radius: 3px;
+    .identity {
+      flex: 1 1 auto;
     }
+  }
 
-    &::-webkit-scrollbar-track {
-      background: transparent;
+  .short-description {
+    font-size: 0.875rem;
+    font-style: italic;
+    color: var(--cthack-sheet-label-color);
+  }
+
+  .stat-content {
+    gap: 10px;
+    height: 48px;
+    input[type="number"] {
+      width: 68px;
+      height: 46px;
+      font-size: 1.875rem;
     }
+    .stat-of {
+      font-size: 1.375rem;
+    }
+    .step {
+      width: 42px;
+      height: 42px;
+    }
+  }
 
-    .description-editable {
-      border: none;
-      font-size: var(--cthack-fs-base);
-      flex: 1;
+  .chips {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .chip {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    min-height: 62px;
+    padding: 8px 0;
+    background: rgba(0, 0, 0, 0.25);
+    border: var(--border-standard);
+    border-radius: 4px;
+    .sheet-label {
+      font-size: 0.6875rem;
+    }
+    b {
+      font-size: 1.375rem;
+      font-weight: 600;
+      line-height: 1.1;
+    }
+    input[type="number"],
+    select {
+      width: 56px;
+      height: 26px;
       min-height: 0;
-      display: flex;
-      flex-direction: column;
-
-      .title {
-        font-size: var(--cthack-fs-md);
-        font-weight: bold;
-        padding: 10px 0 10px 0;
-        text-align: center;
-      }
-
-      > prose-mirror {
-        flex: 1;
-        min-height: 0;
-        display: flex;
-        flex-direction: column;
-
-        > .editor-content {
-          flex: 1;
-          min-height: 0;
-          overflow-y: auto;
-          margin: 0px 5px;
-          font-weight: normal;
-        }
-      }
-
-      .prosemirror menu {
-        font-size: var(--cthack-fs-xs);
-
-        li {
-          margin: 0px 0px;
-        }
-
-        button {
-          color: var(--font-color-primary);
-
-          &:hover {
-            box-shadow: none;
-            background: lightslategray;
-            color: var(--font-color-primary);
-          }
-
-          &.active {
-            box-shadow: none;
-            background: grey;
-            color: var(--font-color-primary);
-          }
-        }
-      }
+      padding: 0;
+      line-height: 24px;
+      text-align: center;
     }
+  }
 
-    .description {
-      padding: 0 10px 0 10px;
+  .sheet-views {
+    justify-content: center;
+    padding: 0;
+    border: 0;
+  }
+
+  .tab.combat.active {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .item-line {
+    // Début de la description, remplacé par le texte entier quand la ligne est ouverte
+    .item-summary {
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
     }
-
-    .attacks {
-      display: flex;
-      flex-direction: column;
-
-      .title {
-        border: none;
-        font-size: var(--cthack-fs-md);
-        font-weight: bold;
-        padding: 0 0 10px 0;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-
-        a {
-          padding-left: 10px;
-          font-size: var(--cthack-fs-xs);
-          display: flex;
-          justify-content: center;
-          align-items: center;
-        }
-      }
-
-      .grid-attacks {
-        display: grid;
-        grid-template-columns: 1fr;
-        grid-gap: 5px;
-        padding-left: 10px;
-        align-items: center;
-        font-size: var(--cthack-fs-base);
-
-        .item-line {
-          display: grid;
-          grid-template-columns: 1fr 2fr;
-          height: 40px;
-
-          .item-name {
-            font-weight: bold;
-            display: flex;
-            align-items: center;
-
-            img {
-              width: 30px;
-              height: 30px;
-              margin: 0 5px 0 5px;
-            }
-          }
-
-          .item-details {
-            display: flex;
-            align-items: center;
-          }
-        }
-
-        .has-description {
-          font-style: italic;
-        }
-      }
+    > img {
+      flex: none;
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+      border: 0;
     }
-
-    .magics {
-      display: flex;
-      flex-direction: column;
-
-      .title {
-        border: none;
-        font-size: var(--cthack-fs-md);
-        font-weight: bold;
-        padding: 10px 0 10px 0;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-
-        a {
-          padding-left: 10px;
-          font-size: var(--cthack-fs-xs);
-          display: flex;
-          justify-content: center;
-          align-items: center;
-        }
-      }
-
-      .grid-magics {
-        display: grid;
-        grid-template-columns: 1fr;
-        grid-gap: 5px;
-        padding-left: 10px;
-        align-items: center;
-        font-size: var(--cthack-fs-base);
-
-        .item-line {
-          display: grid;
-          grid-template-columns: 2fr 1fr 1fr 1fr;
-          height: 40px;
-
-          .item-name {
-            font-weight: bold;
-            display: flex;
-            align-items: center;
-
-            img {
-              width: 30px;
-              height: 30px;
-              margin: 0 5px 0 5px;
-            }
-          }
-
-          .item-subtype {
-            display: flex;
-            align-items: center;
-          }
-
-          .item-dice {
-            display: flex;
-            align-items: center;
-          }
-
-          .item-incantation {
-            display: flex;
-            align-items: center;
-          }
-        }
-
-        .has-description {
-          font-style: italic;
-        }
-      }
+    > img.dice-d20 {
+      width: 28px;
+      height: 28px;
     }
+  }
 
-    .abilities {
-      display: flex;
-      flex-direction: column;
+  details[open] .item-summary {
+    display: none;
+  }
 
-      .title {
-        border: none;
-        font-size: var(--cthack-fs-md);
-        font-weight: bold;
-        padding: 10px 0 10px 0;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-
-        a {
-          padding-left: 10px;
-          font-size: var(--cthack-fs-xs);
-          display: flex;
-          justify-content: center;
-          align-items: center;
-        }
-      }
-
-      .grid-opponent-abilities {
-        display: grid;
-        grid-template-columns: 1fr;
-        grid-gap: 5px;
-        padding-left: 10px;
-        align-items: center;
-        font-size: var(--cthack-fs-base);
-
-        .item-line {
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          height: 40px;
-
-          .item-name {
-            font-weight: bold;
-            display: flex;
-            align-items: center;
-
-            img {
-              width: 30px;
-              height: 30px;
-              margin: 0 5px 0 5px;
-            }
-          }
-
-          .item-details {
-            display: flex;
-            align-items: center;
-          }
-
-          .item-use {
-            display: flex;
-            align-items: center;
-          }
-        }
-
-        .has-description {
-          font-style: italic;
-        }
-      }
+  .attack-fields {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    input[type="number"] {
+      width: 48px;
     }
   }
 }

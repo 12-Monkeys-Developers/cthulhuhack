@@ -730,12 +730,7 @@ a.inline-roll {
 .cthack .field-name.description {
   font-weight: bold;
 }
-.cthack.sheet.actor.character {
-  min-width: 960px;
-}
-.cthack.sheet.actor.character .character-content {
-  display: flex;
-  flex-direction: column;
+.cthack.sheet.actor .window-content {
   min-height: 0;
   overflow: hidden;
   padding: 18px 20px;
@@ -744,8 +739,8 @@ a.inline-roll {
   font-size: 0.9375rem;
   color: var(--cthack-sheet-text-color);
 }
-.cthack.sheet.actor.character .sheet-label,
-.cthack.sheet.actor.character .sheet-section {
+.cthack.sheet.actor .sheet-label,
+.cthack.sheet.actor .sheet-section {
   margin: 0;
   font-family: var(--font-sans);
   font-size: var(--cthack-fs-xs);
@@ -755,7 +750,7 @@ a.inline-roll {
   text-transform: uppercase;
   color: var(--cthack-sheet-label-color);
 }
-.cthack.sheet.actor.character .sheet-section {
+.cthack.sheet.actor .sheet-section {
   display: flex;
   align-items: center;
   min-height: 30px;
@@ -763,20 +758,20 @@ a.inline-roll {
   border: 0;
   border-bottom: var(--border-standard);
 }
-.cthack.sheet.actor.character .rollable {
+.cthack.sheet.actor .rollable {
   cursor: pointer;
 }
-.cthack.sheet.actor.character .rollable:hover,
-.cthack.sheet.actor.character .rollable:focus-visible {
+.cthack.sheet.actor .rollable:hover,
+.cthack.sheet.actor .rollable:focus-visible {
   color: var(--rollable-color);
   text-shadow: 0 0 10px #eea3a3;
 }
-.cthack.sheet.actor.character img.rollable:hover {
+.cthack.sheet.actor img.rollable:hover {
   filter: drop-shadow(0 0 5px var(--rollable-color));
 }
-.cthack.sheet.actor.character input[type="text"],
-.cthack.sheet.actor.character input[type="number"],
-.cthack.sheet.actor.character select {
+.cthack.sheet.actor input[type="text"],
+.cthack.sheet.actor input[type="number"],
+.cthack.sheet.actor select {
   height: 28px;
   padding: 0 6px;
   font-family: var(--font-sans);
@@ -786,13 +781,13 @@ a.inline-roll {
   border: 1px solid var(--cthack-field-border);
   border-radius: 3px;
 }
-.cthack.sheet.actor.character input[type="number"] {
+.cthack.sheet.actor input[type="number"] {
   padding: 0;
   text-align: center;
 }
-.cthack.sheet.actor.character .step,
-.cthack.sheet.actor.character .add-item,
-.cthack.sheet.actor.character .use {
+.cthack.sheet.actor .step,
+.cthack.sheet.actor .add-item,
+.cthack.sheet.actor .use {
   flex: none;
   width: auto;
   min-height: 0;
@@ -803,30 +798,42 @@ a.inline-roll {
   border-radius: 4px;
   box-shadow: none;
 }
-.cthack.sheet.actor.character .step:hover:enabled,
-.cthack.sheet.actor.character .add-item:hover:enabled,
-.cthack.sheet.actor.character .use:hover:enabled {
+.cthack.sheet.actor .step:hover:enabled,
+.cthack.sheet.actor .add-item:hover:enabled,
+.cthack.sheet.actor .use:hover:enabled {
   border-color: var(--cthack-sheet-accent);
   background: rgba(120, 46, 34, 0.5);
 }
-.cthack.sheet.actor.character .add-item {
+.cthack.sheet.actor .add-item {
   height: 24px;
   padding: 0 8px;
   gap: 5px;
   font-size: var(--cthack-fs-sm);
 }
-.cthack.sheet.actor.character .character-sheet-header {
-  flex: none;
-  display: grid;
-  grid-template-columns: 100px minmax(0, 1fr);
-  gap: 10px 20px;
-  padding-bottom: 14px;
-  border-bottom: var(--border-standard);
+.cthack.sheet.actor .identity {
+  min-width: 0;
 }
-.cthack.sheet.actor.character .character-sheet-header .image-container {
+.cthack.sheet.actor .identity .name {
+  margin: 2px 0;
+  font-family: var(--font-primary);
+  font-size: 1.875rem;
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--cthack-sheet-text-color);
+  border: 0;
+  overflow-wrap: anywhere;
+}
+.cthack.sheet.actor .identity input.name {
+  height: auto;
+  padding: 0 0 2px;
+  background: transparent;
+  border-bottom: var(--cthack-field-border-dashed);
+  border-radius: 0;
+}
+.cthack.sheet.actor .image-container {
   position: relative;
 }
-.cthack.sheet.actor.character .character-sheet-header .image-container img {
+.cthack.sheet.actor .image-container img {
   display: block;
   width: 100%;
   max-height: 150px;
@@ -835,10 +842,10 @@ a.inline-roll {
   border: 0;
   border-radius: 4px;
 }
-.cthack.sheet.actor.character .character-sheet-header .image-container img.editable-image {
+.cthack.sheet.actor .image-container img.editable-image {
   border: var(--cthack-field-border-dashed);
 }
-.cthack.sheet.actor.character .character-sheet-header .image-container .hover-icon {
+.cthack.sheet.actor .image-container .hover-icon {
   visibility: hidden;
   position: absolute;
   top: 6px;
@@ -848,8 +855,228 @@ a.inline-roll {
   background: rgba(0, 0, 0, 0.6);
   border-radius: 3px;
 }
-.cthack.sheet.actor.character .character-sheet-header .image-container:hover .hover-icon {
+.cthack.sheet.actor .image-container:hover .hover-icon {
   visibility: visible;
+}
+.cthack.sheet.actor .stat {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.cthack.sheet.actor .stat-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 40px;
+  font-size: 1.875rem;
+  font-weight: 600;
+  line-height: 1;
+}
+.cthack.sheet.actor .stat-content input[type="number"] {
+  width: 52px;
+  height: 36px;
+  font-size: 1.375rem;
+  font-weight: 600;
+}
+.cthack.sheet.actor .stat-of {
+  font-size: 1.0625rem;
+  font-weight: 400;
+  color: var(--cthack-sheet-label-color);
+}
+.cthack.sheet.actor .step {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  font-size: var(--cthack-fs-lg);
+}
+.cthack.sheet.actor .sheet-views {
+  flex: none;
+  display: flex;
+  gap: 8px;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0 0 0 20px;
+  border: 0;
+  border-left: var(--cthack-sheet-divider);
+}
+.cthack.sheet.actor .sheet-views [data-tab] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  font-size: var(--cthack-fs-md);
+  color: var(--cthack-sheet-text-color);
+  background: var(--cthack-field-background);
+  border: var(--border-standard);
+  border-radius: 4px;
+}
+.cthack.sheet.actor .sheet-views [data-tab]:hover {
+  border-color: var(--cthack-sheet-accent);
+  text-shadow: none;
+}
+.cthack.sheet.actor .sheet-views [data-tab].active {
+  background: #782e22;
+  border-color: var(--cthack-sheet-accent);
+}
+.cthack.sheet.actor .tab.text-page.active {
+  display: flex;
+  flex-direction: column;
+}
+.cthack.sheet.actor .tab.text-page.active > prose-mirror {
+  flex: 1;
+  min-height: 0;
+}
+.cthack.sheet.actor .tab.text-page.active .text-content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 10px 6px 0 0;
+  line-height: 1.5;
+}
+.cthack.sheet.actor .sheet-column {
+  min-height: 0;
+  padding-right: 6px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.cthack.sheet.actor .section-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  border-bottom: var(--border-standard);
+}
+.cthack.sheet.actor .section-head .sheet-section {
+  flex: 1 1 auto;
+  border: 0;
+}
+.cthack.sheet.actor .section-head .slot {
+  font-size: 0.6875rem;
+}
+.cthack.sheet.actor .slot {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  text-align: center;
+}
+.cthack.sheet.actor .slot img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  border: 0;
+}
+.cthack.sheet.actor .slot img.dice-d20 {
+  width: 30px;
+  height: 30px;
+}
+.cthack.sheet.actor .item-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  cursor: pointer;
+  list-style: none;
+  border-bottom: var(--cthack-sheet-divider);
+}
+.cthack.sheet.actor .item-line .item-img {
+  flex: none;
+  width: 32px;
+  height: 32px;
+}
+.cthack.sheet.actor .item-line .item-img img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  border: 0;
+}
+.cthack.sheet.actor .item-line .item-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.cthack.sheet.actor .item-line .item-name,
+.cthack.sheet.actor .item-line .item-name-img {
+  font-weight: 600;
+  line-height: 1.25;
+}
+.cthack.sheet.actor .item-line .item-sub {
+  font-size: var(--cthack-fs-sm);
+  line-height: 1.25;
+  color: var(--cthack-sheet-label-color);
+}
+.cthack.sheet.actor .item-dice.is-empty {
+  opacity: 0.5;
+}
+.cthack.sheet.actor .item.context .item-line {
+  background: rgba(120, 46, 34, 0.35);
+}
+.cthack.sheet.actor .use {
+  height: 26px;
+  padding: 0 12px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border: 1px solid var(--cthack-sheet-pip-color);
+  border-radius: 13px;
+}
+.cthack.sheet.actor .use:disabled {
+  color: var(--cthack-field-disabled-color);
+  border-style: dashed;
+  opacity: 1;
+}
+.cthack.sheet.actor .item-description {
+  padding: 6px 8px 8px 40px;
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+.cthack.sheet.actor .item-description p {
+  margin: 0 0 6px;
+}
+.cthack.sheet.actor prose-mirror button,
+.cthack.sheet.actor prose-mirror button i,
+.cthack.sheet.actor prose-mirror button span {
+  --button-text-color: var(--cthack-sheet-text-color);
+  --button-hover-text-color: var(--cthack-sheet-text-color);
+  --color-form-label-hover: var(--cthack-sheet-text-color);
+  color: var(--cthack-sheet-text-color);
+}
+.cthack.sheet.actor prose-mirror menu {
+  --color-control-hover: rgba(255, 255, 255, 0.15);
+}
+.cthack.sheet.actor prose-mirror button.toggle:enabled {
+  display: block;
+  width: 30px;
+  height: 30px;
+  background: var(--cthack-field-background);
+  border: var(--border-standard);
+  border-radius: 3px;
+}
+.cthack.sheet.actor prose-mirror .editor-content {
+  padding: 6px 36px 0 0;
+  line-height: 1.5;
+}
+.cthack.sheet.actor.character {
+  min-width: 960px;
+}
+.cthack.sheet.actor.character .character-content {
+  display: flex;
+  flex-direction: column;
+}
+.cthack.sheet.actor.character .character-sheet-header {
+  flex: none;
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr);
+  gap: 10px 20px;
+  padding-bottom: 14px;
+  border-bottom: var(--border-standard);
 }
 .cthack.sheet.actor.character .character-sheet-header .header-main {
   min-width: 0;
@@ -872,23 +1099,6 @@ a.inline-roll {
   white-space: nowrap;
   text-overflow: ellipsis;
 }
-.cthack.sheet.actor.character .character-sheet-header .identity .name {
-  margin: 2px 0;
-  font-family: var(--font-primary);
-  font-size: 1.875rem;
-  font-weight: 500;
-  line-height: 1.1;
-  color: var(--cthack-sheet-text-color);
-  border: 0;
-  overflow-wrap: anywhere;
-}
-.cthack.sheet.actor.character .character-sheet-header .identity input.name {
-  height: auto;
-  padding: 0 0 2px;
-  background: transparent;
-  border-bottom: var(--cthack-field-border-dashed);
-  border-radius: 0;
-}
 .cthack.sheet.actor.character .character-sheet-header .identity .short-description {
   font-size: 0.875rem;
   font-style: italic;
@@ -909,40 +1119,6 @@ a.inline-roll {
   gap: 3px;
   min-width: 0;
 }
-.cthack.sheet.actor.character .character-sheet-header .stat {
-  flex: none;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-}
-.cthack.sheet.actor.character .character-sheet-header .stat-content {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  height: 40px;
-  font-size: 1.875rem;
-  font-weight: 600;
-  line-height: 1;
-}
-.cthack.sheet.actor.character .character-sheet-header .stat-content input[type="number"] {
-  width: 52px;
-  height: 36px;
-  font-size: 1.375rem;
-  font-weight: 600;
-}
-.cthack.sheet.actor.character .character-sheet-header .stat-of {
-  font-size: 1.0625rem;
-  font-weight: 400;
-  color: var(--cthack-sheet-label-color);
-}
-.cthack.sheet.actor.character .character-sheet-header .step {
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  font-size: var(--cthack-fs-lg);
-}
 .cthack.sheet.actor.character .character-sheet-header .armor-content i {
   font-size: var(--cthack-fs-base);
 }
@@ -959,38 +1135,6 @@ a.inline-roll {
   height: 30px;
   border: 0;
   cursor: pointer;
-}
-.cthack.sheet.actor.character .character-sheet-header .sheet-views {
-  flex: none;
-  display: flex;
-  gap: 8px;
-  width: auto;
-  height: auto;
-  margin: 0;
-  padding: 0 0 0 20px;
-  border: 0;
-  border-left: var(--cthack-sheet-divider);
-}
-.cthack.sheet.actor.character .character-sheet-header .sheet-views [data-tab] {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  padding: 0;
-  font-size: var(--cthack-fs-md);
-  color: var(--cthack-sheet-text-color);
-  background: var(--cthack-field-background);
-  border: var(--border-standard);
-  border-radius: 4px;
-}
-.cthack.sheet.actor.character .character-sheet-header .sheet-views [data-tab]:hover {
-  border-color: var(--cthack-sheet-accent);
-  text-shadow: none;
-}
-.cthack.sheet.actor.character .character-sheet-header .sheet-views [data-tab].active {
-  background: #782e22;
-  border-color: var(--cthack-sheet-accent);
 }
 .cthack.sheet.actor.character .character-sheet-header .conditions {
   display: flex;
@@ -1152,51 +1296,11 @@ a.inline-roll {
   min-height: 0;
   padding-top: 10px;
 }
-.cthack.sheet.actor.character .tab.biography.active,
-.cthack.sheet.actor.character .tab.character-notes.active {
-  display: flex;
-  flex-direction: column;
-}
-.cthack.sheet.actor.character .tab.biography.active > prose-mirror,
-.cthack.sheet.actor.character .tab.character-notes.active > prose-mirror {
-  flex: 1;
-  min-height: 0;
-}
-.cthack.sheet.actor.character .tab.biography.active .biography-content,
-.cthack.sheet.actor.character .tab.character-notes.active .biography-content,
-.cthack.sheet.actor.character .tab.biography.active .notes-content,
-.cthack.sheet.actor.character .tab.character-notes.active .notes-content {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  padding: 10px 6px 0 0;
-  line-height: 1.5;
-}
 .cthack.sheet.actor.character .tab.equipment.active {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-template-rows: minmax(0, 1fr);
   gap: 28px;
-}
-.cthack.sheet.actor.character .sheet-column {
-  min-height: 0;
-  padding-right: 6px;
-  overflow-y: auto;
-  scrollbar-width: thin;
-}
-.cthack.sheet.actor.character .section-head {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 32px;
-  border-bottom: var(--border-standard);
-}
-.cthack.sheet.actor.character .section-head .sheet-section {
-  flex: 1 1 auto;
-  border: 0;
-}
-.cthack.sheet.actor.character .section-head .slot {
-  font-size: 0.6875rem;
 }
 .cthack.sheet.actor.character .encumbrance {
   white-space: nowrap;
@@ -1211,89 +1315,8 @@ a.inline-roll {
   width: 36px;
   height: 24px;
 }
-.cthack.sheet.actor.character .slot {
-  flex: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 72px;
-  text-align: center;
-}
-.cthack.sheet.actor.character .slot img {
-  width: 38px;
-  height: 38px;
-  object-fit: contain;
-  border: 0;
-}
-.cthack.sheet.actor.character .slot img.dice-d20 {
-  width: 30px;
-  height: 30px;
-}
-.cthack.sheet.actor.character .item-line {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 46px;
-  cursor: pointer;
-  list-style: none;
-  border-bottom: var(--cthack-sheet-divider);
-}
-.cthack.sheet.actor.character .item-line .item-img {
-  flex: none;
-  width: 32px;
-  height: 32px;
-}
-.cthack.sheet.actor.character .item-line .item-img img {
-  width: 32px;
-  height: 32px;
-  object-fit: contain;
-  border: 0;
-}
-.cthack.sheet.actor.character .item-line .item-text {
-  flex: 1 1 auto;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-}
-.cthack.sheet.actor.character .item-line .item-name,
-.cthack.sheet.actor.character .item-line .item-name-img {
-  font-weight: 600;
-  line-height: 1.25;
-}
-.cthack.sheet.actor.character .item-line .item-sub {
-  font-size: var(--cthack-fs-sm);
-  line-height: 1.25;
-  color: var(--cthack-sheet-label-color);
-}
-.cthack.sheet.actor.character .item-dice.is-empty {
-  opacity: 0.5;
-}
 .cthack.sheet.actor.character .tile.context {
   border-color: var(--cthack-sheet-accent);
-}
-.cthack.sheet.actor.character .item.context .item-line {
-  background: rgba(120, 46, 34, 0.35);
-}
-.cthack.sheet.actor.character .use {
-  height: 26px;
-  padding: 0 12px;
-  font-size: 0.875rem;
-  font-weight: 600;
-  border: 1px solid var(--cthack-sheet-pip-color);
-  border-radius: 13px;
-}
-.cthack.sheet.actor.character .use:disabled {
-  color: var(--cthack-field-disabled-color);
-  border-style: dashed;
-  opacity: 1;
-}
-.cthack.sheet.actor.character .item-description {
-  padding: 6px 8px 8px 40px;
-  font-size: 0.875rem;
-  line-height: 1.45;
-}
-.cthack.sheet.actor.character .item-description p {
-  margin: 0 0 6px;
 }
 .cthack.sheet.actor.character .misc,
 .cthack.sheet.actor.character .magics {
@@ -1306,535 +1329,129 @@ a.inline-roll {
 .cthack.sheet.actor.character .misc prose-mirror {
   min-height: 110px;
 }
-.cthack.sheet.actor.character prose-mirror button,
-.cthack.sheet.actor.character prose-mirror button i,
-.cthack.sheet.actor.character prose-mirror button span {
-  --button-text-color: var(--cthack-sheet-text-color);
-  --button-hover-text-color: var(--cthack-sheet-text-color);
-  --color-form-label-hover: var(--cthack-sheet-text-color);
-  color: var(--cthack-sheet-text-color);
-}
-.cthack.sheet.actor.character prose-mirror menu {
-  --color-control-hover: rgba(255, 255, 255, 0.15);
-}
-.cthack.sheet.actor.character prose-mirror button.toggle:enabled {
-  display: block;
-  width: 30px;
-  height: 30px;
-  background: var(--cthack-field-background);
-  border: var(--border-standard);
-  border-radius: 3px;
-}
-.cthack.sheet.actor.character prose-mirror .editor-content {
-  padding: 6px 36px 0 0;
-  line-height: 1.5;
-}
 .cthack.sheet.actor.opponent {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
+  min-width: 620px;
 }
-.cthack.sheet.actor.opponent .window-content {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-height: 0;
-  overflow: hidden;
-  padding: 20px;
-}
-.cthack.sheet.actor.opponent nav.sheet-tabs {
-  border-top: 0;
-  border-bottom: 1px solid var(--nav-active-color);
-  margin: 10px 10px 0 10px;
-  display: flex;
-  flex-direction: row;
-}
-.cthack.sheet.actor.opponent nav.sheet-tabs [data-tab] {
-  flex: 1;
-  height: 40px;
-  line-height: 40px;
-  font-weight: bold;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0 5px;
-}
-.cthack.sheet.actor.opponent nav.sheet-tabs [data-tab]:hover {
-  color: var(--nav-active-color);
-  text-shadow: 0 0 10px var(--nav-active-shadow-color);
-}
-.cthack.sheet.actor.opponent nav.sheet-tabs [data-tab].active {
-  color: var(--nav-active-color);
-  font-weight: bold;
-  border-top: 1px solid var(--nav-active-color);
-  border-right: 1px solid var(--nav-active-color);
-  border-left: 1px solid var(--nav-active-color);
-  border-radius: 10px 10px 0 0;
-  box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.5);
-  padding: 0 5px 0 5px;
-  text-shadow: 0 0 10px var(--nav-active-shadow-color);
-}
-.cthack.sheet.actor.opponent .rollable {
-  cursor: pointer;
-}
-.cthack.sheet.actor.opponent .rollable:hover,
-.cthack.sheet.actor.opponent .rollable:focus {
-  color: var(--rollable-color);
-  text-shadow: 0 0 10px #eea3a3;
-}
-.cthack.sheet.actor.opponent .opponent-section {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-height: 0;
-}
-.cthack.sheet.actor.opponent .opponent-section .tab.active {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-height: 0;
+.cthack.sheet.actor.opponent .opponent-content {
+  display: grid;
+  grid-template-columns: 290px minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 28px;
 }
 .cthack.sheet.actor.opponent .sheet-header {
-  display: grid;
-  margin-bottom: 10px;
-}
-.cthack.sheet.actor.opponent .sheet-header.grid-image {
-  grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr;
-  grid-template-rows: 1fr 0.5fr 1fr;
-}
-.cthack.sheet.actor.opponent .sheet-header.grid-image .character {
-  grid-row-start: 1;
-  grid-row-end: 2;
-  grid-column-start: 2;
-  grid-column-end: 6;
-}
-.cthack.sheet.actor.opponent .sheet-header.grid-image .short-description {
-  grid-row-start: 2;
-  grid-row-end: 3;
-  grid-column-start: 2;
-  grid-column-end: 6;
-}
-.cthack.sheet.actor.opponent .sheet-header.grid-image .hitdice {
-  grid-row-start: 3;
-  grid-row-end: 4;
-  grid-column-start: 2;
-  grid-column-end: 3;
-}
-.cthack.sheet.actor.opponent .sheet-header.grid-image .hp {
-  grid-row-start: 3;
-  grid-row-end: 4;
-  grid-column-start: 3;
-  grid-column-end: 4;
-}
-.cthack.sheet.actor.opponent .sheet-header.grid-image .armor {
-  grid-row-start: 3;
-  grid-row-end: 4;
-  grid-column-start: 4;
-  grid-column-end: 5;
-}
-.cthack.sheet.actor.opponent .sheet-header.grid-image .malus {
-  grid-row-start: 3;
-  grid-row-end: 4;
-  grid-column-start: 5;
-  grid-column-end: 6;
-}
-.cthack.sheet.actor.opponent .sheet-header.grid-noimage {
-  grid-template-columns: 1fr 1fr 1fr 1fr;
-}
-.cthack.sheet.actor.opponent .sheet-header.grid-noimage .character {
-  grid-row-start: 1;
-  grid-row-end: 2;
-  grid-column-start: 1;
-  grid-column-end: 5;
-}
-.cthack.sheet.actor.opponent .sheet-header.grid-noimage .short-description {
-  grid-row-start: 2;
-  grid-row-end: 3;
-  grid-column-start: 1;
-  grid-column-end: 5;
-}
-.cthack.sheet.actor.opponent .sheet-header.grid-noimage .hitdice {
-  grid-row-start: 3;
-  grid-row-end: 4;
-  grid-column-start: 1;
-  grid-column-end: 2;
-}
-.cthack.sheet.actor.opponent .sheet-header.grid-noimage .hp {
-  grid-row-start: 3;
-  grid-row-end: 4;
-  grid-column-start: 2;
-  grid-column-end: 3;
-}
-.cthack.sheet.actor.opponent .sheet-header.grid-noimage .armor {
-  grid-row-start: 3;
-  grid-row-end: 4;
-  grid-column-start: 3;
-  grid-column-end: 4;
-}
-.cthack.sheet.actor.opponent .sheet-header.grid-noimage .malus {
-  grid-row-start: 3;
-  grid-row-end: 4;
-  grid-column-start: 4;
-  grid-column-end: 5;
-}
-.cthack.sheet.actor.opponent .sheet-header .opponent-image {
-  grid-row-start: 1;
-  grid-row-end: 4;
-  grid-column-start: 1;
-  grid-column-end: 2;
-  display: flex;
-  padding-left: 10px;
-}
-.cthack.sheet.actor.opponent .sheet-header .opponent-image .editable-image {
-  border: none;
-  height: 200px;
-  border-radius: 10px;
-}
-.cthack.sheet.actor.opponent .sheet-header .opponent-image img.actor-image {
-  border: none;
-  height: 150px;
-  border-radius: 10px;
-}
-.cthack.sheet.actor.opponent .sheet-header .opponent-image .hover-icon {
-  visibility: hidden;
-  position: absolute;
-  top: 22px;
-  left: 32px;
-  font-size: var(--cthack-fs-base);
-  color: black;
-}
-body.theme-light .cthack.sheet.actor.opponent .sheet-header .opponent-image .hover-icon {
-  top: 60px;
-}
-.cthack.sheet.actor.opponent .sheet-header .opponent-image:hover .hover-icon {
-  visibility: visible;
-}
-.cthack.sheet.actor.opponent .sheet-header .sheet-lock {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding-left: 15px;
-  font-size: var(--cthack-fs-xs);
-}
-.cthack.sheet.actor.opponent .sheet-header .character {
-  display: flex;
-  justify-content: center;
-  text-align: center;
-  border-top: 2px solid #000;
-  border-bottom: 2px solid #000;
-  padding: 5px 0 5px 0;
-  margin-right: 20px;
-}
-.cthack.sheet.actor.opponent .sheet-header .data-group {
-  border: none;
-  font-size: var(--cthack-fs-base);
-}
-.cthack.sheet.actor.opponent .sheet-header .data-group label {
-  font-weight: bold;
-  padding-right: 5px;
-}
-.cthack.sheet.actor.opponent .sheet-header .data-group input {
-  border: var(--border-standard);
-  width: 30px;
-  text-align: center;
-  margin-right: 5px;
-}
-.cthack.sheet.actor.opponent .sheet-header .short-description {
-  display: flex;
-  justify-content: center;
-  text-align: center;
-  padding: 5px 0 10px 0;
-  font-style: italic;
-}
-.cthack.sheet.actor.opponent .sheet-header .short-description input {
-  border: var(--border-standard);
-  margin-right: 20px;
-}
-.cthack.sheet.actor.opponent .sheet-header .hitdice {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.cthack.sheet.actor.opponent .sheet-header .hitdice select {
-  color: #fff;
-}
-.cthack.sheet.actor.opponent .sheet-header .hitdice .selectHitDice {
-  border: var(--border-standard);
-  width: 30px;
-  height: var(--form-field-height);
-  text-align: center;
-}
-.cthack.sheet.actor.opponent .sheet-header .hp {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.cthack.sheet.actor.opponent .sheet-header .hp .hp-input {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.cthack.sheet.actor.opponent .sheet-header .hp .hp-input input {
-  width: 45px;
-}
-.cthack.sheet.actor.opponent .sheet-header .hp .hp-input .hp-max {
-  width: 45px;
-  text-align: center;
-}
-.cthack.sheet.actor.opponent .sheet-header .armor {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.cthack.sheet.actor.opponent .sheet-header .armor input {
-  width: 40px;
-}
-.cthack.sheet.actor.opponent .sheet-header .malus {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.cthack.sheet.actor.opponent .sheet-header .malus label {
-  text-transform: lowercase;
-}
-.cthack.sheet.actor.opponent .sheet-header .malus label::first-letter {
-  text-transform: uppercase;
-}
-.cthack.sheet.actor.opponent .sheet-header .malus input {
-  width: 40px;
-}
-.cthack.sheet.actor.opponent .sheet-body {
   display: flex;
   flex-direction: column;
-  flex: 1;
+  gap: 14px;
   min-height: 0;
   overflow-y: auto;
   scrollbar-width: thin;
-  scrollbar-color: var(--primary) transparent;
-  margin: 10px 0 10px 0;
-  padding: 0 10px 10px 10px;
 }
-.cthack.sheet.actor.opponent .sheet-body::-webkit-scrollbar {
-  display: block;
-  width: 6px;
+.cthack.sheet.actor.opponent .opponent-identity {
+  display: flex;
+  align-items: center;
+  gap: 14px;
 }
-.cthack.sheet.actor.opponent .sheet-body::-webkit-scrollbar-thumb {
-  background-color: var(--primary);
-  border-radius: 3px;
+.cthack.sheet.actor.opponent .opponent-identity .image-container {
+  flex: 0 0 88px;
 }
-.cthack.sheet.actor.opponent .sheet-body::-webkit-scrollbar-track {
-  background: transparent;
+.cthack.sheet.actor.opponent .opponent-identity .image-container img {
+  max-height: 110px;
 }
-.cthack.sheet.actor.opponent .sheet-body .description-editable {
-  border: none;
-  font-size: var(--cthack-fs-base);
-  flex: 1;
-  min-height: 0;
+.cthack.sheet.actor.opponent .opponent-identity .identity {
+  flex: 1 1 auto;
+}
+.cthack.sheet.actor.opponent .short-description {
+  font-size: 0.875rem;
+  font-style: italic;
+  color: var(--cthack-sheet-label-color);
+}
+.cthack.sheet.actor.opponent .stat-content {
+  gap: 10px;
+  height: 48px;
+}
+.cthack.sheet.actor.opponent .stat-content input[type="number"] {
+  width: 68px;
+  height: 46px;
+  font-size: 1.875rem;
+}
+.cthack.sheet.actor.opponent .stat-content .stat-of {
+  font-size: 1.375rem;
+}
+.cthack.sheet.actor.opponent .stat-content .step {
+  width: 42px;
+  height: 42px;
+}
+.cthack.sheet.actor.opponent .chips {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.cthack.sheet.actor.opponent .chip {
   display: flex;
   flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  min-height: 62px;
+  padding: 8px 0;
+  background: rgba(0, 0, 0, 0.25);
+  border: var(--border-standard);
+  border-radius: 4px;
 }
-.cthack.sheet.actor.opponent .sheet-body .description-editable .title {
-  font-size: var(--cthack-fs-md);
-  font-weight: bold;
-  padding: 10px 0 10px 0;
+.cthack.sheet.actor.opponent .chip .sheet-label {
+  font-size: 0.6875rem;
+}
+.cthack.sheet.actor.opponent .chip b {
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+.cthack.sheet.actor.opponent .chip input[type="number"],
+.cthack.sheet.actor.opponent .chip select {
+  width: 56px;
+  height: 26px;
+  min-height: 0;
+  padding: 0;
+  line-height: 24px;
   text-align: center;
 }
-.cthack.sheet.actor.opponent .sheet-body .description-editable > prose-mirror {
-  flex: 1;
-  min-height: 0;
+.cthack.sheet.actor.opponent .sheet-views {
+  justify-content: center;
+  padding: 0;
+  border: 0;
+}
+.cthack.sheet.actor.opponent .tab.combat.active {
   display: flex;
   flex-direction: column;
+  gap: 14px;
 }
-.cthack.sheet.actor.opponent .sheet-body .description-editable > prose-mirror > .editor-content {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  margin: 0px 5px;
-  font-weight: normal;
+.cthack.sheet.actor.opponent .item-line .item-summary {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
-.cthack.sheet.actor.opponent .sheet-body .description-editable .prosemirror menu {
-  font-size: var(--cthack-fs-xs);
+.cthack.sheet.actor.opponent .item-line > img {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  border: 0;
 }
-.cthack.sheet.actor.opponent .sheet-body .description-editable .prosemirror menu li {
-  margin: 0px 0px;
+.cthack.sheet.actor.opponent .item-line > img.dice-d20 {
+  width: 28px;
+  height: 28px;
 }
-.cthack.sheet.actor.opponent .sheet-body .description-editable .prosemirror menu button {
-  color: var(--font-color-primary);
+.cthack.sheet.actor.opponent details[open] .item-summary {
+  display: none;
 }
-.cthack.sheet.actor.opponent .sheet-body .description-editable .prosemirror menu button:hover {
-  box-shadow: none;
-  background: lightslategray;
-  color: var(--font-color-primary);
-}
-.cthack.sheet.actor.opponent .sheet-body .description-editable .prosemirror menu button.active {
-  box-shadow: none;
-  background: grey;
-  color: var(--font-color-primary);
-}
-.cthack.sheet.actor.opponent .sheet-body .description {
-  padding: 0 10px 0 10px;
-}
-.cthack.sheet.actor.opponent .sheet-body .attacks {
-  display: flex;
-  flex-direction: column;
-}
-.cthack.sheet.actor.opponent .sheet-body .attacks .title {
-  border: none;
-  font-size: var(--cthack-fs-md);
-  font-weight: bold;
-  padding: 0 0 10px 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.cthack.sheet.actor.opponent .sheet-body .attacks .title a {
-  padding-left: 10px;
-  font-size: var(--cthack-fs-xs);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.cthack.sheet.actor.opponent .sheet-body .attacks .grid-attacks {
-  display: grid;
-  grid-template-columns: 1fr;
-  grid-gap: 5px;
-  padding-left: 10px;
-  align-items: center;
-  font-size: var(--cthack-fs-base);
-}
-.cthack.sheet.actor.opponent .sheet-body .attacks .grid-attacks .item-line {
-  display: grid;
-  grid-template-columns: 1fr 2fr;
-  height: 40px;
-}
-.cthack.sheet.actor.opponent .sheet-body .attacks .grid-attacks .item-line .item-name {
-  font-weight: bold;
+.cthack.sheet.actor.opponent .attack-fields {
+  flex: none;
   display: flex;
   align-items: center;
+  gap: 5px;
 }
-.cthack.sheet.actor.opponent .sheet-body .attacks .grid-attacks .item-line .item-name img {
-  width: 30px;
-  height: 30px;
-  margin: 0 5px 0 5px;
-}
-.cthack.sheet.actor.opponent .sheet-body .attacks .grid-attacks .item-line .item-details {
-  display: flex;
-  align-items: center;
-}
-.cthack.sheet.actor.opponent .sheet-body .attacks .grid-attacks .has-description {
-  font-style: italic;
-}
-.cthack.sheet.actor.opponent .sheet-body .magics {
-  display: flex;
-  flex-direction: column;
-}
-.cthack.sheet.actor.opponent .sheet-body .magics .title {
-  border: none;
-  font-size: var(--cthack-fs-md);
-  font-weight: bold;
-  padding: 10px 0 10px 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.cthack.sheet.actor.opponent .sheet-body .magics .title a {
-  padding-left: 10px;
-  font-size: var(--cthack-fs-xs);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.cthack.sheet.actor.opponent .sheet-body .magics .grid-magics {
-  display: grid;
-  grid-template-columns: 1fr;
-  grid-gap: 5px;
-  padding-left: 10px;
-  align-items: center;
-  font-size: var(--cthack-fs-base);
-}
-.cthack.sheet.actor.opponent .sheet-body .magics .grid-magics .item-line {
-  display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr;
-  height: 40px;
-}
-.cthack.sheet.actor.opponent .sheet-body .magics .grid-magics .item-line .item-name {
-  font-weight: bold;
-  display: flex;
-  align-items: center;
-}
-.cthack.sheet.actor.opponent .sheet-body .magics .grid-magics .item-line .item-name img {
-  width: 30px;
-  height: 30px;
-  margin: 0 5px 0 5px;
-}
-.cthack.sheet.actor.opponent .sheet-body .magics .grid-magics .item-line .item-subtype {
-  display: flex;
-  align-items: center;
-}
-.cthack.sheet.actor.opponent .sheet-body .magics .grid-magics .item-line .item-dice {
-  display: flex;
-  align-items: center;
-}
-.cthack.sheet.actor.opponent .sheet-body .magics .grid-magics .item-line .item-incantation {
-  display: flex;
-  align-items: center;
-}
-.cthack.sheet.actor.opponent .sheet-body .magics .grid-magics .has-description {
-  font-style: italic;
-}
-.cthack.sheet.actor.opponent .sheet-body .abilities {
-  display: flex;
-  flex-direction: column;
-}
-.cthack.sheet.actor.opponent .sheet-body .abilities .title {
-  border: none;
-  font-size: var(--cthack-fs-md);
-  font-weight: bold;
-  padding: 10px 0 10px 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.cthack.sheet.actor.opponent .sheet-body .abilities .title a {
-  padding-left: 10px;
-  font-size: var(--cthack-fs-xs);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.cthack.sheet.actor.opponent .sheet-body .abilities .grid-opponent-abilities {
-  display: grid;
-  grid-template-columns: 1fr;
-  grid-gap: 5px;
-  padding-left: 10px;
-  align-items: center;
-  font-size: var(--cthack-fs-base);
-}
-.cthack.sheet.actor.opponent .sheet-body .abilities .grid-opponent-abilities .item-line {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  height: 40px;
-}
-.cthack.sheet.actor.opponent .sheet-body .abilities .grid-opponent-abilities .item-line .item-name {
-  font-weight: bold;
-  display: flex;
-  align-items: center;
-}
-.cthack.sheet.actor.opponent .sheet-body .abilities .grid-opponent-abilities .item-line .item-name img {
-  width: 30px;
-  height: 30px;
-  margin: 0 5px 0 5px;
-}
-.cthack.sheet.actor.opponent .sheet-body .abilities .grid-opponent-abilities .item-line .item-details {
-  display: flex;
-  align-items: center;
-}
-.cthack.sheet.actor.opponent .sheet-body .abilities .grid-opponent-abilities .item-line .item-use {
-  display: flex;
-  align-items: center;
-}
-.cthack.sheet.actor.opponent .sheet-body .abilities .grid-opponent-abilities .has-description {
-  font-style: italic;
+.cthack.sheet.actor.opponent .attack-fields input[type="number"] {
+  width: 48px;
 }
 .cthack.sheet.item .window-content {
   background: linear-gradient(var(--cthack-sheet-veil), var(--cthack-sheet-veil)), var(--background-image-standard) center / 100% 100% no-repeat;

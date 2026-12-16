@@ -8,11 +8,11 @@ export default class CtHackOpponentSheet extends CtHackActorSheet {
   static DEFAULT_OPTIONS = {
     classes: ["opponent"],
     window: {
-      contentClasses: ["opponent-content", "opponent-section"],
+      contentClasses: ["opponent-content"],
     },
     position: {
-      width: 600,
-      height: 500,
+      width: 800,
+      height: 460,
     },
     actions: {
       createItem: CtHackOpponentSheet.#onCreateItem,
@@ -26,25 +26,26 @@ export default class CtHackOpponentSheet extends CtHackActorSheet {
     header: {
       template: "systems/cthack/templates/sheets/parts/opponent-header.hbs",
     },
-    tabs: {
-      template: "templates/generic/tab-navigation.hbs",
+    combat: {
+      template: "systems/cthack/templates/sheets/parts/opponent-combat.hbs",
+      scrollable: [""],
     },
     description: {
       template: "systems/cthack/templates/sheets/parts/opponent-description.hbs",
     },
-    combat: {
-      template: "systems/cthack/templates/sheets/parts/opponent-combat.hbs",
-    },
   }
 
-  /** @override */
+  /**
+   * Pages of the sheet: the navigation is drawn by the buttons of the header, not by a tab bar.
+   * @override
+   */
   static TABS = {
     primary: {
       tabs: [
-        { id: "description", icon: "", label: "CTHACK.Description" },
-        { id: "combat", icon: "", label: "CTHACK.OpponentCombatTab" },
+        { id: "combat", icon: "fa-solid fa-hand-fist", label: "CTHACK.OpponentCombatTab" },
+        { id: "description", icon: "fa-solid fa-book-open", label: "CTHACK.Description" },
       ],
-      initial: "description",
+      initial: "combat",
     },
   }
 
@@ -58,6 +59,7 @@ export default class CtHackOpponentSheet extends CtHackActorSheet {
       attack.enrichedDescription = await ux.TextEditor.implementation.enrichHTML(attack.system.description, {
         async: true,
       })
+      attack.summary = this._summarize(attack.enrichedDescription)
       context.attacks.push(attack)
     }
 
@@ -76,6 +78,7 @@ export default class CtHackOpponentSheet extends CtHackActorSheet {
       ability.enrichedDescription = await ux.TextEditor.implementation.enrichHTML(ability.system.description, {
         async: true,
       })
+      ability.summary = this._summarize(ability.enrichedDescription)
       context.opponentAbilities.push(ability)
     }
 
@@ -92,6 +95,31 @@ export default class CtHackOpponentSheet extends CtHackActorSheet {
   async _onFirstRender(context, options) {
     await super._onFirstRender(context, options)
     this._createItemContextMenu(".opponent-contextmenu")
+    this.element.addEventListener("change", this.#onChangeItemField.bind(this), { capture: true })
+  }
+
+  /**
+   * Start of a description, in plain text, shown on the line of the item.
+   * @param {string} html
+   * @returns {string}
+   */
+  _summarize(html) {
+    const text = new DOMParser().parseFromString(html, "text/html").body.textContent
+    return text.replace(/\s+/g, " ").trim().slice(0, 200)
+  }
+
+  /**
+   * Handle changing a value of an attack directly from its line: the item is updated, not the opponent.
+   * @param {Event} event
+   */
+  async #onChangeItemField(event) {
+    const { itemField } = event.target.dataset
+    if (!itemField) return
+    event.stopPropagation()
+    const item = this.document.items.get(event.target.closest("[data-item-id]").dataset.itemId)
+    const { valueAsNumber: value, min } = event.target
+    if (Number.isFinite(value)) await item.update({ [itemField]: Math.max(Number(min), Math.round(value)) })
+    else this.render()
   }
 
   /** @override */

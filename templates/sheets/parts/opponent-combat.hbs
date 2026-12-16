@@ -1,78 +1,99 @@
-<section class="tab combat {{tabs.combat.cssClass}}" data-group="primary" data-tab="combat">
-  <div class="sheet-body {{#if hasImage}}grid-image{{else}}grid-noimage{{/if}}">
+{{!-- Page principale de la fiche d'adversaire : attaques, capacités spéciales et magie --}}
+<section class="tab combat sheet-column {{tabs.combat.cssClass}}" data-group="primary" data-tab="combat">
+
+  {{#if (or unlocked attacks.length)}}
     <div class="attacks">
-      {{#if unlocked}}
-        <div class="title">{{localize "CTHACK.OpponentAttacks"}}
-         <a class="item-control" data-action="createItem" data-tooltip="{{localize 'CTHACK.AddAttack'}}" data-type="attack"><i class="fas fa-plus"></i></a>
-        </div>
-      {{else}}
-        {{#if (gt attacks.length 0)}}<div class="title">{{localize "CTHACK.OpponentAttacks"}}</div>{{/if}}
-      {{/if}}
-      <div class="grid-attacks">
-        {{#each attacks as |attack id|}}
-          <div class="item opponent-contextmenu draggable" data-item-id="{{attack._id}}">
-            <details>
-              <summary class="item-line">
-                <div class="item-name {{#if attack.system.hasDescription}}has-description{{/if}}">{{#if attack.hasImage}}<img src="{{attack.img}}"/>{{/if}}{{attack.name}}</div>
-                <div class="item-details">{{#if attack.system.hasDamage}}<i class="fas fa-dice-d20 attack rollable" data-action="requestDefense" data-tooltip="{{localize 'CTHACK.Defense.use'}}">&nbsp;&nbsp;</i> {{/if}}{{{attack.system.details}}}</div>
-              </summary>
-              <div class="item-description">{{{attack.enrichedDescription}}}</div>
-            </details>
-          </div>
-        {{/each}}
+      <div class="section-head">
+        <h2 class="sheet-section">{{localize "CTHACK.OpponentAttacks"}}</h2>
+        {{#if unlocked}}
+          <button type="button" class="add-item" data-action="createItem" data-type="attack" data-tooltip="{{localize 'CTHACK.AddAttack'}}"><i class="fa-solid fa-plus" inert></i> {{localize "CTHACK.ItemTypeAttack"}}</button>
+        {{/if}}
       </div>
+      {{#each attacks as |item|}}
+        <div class="item opponent-contextmenu draggable" data-item-id="{{item.id}}">
+          <details data-sync="{{item.id}}">
+            <summary class="item-line">
+              <span class="item-img">{{#if item.hasImage}}<img src="{{item.img}}" alt=""/>{{/if}}</span>
+              <span class="item-text">
+                <span class="item-name">{{item.name}}</span>
+                {{#if item.summary}}<span class="item-sub item-summary">{{item.summary}}</span>{{/if}}
+              </span>
+              {{#if @root.unlocked}}
+                {{!-- Sans attribut name : ces champs modifient l'attaque, pas l'adversaire --}}
+                <span class="attack-fields">
+                  {{#if item.system.hasDamageDice}}<span class="item-sub">{{item.system.damageDice}} +</span>{{/if}}
+                  <input type="number" min="0" step="1" value="{{item.system.damage}}" data-item-field="system.damage" data-tooltip="{{localize 'CTHACK.Damage'}}" aria-label="{{localize 'CTHACK.Damage'}} : {{item.name}}"/>
+                  <span class="item-sub">×</span>
+                  <input type="number" min="1" step="1" value="{{item.system.nb}}" data-item-field="system.nb" data-tooltip="{{localize 'CTHACK.AttacksPerRound'}}" aria-label="{{localize 'CTHACK.AttacksPerRound'}} : {{item.name}}"/>
+                </span>
+              {{else if item.system.hasDamage}}
+                <button type="button" class="use" data-action="requestDefense" data-tooltip="{{localize 'CTHACK.Defense.use'}}" aria-label="{{localize 'CTHACK.Defense.use'}} : {{item.name}}">{{localize "CTHACK.Damage"}} {{item.system.damageFormula}}{{#if (gt item.system.nb 1)}} × {{item.system.nb}}{{/if}}</button>
+              {{else if (gt item.system.nb 1)}}
+                <span class="item-sub">× {{item.system.nb}}</span>
+              {{/if}}
+            </summary>
+            <div class="item-description">{{{item.enrichedDescription}}}</div>
+          </details>
+        </div>
+      {{/each}}
     </div>
+  {{/if}}
 
+  {{#if (or unlocked opponentAbilities.length)}}
     <div class="abilities">
-      {{#if unlocked}}
-        <div class="title">{{localize "CTHACK.OpponentAbilities"}}
-          <a class="item-control" data-action="createItem" data-tooltip="{{localize 'CTHACK.AddOpponentAbility'}}" data-type="opponentAbility"><i class="fas fa-plus"></i></a>
-        </div>
-      {{else}}
-        {{#if (gt opponentAbilities.length 0)}}<div class="title">{{localize "CTHACK.OpponentAbilities"}}</div>{{/if}}
-      {{/if}}
-      <div class="grid-opponent-abilities">
-        {{#each opponentAbilities as |ability id|}}
-          <div class="item opponent-contextmenu draggable" data-item-id="{{ability._id}}">
-            <details>
-              <summary class="item-line">
-                <div class="item-name {{#if ability.system.hasDescription}}has-description{{/if}}">{{#if ability.hasImage}}<img src="{{ability.img}}"/>{{/if}}{{ability.name}}</div>
-                <div class="item-use">
-                  {{#if ability.system.hasUse}}
-                    {{localize 'CTHACK.AbilityUseValue'}} ({{abilityPeriodToString ability.system.uses.per}}) : {{ability.system.uses.value}}/{{ability.system.uses.max}}
-                  {{/if}}
-                </div>
-              </summary>
-              <div class="item-description">{{{ability.enrichedDescription}}}</div>
-            </details>
-          </div>
-        {{/each}}
+      <div class="section-head">
+        <h2 class="sheet-section">{{localize "CTHACK.OpponentAbilities"}}</h2>
+        {{#if unlocked}}
+          <button type="button" class="add-item" data-action="createItem" data-type="opponentAbility" data-tooltip="{{localize 'CTHACK.AddOpponentAbility'}}"><i class="fa-solid fa-plus" inert></i> {{localize "CTHACK.ItemTypeAbility"}}</button>
+        {{/if}}
       </div>
+      {{#each opponentAbilities as |item|}}
+        <div class="item opponent-contextmenu draggable" data-item-id="{{item.id}}">
+          <details data-sync="{{item.id}}">
+            <summary class="item-line">
+              <span class="item-img">{{#if item.hasImage}}<img src="{{item.img}}" alt=""/>{{/if}}</span>
+              <span class="item-text">
+                <span class="item-name">{{item.name}}</span>
+                {{#if item.system.hasUse}}<span class="item-sub">{{abilityPeriodToString item.system.uses.per}}{{#if item.system.hasLastUse}} · {{localize "CTHACK.AbilityUseLast"}} : {{item.system.uses.last}}{{/if}}</span>{{/if}}
+                {{#if item.summary}}<span class="item-sub item-summary">{{item.summary}}</span>{{/if}}
+              </span>
+              {{#if item.system.hasUse}}
+                <button type="button" class="use" data-action="useAbility" {{disabled (not item.system.isUsable)}} data-tooltip="{{localize 'CTHACK.ContextMenuUse'}}" aria-label="{{localize 'CTHACK.ContextMenuUse'}} : {{item.name}} ({{item.system.uses.value}}/{{item.system.uses.max}})">{{item.system.uses.value}}/{{item.system.uses.max}}</button>
+              {{/if}}
+            </summary>
+            <div class="item-description">{{{item.enrichedDescription}}}</div>
+          </details>
+        </div>
+      {{/each}}
     </div>
+  {{/if}}
 
+  {{#if (or unlocked magics.length)}}
     <div class="magics">
-      {{#if unlocked}}
-        <div class="title">{{localize "CTHACK.OpponentMagics"}}
-          <a class="item-control" data-action="createItem" data-tooltip="{{localize 'CTHACK.AddMagic'}}" data-type="magic"><i class="fas fa-plus"></i></a>
-        </div>
-      {{else}}
-        {{#if (gt magics.length 0)}}<div class="title">{{localize "CTHACK.OpponentMagics"}}</div>{{/if}}
-      {{/if}}
-      <div class="grid-magics">
-        {{#each magics as |magic id|}}
-          <div class="item opponent-contextmenu draggable" data-item-id="{{magic._id}}">
-            <details>
-              <summary class="item-line">
-                <div class="item-name {{#if magic.system.hasDescription}}has-description{{/if}}">{{#if magic.hasImage}}<img src="{{magic.img}}"/>{{/if}}{{{magic.name}}}</div>
-                <div class="item-subtype">{{magic.system.subtypeLabel}}</div>
-                <div class="item-dice">{{#if magic.system.isDice}}<i class="fas fa-dice-d20 sanity rollable" data-action="rollSanity">&nbsp;&nbsp;</i>{{magic.system.dice}}{{/if}}</div>
-                <div class="item-incantation">{{magic.system.incantation}}</div>
-              </summary>
-              <div class="item-description">{{{magic.enrichedDescription}}}</div>
-            </details>
-          </div>
-        {{/each}}
+      <div class="section-head">
+        <h2 class="sheet-section">{{localize "CTHACK.OpponentMagics"}}</h2>
+        {{#if unlocked}}
+          <button type="button" class="add-item" data-action="createItem" data-type="magic" data-tooltip="{{localize 'CTHACK.AddMagic'}}"><i class="fa-solid fa-plus" inert></i> {{localize "CTHACK.ItemTypeMagic"}}</button>
+        {{/if}}
       </div>
+      {{#each magics as |item|}}
+        <div class="item opponent-contextmenu draggable" data-item-id="{{item.id}}">
+          <details data-sync="{{item.id}}">
+            <summary class="item-line">
+              <span class="item-img"><img src="{{item.img}}" alt=""/></span>
+              <span class="item-text">
+                <span class="item-name">{{item.name}}</span>
+                <span class="item-sub">{{magicTypeToString item.system.subtype}}{{#if item.system.incantation}} · {{item.system.incantation}}{{/if}}</span>
+              </span>
+              {{#if item.system.hasMaterialDice}}
+                {{#if item.system.isDice}}<img class="dice-d20 sanity rollable" data-action="rollSanity" data-tooltip="{{localize 'CTHACK.Roll.sanity'}}" src="systems/cthack/ui/dice/d20.webp" alt="{{localize 'CTHACK.Roll.sanity'}}"/>{{/if}}
+                <img class="item-dice {{#unless item.system.isDice}}is-empty{{/unless}}" {{{getDiceImg item.system.dice}}} data-die="item" data-tooltip="{{item.system.dice}}{{@root.dieHint}}" alt="{{item.system.dice}}"/>
+              {{/if}}
+            </summary>
+            <div class="item-description">{{{item.enrichedDescription}}}</div>
+          </details>
+        </div>
+      {{/each}}
     </div>
-  </div>
+  {{/if}}
 </section>
