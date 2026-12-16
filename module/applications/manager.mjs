@@ -18,6 +18,7 @@ export default class CtHackManager extends HandlebarsApplicationMixin(Applicatio
   static DEFAULT_OPTIONS = {
     id: "cthack-application-manager",
     tag: "form",
+    classes: ["themed", "theme-dark"],
     window: {
       contentClasses: ["cthack", "gm-manager"],
       title: "CTHACK.Manager.Title",

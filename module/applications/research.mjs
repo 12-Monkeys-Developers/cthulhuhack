@@ -1,4 +1,5 @@
 import { SYSTEM } from "../config/system.mjs"
+import { RollDialog } from "./roll-dialog.mjs"
 
 export class SearchChat {
   /**
@@ -169,42 +170,33 @@ export class SearchChat {
 
 /**
  * Prompt the user to perform a search.
- * @extends {Dialog}
  */
-export class SearchDialog extends Dialog {
-  static _warnedAppV1 = true
-
-  /** @override */
-  static get defaultOptions() {
-    return foundry.utils.mergeObject(super.defaultOptions, {
-      width: 400,
-      height: 270,
-      classes: ["cthack", "dialog", "search"],
-      template: `systems/${SYSTEM.id}/templates/search/search-dialog.hbs`,
-    })
-  }
-  data = {
-    title: game.i18n.localize("SEARCHTOOL.WindowTitle"),
-    buttons: {
-      research: {
-        label: game.i18n.localize("SEARCHTOOL.ButtonSearch"),
-        callback: async (html) => {
-          let searchPattern = html.find("[name=searchtext]")[0].value
-          if (searchPattern) {
-            let search = await new SearchChat().create(searchPattern)
-            await search.searchWorld()
-            await search.display()
-          }
+export class SearchDialog {
+  /**
+   * Ask for the text to search, then display the results in the chat.
+   * @returns {Promise<void>}
+   */
+  static async open() {
+    const content = await foundry.applications.handlebars.renderTemplate(`systems/${SYSTEM.id}/templates/search/search-dialog.hbs`)
+    const searchPattern = await foundry.applications.api.DialogV2.wait({
+      window: { title: "SEARCHTOOL.WindowTitle", icon: "fa-solid fa-magnifying-glass" },
+      classes: RollDialog.CLASSES,
+      position: { width: 460 },
+      content,
+      buttons: [
+        {
+          action: "research",
+          label: "SEARCHTOOL.ButtonSearch",
+          icon: "fa-solid fa-magnifying-glass",
+          default: true,
+          callback: (event, button) => button.form.elements.searchtext.value.trim(),
         },
-        icon: `<i class="fas fa-magnifying-glass"></i>`,
-      },
-      cancel: {
-        icon: '<i class="fas fa-times"></i>',
-        label: game.i18n.localize("SEARCHTOOL.ButtonCancel"),
-        callback: () => {},
-      },
-    },
-    default: "research",
-    close: () => {},
+      ],
+      rejectClose: false,
+    })
+    if (!searchPattern) return
+    const search = await new SearchChat().create(searchPattern)
+    await search.searchWorld()
+    await search.display()
   }
 }

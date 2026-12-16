@@ -383,6 +383,21 @@
     }
   }
 
+  // Champ simple avec son libellé et son explication
+  .form-group {
+    margin: 0;
+    > label {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--cthack-sheet-text-color);
+    }
+    .hint {
+      font-size: var(--cthack-fs-sm);
+      color: var(--cthack-sheet-label-color);
+    }
+  }
+
+  input:focus-visible,
   button:focus-visible,
   select:focus-visible {
     outline: 2px solid var(--cthack-sheet-text-color);

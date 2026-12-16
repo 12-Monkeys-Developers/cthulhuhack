@@ -13,7 +13,6 @@
   --select-background-color: #37372d;
   --item-line-hover-color: #fff;
   --item-line-hover-background-color: #37372d;
-  --gm-manager-header-background-color: rgba(0, 0, 0, 0.5);
   --context-menu-background-color: #37372d;
   --context-menu-color: #fff;
   --content-link-color: #fff;
@@ -272,35 +271,75 @@ a.inline-roll {
 }
 /* App styles*/
 .cthack.gm-manager {
-  font-size: var(--cthack-fs-sm);
-  display: flex;
-  flex-direction: column;
-}
-.cthack.gm-manager label {
-  margin-left: 30px;
+  padding: 18px 20px 20px;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  color: var(--cthack-sheet-text-color);
+  background: linear-gradient(var(--cthack-sheet-veil), var(--cthack-sheet-veil)), var(--background-image-standard) center / 100% 100% no-repeat;
 }
 .cthack.gm-manager table {
-  width: auto;
-  margin: 0 20px 0 20px;
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-collapse: collapse;
+  background: none;
 }
-.cthack.gm-manager table thead {
-  background: var(--gm-manager-header-background-color);
+.cthack.gm-manager thead {
+  background: none;
+  border: 0;
 }
-.cthack.gm-manager .character-resume {
-  background-image: var(--background-image-standard);
-  background-repeat: no-repeat;
-  background-size: 100% 100%;
-  color: var(--font-color-primary);
-  font-size: var(--cthack-fs-lg);
-  scrollbar-width: thin;
+.cthack.gm-manager thead tr,
+.cthack.gm-manager tbody tr,
+.cthack.gm-manager tbody tr:nth-child(even) {
+  background: none;
+}
+.cthack.gm-manager th {
+  padding: 6px 8px;
+  font-size: var(--cthack-fs-xs);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   text-align: center;
+  text-shadow: none;
+  color: var(--cthack-sheet-label-color);
+  border: 0;
+  border-bottom: var(--border-standard);
 }
-.cthack.gm-manager .character-resume .adrenaline {
-  display: flex;
+.cthack.gm-manager td {
+  height: 46px;
+  padding: 4px 8px;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  text-align: center;
+  border: 0;
+  border-bottom: var(--cthack-sheet-divider);
 }
-.cthack.gm-manager .character-resume .adrenaline .adrenaline-img {
-  height: 25px;
+.cthack.gm-manager th:nth-child(-n + 2),
+.cthack.gm-manager td:nth-child(-n + 2) {
+  text-align: left;
+}
+.cthack.gm-manager td:first-child {
+  font-size: 0.9375rem;
+  font-weight: 400;
+  color: var(--cthack-sheet-label-color);
+}
+.cthack.gm-manager [data-action] {
+  cursor: pointer;
+}
+.cthack.gm-manager [data-action]:hover {
+  color: #fff;
+  background: rgba(120, 46, 34, 0.5);
+}
+.cthack.gm-manager .adrenaline {
+  white-space: nowrap;
+}
+.cthack.gm-manager .adrenaline .adrenaline-img {
+  display: inline-block;
   width: 25px;
+  height: 25px;
+  margin: 0 2px;
+  vertical-align: middle;
   border: none;
 }
 .search-chat {
@@ -348,17 +387,16 @@ a.inline-roll {
   margin: 5px;
   line-height: 18px;
 }
-.search-dialog h3 {
-  margin: 10px;
-  font-weight: bold;
-  text-align: center;
+.search-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
-.search-dialog .dialog-buttons button {
-  color: var(--font-color-primary);
+.search-dialog .dialog-hint {
+  margin: 0 0 6px;
 }
 .search-dialog input[type="text"].searchtext {
-  border: 1px solid #6e0000;
-  margin: 10px 0 10px 0;
+  width: 100%;
 }
 .cthack-sidebar {
   flex-direction: column;
@@ -2070,6 +2108,19 @@ a.inline-roll {
   width: 100%;
   height: 50px;
 }
+.application.dialog.cthack .form-group {
+  margin: 0;
+}
+.application.dialog.cthack .form-group > label {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--cthack-sheet-text-color);
+}
+.application.dialog.cthack .form-group .hint {
+  font-size: var(--cthack-fs-sm);
+  color: var(--cthack-sheet-label-color);
+}
+.application.dialog.cthack input:focus-visible,
 .application.dialog.cthack button:focus-visible,
 .application.dialog.cthack select:focus-visible {
   outline: 2px solid var(--cthack-sheet-text-color);

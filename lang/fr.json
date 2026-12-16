@@ -763,7 +763,6 @@
   "SEARCHTOOL": {
     "WindowTitle": "Rechercher",
     "ButtonSearch": "Rechercher",
-    "ButtonCancel": "Annuler",
     "DialogTitle": "Recherche de texte dans les Journaux, Personnages et Objets",
     "DialogInput": "Texte à rechercher :",
     "ChatIntro": "Résultat de la recherche",

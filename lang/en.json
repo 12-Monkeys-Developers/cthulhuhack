@@ -763,7 +763,6 @@
   "SEARCHTOOL": {
     "WindowTitle": "Search Tool",
     "ButtonSearch": "Search",
-    "ButtonCancel": "Cancel",
     "DialogTitle": "Search for Text in Journals, Characters, Items...",
     "DialogInput": "Text to search :",
     "ChatIntro": "Search result",

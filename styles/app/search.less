@@ -46,17 +46,15 @@
   }
 }
 
+// Le reste vient des fenêtres du système (roll.less)
 .search-dialog {
-  h3 {
-    margin: 10px;
-    font-weight: bold;
-    text-align: center;
-  }
-  .dialog-buttons button {
-    color: var(--font-color-primary);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  .dialog-hint {
+    margin: 0 0 6px;
   }
   input[type="text"].searchtext {
-    border: 1px solid #6e0000;
-    margin: 10px 0 10px 0;
+    width: 100%;
   }
 }

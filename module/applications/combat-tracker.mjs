@@ -1,4 +1,5 @@
 import { SYSTEM_NAME } from "../constants.mjs"
+import { RollDialog } from "./roll-dialog.mjs"
 
 const { CombatTracker } = foundry.applications.sidebar.tabs
 
@@ -233,7 +234,8 @@ export default class CtHackCombatTracker extends CombatTracker {
     const content = field.toFormGroup({ localize: true }, { name: "actionsMax", value: override, autofocus: true }).outerHTML
     const data = await foundry.applications.api.DialogV2.input({
       window: { icon: "fa-solid fa-hand-fist", title: "CTHACK.Combat.SetActions" },
-      position: { width: 400 },
+      classes: RollDialog.CLASSES,
+      position: { width: 460 },
       content,
     })
     if (!data) return

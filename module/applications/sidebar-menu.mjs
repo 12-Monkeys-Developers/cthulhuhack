@@ -30,7 +30,7 @@ export default class CtHackSidebarMenu extends HandlebarsApplicationMixin(Abstra
         if (!foundry.applications.instances.has("cthack-application-manager")) game.system.applicationManager.render({ force: true })
         break
       case "search":
-        await new SearchDialog().render(true)
+        await SearchDialog.open()
         break
     }
   }
