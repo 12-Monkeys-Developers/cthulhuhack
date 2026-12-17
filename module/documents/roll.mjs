@@ -291,7 +291,7 @@ export default class CtHackRoll extends Roll {
     const attackChoices = CtHackRoll._getAttackChoices(options, targetInfo)
 
     if (options.rollType === ROLL_TYPE.SAVE || options.rollType === ROLL_TYPE.WEAPON) {
-      saveModifiers = game.actors.get(options.actorId).system.getSaveModifiers(options.rollTarget)
+      saveModifiers = (fromUuidSync(options.actorUuid ?? "") ?? game.actors.get(options.actorId)).system.getSaveModifiers(options.rollTarget)
     } else if (options.rollType === ROLL_TYPE.RESOURCE) {
       // Métier et compétences pour Torche, Bagou, Richesse et Divers ; objets et armes donnant un avantage pour toutes les ressources
       const actor = fromUuidSync(options.actorUuid ?? "") ?? game.actors.get(options.actorId)

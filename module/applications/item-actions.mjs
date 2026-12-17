@@ -18,7 +18,7 @@ export async function changeItemSize(item) {
 }
 
 /**
- * Remove a condition of a character and its effect, after a confirmation.
+ * Remove a condition of a character after a confirmation. Its effect is deleted with it (CtHackItem#_onDelete).
  * @param {CtHackItem} item The condition
  * @returns {Promise<void>}
  */
@@ -31,6 +31,5 @@ export async function removeCondition(item) {
     modal: true,
   })
   if (!confirmed) return
-  await item.parent.deleteEffectFromItem(item)
   await item.delete()
 }

@@ -454,6 +454,7 @@
     "ContextMenuSendToChatAll": "Envoyer dans le tchat",
     "ContextMenuSendToChatGM": "Envoyer au MJ seulement",
     "Notifications": {
+      "NoCharacter": "Aucun personnage ne vous est attribué : demandez au MJ de vous en attribuer un.",
       "AbilityHasAlready": "La capacité {abilityName} n'a pas la propriété multiple et est déjà présente.",
       "ConditionHasAlready": "La condition « {name} » est déjà présente.",
       "ItemUnsupported": "« {name} » ne peut pas être ajouté ici."
@@ -759,6 +760,9 @@
     "MultipleTokensSelected": "Vous avez sélectionné plusieurs tokens.",
     "NoTokenSelected": "Aucun token n'est sélectionné ou le joueur n'a pas de personnage attribué.",
     "ObjectNotInInventory": "L'objet {itemName} n'est pas dans l'inventaire de {actorName}.",
+    "UnknownObjectNotInInventory": "L'objet de cette macro n'est pas dans l'inventaire de {actorName}.",
+    "ItemWithoutActor": "« {itemName} » n'appartient à aucun personnage : déposez-le depuis la fiche de son propriétaire.",
+    "DamageAtZero": "{damageName} : aucun dégât à lancer, la valeur est à 0.",
     "ObjectWithoutResource": "L'objet {itemName} n'est pas un objet à ressource.",
     "ObjectEmptyResource": "L'objet {itemName} n'a plus de ressources.",
     "AttackNotFound": "{opponentName} n'a pas l'attaque {itemName}.",

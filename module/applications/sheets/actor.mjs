@@ -213,7 +213,6 @@ export default class CtHackActorSheet extends CtHackDocumentSheetMixin(sheets.Ac
         "fa-trash-can",
         () => true,
         async (item) => {
-          if (item.type === "definition") await this.document.deleteEffectFromItem(item)
           await this.document.deleteEmbeddedDocuments("Item", [item.id])
         },
         "is-danger",

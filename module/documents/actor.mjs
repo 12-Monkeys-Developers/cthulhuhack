@@ -250,8 +250,9 @@ export default class CtHackActor extends Actor {
     if (CTHACK.debug) console.log(`${LOG_HEAD}Roll ${damageId} roll`)
     const damageDice = this.system.attributes[damageId].value
 
-    if (damageDice == 1) {
-      return
+    // Damage at 0 : nothing to roll. Damage of 1 is a fixed damage, rolled as the others.
+    if (["", "0"].includes(damageDice)) {
+      return ui.notifications.warn(game.i18n.format("MACROS.DamageAtZero", { damageName: game.i18n.localize(`CTHACK.Character.damage.${damageId}`) }))
     }
 
     return await this.system.roll(ROLL_TYPE.DAMAGE, damageId)
@@ -371,7 +372,7 @@ export default class CtHackActor extends Actor {
   async addItem(itemData) {
     if (!this.isOwner) return
     const { type, name, system } = itemData
-    const isOwned = this.itemTypes[type]?.some((item) => item.system.key === system.key)
+    const isOwned = !!this._findSameItem(itemData)
     switch (type) {
       case "ability":
         if (isOwned && !system.multiple) {
@@ -397,35 +398,41 @@ export default class CtHackActor extends Actor {
   }
 
   /**
+   * An item of the actor which is the same as the given one : same type and same key, or same name when they have no key.
+   * @param {object} itemData
+   * @returns {CtHackItem|undefined}
+   */
+  _findSameItem({ type, name, system }) {
+    const key = system?.key ?? ""
+    return this.itemTypes[type]?.find((item) => (item.system.key ?? "") === key && (key !== "" || item.name === name))
+  }
+
+  /**
    * Create a definition item with the active effect if necessary
-   * @param {*} itemData
+   * @param {object} itemData
+   * @returns {Promise<CtHackItem[]>} The created item, or the one already owned
    */
   async createDefinitionItem(itemData) {
     // Si l'item a déjà été créé, ne rien faire
-    const existingItem = this.items.find((item) => item.system.key === itemData.system.key)
-    if (existingItem) {
-      return existingItem
-    }
+    const existingItem = this._findSameItem({ ...itemData, type: "definition" })
+    if (existingItem) return [existingItem]
 
-    const key = itemData.system.key
-    if (key.startsWith("OOA") || key.startsWith("TI") || key.startsWith("SK")) {
-      this._createActiveEffect(itemData)
-    }
-
-    // Create the owned item
-    return this.createEmbeddedDocuments("Item", [itemData])
+    // Create the owned item, then its effect which keeps the id of the item
+    const items = await this.createEmbeddedDocuments("Item", [itemData])
+    if (items[0] && this._hasConditionEffect(items[0].system.key)) await this._createActiveEffect(items[0])
+    return items
   }
 
   /**
    * Create the Active Effect shown on the token for an Out of Action, Temporary Insanity or Shock condition.
    * Out of Action "Cracked bones" also lowers the physical saves; the disadvantage of the other Out of Action
    * conditions is computed from the condition items (CharacterData#hasOutOfActionDisadvantage).
-   * @param {object} itemData The condition (definition item) data
+   * @param {CtHackItem} item The condition (definition item) of the actor
    */
-  async _createActiveEffect(itemData) {
-    if (CTHACK.debug) console.log(`CTHACK | Create active Effect with itemData ${itemData}`)
+  async _createActiveEffect(item) {
+    if (CTHACK.debug) console.log(`CTHACK | Create active effect of ${item.name}`)
 
-    const key = itemData.system.key
+    const key = item.system.key
     let img
     let seconds = 3600
     if (key.startsWith("OOA")) {
@@ -436,11 +443,12 @@ export default class CtHackActor extends Actor {
     else return
 
     const effectData = {
-      name: itemData.name,
+      name: item.name,
       img,
       type: "base",
       duration: { value: seconds, units: "seconds" },
       tint: "#BB0022",
+      flags: { [SYSTEM.id]: { conditionId: item.id } },
     }
     if (key === "OOA-CRB") {
       effectData.system = {
@@ -453,49 +461,33 @@ export default class CtHackActor extends Actor {
   }
 
   /**
-   * @name deleteEffectFromItem
-   * @description Delete the associated active effect of a definition item if necessary
-   * @param {Object} item - The item whose associated effect should be deleted
+   * The active effect of a condition. The effects created before 7.0.0 do not keep the id of their condition : they are found by their name.
+   * @param {CtHackItem} item The condition
+   * @param {string} [name] The name of the condition, when it has just changed
+   * @returns {ActiveEffect|undefined}
    */
-  async deleteEffectFromItem(item) {
-    const definitionKey = item.system.key
-
-    if (CTHACK.debug) {
-      console.log(`CTHACK | deleteDefinitionItem : definitionKey = ${definitionKey}`)
-    }
-
-    // Early return if the key doesn't match any patterns that require effect deletion
-    if (!this._shouldDeleteEffect(definitionKey)) {
-      return
-    }
-
-    // Find and delete the active effect
-    const effect = this.effects.find((effect) => effect.name === item.name)
-
-    if (!effect) {
-      if (CTHACK.debug) {
-        console.log(`CTHACK | No active effect found for item: ${item.name}`)
-      }
-      return
-    }
-
-    if (CTHACK.debug) {
-      console.log(`CTHACK | Delete Active Effect : ${effect._id}`)
-    }
-
-    // Delete the active effect
-    await this.deleteEmbeddedDocuments("ActiveEffect", [effect._id])
+  getConditionEffect(item, name = item.name) {
+    if (!this._hasConditionEffect(item.system.key)) return
+    const getId = (effect) => effect.getFlag(SYSTEM.id, "conditionId")
+    return this.effects.find((effect) => getId(effect) === item.id) ?? this.effects.find((effect) => !getId(effect) && effect.name === name)
   }
 
   /**
-   * @name _shouldDeleteEffect
-   * @description Check if an effect should be deleted based on the definition key
-   * @private
-   * @param {string} definitionKey - The definition key to check
-   * @returns {boolean} True if effect should be deleted
+   * Delete the active effect of a condition. Called when the condition is deleted, whatever the way.
+   * @param {CtHackItem} item The condition
+   * @returns {Promise<void>}
    */
-  _shouldDeleteEffect(definitionKey) {
-    return definitionKey === "OOA-CRB" || definitionKey.startsWith("OOA") || definitionKey.startsWith("TI") || definitionKey.startsWith("SK")
+  async deleteEffectFromItem(item) {
+    await this.getConditionEffect(item)?.delete()
+  }
+
+  /**
+   * Has a condition an active effect : the Out of Action, Temporary Insanity and Shock ones
+   * @param {string} key The key of the condition
+   * @returns {boolean}
+   */
+  _hasConditionEffect(key) {
+    return ["OOA", "TI", "SK"].some((prefix) => key.startsWith(prefix))
   }
 
   /**

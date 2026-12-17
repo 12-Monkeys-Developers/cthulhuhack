@@ -2168,6 +2168,9 @@ a.inline-roll {
   min-height: 3em;
   max-height: 40vh;
 }
+.cthack.sheet.item .sheet-desc .description-content prose-mirror:not(.inactive) {
+  min-height: 220px;
+}
 .cthack.sheet.item .sheet-desc .description-content prose-mirror button,
 .cthack.sheet.item .sheet-desc .description-content prose-mirror button i,
 .cthack.sheet.item .sheet-desc .description-content prose-mirror button span {

@@ -67,6 +67,7 @@ export function registerHooks() {
           // Messages created before 6.2.0 store "normal" for no advantage
           const avantage = !btn.dataset.avantage || btn.dataset.avantage === "normal" ? "=" : btn.dataset.avantage
           const character = game.user.character
+          if (!character) return ui.notifications.warn(game.i18n.localize("CTHACK.Notifications.NoCharacter"))
           if (type === "resource") character.rollResource(value, { rollAdvantage: avantage })
           else if (type === "save") character.rollSave(value, { rollAdvantage: avantage })
         })

@@ -19,12 +19,35 @@ export default class CtHackItem extends Item {
     const allowed = await super._preUpdate(changed, options, user)
     if (allowed === false) return false
 
+    // Nom d'avant le renommage, pour retrouver l'effet d'une condition créé avant la 7.0.0
+    if (this.type === "definition") (options.conditionNames ??= {})[this.id] = this.name
+
     // La clé d'une capacité custom suit le nom : écrite dans la requête pour être enregistrée
     if (this.type !== "ability") return
     const isCustom = foundry.utils.getProperty(changed, "system.isCustom") ?? this.system.isCustom
     if (isCustom) {
       foundry.utils.setProperty(changed, "system.key", (changed.name ?? this.name).slugify())
     }
+  }
+
+  /**
+   * The effect of a condition follows its name. Done by the user who renamed the condition.
+   * @inheritDoc
+   */
+  _onUpdate(changed, options, userId) {
+    super._onUpdate(changed, options, userId)
+    if (this.type !== "definition" || !this.actor || userId !== game.user.id || !("name" in changed)) return
+    const effect = this.actor.getConditionEffect(this, options.conditionNames?.[this.id])
+    if (effect && effect.name !== this.name) effect.update({ name: this.name })
+  }
+
+  /**
+   * The effect of a condition is deleted with it, from a sheet, a macro or a module. Done by the user who deleted the condition.
+   * @inheritDoc
+   */
+  _onDelete(options, userId) {
+    super._onDelete(options, userId)
+    if (this.type === "definition" && this.actor && userId === game.user.id) this.actor.deleteEffectFromItem(this)
   }
 
   /** override */

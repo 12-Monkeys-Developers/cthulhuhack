@@ -334,7 +334,8 @@ export default class CtHackCharacterSheet extends CtHackActorSheet {
         valueField: fields[key].fields.value,
         maxField: damage || fixed ? null : fields[key].fields.max,
         choices: damage ? SYSTEM.DICE_DAMAGE_VALUES : SYSTEM.DICE_VALUES,
-        rollable: !fixed && !["", "0", "1"].includes(value),
+        // Des dégâts de 1 se lancent aussi : dégâts fixes, avec la même fenêtre et la même carte
+        rollable: !fixed && !(damage ? ["", "0"] : ["", "0", "1"]).includes(value),
         lost: !damage && !fixed && faces(value) < faces(max),
         action: damage ? "rollDamage" : "rollResource",
         dragType: damage ? "damage" : "resource",
@@ -449,8 +450,8 @@ export default class CtHackCharacterSheet extends CtHackActorSheet {
       "system.attributes.flashlights": { value: itemData.system.flashlights, max: itemData.system.flashlights },
       "system.attributes.smokes": { value: itemData.system.smokes, max: itemData.system.smokes },
       "system.attributes.sanity": { value: itemData.system.sanity, max: itemData.system.sanity },
-      "system.attributes.hitDice": { value: itemData.system.hitdice },
-      "system.attributes.wealthDice": { value: itemData.system.wealthDice },
+      "system.attributes.hitDice": { value: itemData.system.hitdice, max: itemData.system.hitdice },
+      "system.attributes.wealthDice": { value: itemData.system.wealthDice, max: itemData.system.wealthDice },
       "system.attributes.armedDamage": { value: itemData.system.armeddamage },
       "system.attributes.unarmedDamage": { value: itemData.system.unarmeddamage },
     })

@@ -304,6 +304,10 @@
         // Fenêtre en hauteur auto : la description prend la hauteur de son texte, ascenseur au-delà du plafond
         min-height: 3em;
         max-height: 40vh;
+        // Éditeur ouvert : sa zone de texte est en position absolue, elle ne donne pas de hauteur à une fenêtre en hauteur auto
+        &:not(.inactive) {
+          min-height: 220px;
+        }
         // Boutons du menu de l'éditeur en clair sur le fond sombre, quel que soit le thème de Foundry (le thème clair les passe en noir)
         button,
         button i,
