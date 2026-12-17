@@ -17,6 +17,7 @@
     border-bottom: var(--border-standard);
 
     .header-main {
+      container-type: inline-size;
       min-width: 0;
       display: flex;
       flex-direction: column;
@@ -241,6 +242,23 @@
       }
       .stat-of {
         font-size: var(--cthack-fs-xs);
+      }
+    }
+
+    // « Dégât(s) sans arme » tient sur deux lignes
+    .dice-group.fight .tile {
+      padding-inline: 0;
+    }
+
+    .dice-group.fight .tile-label {
+      font-size: var(--cthack-fs-sm);
+      line-height: 1.2;
+    }
+
+    @container (width < 940px) {
+      .dice-group.fight .tile-label {
+        font-size: var(--cthack-fs-xs);
+        letter-spacing: -0.02em;
       }
     }
 

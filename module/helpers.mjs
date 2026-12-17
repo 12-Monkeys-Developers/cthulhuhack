@@ -96,7 +96,7 @@ export const registerHandlebarsHelpers = function () {
 
   Handlebars.registerHelper("getDiceImg", function (value) {
     if (value === undefined) return
-    if (value === "" || value == 0 || value == 1) return
+    if (value === "") return
     return `src="systems/cthack/ui/dice/${value}.webp"`
   })
 

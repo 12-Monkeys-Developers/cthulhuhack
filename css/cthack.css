@@ -1078,6 +1078,7 @@ a.inline-roll {
   border-bottom: var(--border-standard);
 }
 .cthack.sheet.actor.character .character-sheet-header .header-main {
+  container-type: inline-size;
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -1282,6 +1283,19 @@ a.inline-roll {
 }
 .cthack.sheet.actor.character .character-sheet-header .tile-fields .stat-of {
   font-size: var(--cthack-fs-xs);
+}
+.cthack.sheet.actor.character .character-sheet-header .dice-group.fight .tile {
+  padding-inline: 0;
+}
+.cthack.sheet.actor.character .character-sheet-header .dice-group.fight .tile-label {
+  font-size: var(--cthack-fs-sm);
+  line-height: 1.2;
+}
+@container (width < 940px) {
+  .dice-group.fight .tile-label {
+    font-size: var(--cthack-fs-xs);
+    letter-spacing: -0.02em;
+  }
 }
 .cthack.sheet.actor.character .character-sheet-header .tile:has(.tile-fields) img {
   width: 32px;
