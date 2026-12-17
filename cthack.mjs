@@ -18,7 +18,7 @@ import * as models from "./module/data/_module.mjs"
 import * as applications from "./module/applications/_module.mjs"
 import * as documents from "./module/documents/_module.mjs"
 
-export default class FullsearchJournalSheet extends foundry.appv1.sheets.JournalSheet {}
+export default class FullsearchJournalSheet extends foundry.applications.sheets.journal.JournalEntrySheet {}
 
 Hooks.once("init", function () {
   console.log(LOG_HEAD + "Initialization of Cthulhu Hack system")
