@@ -161,4 +161,32 @@ export const registerSystemSettings = function () {
     type: String,
     default: "",
   })
+
+  /**
+   * Display of the players window, normal or compact. Changed by the button of its title bar.
+   */
+  game.settings.register("cthack", "gmManagerCompact", {
+    name: "Compact players window",
+    scope: "user",
+    config: false,
+    type: Boolean,
+    default: false,
+  })
+}
+
+/**
+ * Keyboard shortcuts, which each user can change in the controls of Foundry
+ */
+export const registerSystemKeybindings = function () {
+  game.keybindings.register("cthack", "gmManager", {
+    name: "CTHACK.Manager.Keybinding",
+    editable: [{ key: "KeyG", modifiers: ["Alt"] }],
+    restricted: true,
+    onDown: () => {
+      const manager = game.system.applicationManager
+      if (manager.rendered) manager.close()
+      else manager.render({ force: true })
+      return true
+    },
+  })
 }

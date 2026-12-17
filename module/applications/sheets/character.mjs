@@ -1,5 +1,4 @@
 import CtHackActorSheet from "./actor.mjs"
-import { formatDate } from "../../utils.mjs"
 
 const { ux } = foundry.applications
 
@@ -247,13 +246,11 @@ export default class CtHackCharacterSheet extends CtHackActorSheet {
       case "archetype":
         return await this._onDropArchetypeItem(item.toObject())
       case "ability":
-        return await this._onDropAbilityItem(item.toObject())
       case "definition":
-        return await this._onDropDefinitionItem(item.toObject())
       case "item":
       case "weapon":
       case "magic":
-        return await this._onDropStandardItem(item.toObject())
+        return await this.document.addItem(item.toObject())
       default:
         return
     }
@@ -271,18 +268,6 @@ export default class CtHackCharacterSheet extends CtHackActorSheet {
 
   // #region Drop handlers
 
-  async _onDropStandardItem(data) {
-    if (!this.document.isOwner) return false
-    return await this.document.createEmbeddedDocuments("Item", [data], { renderSheet: false })
-  }
-
-  async _onDropDefinitionItem(data) {
-    if (!this.document.isOwner) return false
-    const itemData = foundry.utils.deepClone(data)
-    itemData.system.creationDate = formatDate(new Date())
-    return this.document.createDefinitionItem(itemData)
-  }
-
   _onDropArchetypeItem(itemData) {
     this.document.update({
       ...this._primarySaveUpdate(itemData.system.primarysave),
@@ -296,16 +281,6 @@ export default class CtHackCharacterSheet extends CtHackActorSheet {
       "system.attributes.unarmedDamage": { value: itemData.system.unarmeddamage },
     })
     this.render()
-  }
-
-  async _onDropAbilityItem(itemData) {
-    const key = itemData.system.key
-    const alreadyOwned = this.document.itemTypes.ability.some((ability) => ability.system.key === key)
-    if (alreadyOwned && !itemData.system.multiple) {
-      ui.notifications.warn(game.i18n.format("CTHACK.Notifications.AbilityHasAlready", { abilityName: itemData.name }))
-      return
-    }
-    return await this.document.createEmbeddedDocuments("Item", [itemData], { renderSheet: false })
   }
 
   // #endregion

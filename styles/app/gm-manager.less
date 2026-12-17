@@ -71,6 +71,98 @@
     }
   }
 
+  [data-die] {
+    cursor: context-menu;
+  }
+  [data-die][data-action] {
+    cursor: pointer;
+  }
+
+  // Un double-clic sur le nom ouvre la fiche
+  .character {
+    cursor: pointer;
+    user-select: none;
+    &:hover {
+      color: var(--cthack-sheet-accent);
+    }
+    i {
+      font-size: var(--cthack-fs-sm);
+      color: var(--cthack-sheet-lost-color);
+    }
+  }
+
+  // Ressource sous son maximum, comme sur la fiche ; maximum des points de vie
+  .die-max {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.6875rem;
+    line-height: 1;
+    white-space: nowrap;
+    color: var(--cthack-sheet-lost-color);
+  }
+  .of-max {
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: var(--cthack-sheet-label-color);
+  }
+
+  .no-character {
+    font-size: 0.9375rem;
+    font-weight: 400;
+    text-align: left;
+    color: var(--cthack-sheet-label-color);
+  }
+
+  button {
+    position: relative;
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    min-height: 0;
+    padding: 0;
+    font-size: var(--cthack-fs-xs);
+    color: var(--cthack-sheet-text-color);
+    background: var(--cthack-field-background);
+    border: var(--border-standard);
+    border-radius: 4px;
+    box-shadow: none;
+    &:hover:enabled {
+      border-color: var(--cthack-sheet-accent);
+    }
+    &:disabled {
+      opacity: 0.4;
+    }
+  }
+
+  // Nombre de conditions du personnage
+  .badge {
+    position: absolute;
+    top: -7px;
+    right: -7px;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 3px;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    line-height: 16px;
+    color: #fff;
+    background: #6b6455;
+    border-radius: 8px;
+    &.is-disadvantage {
+      background: #a8412c;
+    }
+  }
+
+  // Objet glissé sur un personnage
+  &.is-drop-target,
+  .is-drop-target {
+    outline: 2px dashed var(--cthack-sheet-accent);
+    outline-offset: -3px;
+  }
+
   .adrenaline {
     white-space: nowrap;
   }
@@ -81,5 +173,129 @@
     margin: 0 2px;
     vertical-align: middle;
     border: none;
+  }
+}
+
+// Affichage compact : des icônes pour libellés, et la largeur du contenu
+.cthack.gm-manager:has(> .is-compact) {
+  padding: 8px 12px 10px;
+
+  th {
+    padding: 4px 6px;
+    i {
+      font-size: 0.875rem;
+    }
+  }
+
+  td {
+    height: 42px;
+    padding: 3px 6px;
+    font-size: 1rem;
+    white-space: nowrap;
+  }
+
+  td.player {
+    max-width: 110px;
+    padding-left: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: var(--cthack-fs-sm);
+  }
+
+  .character {
+    max-width: 220px;
+    line-height: 1.2;
+  }
+  .character-name,
+  .character-occupation {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .character-occupation {
+    font-size: var(--cthack-fs-xs);
+    font-weight: 400;
+    color: var(--cthack-sheet-label-color);
+  }
+
+  .of-max {
+    font-size: var(--cthack-fs-sm);
+  }
+
+  .adrenaline .adrenaline-img {
+    width: 20px;
+    height: 20px;
+    margin: 0 1px;
+  }
+}
+
+// Équipement, capacités, magie et conditions d'un personnage
+.cthack.gm-manager.gm-details {
+  max-height: 60vh;
+  padding: 10px 16px 14px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+
+  p {
+    margin: 4px 0;
+  }
+
+  .disadvantage,
+  .encumbrance.is-over b {
+    color: var(--cthack-sheet-lost-color);
+  }
+
+  .encumbrance {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  h2 {
+    margin: 10px 0 0;
+    padding-bottom: 5px;
+    font-family: var(--font-sans);
+    font-size: var(--cthack-fs-xs);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cthack-sheet-text-color);
+    border: 0;
+    border-bottom: var(--border-standard);
+  }
+
+  .line {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 40px;
+    border-bottom: var(--cthack-sheet-divider);
+    &:last-child {
+      border-bottom: 0;
+    }
+  }
+
+  .line-text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+  }
+  .line-name,
+  .line-details {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .line-name {
+    font-weight: 600;
+  }
+  .line-details {
+    font-size: var(--cthack-fs-xs);
+    color: var(--cthack-sheet-label-color);
+  }
+  .line-die {
+    min-width: 32px;
+    text-align: center;
   }
 }

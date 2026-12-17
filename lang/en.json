@@ -454,7 +454,9 @@
     "ContextMenuSendToChatAll": "Send to chat",
     "ContextMenuSendToChatGM": "Send to the GM only",
     "Notifications": {
-      "AbilityHasAlready": "The ability {abilityName} has not the multiple property and already exists."
+      "AbilityHasAlready": "The ability {abilityName} has not the multiple property and already exists.",
+      "ConditionHasAlready": "The condition “{name}” is already there.",
+      "ItemUnsupported": "“{name}” can not be added here."
     },
     "Logs": {
       "InitStart": "Initialization of Cthulhu Hack system",
@@ -657,7 +659,19 @@
       "sanity": "Sanity",
       "hitPoints": "Hit Points",
       "hitDice": "Hit Dice",
-      "wealthDice": "Wealth"
+      "wealthDice": "Wealth",
+      "NoCharacter": "No linked character",
+      "OpenSheet": "Double click: open the sheet",
+      "ToCompact": "Compact display",
+      "ToNormal": "Normal display",
+      "Details": "Equipment, abilities, magic and conditions",
+      "Weapons": "Weapons",
+      "Objects": "Objects",
+      "Nothing": "Nothing to display",
+      "RemoveCondition": "Remove the condition",
+      "RemoveConditionConfirm": "Remove the condition “{name}”?",
+      "ItemAdded": "“{name}” added to {actor}",
+      "Keybinding": "Show or hide the players status"
     },
     "Sidebar": {
       "title": "Cthulhu Hack",

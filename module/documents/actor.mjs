@@ -363,6 +363,40 @@ export default class CtHackActor extends Actor {
   }
 
   /**
+   * Add a copy of an item to the character, with the rules of its type: an ability is owned once unless it is multiple, and a condition
+   * is dated and creates its active effect.
+   * @param {object} itemData Data of a weapon, an object, an ability, a magic or a condition
+   * @returns {Promise<CtHackItem[]|undefined>} The created items, undefined if the item is refused
+   */
+  async addItem(itemData) {
+    if (!this.isOwner) return
+    const { type, name, system } = itemData
+    const isOwned = this.itemTypes[type]?.some((item) => item.system.key === system.key)
+    switch (type) {
+      case "ability":
+        if (isOwned && !system.multiple) {
+          ui.notifications.warn(game.i18n.format("CTHACK.Notifications.AbilityHasAlready", { abilityName: name }))
+          return
+        }
+        break
+      case "definition":
+        if (isOwned) {
+          ui.notifications.warn(game.i18n.format("CTHACK.Notifications.ConditionHasAlready", { name }))
+          return
+        }
+        return this.createDefinitionItem({ ...itemData, system: { ...system, creationDate: formatDate(new Date()) } })
+      case "item":
+      case "weapon":
+      case "magic":
+        break
+      default:
+        ui.notifications.warn(game.i18n.format("CTHACK.Notifications.ItemUnsupported", { name }))
+        return
+    }
+    return this.createEmbeddedDocuments("Item", [itemData], { renderSheet: false })
+  }
+
+  /**
    * Create a definition item with the active effect if necessary
    * @param {*} itemData
    */

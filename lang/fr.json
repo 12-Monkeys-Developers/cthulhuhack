@@ -454,7 +454,9 @@
     "ContextMenuSendToChatAll": "Envoyer dans le tchat",
     "ContextMenuSendToChatGM": "Envoyer au MJ seulement",
     "Notifications": {
-      "AbilityHasAlready": "La capacité {abilityName} n'a pas la propriété multiple et est déjà présente."
+      "AbilityHasAlready": "La capacité {abilityName} n'a pas la propriété multiple et est déjà présente.",
+      "ConditionHasAlready": "La condition « {name} » est déjà présente.",
+      "ItemUnsupported": "« {name} » ne peut pas être ajouté ici."
     },
     "Logs": {
       "InitStart": "Initialisation du système Cthulhu Hack",
@@ -657,7 +659,19 @@
       "sanity": "Santé mentale",
       "hitPoints": "Points de Vie",
       "hitDice": "Dé de Vie",
-      "wealthDice": "Richesse"
+      "wealthDice": "Richesse",
+      "NoCharacter": "Aucun personnage lié",
+      "OpenSheet": "Double-clic : ouvrir la fiche",
+      "ToCompact": "Affichage compact",
+      "ToNormal": "Affichage normal",
+      "Details": "Équipement, capacités, magie et conditions",
+      "Weapons": "Armes",
+      "Objects": "Objets",
+      "Nothing": "Rien à afficher",
+      "RemoveCondition": "Retirer la condition",
+      "RemoveConditionConfirm": "Retirer la condition « {name} » ?",
+      "ItemAdded": "« {name} » ajouté à {actor}",
+      "Keybinding": "Afficher ou masquer le statut des joueurs"
     },
     "Sidebar": {
       "title": "Cthulhu Hack",

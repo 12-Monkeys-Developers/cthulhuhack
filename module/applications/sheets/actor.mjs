@@ -1,5 +1,6 @@
 import { CtHackDocumentSheetMixin } from "../api/_module.mjs"
 import { SearchChat } from "../research.mjs"
+import { createDieMenu, getDieMenuItems } from "../die-menu.mjs"
 
 const { sheets, ux } = foundry.applications
 
@@ -131,7 +132,7 @@ export default class CtHackActorSheet extends CtHackDocumentSheetMixin(sheets.Ac
    */
   _createItemContextMenu(selector) {
     // Before the menu of the items: on a die, the first menu to match stops the event
-    this.#createDieMenu()
+    createDieMenu(this.element, (target) => this._getDieMenuItems(target))
     new ux.ContextMenu.implementation(this.element, selector, this._getItemContextOptions(), {
       jQuery: false,
       fixed: true, // Positioned at the cursor, outside the sheet: the scrolling columns do not crop it
@@ -140,42 +141,12 @@ export default class CtHackActorSheet extends CtHackDocumentSheetMixin(sheets.Ac
   }
 
   /**
-   * Create the menu opened by a right click on a die: all the values it can take, in play as in edit mode.
-   */
-  #createDieMenu() {
-    const menu = new ux.ContextMenu.implementation(this.element, "[data-die]", [], {
-      jQuery: false,
-      fixed: true,
-      classes: ["cthack-context-menu", "die-menu"],
-      onOpen: (target) => (menu.menuItems = this._getDieMenuItems(target)),
-    })
-  }
-
-  /**
-   * Values proposed for a die of the sheet. A resource can not go beyond its maximum, which shows how high it can be raised.
+   * Values proposed for a die of the sheet, none for the users who can not change it.
    * @param {HTMLElement} target Element of the die: data-die is the key of an attribute, or "item" for the die of an item
    * @returns {ContextMenuEntry[]}
    */
   _getDieMenuItems(target) {
-    if (!this.isEditable) return []
-    const key = target.dataset.die
-    const isItem = key === "item"
-    const document = isItem ? this.document.items.get(target.closest("[data-item-id]").dataset.itemId) : this.document
-    const path = isItem ? "system.dice" : `system.attributes.${key}.value`
-    const current = foundry.utils.getProperty(document, path)
-
-    const faces = (die) => Number(String(die).replace("d", ""))
-    const isCapped = !isItem && !(key in SYSTEM.DAMAGES) && !(key === "wealthDice" && game.settings.get("cthack", "Wealth") === "fixed")
-    const max = (isCapped && faces(this.document.system.attributes[key].max)) || Infinity
-    const choices = key in SYSTEM.DAMAGES ? SYSTEM.DICE_DAMAGE_VALUES : SYSTEM.DICE_VALUES
-
-    return Object.keys(choices)
-      .filter((die) => faces(die) <= max)
-      .map((die) => ({
-        label: die,
-        classes: die === current ? "is-current" : "",
-        onClick: () => document.update({ [path]: die }),
-      }))
+    return this.isEditable ? getDieMenuItems(this.document, target) : []
   }
 
   /**
@@ -221,13 +192,13 @@ export default class CtHackActorSheet extends CtHackDocumentSheetMixin(sheets.Ac
         (item) => item.system.isResetable,
         (item) => item.system.resetUse(),
       ),
-      entry("chat", "CTHACK.ContextMenuSendToChatAll", "fa-comments", hasChat, (item) => this.#sendItemToChat(item)),
+      entry("chat", "CTHACK.ContextMenuSendToChatAll", "fa-comments", hasChat, (item) => item.sendToChat()),
       entry(
         "chat",
         "CTHACK.ContextMenuSendToChatGM",
         "fa-user-secret",
         (item) => hasChat(item) && !game.user.isGM,
-        (item) => this.#sendItemToChat(item, { whisper: ChatMessage.getWhisperRecipients("GM").map((u) => u.id) }),
+        (item) => item.sendToChat({ whisper: ChatMessage.getWhisperRecipients("GM").map((u) => u.id) }),
       ),
       entry(
         "manage",
@@ -248,20 +219,6 @@ export default class CtHackActorSheet extends CtHackDocumentSheetMixin(sheets.Ac
         "is-danger",
       ),
     ]
-  }
-
-  /**
-   * Send the description of an item to the chat.
-   * @param {CtHackItem} item
-   * @param {object} [messageData] Additional data of the message, such as its recipients
-   */
-  async #sendItemToChat(item, messageData = {}) {
-    await ChatMessage.create({
-      user: game.user.id,
-      speaker: ChatMessage.getSpeaker({ actor: this.document, scene: canvas.scene }),
-      content: await foundry.applications.handlebars.renderTemplate("systems/cthack/templates/chat/item-description.hbs", { item }),
-      ...messageData,
-    })
   }
 
   /**

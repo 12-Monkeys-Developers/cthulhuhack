@@ -15,6 +15,7 @@
 - Fiche d'attaque : les dés de dégâts s'affichent d4, d6, d8, d10 et d12 dans la liste
 - Correction : dans Token Action HUD, le Dé de Vie suit le réglage de gestion des points de vie, et la Richesse n'apparaît que si elle est une ressource, même avec une ressource diverse
 - Fenêtres de recherche, du nombre d'attaques par round et de gestion des joueurs : même style que les fiches
+- Statut des joueurs : un bouton de la barre de titre passe de l'affichage normal à un affichage compact, et inversement. Dans les deux : maximum des points de vie et des ressources entamées, désavantage dû à une condition, clic droit sur un dé pour le changer, objet à déposer sur la ligne d'un personnage, bouton ouvrant son équipement, ses capacités, sa magie et ses conditions. Un double-clic sur le nom ouvre la fiche, Alt+G ouvre ou ferme la fenêtre (d'après le module cthack-gm-compact)
 - Sauvegarde primaire : une étoile, expliquée par une infobulle, remplace l'astérisque et la case à cocher. Une seule à la fois ; déposer un archétype choisit la sienne
 - Fiche de personnage : la description et les notes se modifient aussi en mode jeu. Un texte en cours d'écriture n'est plus perdu quand la fiche change entre-temps (dégâts, ressource)
 - Fiche de personnage : un clic droit sur un dé (ressource, Dé de Vie, dégâts, matériel, sort) propose toutes ses valeurs, 0 compris, sans passer en mode édition. Une ressource ne dépasse pas son maximum, qui ne se change qu'en mode édition. Le dé épuisé d'un objet reste affiché

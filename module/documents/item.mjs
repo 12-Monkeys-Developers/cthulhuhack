@@ -52,4 +52,21 @@ export default class CtHackItem extends Item {
     if (this.type === "magic") return this.img && this.img !== CtHackItem.DEFAULT_ICON_MAGIC
     else return this.img && this.img !== CtHackItem.DEFAULT_ICON
   }
+
+  /**
+   * Send the description of the item to the chat.
+   * @param {object} [messageData] Additional data of the message, such as its recipients
+   * @returns {Promise<ChatMessage>}
+   */
+  async sendToChat(messageData = {}) {
+    const enrichedDescription = await foundry.applications.ux.TextEditor.implementation.enrichHTML(this.system.description)
+    return ChatMessage.create({
+      user: game.user.id,
+      speaker: ChatMessage.getSpeaker({ actor: this.actor, scene: canvas.scene }),
+      content: await foundry.applications.handlebars.renderTemplate("systems/cthack/templates/chat/item-description.hbs", {
+        item: { img: this.img, name: this.name, enrichedDescription },
+      }),
+      ...messageData,
+    })
+  }
 }

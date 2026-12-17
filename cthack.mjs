@@ -2,7 +2,7 @@
 import { CTHACK } from "./module/config.mjs"
 import { SYSTEM_NAME, LOG_HEAD } from "./module/constants.mjs"
 import { registerHandlebarsHelpers } from "./module/helpers.mjs"
-import { registerSystemSettings } from "./module/settings.mjs"
+import { registerSystemKeybindings, registerSystemSettings } from "./module/settings.mjs"
 import { CthackUtils } from "./module/utils.mjs"
 import { Macros } from "./module/macros.mjs"
 import { registerHooks } from "./module/hooks.mjs"
@@ -143,6 +143,7 @@ Hooks.once("init", function () {
 
   // Register System Settings
   registerSystemSettings()
+  registerSystemKeybindings()
 
   // Register Hooks
   registerHooks()
