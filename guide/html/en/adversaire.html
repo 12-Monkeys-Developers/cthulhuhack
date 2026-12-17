@@ -4,49 +4,63 @@
     Creatures and hostile NPCs use the <strong>Opponent</strong> sheet. The <strong>Opponents</strong> compendium holds the creatures of the core book, ready to use.
   </p>
   <div class="guide-row">
-    <div class="guide-image guide-image-half"><img src="@@img:fiche-adversaire@@" alt="Opponent sheet, Description tab" /></div>
-    <div class="guide-image guide-image-half"><img src="@@img:fiche-adversaire-combat@@" alt="Opponent sheet, Attacks tab" /></div>
+    <div class="guide-image guide-image-half"><img src="@@img:fiche-adversaire@@" alt="Opponent sheet, Description page" /></div>
+    <div class="guide-image guide-image-half"><img src="@@img:fiche-adversaire-combat@@" alt="Opponent sheet, Attacks, Abilities, Magic page" /></div>
   </div>
 
-  <h3>The header</h3>
+  <h3>The left column</h3>
+  <p>It stays visible on both pages of the sheet:</p>
   <ul>
-    <li><strong>HD</strong>: the Opponent's hit dice;</li>
-    <li><strong>HP</strong>: current and maximum hit points;</li>
-    <li><strong>AP</strong>: armour points, deducted automatically from the damage it takes;</li>
+    <li><strong>Hit Points</strong>: current and maximum. The <strong>−</strong> and <strong>+</strong> buttons remove or add one; you can also type the value;</li>
+    <li><strong>Hit Dice</strong>: the Opponent's number of hit dice;</li>
+    <li><strong>Armor</strong>: its armor points, deducted automatically from the damage it takes;</li>
     <li><strong>Penalty</strong>: the malus suffered by the characters who attack or resist it.</li>
   </ul>
   <div class="guide-astuce">
     <p>
-      On an unlocked sheet, changing the <strong>HD</strong> recomputes the maximum HP (4 per HD, keeping the wounds already taken) and the penalty (−1 per HD beyond the first).
+      On an unlocked sheet, changing the <strong>Hit Dice</strong> recomputes the maximum hit points (4 per die, keeping the wounds already taken) and the penalty (−1 per die beyond
+      the first).
     </p>
   </div>
 
-  <h3>The tabs</h3>
+  <h3>The two pages</h3>
+  <p>Two buttons, at the bottom of the left column, choose the page shown on the right:</p>
   <ul>
-    <li><strong>Description</strong>: the creature's text (open by default).</li>
-    <li><strong>Attacks, Abilities, Magic</strong>: three lists, each with a <strong>+</strong> button when the sheet is unlocked.</li>
+    <li>
+      <strong>Attacks, Abilities, Magic</strong> (open by default): three lists, each with a <strong>+</strong> button when the sheet is unlocked. Clicking a line unfolds its
+      description.
+    </li>
+    <li><strong>Description</strong>: the creature's text, which can be edited without unlocking the sheet.</li>
   </ul>
-  <p>Only attacks, opponent abilities and spells can be dropped on this sheet. Right-click an element to edit or delete it.</p>
+  <p>Only attacks, opponent abilities and spells can be dropped on this sheet, once unlocked. Right-click an element to edit or delete it.</p>
 
   <h3>Attacks</h3>
   <p>
     An attack is defined by fixed damage, a number of attacks and, for the Opponents of older supplements, a damage die (die + fixed damage, for example "d8 + 2"). In
-    Cthulhu Hack the players always roll the dice: the GM never rolls for an Opponent.
+    Cthulhu Hack the players always roll the dice: the GM has no attack roll to make for an Opponent.
   </p>
   <p>
-    To use an attack against a character (an attack left at the end of the round, for example), target their token, then click the die icon of the attack. Choose the save to
-    make (Dexterity or Strength) and any advantage: the attack is counted in the combat tracker, and a message visible to everyone announces the attack;
-    only the character's players get its <strong>Defend</strong> button. On a success nothing happens; on a failure the roll card carries the damage of the attack (the player rolls the damage die if there is
-    one), with the <strong>Apply</strong> button for the GM. The attack macro does the same.
+    To use an attack against a character (an attack left at the end of the round, for example), target their token, then click the <strong>damage</strong> of the attack. Choose the
+    save to make (Dexterity or Strength) and any advantage, then <strong>Ask for the save</strong>: the attack is counted in the combat tracker, and a message visible to everyone
+    announces the attack; only the character's players get its <strong>Defend</strong> button. On a success nothing happens; on a failure the roll card carries the damage of the
+    attack (the player rolls the damage die if there is one), with the <strong>Apply</strong> button for the GM.
+  </p>
+  <p>
+    <strong>Without a targeted character</strong>, the same click simply rolls the damage of the attack. In a combat, it is also counted for the round. The attack macro does the same.
+  </p>
+  <p>
+    On an unlocked sheet, the fixed damage and the number of attacks are changed directly on the line; the damage die is chosen on the attack's sheet. An attack usable several times
+    per round is marked "×2", "×3"…
   </p>
   <p>An attack is also used for the counter-attack when a character fails their attack (see @@page:jets@@).</p>
 
   <h3>Abilities and spells</h3>
   <ul>
     <li>
-      <strong>Opponent abilities</strong> track limited uses like the characters' abilities: right-click to <strong>Use</strong>, <strong>Increase</strong> or
-      <strong>Reset</strong>.
+      <strong>Opponent abilities</strong> track limited uses like the characters' abilities: clicking the remaining uses spends one, and the right-click menu recovers them.
     </li>
-    <li><strong>Spells</strong> are cast with the die icon (sanity check); the spell's die goes down on a failure.</li>
+    <li>
+      <strong>Spells</strong> are cast with the d20 icon (sanity check); the spell's die goes down on a failure. Right-click this die to choose its value.
+    </li>
   </ul>
 </div>

@@ -4,19 +4,44 @@
   <h3>The players manager</h3>
   <p>
     The <strong>Players status</strong> window opens automatically for the GM when the world loads. If you close it, reopen it with the <strong>Players Manager</strong> button
-    of the Cthulhu Hack sidebar tab.
+    of the Cthulhu Hack sidebar tab, or with the <strong>Alt + G</strong> shortcut, which also closes it (it can be changed in Foundry's controls).
   </p>
   <div class="guide-image"><img src="@@img:gestionnaire@@" alt="Players manager" /></div>
   <p>
     It shows one line per connected player and their character: resources, hit dice and hit points depending on the settings, Fortune tokens and the six
-    saves. It updates live during the game.
+    saves. The maximum of a spent resource is shown next to its value, and a triangle marks a disadvantage from a condition. It updates live during the game.
   </p>
   <ul>
     <li>Click a <strong>column header</strong> to ask <strong>all</strong> players for that roll: a "Roll of … for all !" message is posted.</li>
     <li>Click a <strong>cell</strong> to ask <strong>that player only</strong>: they get a private message, with a drum roll.</li>
-    <li>Click the <strong>character's name</strong> to open their sheet; hover over it to see their abilities and spells.</li>
+    <li><strong>Double-click the character's name</strong> to open their sheet; hover over it to see their occupation, abilities and spells.</li>
+    <li><strong>Right-click a die</strong> to choose its value, without opening the sheet.</li>
+    <li>
+      <strong>Drop</strong> an item, a weapon, an ability, a spell or a condition on a character's line to give it to them, even if their sheet is locked.
+    </li>
   </ul>
   <p>The player answers by clicking <strong>Let's roll !</strong> in the message: their character's roll dialog opens.</p>
+
+  <h3>The compact display</h3>
+  <p>
+    A button of the title bar switches the window to the <strong>compact display</strong>, where icons replace the names of the resources, and back to the normal display. The same
+    actions are available in both, and Foundry remembers your choice.
+  </p>
+
+  <h3>A character's details</h3>
+  <p>
+    At the end of each line, the box icon opens the character's equipment, abilities, magic and conditions beside the window. A number shows how many conditions they suffer. In this
+    window, you can:
+  </p>
+  <ul>
+    <li>spend or recover a use of an ability;</li>
+    <li>change a material or spell die, with a right click;</li>
+    <li>change the status of an item (equipped, unequipped, home), when encumbrance is on;</li>
+    <li>send a description to the chat;</li>
+    <li>remove a condition, after a confirmation;</li>
+    <li>open an element's sheet, with a right click on its line;</li>
+    <li>drop an element, as on the character's line.</li>
+  </ul>
 
   <h3>Combat tracking</h3>
   <p>
@@ -37,7 +62,7 @@
     </li>
     <li>
       <strong>Opponents' attacks</strong>: under an Opponent's name, one pip per attack of the round (sum of the attacks on their sheet, "Claw x 3" counts for 3), followed
-      by the number left. An attack is counted automatically when the GM uses an attack of the Opponent against a character (sheet or macro), and when a character makes a save or a weapon
+      by the number left. An attack is counted automatically when the GM uses an attack of the Opponent (sheet or macro), and when a character makes a save or a weapon
       roll targeting the Opponent, even rolled by a player (whether the roll succeeds or not; choosing the attack on the combat card counts nothing more). Click a pip to mark attacks as used, an empty pip to recover them. The right-click <strong>Attacks per round</strong> entry changes this total for
       the encounter (0 goes back to the sheet). Players only see these pips if they can see the Opponent.
     </li>
@@ -47,7 +72,7 @@
   <h3>Search</h3>
   <p>
     The <strong>Search</strong> button of the Cthulhu Hack tab opens a window where you type a text. The system searches the world's journals, actors and items (not the
-    compendiums) and sends you, and only you, the list of results as links. Above 20 results it asks you to refine your search.
+    compendiums) and sends the GMs, and only them, the list of results as links. Above 20 results it asks you to refine your search.
   </p>
   <div class="guide-row">
     <div class="guide-image guide-image-half"><img src="@@img:recherche@@" alt="Search window" /></div>
@@ -77,7 +102,7 @@
       <tr><td>A character's item</td><td>Material roll</td></tr>
       <tr><td>An ability, of a character or an Opponent</td><td>Uses it (removes one use)</td></tr>
       <tr><td>A spell, of a character or an Opponent</td><td>Sanity roll</td></tr>
-      <tr><td>An Opponent's attack</td><td>Save asked of the targeted character</td></tr>
+      <tr><td>An Opponent's attack</td><td>Save asked of the targeted character; without a target, damage roll</td></tr>
     </tbody>
   </table>
   <p>

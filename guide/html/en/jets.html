@@ -4,11 +4,11 @@
   <h3>Available rolls</h3>
   <ul>
     <li><strong>Save</strong>: click a save name on the sheet. Success if the d20 is lower than or equal to the threshold.</li>
-    <li><strong>Resource</strong>: click Flashlights, Smokes, Sanity, Wealth or the miscellaneous resource. On a failure the die goes down one step.</li>
-    <li><strong>Material</strong>: die icon of a weapon or item. On a failure the material die goes down.</li>
-    <li><strong>Sanity</strong>: die icon of a spell.</li>
-    <li><strong>Damage</strong>: click a character's armed or unarmed damage, or the die icon of an Opponent's attack.</li>
-    <li><strong>Attack</strong>: a weapon macro, or a Strength or Dexterity save declared as an attack against a targeted Opponent.</li>
+    <li><strong>Resource</strong>: click Flashlights, Smokes, Sanity, Wealth, the miscellaneous resource or the Hit Dice. On a failure the die goes down one step.</li>
+    <li><strong>Material</strong>: click the material die of a weapon or item. On a failure it goes down one step.</li>
+    <li><strong>Sanity</strong>: d20 icon of a spell.</li>
+    <li><strong>Damage</strong>: click a character's armed or unarmed damage, or the damage of an Opponent's attack, without a targeted character.</li>
+    <li><strong>Attack</strong>: the d20 icon or the macro of a weapon, or a Strength or Dexterity save declared as an attack against a targeted Opponent.</li>
   </ul>
 
   <h2>The roll dialog</h2>
@@ -23,17 +23,21 @@
       <strong>Attack</strong>: when an Opponent is targeted, the player declares an <strong>Armed</strong> or <strong>Unarmed</strong> attack (with the matching damage die).
       For a Strength or Dexterity save, a <strong>No attack</strong> choice is offered, and selected by default.
     </li>
-    <li><strong>Save</strong> and <strong>Malus</strong>: the save value and a malus from 0 to −10, pre-filled with the targeted Opponent's malus.</li>
-    <li><strong>Final threshold</strong>: the threshold to beat, updated on every change.</li>
+    <li><strong>Value</strong> and <strong>Malus</strong>: the save value and a malus from 0 to −10, pre-filled with the targeted Opponent's malus.</li>
+    <li><strong>Threshold</strong>: the number to roll or less, updated on every change.</li>
     <li>
       <strong>Modifiers</strong>: the occupation, the skills, the standard abilities that apply and the personal abilities that give an advantage. Clicking a
-      modifier adds one step of advantage. The occupation and the skills are also offered for Flashlights, Smokes, Wealth and Miscellaneous rolls; weapons and items that give an advantage, for all saves and resource rolls.
+      modifier adds one step of advantage; clicking it again removes it. The origin of each one is shown. The occupation and the skills are also offered for Flashlights, Smokes, Wealth and Miscellaneous rolls; weapons and items that give an advantage, for all saves and resource rolls.
     </li>
-    <li><strong>Advantages and disadvantages</strong>: a five-step slider, from double disadvantage to double advantage.</li>
-    <li><strong>Roll visibility</strong>: public, private to the GM, blind or self only.</li>
+    <li>
+      <strong>Advantages and disadvantages</strong>: five buttons, from double disadvantage to double advantage. The sentence below explains the roll: the dice rolled, the one that is
+      kept and the result needed.
+    </li>
+    <li><strong>Visibility</strong>, next to the roll button: public, private to the GM, blind or self only.</li>
   </ul>
+  <p>When a character defends against an Opponent, the dialog shows the incoming attack and its damage.</p>
   <p>
-    Conditions that impose a disadvantage (Mild Concussion, Staggered, Winded) are already taken into account when the dialog opens. With an advantage the system rolls extra dice
+    Conditions that impose a disadvantage (Mild Concussion, Staggered, Winded) and heavy armor worn with less than 15 in Strength are already taken into account when the dialog opens. With an advantage the system rolls extra dice
     and keeps the best one; with a disadvantage it keeps the worst one.
   </p>
 
@@ -66,7 +70,7 @@
       <strong>Simultaneous damage</strong> setting, this roll is made automatically.
     </li>
     <li>The damage is added to the card. Only you see the armour deducted and the real damage.</li>
-    <li>The <strong>Apply … damage to …</strong> button, for the GM only, removes the real damage from the Opponent's HP. The card then shows how the HP changed.</li>
+    <li>The <strong>Apply … damage to …</strong> button, for the GM only, removes the real damage from the Opponent's HP. The card then shows how the HP changed. If the armor absorbs everything, there is no button.</li>
   </ol>
   <div class="guide-row">
     <div class="guide-image guide-image-card"><img src="@@img:carte-degats@@" alt="Damage rolled on the card" /></div>
@@ -76,7 +80,7 @@
   <h3>The attack fails: the counter-attack</h3>
   <ol>
     <li>The card says the Opponent strikes back and waits for the GM. Click <strong>Choose the attack</strong>.</li>
-    <li>A dialog lists the Opponent's attacks, with their dice or fixed damage. Pick one and click <strong>Choose the attack</strong>.</li>
+    <li>A dialog lists the Opponent's attacks, with their dice or fixed damage. Pick one and click <strong>Use …</strong>.</li>
     <li>
       Fixed damage is added to the card at once. A damage die (Opponent of an older supplement) is rolled by the player, with the <strong>Roll the damage</strong> button of
       the card.
@@ -98,7 +102,10 @@
   <h3>Other damage rolls</h3>
   <ul>
     <li>A character's damage roll against a targeted Opponent deducts its armour and offers the Apply button.</li>
-    <li>An Opponent's attack rolled from its sheet against a targeted character also offers the Apply button.</li>
+    <li>
+      An Opponent's attack used from its sheet against a targeted character asks them for a save; on a failure, the card offers the Apply button. Without a targeted character, the
+      damage is rolled, to be applied by hand.
+    </li>
   </ul>
 
   <h2>Asking for a roll from a journal: @jet</h2>
