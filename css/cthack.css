@@ -419,6 +419,21 @@ a.inline-roll {
 .cthack.gm-manager .adrenaline {
   white-space: nowrap;
 }
+.cthack.gm-manager .adrenaline .adrenaline-img:hover {
+  background: none;
+  filter: drop-shadow(0 0 4px var(--cthack-sheet-accent));
+}
+.cthack.gm-manager .hp-content {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.cthack.gm-manager .hp-content button {
+  width: 22px;
+  height: 22px;
+  font-size: var(--cthack-fs-sm);
+}
 .cthack.gm-manager .adrenaline .adrenaline-img {
   display: inline-block;
   width: 25px;

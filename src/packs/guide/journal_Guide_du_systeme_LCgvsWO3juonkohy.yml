@@ -680,6 +680,7 @@ pages:
             </li>
             <li><strong>Double-cliquez sur le nom du personnage</strong> pour ouvrir sa fiche ; survolez-le pour voir son métier, ses capacités et ses sorts.</li>
             <li>Faites un <strong>clic droit sur un dé</strong> pour choisir sa valeur, sans ouvrir la fiche.</li>
+            <li>Les boutons <strong>−</strong> et <strong>+</strong> de part et d'autre des points de vie en retirent ou en ajoutent un. Un clic sur un <strong>jeton de Fortune</strong> le donne au MJ, ou le rend au joueur.</li>
             <li>
               <strong>Déposez</strong> un objet, une arme, une capacité, un sort ou une condition sur la ligne d'un personnage pour le lui donner, même si sa fiche est verrouillée.
             </li>

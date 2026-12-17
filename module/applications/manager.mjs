@@ -64,6 +64,8 @@ export default class CtHackManager extends HandlebarsApplicationMixin(Applicatio
       saveOne: CtHackManager.#onSaveOne,
       toggleCompact: CtHackManager.#onToggleCompact,
       toggleDetails: CtHackManager.#onToggleDetails,
+      toggleFortune: CtHackManager.#onToggleFortune,
+      adjustHp: CtHackManager.#onAdjustHp,
     },
   }
 
@@ -155,7 +157,7 @@ export default class CtHackManager extends HandlebarsApplicationMixin(Applicatio
         case "hp":
           return { ...column, value: hp.value, max: hp.max > 0 ? ` / ${hp.max}` : "" }
         case "fortune":
-          return { ...column, tokens: [attributes.adrenaline1.value, attributes.adrenaline2.value] }
+          return { ...column, tokens: [1, 2].map((id) => ({ id, value: attributes[`adrenaline${id}`].value, label: `CTHACK.Adrenaline${id}` })) }
         default: {
           const { value, max } = attributes[column.key]
           // A resource below its maximum shows it, as on the sheet
@@ -283,6 +285,24 @@ export default class CtHackManager extends HandlebarsApplicationMixin(Applicatio
   static async #onSaveOne(event, target) {
     const { userId, characterName } = target.closest(".character-resume").dataset
     CtHackManager.askRollForOne("save", target.dataset.save, userId, characterName)
+  }
+
+  /** Give a Fortune token of the character to the other side: from the player to the GM, or back. */
+  static async #onToggleFortune(event, target) {
+    const actor = this.#getCharacter(target)
+    if (!actor) return
+    const path = `system.attributes.adrenaline${target.dataset.token}.value`
+    await actor.update({ [path]: foundry.utils.getProperty(actor, path) === "pj" ? "mj" : "pj" })
+  }
+
+  /** Remove or add a hit point, without going below 0 or beyond the maximum. */
+  static async #onAdjustHp(event, target) {
+    const actor = this.#getCharacter(target)
+    if (!actor) return
+    const { value, max } = actor.system.hp
+    const delta = Number(target.dataset.delta)
+    if (delta > 0 && value >= max) return
+    await actor.update({ "system.hp.value": Math.max(0, value + delta) })
   }
 
   /** Change the display, normal or compact. */

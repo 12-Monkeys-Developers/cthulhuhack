@@ -644,6 +644,7 @@
       "OpenSheet": "Double click: open the sheet",
       "ToCompact": "Compact display",
       "ToNormal": "Normal display",
+      "ToggleFortune": "Click: give the token to the GM, or back to the player",
       "Details": "Equipment, abilities, magic and conditions",
       "Weapons": "Weapons",
       "Objects": "Objects",

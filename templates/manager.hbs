@@ -23,7 +23,17 @@
             </td>
             {{#each player.cells as |cell|}}
               {{#if cell.tokens}}
-                <td class="adrenaline">{{#each cell.tokens as |token|}}<img class="adrenaline-img" src="{{getAdrenalineImage token}}" alt="">{{/each}}</td>
+                <td class="adrenaline">
+                  {{~#each cell.tokens as |token|}}<img class="adrenaline-img" src="{{getAdrenalineImage token.value}}" data-action="toggleFortune" data-token="{{token.id}}" data-tooltip="{{localize 'CTHACK.Manager.ToggleFortune'}}" alt="{{localize token.label}}">{{/each~}}
+                </td>
+              {{else if (eq cell.type "hp")}}
+                <td class="hp">
+                  <span class="hp-content">
+                    <button type="button" data-action="adjustHp" data-delta="-1" aria-label="{{localize 'CTHACK.HitPointsRemove'}}">−</button>
+                    <span>{{cell.value}}<span class="of-max">{{cell.max}}</span></span>
+                    <button type="button" data-action="adjustHp" data-delta="1" aria-label="{{localize 'CTHACK.HitPointsAdd'}}">+</button>
+                  </span>
+                </td>
               {{else}}
                 <td {{#if cell.actionOne}}data-action="{{cell.actionOne}}" data-{{cell.type}}="{{cell.key}}"{{/if}} {{#if cell.die}}data-die="{{cell.die}}"{{/if}}>
                   {{~cell.value}}{{#if cell.max}}<span class="{{#if cell.die}}die-max{{else}}of-max{{/if}}">{{cell.max}}</span>{{/if~}}
