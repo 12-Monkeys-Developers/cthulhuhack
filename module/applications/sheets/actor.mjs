@@ -298,10 +298,18 @@ export default class CtHackActorSheet extends CtHackDocumentSheetMixin(sheets.Ac
     event.preventDefault()
     const modes = this.constructor.SHEET_MODES
     this._sheetMode = this.isEditMode ? modes.PLAY : modes.EDIT
+    await this._saveForm()
+    this.render()
+  }
+
+  /**
+   * Save the fields of the sheet, texts being written included.
+   * @protected
+   */
+  async _saveForm() {
     // Closing an editor saves its text
     for (const editor of this.element.querySelectorAll("prose-mirror[open]")) editor.open = false
     await this.submit()
-    this.render()
   }
 
   /**

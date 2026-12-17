@@ -1,6 +1,8 @@
 // Fiche de personnage : en-tête fixe (identité, santé, sauvegardes, dés), puis une page à la fois, choisie par les boutons de l'en-tête
 &.sheet.actor.character {
-  min-width: 960px;
+  &:not(.is-compact) {
+    min-width: 960px;
+  }
 
   .character-content {
     display: flex;

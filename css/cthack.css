@@ -1251,7 +1251,7 @@ a.inline-roll {
   padding: 6px 36px 0 0;
   line-height: 1.5;
 }
-.cthack.sheet.actor.character {
+.cthack.sheet.actor.character:not(.is-compact) {
   min-width: 960px;
 }
 .cthack.sheet.actor.character .character-content {
@@ -1530,6 +1530,227 @@ a.inline-roll {
 }
 .cthack.sheet.actor.character .misc prose-mirror {
   min-height: 110px;
+}
+.cthack.sheet.actor.character.is-compact {
+  min-width: 340px;
+}
+.cthack.sheet.actor.character.is-compact .window-content {
+  padding: 10px 14px 14px;
+}
+.cthack.sheet.actor.character.is-compact .window-resize-handle {
+  display: none;
+}
+.cthack.sheet.actor.character.is-compact .character-compact {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cthack.sheet.actor.character.is-compact .compact-header {
+  display: flex;
+  gap: 12px;
+}
+.cthack.sheet.actor.character.is-compact .compact-portrait {
+  flex: none;
+  width: 72px;
+  height: 84px;
+  object-fit: cover;
+  object-position: top;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.cthack.sheet.actor.character.is-compact .compact-identity {
+  flex: 1;
+  min-width: 0;
+}
+.cthack.sheet.actor.character.is-compact .compact-name,
+.cthack.sheet.actor.character.is-compact .compact-occupation {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cthack.sheet.actor.character.is-compact .compact-name {
+  font-family: var(--font-primary);
+  font-size: 1.375rem;
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--cthack-sheet-text-color);
+  border: 0;
+}
+.cthack.sheet.actor.character.is-compact .compact-occupation {
+  font-size: var(--cthack-fs-sm);
+  color: var(--cthack-sheet-label-color);
+}
+.cthack.sheet.actor.character.is-compact .compact-stats {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 5px;
+}
+.cthack.sheet.actor.character.is-compact .compact-hp {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.cthack.sheet.actor.character.is-compact .compact-hp b {
+  font-size: var(--cthack-fs-lg);
+  line-height: 1;
+}
+.cthack.sheet.actor.character.is-compact .compact-hp .stat-of {
+  margin-right: 2px;
+  font-size: 0.9375rem;
+  white-space: nowrap;
+}
+.cthack.sheet.actor.character.is-compact .step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  font-size: var(--cthack-fs-base);
+}
+.cthack.sheet.actor.character.is-compact .step i {
+  margin: 0;
+  font-size: var(--cthack-fs-xs);
+}
+.cthack.sheet.actor.character.is-compact .compact-armor {
+  white-space: nowrap;
+}
+.cthack.sheet.actor.character.is-compact .compact-armor i {
+  font-size: var(--cthack-fs-sm);
+  color: var(--cthack-sheet-label-color);
+}
+.cthack.sheet.actor.character.is-compact .compact-fortune {
+  flex: none;
+  display: flex;
+  gap: 3px;
+  margin-left: auto;
+}
+.cthack.sheet.actor.character.is-compact .compact-fortune img {
+  width: 24px;
+  height: 24px;
+  border: 0;
+  cursor: pointer;
+}
+.cthack.sheet.actor.character.is-compact .sheet-views {
+  gap: 6px;
+  padding: 0;
+  border: 0;
+}
+.cthack.sheet.actor.character.is-compact .sheet-views [data-tab] {
+  position: relative;
+  flex: 1;
+  height: 32px;
+  font-size: var(--cthack-fs-base);
+}
+.cthack.sheet.actor.character.is-compact .compact-badge {
+  position: absolute;
+  top: -6px;
+  right: -4px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 3px;
+  font-size: 0.6875rem;
+  line-height: 16px;
+  text-align: center;
+  color: #fff;
+  background: #6b6455;
+  border-radius: 8px;
+}
+.cthack.sheet.actor.character.is-compact .compact-badge.is-disadvantage {
+  background: #a8412c;
+}
+.cthack.sheet.actor.character.is-compact .compact-pages {
+  max-height: 55vh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.cthack.sheet.actor.character.is-compact .sheet-section {
+  min-height: 26px;
+  margin-top: 6px;
+}
+.cthack.sheet.actor.character.is-compact .tab > .sheet-section:first-child {
+  margin-top: 0;
+}
+.cthack.sheet.actor.character.is-compact p {
+  margin: 2px 0;
+}
+.cthack.sheet.actor.character.is-compact .compact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 14px;
+}
+.cthack.sheet.actor.character.is-compact .compact-cell {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  color: var(--cthack-sheet-text-color);
+  border-bottom: var(--cthack-sheet-divider);
+}
+.cthack.sheet.actor.character.is-compact .compact-cell b {
+  font-size: 1.0625rem;
+}
+.cthack.sheet.actor.character.is-compact .compact-cell.is-fixed {
+  cursor: default;
+}
+.cthack.sheet.actor.character.is-compact .compact-cell.is-fixed .compact-value {
+  opacity: 0.6;
+}
+.cthack.sheet.actor.character.is-compact .compact-label {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.875rem;
+  line-height: 1.1;
+}
+.cthack.sheet.actor.character.is-compact .compact-value {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.1;
+}
+.cthack.sheet.actor.character.is-compact .is-lost b,
+.cthack.sheet.actor.character.is-compact .die-max {
+  color: var(--cthack-sheet-lost-color);
+}
+.cthack.sheet.actor.character.is-compact .die-max {
+  font-size: 0.6875rem;
+  white-space: nowrap;
+}
+.cthack.sheet.actor.character.is-compact .primary-save {
+  font-size: var(--cthack-fs-xs);
+  color: var(--cthack-sheet-star-color);
+}
+.cthack.sheet.actor.character.is-compact .item-line {
+  min-height: 42px;
+}
+.cthack.sheet.actor.character.is-compact .item-name,
+.cthack.sheet.actor.character.is-compact .item-sub {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cthack.sheet.actor.character.is-compact .compact-attack {
+  flex: none;
+  padding: 4px;
+  font-size: var(--cthack-fs-lg);
+}
+.cthack.sheet.actor.character.is-compact .compact-die {
+  flex: none;
+  width: 34px;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  text-align: center;
+}
+.cthack.sheet.actor.character.is-compact .compact-die.is-empty {
+  opacity: 0.5;
+}
+.cthack.sheet.actor.character.is-compact .item-description {
+  padding: 4px 4px 8px;
+}
+.cthack.sheet.actor.character.is-compact .compact-disadvantage {
+  color: var(--cthack-sheet-lost-color);
 }
 .cthack.sheet.actor.opponent {
   min-width: 620px;

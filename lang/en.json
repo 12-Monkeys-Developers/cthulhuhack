@@ -642,6 +642,10 @@
         "label": "Hardy"
       }
     },
+    "CompactSheet": {
+      "Rolls": "Saves, resources and damage",
+      "Abilities": "Abilities and magic"
+    },
     "Manager": {
       "Title": "Players status",
       "Player": "Player",

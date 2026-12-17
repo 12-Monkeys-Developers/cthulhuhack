@@ -221,5 +221,9 @@ Hooks.once("ready", function () {
     game.system.applicationManager.render(true)
   }
 
+  // Compact sheet left open by the user
+  const sheet = game.user.character?.sheet
+  if (sheet instanceof applications.PersonnageSheet) sheet.reopenCompact()
+
   console.log(LOG_HEAD + game.i18n.localize("CTHACK.Logs.ReadyEnd"))
 })

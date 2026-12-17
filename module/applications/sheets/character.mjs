@@ -1,4 +1,5 @@
 import CtHackActorSheet from "./actor.mjs"
+import { SIZE_ICONS, changeItemSize, removeCondition } from "../item-actions.mjs"
 
 const { ux } = foundry.applications
 
@@ -23,6 +24,9 @@ export default class CtHackCharacterSheet extends CtHackActorSheet {
       rollSanity: CtHackCharacterSheet.#onSanityRoll,
       toggleAdrenaline: CtHackCharacterSheet.#onToggleAdrenaline,
       togglePrimarySave: CtHackCharacterSheet.#onTogglePrimarySave,
+      toggleCompact: CtHackCharacterSheet.#onToggleCompact,
+      changeSize: CtHackCharacterSheet.#onChangeSize,
+      removeCondition: CtHackCharacterSheet.#onRemoveCondition,
     },
   }
 
@@ -41,6 +45,10 @@ export default class CtHackCharacterSheet extends CtHackActorSheet {
     notes: {
       template: "systems/cthack/templates/sheets/parts/character-notes.hbs",
     },
+    compact: {
+      template: "systems/cthack/templates/sheets/parts/character-compact.hbs",
+      scrollable: [".compact-pages"],
+    },
   }
 
   /**
@@ -56,11 +64,162 @@ export default class CtHackCharacterSheet extends CtHackActorSheet {
       ],
       initial: "equipment",
     },
+    compact: {
+      tabs: [
+        { id: "rolls", icon: "fa-solid fa-dice-d20", label: "CTHACK.CompactSheet.Rolls" },
+        { id: "equipment", icon: "fa-solid fa-suitcase", label: "CTHACK.Items" },
+        { id: "abilities", icon: "fa-solid fa-star", label: "CTHACK.CompactSheet.Abilities" },
+        { id: "conditions", icon: "fa-solid fa-heart-crack", label: "CTHACK.Conditions" },
+      ],
+      initial: "rolls",
+    },
   }
+
+  // #region Compact display
+
+  /**
+   * Display chosen by the user, kept while the sheet is in edit mode.
+   * @type {boolean}
+   */
+  #compactChosen = false
+
+  /**
+   * Display of the last render.
+   * @type {boolean}
+   */
+  #compactShown = false
+
+  /**
+   * Size and place of the normal display, to find them again after the compact one.
+   * @type {Partial<ApplicationPosition>}
+   */
+  #normalPosition = {}
+
+  /**
+   * Is the sheet displayed in its compact version? The compact version only exists in play mode: the sheet is edited in its normal one.
+   * @returns {boolean}
+   */
+  get isCompact() {
+    return this.#compactChosen && this.isPlayMode
+  }
+
+  /**
+   * Is it the sheet of the character linked to the user? In compact display it stays open when pressing Escape, finds its place again and
+   * opens with Foundry.
+   * @returns {boolean}
+   */
+  get isOwnCharacter() {
+    return this.document === game.user.character
+  }
+
+  /**
+   * Open the sheet when Foundry starts, if the user had left its compact version open.
+   */
+  async reopenCompact() {
+    if (game.settings.get("cthack", "characterSheetCompact") && game.settings.get("cthack", "compactSheet").isOpen) await this.render({ force: true })
+  }
+
+  /** @param {{left?: number, top?: number, isOpen?: boolean}} changes */
+  async #saveCompactState(changes) {
+    const state = game.settings.get("cthack", "compactSheet")
+    if (!foundry.utils.isEmpty(foundry.utils.diffObject(state, changes))) await game.settings.set("cthack", "compactSheet", { ...state, ...changes })
+  }
+
+  #savePlace = foundry.utils.debounce(() => {
+    if (!this.rendered || !this.isCompact || !this.isOwnCharacter) return
+    const { left, top } = this.position
+    this.#saveCompactState({ left, top })
+  }, 500)
+
+  /** @override */
+  _configureRenderParts(options) {
+    const { compact, ...normal } = super._configureRenderParts(options)
+    return this.isCompact ? { compact } : normal
+  }
+
+  /** @override */
+  _configureRenderOptions(options) {
+    if (options.isFirstRender) this.#compactChosen = game.settings.get("cthack", "characterSheetCompact")
+    const { isCompact } = this
+    const isChanged = isCompact !== this.#compactShown
+    if (isChanged) options.parts = undefined
+    super._configureRenderOptions(options)
+    // A part of the other display can still be asked, for example by an editor which closes
+    const parts = this._configureRenderParts(options)
+    options.parts = options.parts.filter((partId) => partId in parts)
+    if (!isChanged) return
+
+    this.#compactShown = isCompact
+    if (isCompact) {
+      const { width, height, left, top } = this.position
+      this.#normalPosition = { width, height, left, top }
+      options.position = { ...options.position, width: 340, height: "auto" }
+      if (this.isOwnCharacter) {
+        const { left, top } = game.settings.get("cthack", "compactSheet")
+        Object.assign(options.position, { left, top })
+      }
+    } else options.position = { ...options.position, ...this.#normalPosition }
+  }
+
+  /** @override */
+  _replaceHTML(result, content, options) {
+    this.element.classList.toggle("is-compact", this.isCompact)
+    // The parts of the other display
+    for (const part of content.querySelectorAll(":scope > [data-application-part]")) {
+      if ((part.dataset.applicationPart === "compact") !== this.isCompact) part.remove()
+    }
+    super._replaceHTML(result, content, options)
+  }
+
+  /** @override */
+  _getFrameButtons(options) {
+    return [...super._getFrameButtons(options), { action: "toggleCompact", ...this.#getToggle() }]
+  }
+
+  /**
+   * Icon and label of the button which changes the display.
+   * @returns {{icon: string, label: string}}
+   */
+  #getToggle() {
+    return this.isCompact ? { icon: "fa-solid fa-expand", label: "CTHACK.Manager.ToNormal" } : { icon: "fa-solid fa-compress", label: "CTHACK.Manager.ToCompact" }
+  }
+
+  /** @override */
+  async _onRender(context, options) {
+    await super._onRender(context, options)
+    const { icon, label } = this.#getToggle()
+    const button = this.element.querySelector('.window-header [data-action="toggleCompact"]')
+    if (button) {
+      button.className = `header-control ${icon} icon`
+      button.setAttribute("aria-label", game.i18n.localize(label))
+    }
+    if (this.isCompact && this.isOwnCharacter) await this.#saveCompactState({ isOpen: true })
+  }
+
+  /** @override */
+  _onPosition(position) {
+    super._onPosition(position)
+    this.#savePlace()
+  }
+
+  /** @override */
+  async close(options = {}) {
+    if (options.closeKey && this.isCompact && this.isOwnCharacter) return this
+    return super.close(options)
+  }
+
+  /** @override */
+  _onClose(options) {
+    super._onClose(options)
+    if (this.#compactChosen && this.isOwnCharacter) this.#saveCompactState({ isOpen: false })
+  }
+
+  // #endregion
 
   /** @override */
   async _prepareContext(options) {
     const context = await super._prepareContext(options)
+    context.tabs = this._prepareTabs(this.isCompact ? "compact" : "primary")
 
     // Enrich item descriptions
     context.abilities = []
@@ -117,6 +276,21 @@ export default class CtHackCharacterSheet extends CtHackActorSheet {
 
     // Encumbrance
     context.isEncumbranceEnabled = game.settings.get("cthack", "useSize")
+
+    if (this.isCompact) {
+      context.hasDisadvantage = this.document.system.hasOutOfActionDisadvantage
+      context.equipmentGroups = [
+        { label: "CTHACK.Manager.Weapons", isWeapons: true, items: context.weapons },
+        { label: "CTHACK.Manager.Objects", items: context.otheritems },
+      ].filter(({ items }) => items.length)
+      for (const { items } of context.equipmentGroups) {
+        for (const item of items) {
+          const { status } = item.system.size
+          item.sizeIcon = SIZE_ICONS[status]
+          item.sizeLabel = `${game.i18n.localize("CTHACK.Status")} : ${game.i18n.localize(SYSTEM.SIZE[status].label)}`
+        }
+      }
+    }
 
     // Pre-computed saves context for formInput (Handlebars can't do dynamic schema lookups)
     // The input shows the source value: the displayed value includes active effects (e.g. -4 from a condition),
@@ -403,6 +577,39 @@ export default class CtHackCharacterSheet extends CtHackActorSheet {
     const key = target.closest("[data-save]").dataset.save
     const isPrimary = this.document.system.saves[key].advantage
     await this.document.update(this._primarySaveUpdate(isPrimary ? null : key))
+  }
+
+  /**
+   * Handle changing the display of the sheet, normal or compact. The choice applies to the next sheets the user opens.
+   */
+  static async #onToggleCompact() {
+    const compact = !this.isCompact
+    if (this.isEditable) await this._saveForm()
+    this._sheetMode = this.constructor.SHEET_MODES.PLAY
+    this.#compactChosen = compact
+    await game.settings.set("cthack", "characterSheetCompact", compact)
+    if (!compact && this.isOwnCharacter) await this.#saveCompactState({ isOpen: false })
+    await this.render()
+  }
+
+  /**
+   * Handle changing the status of an item: equipped, unequipped, home.
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static async #onChangeSize(event, target) {
+    const item = this.document.items.get(target.closest("[data-item-id]").dataset.itemId)
+    if (item) await changeItemSize(item)
+  }
+
+  /**
+   * Handle removing a condition.
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static async #onRemoveCondition(event, target) {
+    const item = this.document.items.get(target.closest("[data-item-id]").dataset.itemId)
+    if (item) await removeCondition(item)
   }
 
   // #endregion

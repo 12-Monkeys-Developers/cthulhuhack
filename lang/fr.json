@@ -642,6 +642,10 @@
         "label": "Vigoureux"
       }
     },
+    "CompactSheet": {
+      "Rolls": "Sauvegardes, ressources et dégâts",
+      "Abilities": "Capacités et magie"
+    },
     "Manager": {
       "Title": "Statut des joueurs",
       "Fortune": "Fortune",

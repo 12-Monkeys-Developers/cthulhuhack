@@ -172,6 +172,28 @@ export const registerSystemSettings = function () {
     type: Boolean,
     default: false,
   })
+
+  /**
+   * Display of the character sheets, normal or compact. Changed by the button of their title bar.
+   */
+  game.settings.register("cthack", "characterSheetCompact", {
+    name: "Compact character sheets",
+    scope: "user",
+    config: false,
+    type: Boolean,
+    default: false,
+  })
+
+  /**
+   * Compact sheet of the character linked to the user: its place on the screen, and whether to open it again when Foundry starts.
+   */
+  game.settings.register("cthack", "compactSheet", {
+    name: "Place of the compact character sheet",
+    scope: "user",
+    config: false,
+    type: Object,
+    default: { left: 110, top: 100, isOpen: false },
+  })
 }
 
 /**

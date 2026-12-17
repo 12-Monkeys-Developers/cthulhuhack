@@ -1,10 +1,9 @@
 import { CTHACK } from "../config.mjs"
 import { createDieMenu, getDieMenuItems } from "./die-menu.mjs"
+import { SIZE_ICONS, changeItemSize, removeCondition } from "./item-actions.mjs"
 
-const { HandlebarsApplicationMixin, ApplicationV2, DialogV2 } = foundry.applications.api
+const { HandlebarsApplicationMixin, ApplicationV2 } = foundry.applications.api
 const { ux } = foundry.applications
-
-const SIZE_ICONS = { equipped: "fa-user-shield", unequipped: "fa-suitcase", home: "fa-house" }
 
 /**
  * Equipment, abilities, magic and conditions of a character, opened by the GM from the players window to manage them without the sheet.
@@ -147,27 +146,13 @@ export default class CtHackCharacterDetails extends HandlebarsApplicationMixin(A
     await this.#getItem(target)?.sendToChat()
   }
 
-  /** Go to the next status: equipped, unequipped, then home. */
   static async #onChangeSize(event, target) {
     const item = this.#getItem(target)
-    if (!item) return
-    const statuses = Object.keys(SYSTEM.SIZE)
-    const next = statuses[(statuses.indexOf(item.system.size.status) + 1) % statuses.length]
-    await item.update({ "system.size.status": next })
+    if (item) await changeItemSize(item)
   }
 
   static async #onRemoveCondition(event, target) {
     const item = this.#getItem(target)
-    if (!item) return
-    const confirmed = await DialogV2.confirm({
-      classes: ["cthack", "themed", "theme-dark"],
-      window: { title: "CTHACK.Manager.RemoveCondition" },
-      content: `<p>${game.i18n.format("CTHACK.Manager.RemoveConditionConfirm", { name: foundry.utils.escapeHTML(item.name) })}</p>`,
-      rejectClose: false,
-      modal: true,
-    })
-    if (!confirmed) return
-    await this.actor.deleteEffectFromItem(item)
-    await item.delete()
+    if (item) await removeCondition(item)
   }
 }

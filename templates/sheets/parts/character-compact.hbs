@@ -1,0 +1,168 @@
+{{!-- Fiche de personnage compacte, en mode jeu seulement : identité et santé, puis une page à la fois --}}
+<div class="character-compact">
+  <header class="compact-header">
+    <img class="compact-portrait" src="{{actor.img}}" alt="{{actor.name}}" data-action="shareImage" data-image="{{actor.img}}" data-name="{{actor.name}}" data-tooltip="{{localize 'TOOLTIPS.ShowImage'}}"/>
+    <div class="compact-identity">
+      <h1 class="compact-name">{{actor.name}}</h1>
+      {{#if (or system.hasOccupation system.hasSkills)}}
+        <p class="compact-occupation">{{system.occupation}}{{#if (and system.hasOccupation system.hasSkills)}} · {{/if}}{{system.skills}}</p>
+      {{/if}}
+      <div class="compact-stats">
+        {{#if displayHP}}
+          <span class="compact-hp" data-tooltip="{{localize 'CTHACK.HitPoints'}}">
+            <button type="button" class="step" data-action="adjustHp" data-delta="-1" aria-label="{{localize 'CTHACK.HitPointsRemove'}}">−</button>
+            <b>{{system.hp.value}}</b><span class="stat-of">/ {{system.hp.max}}</span>
+            <button type="button" class="step" data-action="adjustHp" data-delta="1" aria-label="{{localize 'CTHACK.HitPointsAdd'}}">+</button>
+          </span>
+          {{#if system.armor}}
+            <span class="compact-armor" data-tooltip="{{localize 'CTHACK.ArmorPoints'}}{{#if system.armorDetail}} : {{system.armorDetail}}{{/if}}"><i class="fa-solid fa-shield-halved" inert></i> <b>{{system.armor}}</b></span>
+          {{/if}}
+          {{#if system.hasHeavyArmorDisadvantage}}<i class="fa-solid fa-weight-hanging" data-tooltip="{{localize 'CTHACK.HeavyArmorDisadvantage'}}"></i>{{/if}}
+        {{/if}}
+        {{#if (isEnabled "Adrenaline")}}
+          <span class="compact-fortune" data-tooltip="{{localize 'CTHACK.Fortune'}}">
+            <img class="adrenaline-img" data-action="toggleAdrenaline" data-adrenaline="1" src="{{getAdrenalineImage system.attributes.adrenaline1.value}}" alt="{{localize 'CTHACK.Adrenaline1'}}"/>
+            <img class="adrenaline-img" data-action="toggleAdrenaline" data-adrenaline="2" src="{{getAdrenalineImage system.attributes.adrenaline2.value}}" alt="{{localize 'CTHACK.Adrenaline2'}}"/>
+          </span>
+        {{/if}}
+      </div>
+    </div>
+  </header>
+
+  <nav class="sheet-views tabs" aria-label="{{localize 'SHEETS.FormNavLabel'}}">
+    {{#each tabs as |tab|}}
+      <a class="{{tab.cssClass}}" role="button" data-action="tab" data-group="{{tab.group}}" data-tab="{{tab.id}}" data-tooltip="{{tab.label}}" aria-label="{{localize tab.label}}"><i class="{{tab.icon}}" inert></i>{{#if (and (eq tab.id "conditions") @root.conditions.length)}}<b class="compact-badge {{#if @root.hasDisadvantage}}is-disadvantage{{/if}}" inert>{{@root.conditions.length}}</b>{{/if}}</a>
+    {{/each}}
+  </nav>
+
+  <div class="compact-pages">
+    <section class="tab {{tabs.rolls.cssClass}}" data-group="compact" data-tab="rolls">
+      <h2 class="sheet-section">{{localize "CTHACK.Saves"}}</h2>
+      <div class="compact-grid">
+        {{#each savesContext as |save|}}
+          <a class="compact-cell rollable draggable" data-action="rollSave" data-save="{{save.key}}" data-drag="true" data-drag-type="save" data-drag-target="{{save.key}}" data-drag-value="{{save.value}}" data-tooltip="{{localize (toDesc save.key)}}" data-tooltip-class="tooltip-save">
+            <span class="compact-label">{{localize save.label}}</span>
+            {{#if save.advantage}}<i class="primary-save fa-solid fa-star" data-tooltip="CTHACK.PrimarySaveHint" role="img" aria-label="{{localize 'CTHACK.PrimarySave'}}"></i>{{/if}}
+            <b>{{save.value}}</b>
+          </a>
+        {{/each}}
+      </div>
+
+      {{#each diceGroups as |group|}}
+        <h2 class="sheet-section">{{localize group.label}}</h2>
+        <div class="compact-grid">
+          {{#each group.tiles as |tile|}}
+            <a class="compact-cell {{#if tile.rollable}}rollable draggable{{else}}is-fixed{{/if}} {{#if tile.lost}}is-lost{{/if}}" data-die="{{tile.key}}" data-resource="{{tile.key}}" {{#if tile.rollable}}data-action="{{tile.action}}" data-drag="true" data-drag-type="{{tile.dragType}}" data-drag-target="{{tile.key}}" data-drag-value="{{tile.value}}"{{/if}} data-tooltip="{{tile.tooltip}}">
+              <span class="compact-label">{{tile.label}}</span>
+              <span class="compact-value"><b>{{#if tile.value}}{{tile.value}}{{else}}—{{/if}}</b>{{#if tile.lost}}<span class="die-max">max {{tile.max}}</span>{{/if}}</span>
+            </a>
+          {{/each}}
+        </div>
+      {{/each}}
+    </section>
+
+    <section class="tab {{tabs.equipment.cssClass}}" data-group="compact" data-tab="equipment">
+      {{#if isEncumbranceEnabled}}
+        <p class="encumbrance">{{localize "CTHACK.Encumbrance"}} <b>{{system.encumbrance.value}}</b> / <b>{{system.encumbrance.max}}</b></p>
+      {{/if}}
+      {{#each equipmentGroups as |group|}}
+        <h2 class="sheet-section">{{localize group.label}}</h2>
+        {{#each group.items as |item|}}
+          <div class="item character-contextmenu draggable" data-item-id="{{item.id}}">
+            <details data-sync="{{item.id}}">
+              <summary class="item-line">
+                <span class="item-text">
+                  <span class="item-name">{{item.name}}</span>
+                  <span class="item-sub">{{item.system.categoryLabel}}{{#if item.system.hasRange}}{{#if item.system.categoryLabel}} · {{/if}}{{rangeDesc item.system.range}}{{/if}}{{#if item.system.isProtection}} · {{localize "CTHACK.ArmorPointsAbbr"}} {{item.system.armor}}{{/if}}</span>
+                </span>
+                {{#if group.isWeapons}}<a class="compact-attack rollable" data-action="rollWeapon" data-tooltip="{{localize 'CTHACK.Dialog.titleWeapon'}}" aria-label="{{localize 'CTHACK.Dialog.titleWeapon'}} : {{item.name}}"><i class="fa-solid fa-dice-d20" inert></i></a>{{/if}}
+                {{#if item.system.isDice}}
+                  <a class="compact-die rollable" data-action="rollMaterial" data-die="item" data-tooltip="{{localize 'CTHACK.MaterialRollPromptTitle'}}{{@root.dieHint}}">{{item.system.dice}}</a>
+                {{else if item.system.hasMaterialDice}}
+                  <span class="compact-die is-empty" data-die="item" data-tooltip="{{localize 'CTHACK.Material'}}{{@root.dieHint}}">{{item.system.dice}}</span>
+                {{else}}
+                  <span class="compact-die is-none"></span>
+                {{/if}}
+                {{#if @root.isEncumbranceEnabled}}<button type="button" class="step" data-action="changeSize" data-tooltip aria-label="{{item.sizeLabel}}"><i class="fa-solid {{item.sizeIcon}}" inert></i></button>{{/if}}
+              </summary>
+              <div class="item-description">{{{item.enrichedDescription}}}</div>
+            </details>
+          </div>
+        {{/each}}
+      {{/each}}
+      {{#if system.equipment}}
+        <h2 class="sheet-section">{{localize "CTHACK.OtherEquipment"}}</h2>
+        <div class="equipment-content">{{{enrichedEquipment}}}</div>
+      {{else unless equipmentGroups.length}}
+        <p class="is-nothing">{{localize "CTHACK.Manager.Nothing"}}</p>
+      {{/if}}
+    </section>
+
+    <section class="tab {{tabs.abilities.cssClass}}" data-group="compact" data-tab="abilities">
+      {{#if abilities.length}}
+        <h2 class="sheet-section">{{localize "CTHACK.Abilities"}}</h2>
+        {{#each abilities as |item|}}
+          <div class="item character-contextmenu draggable" data-item-id="{{item.id}}">
+            <details data-sync="{{item.id}}">
+              <summary class="item-line">
+                <span class="item-text">
+                  <span class="item-name">{{item.name}}</span>
+                  {{#if item.system.hasUse}}<span class="item-sub">{{abilityPeriodToString item.system.uses.per}}{{#if item.system.hasLastUse}} · {{item.system.uses.last}}{{/if}}</span>{{/if}}
+                </span>
+                {{#if item.system.hasUse}}<button type="button" class="use" data-action="useAbility" {{disabled (not item.system.isUsable)}} data-tooltip="{{localize 'CTHACK.ContextMenuUse'}}" aria-label="{{localize 'CTHACK.ContextMenuUse'}} : {{item.name}} ({{item.system.uses.value}}/{{item.system.uses.max}})">{{item.system.uses.value}}/{{item.system.uses.max}}</button>{{/if}}
+              </summary>
+              <div class="item-description">
+                {{#if item.system.hasAdvantage}}<p><span class="sheet-label">{{localize "CTHACK.Advantage"}}</span> {{item.system.advantageText}}</p>{{/if}}
+                {{{item.enrichedDescription}}}
+              </div>
+            </details>
+          </div>
+        {{/each}}
+      {{/if}}
+      {{#if magics.length}}
+        <h2 class="sheet-section">{{localize "CTHACK.Ui.Magic"}}</h2>
+        {{#each magics as |item|}}
+          <div class="item character-contextmenu draggable" data-item-id="{{item.id}}">
+            <details data-sync="{{item.id}}">
+              <summary class="item-line">
+                <span class="item-text">
+                  <span class="item-name">{{item.name}}</span>
+                  <span class="item-sub">{{magicTypeToString item.system.subtype}}{{#if item.system.incantation}} · {{item.system.incantation}}{{/if}}</span>
+                </span>
+                {{#if item.system.isDice}}
+                  <a class="compact-die rollable" data-action="rollSanity" data-die="item" data-tooltip="{{localize 'CTHACK.Roll.sanity'}}{{@root.dieHint}}">{{item.system.dice}}</a>
+                {{else if item.system.hasMaterialDice}}
+                  <span class="compact-die is-empty" data-die="item" data-tooltip="{{item.system.dice}}{{@root.dieHint}}">{{item.system.dice}}</span>
+                {{/if}}
+              </summary>
+              <div class="item-description">{{{item.enrichedDescription}}}</div>
+            </details>
+          </div>
+        {{/each}}
+      {{/if}}
+      {{#unless (or abilities.length magics.length)}}<p class="is-nothing">{{localize "CTHACK.Manager.Nothing"}}</p>{{/unless}}
+    </section>
+
+    <section class="tab {{tabs.conditions.cssClass}}" data-group="compact" data-tab="conditions">
+      {{#if hasDisadvantage}}
+        <p class="compact-disadvantage"><i class="fa-solid fa-triangle-exclamation" inert></i> {{localize "CTHACK.ConditionDisadvantage"}}</p>
+      {{/if}}
+      {{#each conditions as |item|}}
+        <div class="item character-contextmenu draggable" data-item-id="{{item.id}}">
+          <details data-sync="{{item.id}}">
+            <summary class="item-line">
+              <span class="item-text">
+                <span class="item-name">{{item.name}}</span>
+                <span class="item-sub">{{item.system.typeLabel}}{{#if item.system.creationDate}}{{#if item.system.typeLabel}} · {{/if}}{{item.system.creationDate}}{{/if}}</span>
+              </span>
+              <button type="button" class="step" data-action="removeCondition" data-tooltip aria-label="{{localize 'CTHACK.Manager.RemoveCondition'}}"><i class="fa-solid fa-trash" inert></i></button>
+            </summary>
+            <div class="item-description">{{{item.enrichedDescription}}}</div>
+          </details>
+        </div>
+      {{else}}
+        <p class="is-nothing">{{localize "CTHACK.Manager.Nothing"}}</p>
+      {{/each}}
+    </section>
+  </div>
+</div>
