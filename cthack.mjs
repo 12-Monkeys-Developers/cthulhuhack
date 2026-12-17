@@ -1,6 +1,5 @@
 // Import Modules
-import { CTHACK } from "./module/config.mjs"
-import { SYSTEM_NAME, LOG_HEAD } from "./module/constants.mjs"
+import { ASCII, SYSTEM_NAME, LOG_HEAD } from "./module/constants.mjs"
 import { registerHandlebarsHelpers } from "./module/helpers.mjs"
 import { registerSystemKeybindings, registerSystemSettings } from "./module/settings.mjs"
 import { CthackUtils } from "./module/utils.mjs"
@@ -23,7 +22,7 @@ export default class FullsearchJournalSheet extends foundry.appv1.sheets.Journal
 
 Hooks.once("init", function () {
   console.log(LOG_HEAD + "Initialization of Cthulhu Hack system")
-  console.log(CTHACK.ASCII)
+  console.log(ASCII)
 
   globalThis.cthack = game.system
   game.system.CONST = SYSTEM
@@ -49,7 +48,9 @@ Hooks.once("init", function () {
     CthackUtils.performSocketMesssage(data)
   })
 
-  CONFIG.CTHACK = CTHACK
+  // Labels of the saves and of the attributes, localized in the "setup" hook. Kept for the modules (Token Action HUD) : the system reads SYSTEM.
+  const getLabels = (entries) => Object.fromEntries(Object.values(entries).map(({ id, label }) => [id, label]))
+  CONFIG.CTHACK = { saves: getLabels(SYSTEM.SAVES), attributes: getLabels({ ...SYSTEM.RESOURCES, ...SYSTEM.DAMAGES }) }
 
   // Define custom Entity classes
   CONFIG.Actor.documentClass = documents.CtHackActor

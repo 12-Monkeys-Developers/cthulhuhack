@@ -30,7 +30,10 @@ export const ROLL_TYPE = Object.freeze({
  */
 export const SYSTEM = {
   id: SYSTEM_ID,
+  // Detailed logs of the rolls : SYSTEM.debug = true in the console
+  debug: false,
   ABILITY_USAGE: ABILITY.USE,
+  ABILITY_RESERVED_KEYS: ABILITY.RESERVED_KEYS,
   DICE_DAMAGE_VALUES: DICE_DAMAGE_VALUES,
   DICE_VALUES,
   DICE_MAX_VALUES,

@@ -1,6 +1,5 @@
-import { ROLL_TYPE } from "../config/system.mjs"
+import { ROLL_TYPE, SYSTEM } from "../config/system.mjs"
 import { RollDialog } from "../applications/roll-dialog.mjs"
-import { CTHACK } from "../config.mjs"
 import { CthackUtils } from "../utils.mjs"
 
 export default class CtHackRoll extends Roll {
@@ -429,7 +428,7 @@ export default class CtHackRoll extends Roll {
       ],
       rejectClose: false, // Click on Close button will not launch an error
       render: (event, dialog) => {
-        if (CTHACK.debug) console.debug("dialog", dialog)
+        if (SYSTEM.debug) console.debug("dialog", dialog)
         // Initialisation de la valeur du select Visibilité
         const visibilitySelect = dialog.element.querySelector('select[name="visibility"]')
         if (visibilitySelect) visibilitySelect.value = defaultRollMode
@@ -485,7 +484,7 @@ export default class CtHackRoll extends Roll {
 
     // If the user cancels the dialog, exit
     if (rollContext === null) return
-    if (CTHACK.debug) console.debug("rollContext", rollContext)
+    if (SYSTEM.debug) console.debug("rollContext", rollContext)
 
     /* Exemple of rollContext : modificateur correspond à l'adversité, selectedModifiers correspond aux modificateurs sélectionnés, initialAvantages correspond à l'avantage initial (utile pour une macro)
       avantages correspond au niveau d'avantage (1, 2, 3, 4, 5), selectAvantages correspond au label de l'avantage sélectionné
@@ -575,7 +574,7 @@ export default class CtHackRoll extends Roll {
       ...rollContext,
     }
 
-    if (CTHACK.debug) console.debug("rollData", rollData)
+    if (SYSTEM.debug) console.debug("rollData", rollData)
 
     /**
      * A hook event that fires before the roll is made.
@@ -608,7 +607,7 @@ export default class CtHackRoll extends Roll {
       realDamage = Math.max(0, roll.total - parseInt(targetArmor, 10))
     }
 
-    if (CTHACK.debug) console.debug("roll", roll)
+    if (SYSTEM.debug) console.debug("roll", roll)
     roll.options.resultType = resultType
     roll.options.treshold = treshold
     roll.options.introText = roll._createIntroText()

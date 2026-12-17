@@ -6,20 +6,8 @@ import { SearchChat } from "./applications/research.mjs"
 export function registerHooks() {
   Hooks.once("setup", function () {
     // Localize CONFIG objects once up-front
-    const toLocalize = ["saves", "attributes"]
-    // Exclude some from sorting where the default order matters
-    const noSort = ["saves", "attributes"]
-
-    // Localize and sort CONFIG objects
-    for (let o of toLocalize) {
-      const localized = Object.entries(CONFIG.CTHACK[o]).map((e) => {
-        return [e[0], game.i18n.localize(e[1])]
-      })
-      if (!noSort.includes(o)) localized.sort((a, b) => a[1].localeCompare(b[1]))
-      CONFIG.CTHACK[o] = localized.reduce((obj, e) => {
-        obj[e[0]] = e[1]
-        return obj
-      }, {})
+    for (const labels of Object.values(CONFIG.CTHACK)) {
+      for (const [id, label] of Object.entries(labels)) labels[id] = game.i18n.localize(label)
     }
   })
 

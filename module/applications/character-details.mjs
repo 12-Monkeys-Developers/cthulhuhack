@@ -1,4 +1,4 @@
-import { CTHACK } from "../config.mjs"
+import { SYSTEM } from "../config/system.mjs"
 import { createDieMenu, getDieMenuItems } from "./die-menu.mjs"
 import { SIZE_ICONS, changeItemSize, removeCondition } from "./item-actions.mjs"
 
@@ -85,7 +85,7 @@ export default class CtHackCharacterDetails extends HandlebarsApplicationMixin(A
         label: "CTHACK.Abilities",
         items: await prepare(itemTypes.ability, ({ hasUse, uses }) => ({
           hasUse,
-          details: hasUse ? [game.i18n.localize(CTHACK.abilityUsePeriod[uses.per]), uses.last] : [],
+          details: hasUse ? [game.i18n.localize(SYSTEM.ABILITY_USAGE[uses.per].label), uses.last] : [],
         })),
       },
       { label: "CTHACK.Ui.Magic", items: await prepare(itemTypes.magic, (magic) => ({ hasDie: true, details: [magic.subtypeLabel, magic.incantation] })) },

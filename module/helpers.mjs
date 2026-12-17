@@ -1,7 +1,5 @@
 import { isAbilityKeyReserved } from "./utils.mjs"
-import { CTHACK } from "./config.mjs"
-
-import { SAVES } from "./config/character.mjs"
+import { SYSTEM } from "./config/system.mjs"
 
 export const registerHandlebarsHelpers = function () {
   Handlebars.registerHelper("hasModifier", function (modifier) {
@@ -17,7 +15,7 @@ export const registerHandlebarsHelpers = function () {
   })
 
   Handlebars.registerHelper("toDesc", function (save) {
-    return SAVES[save].description
+    return SYSTEM.SAVES[save].description
   })
 
   Handlebars.registerHelper("stringNeitherNullEmpty", function (str) {
@@ -72,13 +70,11 @@ export const registerHandlebarsHelpers = function () {
   })
 
   Handlebars.registerHelper("abilityPeriodToString", function (str) {
-    const period = CTHACK.abilityUsePeriod[str]
-    return game.i18n.localize(period)
+    return game.i18n.localize(SYSTEM.ABILITY_USAGE[str].label)
   })
 
   Handlebars.registerHelper("magicTypeToString", function (str) {
-    const period = CTHACK.magicType[str]
-    return game.i18n.localize(period)
+    return game.i18n.localize(SYSTEM.MAGIC_TYPE[str].label)
   })
 
   Handlebars.registerHelper("isAbilityKeyReadOnly", function (key) {

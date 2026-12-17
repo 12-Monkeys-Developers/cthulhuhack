@@ -272,7 +272,7 @@ export class Macros {
     if (item.system.uses.value === 0) {
       ui.notifications.warn(game.i18n.format("MACROS.AbilityUsesAtZero", { itemName: itemName }))
     }
-    actor.useAbility(item)
+    return await actor.useAbility(item)
   }
 
   /**

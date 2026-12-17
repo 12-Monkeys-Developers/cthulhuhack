@@ -1,6 +1,4 @@
-import { CTHACK } from "../config.mjs"
-import { formatDate } from "../utils.mjs"
-import { CthackUtils } from "../utils.mjs"
+import { CthackUtils, formatDate } from "../utils.mjs"
 import { LOG_HEAD } from "../constants.mjs"
 import { ROLL_TYPE, SYSTEM } from "../config/system.mjs"
 
@@ -35,7 +33,7 @@ export default class CtHackActor extends Actor {
    * @returns {Promise} - A promise that resolves with the result of the roll.
    */
   async rollSave(saveId, options = {}) {
-    if (CTHACK.debug) console.log(`${LOG_HEAD}Roll save ${saveId}`)
+    if (SYSTEM.debug) console.log(`${LOG_HEAD}Roll save ${saveId}`)
     // The Out of Action disadvantage is added by CharacterData#roll, whatever the origin of the roll (sheet, macro, module)
     const rollAdvantage = options.rollAdvantage || "="
 
@@ -61,8 +59,8 @@ export default class CtHackActor extends Actor {
    * @returns {Promise<Roll>}      A Promise which resolves to the created Roll instance
    */
   async rollResource(resourceId, options = {}) {
-    if (CTHACK.debug) console.log(`${LOG_HEAD}Roll resource ${resourceId}`)
-    const label = game.i18n.localize(CTHACK.attributes[resourceId])
+    if (SYSTEM.debug) console.log(`${LOG_HEAD}Roll resource ${resourceId}`)
+    const label = game.i18n.localize(SYSTEM.RESOURCES[resourceId].label)
     const resourceValue = this.system.attributes[resourceId].value
 
     // Resource at 0
@@ -97,7 +95,7 @@ export default class CtHackActor extends Actor {
   async rollMaterial(item, options = {}) {
     const dice = item.system.dice
 
-    if (CTHACK.debug) console.log(`${LOG_HEAD}Roll dice ${dice} for material ${item.name}`)
+    if (SYSTEM.debug) console.log(`${LOG_HEAD}Roll dice ${dice} for material ${item.name}`)
 
     // Material without resource
     if (item.system.dice === "") {
@@ -137,7 +135,7 @@ export default class CtHackActor extends Actor {
   async rollSanity(item, options = {}) {
     const dice = item.system.dice
 
-    if (CTHACK.debug) console.log(`${LOG_HEAD}Roll dice ${dice} for sanity ${item.name}`)
+    if (SYSTEM.debug) console.log(`${LOG_HEAD}Roll dice ${dice} for sanity ${item.name}`)
 
     // Sanity without resource
     if (item.system.dice === "") {
@@ -153,44 +151,23 @@ export default class CtHackActor extends Actor {
   }
 
   /**
-   * @name useAbility
-   * @description 		Handles ability use
-   * 						Decreases the usage left by 1
-   * 						Display the time of the use
-   * @public
-   *
-   * @param {*} ability   The ability item used
-   *
+   * Use an ability : its uses left go down by 1 and the time is kept. Kept for the macros and the modules (Token Action HUD).
+   * @param {CtHackItem} ability
+   * @returns {Promise<CtHackItem|undefined>}
    */
-
-  useAbility(ability) {
-    if (CTHACK.debug) console.log(`${LOG_HEAD}Use ability ${ability.name}`)
-    let remaining = ability.system.uses.value
-    if (remaining === 0) {
-      return
-    }
-    if (remaining > 0) {
-      remaining--
-    }
-    const now = new Date()
-    const lastTime = formatDate(now)
-    ability.update({ "system.uses.value": remaining, "system.uses.last": lastTime })
+  async useAbility(ability) {
+    if (SYSTEM.debug) console.log(`${LOG_HEAD}Use ability ${ability.name}`)
+    return ability.system.use()
   }
 
   /**
-   * @name resetAbility
-   * @description 		Handles ability reset
-   * 						Reset usage to max
-   * 						Reset the last time of the use
-   * @public
-   *
-   * @param {*} ability   The ability item used
-   *
+   * Give back all its uses to an ability. Kept for the macros and the modules.
+   * @param {CtHackItem} ability
+   * @returns {Promise<CtHackItem|undefined>}
    */
-
-  resetAbility(ability) {
-    if (CTHACK.debug) console.log(`${LOG_HEAD}Reset ability ${ability.name}`)
-    ability.update({ "system.uses.value": ability.system.uses.max, "system.uses.last": "" })
+  async resetAbility(ability) {
+    if (SYSTEM.debug) console.log(`${LOG_HEAD}Reset ability ${ability.name}`)
+    return ability.system.resetUse()
   }
 
   /**
@@ -208,7 +185,7 @@ export default class CtHackActor extends Actor {
    * @param {String} resourceId   The resource ID (e.g. "smo")
    */
   async decreaseResource(resourceId) {
-    if (CTHACK.debug) console.log(`${LOG_HEAD}Decrease resource ${resourceId}`)
+    if (SYSTEM.debug) console.log(`${LOG_HEAD}Decrease resource ${resourceId}`)
     const actorResource = this.system.attributes[resourceId]
 
     // old value is 0 or dx
@@ -247,7 +224,7 @@ export default class CtHackActor extends Actor {
    * @return {Promise<Roll>}      A Promise which resolves to the created Roll instance
    */
   async rollDamage(damageId, options = {}) {
-    if (CTHACK.debug) console.log(`${LOG_HEAD}Roll ${damageId} roll`)
+    if (SYSTEM.debug) console.log(`${LOG_HEAD}Roll ${damageId} roll`)
     const damageDice = this.system.attributes[damageId].value
 
     // Damage at 0 : nothing to roll. Damage of 1 is a fixed damage, rolled as the others.
@@ -430,7 +407,7 @@ export default class CtHackActor extends Actor {
    * @param {CtHackItem} item The condition (definition item) of the actor
    */
   async _createActiveEffect(item) {
-    if (CTHACK.debug) console.log(`CTHACK | Create active effect of ${item.name}`)
+    if (SYSTEM.debug) console.log(`CTHACK | Create active effect of ${item.name}`)
 
     const key = item.system.key
     let img
