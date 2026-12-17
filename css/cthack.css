@@ -1008,7 +1008,7 @@ a.inline-roll {
 .cthack select option,
 .cthack select option:checked,
 .cthack select option:hover {
-  color: var(--font-color-primary);
+  color: var(--cthack-sheet-text-color);
   background: var(--select-background-color);
 }
 .cthack textarea:read-only {
