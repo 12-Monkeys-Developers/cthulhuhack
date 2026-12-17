@@ -21,6 +21,15 @@ system:
     - description
   description: <p>Le personnage bénéficie d’un <strong>Avantage</strong> lorsqu’il s’occupe, monte ou affronte un animal.</p>
   key: ANIHAN
+  advantageGiven: true
+  advantageText: 's''occuper, monter ou affronter un animal'
+  advantageRolls:
+    - str
+    - dex
+    - con
+    - wis
+    - int
+    - cha
   name: ''
   uses:
     value: 0

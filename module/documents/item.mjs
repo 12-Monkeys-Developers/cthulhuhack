@@ -5,29 +5,12 @@ export default class CtHackItem extends Item {
   static DEFAULT_ICON_MAGIC = "/systems/cthack/ui/icons/spell-book.png"
   static DEFAULT_ICON = "icons/svg/item-bag.svg"
 
-  async _preCreate(data, options, user) {
-    const allowed = await super._preCreate(data, options, user)
-    if (allowed === false) return false
-
-    // La clé d'une capacité custom est le nom en slug
-    if (this.type === "ability" && this.system.isCustom) {
-      this.updateSource({ "system.key": this.name.slugify() })
-    }
-  }
-
   async _preUpdate(changed, options, user) {
     const allowed = await super._preUpdate(changed, options, user)
     if (allowed === false) return false
 
     // Nom d'avant le renommage, pour retrouver l'effet d'une condition créé avant la 7.0.0
     if (this.type === "definition") (options.conditionNames ??= {})[this.id] = this.name
-
-    // La clé d'une capacité custom suit le nom : écrite dans la requête pour être enregistrée
-    if (this.type !== "ability") return
-    const isCustom = foundry.utils.getProperty(changed, "system.isCustom") ?? this.system.isCustom
-    if (isCustom) {
-      foundry.utils.setProperty(changed, "system.key", (changed.name ?? this.name).slugify())
-    }
   }
 
   /**

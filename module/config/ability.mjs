@@ -1,3 +1,5 @@
+import { SAVES } from "./character.mjs"
+
 export const USE = Object.freeze({
   Permanent: {
     id: "Permanent",
@@ -37,52 +39,22 @@ export const USE = Object.freeze({
   },
 })
 
+const ALL_SAVES = Object.keys(SAVES)
+
 /**
- * Keys of the standard abilities, which a custom ability cannot use
- * @type {string[]}
+ * Advantage of the standard abilities, by key : only for the abilities whose advantage has never been set on their sheet, as those
+ * of the characters and modules made before the 7.0.0. The abilities of the compendiums have their own settings.
+ * @type {Record<string, {text: string, rolls: string[]}>}
  */
-export const RESERVED_KEYS = Object.freeze([
-  "ANIHAN",
-  "ADRRUS",
-  "BAC",
-  "BETALO",
-  "DEADEY",
-  "IMPDEADEY",
-  "DED",
-  "ERU",
-  "FIEMED",
-  "GRIDET",
-  "HAR",
-  "HEAHIT",
-  "IMPHEAHIT",
-  "HOUCAR",
-  "IND",
-  "INF",
-  "INH",
-  "IROMIN",
-  "JACHOL",
-  "LEG",
-  "LIKROC",
-  "LOC",
-  "IMPLOC",
-  "MAC",
-  "MEC",
-  "NARESC",
-  "PUG",
-  "IMPPUG",
-  "RIP",
-  "ROB",
-  "SAV",
-  "SCR",
-  "IMPSCR",
-  "SELPRE",
-  "SIZIUP",
-  "SLICUS",
-  "STA",
-  "STEHAN",
-  "IMPSTEHAN",
-  "SURATT",
-  "SWILEA",
-  "TACADV",
-  "WITWOR",
-])
+export const STANDARD_ADVANTAGES = Object.freeze({
+  SWILEA: { text: "CTHACK.AdvantageSWILEA", rolls: ["str", "dex", "con"] },
+  STA: { text: "CTHACK.AdvantageSTA", rolls: ALL_SAVES },
+  ANIHAN: { text: "CTHACK.AdvantageANIHAN", rolls: ALL_SAVES },
+  IND: { text: "CTHACK.AdvantageIND", rolls: ["wis", "int", "cha"] },
+  MEC: { text: "CTHACK.AdvantageMEC", rolls: ALL_SAVES },
+  IROMIN: { text: "CTHACK.AdvantageIROMIN", rolls: ALL_SAVES },
+  RIP: { text: "CTHACK.AdvantageRIP", rolls: ["str"] },
+  LEG: { text: "CTHACK.AdvantageLEG", rolls: ALL_SAVES },
+  SELPRE: { text: "CTHACK.AdvantageSELPRE", rolls: ALL_SAVES },
+  HAR: { text: "CTHACK.AdvantageHAR", rolls: ALL_SAVES },
+})

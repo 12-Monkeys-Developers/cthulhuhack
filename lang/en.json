@@ -25,6 +25,9 @@
         "advantageText": {
           "label": "Advantage description"
         },
+        "advantageRolls": {
+          "label": "Rolls concerned"
+        },
         "category": {
           "label": "Type"
         },
@@ -44,6 +47,9 @@
         },
         "advantageText": {
           "label": "Advantage description"
+        },
+        "advantageRolls": {
+          "label": "Rolls concerned"
         },
         "range": {
           "label": "Range"
@@ -153,9 +159,6 @@
     },
     "Ability": {
       "FIELDS": {
-        "key": {
-          "label": "Key"
-        },
         "uses": {
           "value": {
             "label": "Remaining uses"
@@ -173,14 +176,14 @@
         "multiple": {
           "label": "Multiple"
         },
-        "isCustom": {
-          "label": "Custom"
-        },
         "advantageGiven": {
           "label": "Advantage given"
         },
         "advantageText": {
           "label": "Advantage description"
+        },
+        "advantageRolls": {
+          "label": "Rolls concerned"
         }
       }
     },
@@ -288,6 +291,8 @@
     "AbilityRemaining": "Remaining",
     "AbilityOptions": "Options",
     "AdvantagePlaceholder": "On which tests?",
+    "AdvantageAllSaves": "All saves",
+    "AdvantageAllResources": "All resources",
     "AbilityAdvantageGiven": "Advantage given",
     "AbilityAdvantageText": "Advantage description",
 
@@ -457,7 +462,8 @@
       "NoCharacter": "No character is assigned to you: ask the GM to assign you one.",
       "AbilityHasAlready": "The ability {abilityName} has not the multiple property and already exists.",
       "ConditionHasAlready": "The condition “{name}” is already there.",
-      "ItemUnsupported": "“{name}” can not be added here."
+      "ItemUnsupported": "“{name}” can not be added here.",
+      "DropNeedsEditMode": "Switch the sheet to edit mode (toggle at the top left) to drop \"{name}\" on it."
     },
     "Logs": {
       "InitStart": "Initialization of Cthulhu Hack system",
@@ -611,38 +617,6 @@
     "Warning": {
       "noResource": "You have no more resource {ressource}"
     },
-    "StandardAbilities": {
-      "SWILEA": {
-        "label": "Agile"
-      },
-      "STA": {
-        "label": "Stagecraft"
-      },
-      "ANIHAN": {
-        "label": "Animal Handler"
-      },
-      "IND": {
-        "label": "Indomitable"
-      },
-      "MEC": {
-        "label": "Mechanic"
-      },
-      "IROMIN": {
-        "label": "Iron Mind"
-      },
-      "RIP": {
-        "label": "Ripped"
-      },
-      "LEG": {
-        "label": "Legerdemain"
-      },
-      "SELPRE": {
-        "label": "Self-Preservation"
-      },
-      "HAR": {
-        "label": "Hardy"
-      }
-    },
     "CompactSheet": {
       "Rolls": "Saves, resources and damage",
       "Abilities": "Abilities and magic"
@@ -726,7 +700,7 @@
     "HealthDisplayHd": "Display hit dice",
     "HealthDisplayBoth": "Display hit points and hit dice",
     "MiscellaneousResourceName": "Miscellaneous Resource",
-    "MiscellaneousResourceHint": "Allow to have a additional resource",
+    "MiscellaneousResourceHint": "Name of an additional resource, e.g. Respect or Relationships. Leave empty not to use it.",
     "RevisedName": "Cthulhu Hack Reissue",
     "RevisedHint": "Setting kept hidden for existing worlds: the reissue rules always apply",
     "displayOpponentMalus": "Display Opponent malus",

@@ -112,7 +112,7 @@
                 {{#if item.system.hasUse}}<button type="button" class="use" data-action="useAbility" {{disabled (not item.system.isUsable)}} data-tooltip="{{localize 'CTHACK.ContextMenuUse'}}" aria-label="{{localize 'CTHACK.ContextMenuUse'}} : {{item.name}} ({{item.system.uses.value}}/{{item.system.uses.max}})">{{item.system.uses.value}}/{{item.system.uses.max}}</button>{{/if}}
               </summary>
               <div class="item-description">
-                {{#if item.system.hasAdvantage}}<p><span class="sheet-label">{{localize "CTHACK.Advantage"}}</span> {{item.system.advantageText}}</p>{{/if}}
+                {{#if item.system.hasAdvantage}}<p><span class="sheet-label">{{localize "CTHACK.Advantage"}}</span> {{item.system.advantage.text}}</p>{{/if}}
                 {{{item.enrichedDescription}}}
               </div>
             </details>

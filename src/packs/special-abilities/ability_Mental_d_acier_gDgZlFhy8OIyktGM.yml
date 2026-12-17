@@ -26,6 +26,15 @@ system:
     <strong>Sauvegardes</strong> visant à résister à la magie, aux rituels
     occultes, aux malédictions ou à la possession.</p>
   key: IROMIN
+  advantageGiven: true
+  advantageText: 'résister à la magie, aux rituels occultes, aux malédictions ou à la possession'
+  advantageRolls:
+    - str
+    - dex
+    - con
+    - wis
+    - int
+    - cha
   uses:
     value: 0
     max: 0

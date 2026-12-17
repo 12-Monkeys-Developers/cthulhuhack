@@ -25,6 +25,9 @@
         "advantageText": {
           "label": "Description avantage"
         },
+        "advantageRolls": {
+          "label": "Jets concernés"
+        },
         "category": {
           "label": "Type"
         },
@@ -44,6 +47,9 @@
         },
         "advantageText": {
           "label": "Description avantage"
+        },
+        "advantageRolls": {
+          "label": "Jets concernés"
         },
         "range": {
           "label": "Portée"
@@ -153,9 +159,6 @@
     },
     "Ability": {
       "FIELDS": {
-        "key": {
-          "label": "Clé"
-        },
         "uses": {
           "value": {
             "label": "Utilisations restantes"
@@ -173,14 +176,14 @@
         "multiple": {
           "label": "Multiple"
         },
-        "isCustom": {
-          "label": "Personnalisée"
-        },
         "advantageGiven": {
           "label": "Donne un avantage"
         },
         "advantageText": {
           "label": "Description avantage"
+        },
+        "advantageRolls": {
+          "label": "Jets concernés"
         }
       }
     },
@@ -288,6 +291,8 @@
     "AbilityRemaining": "Restantes",
     "AbilityOptions": "Options",
     "AdvantagePlaceholder": "Sur quels tests ?",
+    "AdvantageAllSaves": "Toutes les sauvegardes",
+    "AdvantageAllResources": "Toutes les ressources",
     "AbilityAdvantageGiven": "Donne un avantage",
     "AbilityAdvantageText": "Description avantage",
 
@@ -457,7 +462,8 @@
       "NoCharacter": "Aucun personnage ne vous est attribué : demandez au MJ de vous en attribuer un.",
       "AbilityHasAlready": "La capacité {abilityName} n'a pas la propriété multiple et est déjà présente.",
       "ConditionHasAlready": "La condition « {name} » est déjà présente.",
-      "ItemUnsupported": "« {name} » ne peut pas être ajouté ici."
+      "ItemUnsupported": "« {name} » ne peut pas être ajouté ici.",
+      "DropNeedsEditMode": "Passez la fiche en mode édition (interrupteur en haut à gauche) pour y déposer « {name} »."
     },
     "Logs": {
       "InitStart": "Initialisation du système Cthulhu Hack",
@@ -611,38 +617,6 @@
     "Warning": {
       "noResource": "Vous n'avez plus de ressource {ressource}"
     },
-    "StandardAbilities": {
-      "SWILEA": {
-        "label": "Agile"
-      },
-      "STA": {
-        "label": "Artiste"
-      },
-      "ANIHAN": {
-        "label": "Dressage"
-      },
-      "IND": {
-        "label": "Indomptable"
-      },
-      "MEC": {
-        "label": "Mécanicien"
-      },
-      "IROMIN": {
-        "label": "Mental d'acier"
-      },
-      "RIP": {
-        "label": "Musclé"
-      },
-      "LEG": {
-        "label": "Prestidigitation"
-      },
-      "SELPRE": {
-        "label": "Sens du danger"
-      },
-      "HAR": {
-        "label": "Vigoureux"
-      }
-    },
     "CompactSheet": {
       "Rolls": "Sauvegardes, ressources et dégâts",
       "Abilities": "Capacités et magie"
@@ -726,7 +700,7 @@
     "HealthDisplayHd": "Afficher les dés de vie",
     "HealthDisplayBoth": "Afficher les points et les dés de vie",
     "MiscellaneousResourceName": "Ressource diverse",
-    "MiscellaneousResourceHint": "Permet de gérer une ressource supplémentaire",
+    "MiscellaneousResourceHint": "Nom d'une ressource supplémentaire, par exemple Respect ou Relations. Laissez vide pour ne pas l'utiliser.",
     "RevisedName": "Cthulhu Hack Réédition",
     "RevisedHint": "Réglage conservé masqué pour les mondes existants : les règles de la réédition s'appliquent toujours",
     "displayOpponentMalus": "Afficher le malus d'adversité",

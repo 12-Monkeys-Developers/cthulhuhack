@@ -25,6 +25,15 @@ system:
     l'oeil, comme les tours de passe-passe, le vol &agrave; la tire et la
     manipulation de petits objets fragiles.</p>
   key: LEG
+  advantageGiven: true
+  advantageText: 'bonne coordination entre la main et l''oeil, tours de passe-passe, vol à la tire et manipulation de petits objets fragiles'
+  advantageRolls:
+    - str
+    - dex
+    - con
+    - wis
+    - int
+    - cha
   name: ''
   uses:
     value: 0

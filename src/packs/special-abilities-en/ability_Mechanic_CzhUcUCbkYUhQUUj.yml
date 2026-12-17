@@ -27,6 +27,15 @@ system:
     <p>You roll with Advantage&nbsp;when repairing or damaging&nbsp;machinery or
     vehicles.</p>
   key: MEC
+  advantageGiven: true
+  advantageText: 'You roll with Advantage when repairing or damaging machinery or vehicles.'
+  advantageRolls:
+    - str
+    - dex
+    - con
+    - wis
+    - int
+    - cha
   uses:
     value: 0
     max: 0
@@ -34,7 +43,5 @@ system:
     last: ''
   multiple: false
   isCustom: false
-  advantageGiven: false
-  advantageText: ''
 _key: '!items!CzhUcUCbkYUhQUUj'
 

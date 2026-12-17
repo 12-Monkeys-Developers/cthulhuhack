@@ -64,6 +64,12 @@ export const RESOURCES = Object.freeze({
   },
 })
 
+/**
+ * Rolls which can be concerned by the advantage of an item : label of each save and resource
+ * @type {Record<string, string>}
+ */
+export const ADVANTAGE_ROLLS = Object.freeze(Object.fromEntries([...Object.values(SAVES), ...Object.values(RESOURCES)].map(({ id, label }) => [id, label])))
+
 export const DAMAGES = Object.freeze({
   armedDamage: {
     id: "armedDamage",

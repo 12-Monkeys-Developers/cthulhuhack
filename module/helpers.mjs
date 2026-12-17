@@ -1,4 +1,3 @@
-import { isAbilityKeyReserved } from "./utils.mjs"
 import { SYSTEM } from "./config/system.mjs"
 
 export const registerHandlebarsHelpers = function () {
@@ -75,13 +74,6 @@ export const registerHandlebarsHelpers = function () {
 
   Handlebars.registerHelper("magicTypeToString", function (str) {
     return game.i18n.localize(SYSTEM.MAGIC_TYPE[str].label)
-  })
-
-  Handlebars.registerHelper("isAbilityKeyReadOnly", function (key) {
-    if (isAbilityKeyReserved(key)) {
-      return true
-    }
-    return false
   })
 
   Handlebars.registerHelper("getStyleForDice", function (value) {

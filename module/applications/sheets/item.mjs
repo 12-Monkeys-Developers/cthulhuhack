@@ -93,10 +93,25 @@ export default class CtHackItemSheet extends CtHackDocumentSheetMixin(sheets.Ite
       diceMaxValues: SYSTEM.DICE_MAX_VALUES,
       diceDamageValues: SYSTEM.DICE_DAMAGE_VALUES,
       typeLabel: game.i18n.localize(CONFIG.Item.typeLabels[this.document.type]),
+      advantageRollOptions: this.document.system.constructor.advantageRollOptions,
       hasDefaultImage: this.document.system.hasDefaultImage?.() ?? false,
       showDescription: this.isEditMode || this.document.system.hasDescription,
     })
     return context
+  }
+
+  /**
+   * The rolls which are not offered on the sheet, as a resource not used in this world, keep their choice.
+   * @inheritDoc
+   */
+  _processFormData(event, form, formData) {
+    const data = super._processFormData(event, form, formData)
+    const rolls = data.system?.advantageRolls
+    if (rolls) {
+      const offered = new Set(this.document.system.constructor.advantageRollOptions.map(({ value }) => value))
+      data.system.advantageRolls = [...rolls, ...this.document.system.advantage.rolls.difference(offered)]
+    }
+    return data
   }
 
   /**

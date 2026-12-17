@@ -26,6 +26,15 @@ system:
     Sauvegardes visant &agrave; &eacute;viter les pi&egrave;ges ou les machines
     pouvant le blesser ou l&rsquo;entraver.</p>
   key: SELPRE
+  advantageGiven: true
+  advantageText: 'éviter les pièges ou les machines pouvant le blesser ou l''entraver'
+  advantageRolls:
+    - str
+    - dex
+    - con
+    - wis
+    - int
+    - cha
   uses:
     value: 0
     max: 0

@@ -24,6 +24,12 @@ system:
     les <strong>Sauvegardes </strong>n&eacute;cessitant des capacti&eacute;s
     athl&eacute;tiques, comme grimper, sauter ou se balancer.</p>
   key: SWILEA
+  advantageGiven: true
+  advantageText: 'grimper, sauter ou se balancer'
+  advantageRolls:
+    - str
+    - dex
+    - con
   name: ''
   uses:
     value: 0

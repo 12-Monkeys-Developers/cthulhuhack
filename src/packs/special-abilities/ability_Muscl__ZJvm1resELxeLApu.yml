@@ -24,6 +24,10 @@ system:
     les <strong>Sauvegardes </strong>lorsqu'il utilise sa force pour soulever,
     d&eacute;placer ou lutter.</p>
   key: RIP
+  advantageGiven: true
+  advantageText: 'utiliser sa force pour soulever, déplacer ou lutter'
+  advantageRolls:
+    - str
   name: ''
   uses:
     value: 0

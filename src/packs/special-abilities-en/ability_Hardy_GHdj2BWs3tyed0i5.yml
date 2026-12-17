@@ -27,6 +27,15 @@ system:
     <p>You roll with Advantage&nbsp;when making Saves to avoid the&nbsp;harmful
     effects of poison, drugs,&nbsp;chemicals or alcohol.</p>
   key: HAR
+  advantageGiven: true
+  advantageText: 'You roll with Advantage when making Saves to avoid the harmful effects of poison, drugs, chemicals, or alcohol.'
+  advantageRolls:
+    - str
+    - dex
+    - con
+    - wis
+    - int
+    - cha
   uses:
     value: 0
     max: 0
@@ -34,7 +43,5 @@ system:
     last: ''
   multiple: false
   isCustom: false
-  advantageGiven: false
-  advantageText: ''
 _key: '!items!GHdj2BWs3tyed0i5'
 

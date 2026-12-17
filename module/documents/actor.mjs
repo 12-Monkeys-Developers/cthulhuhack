@@ -269,75 +269,28 @@ export default class CtHackActor extends Actor {
     return advantages
   }
 
+  /**
+   * Modifiers offered for a save or an attack : occupation, skills, then the abilities, objects and weapons which concern it.
+   * @param {string} saveId
+   * @returns {{text: string, origin: string}[]}
+   */
   findSavesAdvantages(saveId) {
-    const advantages = this.findOccupationAdvantages()
-
-    // Mapping of ability keys to their respective advantages
-    const abilityAdvantages = {
-      SWILEA: {
-        condition: ["str", "dex", "con"],
-        text: "CTHACK.AdvantageSWILEA",
-        origin: "CTHACK.StandardAbilities.SWILEA.label",
-      },
-      STA: { condition: [], text: "CTHACK.AdvantageSTA", origin: "CTHACK.StandardAbilities.STA.label" },
-      ANIHAN: { condition: [], text: "CTHACK.AdvantageANIHAN", origin: "CTHACK.StandardAbilities.ANIHAN.label" },
-      IND: {
-        condition: ["wis", "int", "cha"],
-        text: "CTHACK.AdvantageIND",
-        origin: "CTHACK.StandardAbilities.IND.label",
-      },
-      MEC: { condition: [], text: "CTHACK.AdvantageMEC", origin: "CTHACK.StandardAbilities.MEC.label" },
-      IROMIN: { condition: [], text: "CTHACK.AdvantageIROMIN", origin: "CTHACK.StandardAbilities.IROMIN.label" },
-      RIP: { condition: ["str"], text: "CTHACK.AdvantageRIP", origin: "CTHACK.StandardAbilities.RIP.label" },
-      LEG: { condition: [], text: "CTHACK.AdvantageLEG", origin: "CTHACK.StandardAbilities.LEG.label" },
-      SELPRE: { condition: [], text: "CTHACK.AdvantageSELPRE", origin: "CTHACK.StandardAbilities.SELPRE.label" },
-      HAR: { condition: [], text: "CTHACK.AdvantageHAR", origin: "CTHACK.StandardAbilities.HAR.label" },
-    }
-
-    // Check if the actor has the advantage from the standard abilities (once per key, even for multiple abilities)
-    const abilityKeys = new Set(this.itemTypes.ability.map((ability) => ability.system.key))
-    abilityKeys.forEach((key) => {
-      const advantage = abilityAdvantages[key]
-      if (advantage && (advantage.condition.length === 0 || advantage.condition.includes(saveId))) {
-        advantages.push({ text: game.i18n.localize(advantage.text), origin: game.i18n.localize(advantage.origin) })
-      }
-    })
-
-    // Check if the actor has the advantage from the custom abilities
-    const customAdvantages = this._findSavesAdvantagesFromCustomAbilities()
-    if (customAdvantages.length > 0) {
-      advantages.push(...customAdvantages)
-    }
-
-    advantages.push(...this.findItemAdvantages())
-
-    return advantages
+    return [...this.findOccupationAdvantages(), ...this.findItemAdvantages(saveId)]
   }
 
   /**
-   * Advantages given by the objects and weapons of the character, offered for saves and resource rolls.
-   * With the Size setting, only the equipped ones.
-   * @returns {Array<{text: string, origin: string}>}
+   * Advantages given by the abilities, objects and weapons of the character for a save or a resource roll.
+   * With the Size setting, an object only gives its advantage when it is equipped. An ability owned several times counts once.
+   * @param {string} rollId Id of the save or of the resource
+   * @returns {{text: string, origin: string}[]}
    */
-  findItemAdvantages() {
+  findItemAdvantages(rollId) {
     const useSize = game.settings.get("cthack", "useSize")
-    return [...this.itemTypes.item, ...this.itemTypes.weapon]
-      .filter((item) => item.system.hasAdvantage && (!useSize || item.system.size.status === SYSTEM.SIZE.equipped.id))
-      .map((item) => ({ text: item.system.advantageText, origin: item.name }))
-  }
-
-  /**
-   * @name _findSavesAdvantagesFromCustomAbilities
-   * @private
-   *
-   * @description Find advantages given by abilities with an advantage text, custom or not
-   *
-   * @returns
-   */
-  _findSavesAdvantagesFromCustomAbilities() {
-    return this.items
-      .filter((item) => item.type === "ability" && item.system.advantageGiven && item.system.advantageText !== "")
-      .map((item) => ({ text: item.system.advantageText, origin: item.name }))
+    const { ability, item, weapon } = this.itemTypes
+    const toAdvantage = (document) => ({ text: document.system.advantage.text, origin: document.name })
+    const abilities = new Map(ability.filter(({ system }) => system.hasAdvantageFor(rollId)).map((document) => [document.name, toAdvantage(document)]))
+    const objects = [...item, ...weapon].filter(({ system }) => system.hasAdvantageFor(rollId) && (!useSize || system.size.status === SYSTEM.SIZE.equipped.id))
+    return [...abilities.values(), ...objects.map(toAdvantage)]
   }
 
   /**
@@ -375,13 +328,13 @@ export default class CtHackActor extends Actor {
   }
 
   /**
-   * An item of the actor which is the same as the given one : same type and same key, or same name when they have no key.
+   * An item of the actor which is the same as the given one : same type and same name, or same key for the conditions which have one.
    * @param {object} itemData
    * @returns {CtHackItem|undefined}
    */
   _findSameItem({ type, name, system }) {
-    const key = system?.key ?? ""
-    return this.itemTypes[type]?.find((item) => (item.system.key ?? "") === key && (key !== "" || item.name === name))
+    const key = type === "definition" ? (system?.key ?? "") : ""
+    return this.itemTypes[type]?.find((item) => (key ? item.system.key === key : item.name === name && (type !== "definition" || !item.system.key)))
   }
 
   /**

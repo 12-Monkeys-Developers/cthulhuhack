@@ -27,6 +27,10 @@ system:
     <p>You roll with Advantage&nbsp;when making a Save to lift, drag,&nbsp;snap,
     break, wrestle or otherwise exert your strength.</p>
   key: RIP
+  advantageGiven: true
+  advantageText: 'You roll with Advantage when making a Save to lift, drag, snap, break, wrestle or otherwise exert your strength.'
+  advantageRolls:
+    - str
   uses:
     value: 0
     max: 0
@@ -34,8 +38,6 @@ system:
     last: ''
   multiple: false
   isCustom: false
-  advantageGiven: false
-  advantageText: ''
   name: ''
 _key: '!items!o4EA2TSSbgWVphzj'
 

@@ -28,6 +28,15 @@ system:
     occult&nbsp;ritual, hexes, curses, or possession&nbsp;by alien
     influences.</p>
   key: IROMIN
+  advantageGiven: true
+  advantageText: 'Roll with Advantage on Saves when resisting magic, occult ritual, hexes, curses, or possession by alien influences.'
+  advantageRolls:
+    - str
+    - dex
+    - con
+    - wis
+    - int
+    - cha
   uses:
     value: 0
     max: 0
@@ -35,7 +44,5 @@ system:
     last: ''
   multiple: false
   isCustom: false
-  advantageGiven: false
-  advantageText: ''
 _key: '!items!BBR6FSUtmMjsB0BJ'
 

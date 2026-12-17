@@ -28,6 +28,10 @@ system:
     serrure ou un cadenas, vous b&eacute;n&eacute;ficiez d&rsquo;un
     <strong>Avantage</strong>.</p>
   key: IMPLOC
+  advantageGiven: true
+  advantageText: déverrouiller une serrure ou un cadenas
+  advantageRolls:
+    - flashlights
   uses:
     value: 0
     max: 0

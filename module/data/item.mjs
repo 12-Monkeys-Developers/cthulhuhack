@@ -1,8 +1,9 @@
 import { SYSTEM } from "../config/system.mjs"
 import CommonItem from "./common-item.mjs"
+import AdvantageItem from "./advantage-item.mjs"
 import CtHackItem from "../documents/item.mjs"
 
-export default class CtHackItemData extends CommonItem {
+export default class CtHackItemData extends AdvantageItem(CommonItem, Object.keys(SYSTEM.ADVANTAGE_ROLLS)) {
   /** @inheritdoc */
   static LOCALIZATION_PREFIXES = ["CTHACK.ItemData"]
 
@@ -29,8 +30,6 @@ export default class CtHackItemData extends CommonItem {
       }),
       status: new fields.StringField({ required: true, choices: SYSTEM.SIZE, initial: SYSTEM.SIZE.equipped.id }),
     })
-    schema.advantageGiven = new fields.BooleanField({ required: true, nullable: false, initial: false })
-    schema.advantageText = new fields.StringField({ required: true, nullable: false, initial: "" })
     schema.category = new fields.StringField({
       required: true,
       nullable: false,
@@ -67,11 +66,6 @@ export default class CtHackItemData extends CommonItem {
   /** @type {boolean} Does the object count for its owner : always without the Size setting, else only when equipped */
   get isWorn() {
     return !game.settings.get("cthack", "useSize") || this.size.status === SYSTEM.SIZE.equipped.id
-  }
-
-  /** @type {boolean} Does the object give an advantage, offered as a modifier in the roll dialog */
-  get hasAdvantage() {
-    return this.advantageGiven && this.advantageText !== ""
   }
 
   get isDice() {

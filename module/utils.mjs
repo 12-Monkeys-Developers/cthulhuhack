@@ -21,14 +21,6 @@ export function formatDate(dt) {
   return date_string
 }
 
-/**
- * Check if the key of the ability is reserved by the standard abilities
- * @param {String} key
- */
-export function isAbilityKeyReserved(key) {
-  return SYSTEM.ABILITY_RESERVED_KEYS.includes(key)
-}
-
 export class CthackUtils {
   static performSocketMesssage(sockmsg) {
     if (SYSTEM.debug) console.log(LOG_HEAD + ">>>>> MSG RECV", sockmsg)

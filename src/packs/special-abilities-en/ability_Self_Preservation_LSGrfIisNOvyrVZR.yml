@@ -27,6 +27,15 @@ system:
     <p>Roll with&nbsp;Advantage when making a Save to&nbsp;avoid traps, devices
     and other&nbsp;mechanisms intended to impede or&nbsp;harm.</p>
   key: SELPRE
+  advantageGiven: true
+  advantageText: 'Roll with Advantage when making a Save to avoid traps, devices and other mechanisms intended to impede or harm.'
+  advantageRolls:
+    - str
+    - dex
+    - con
+    - wis
+    - int
+    - cha
   uses:
     value: 0
     max: 0
@@ -34,7 +43,5 @@ system:
     last: ''
   multiple: false
   isCustom: false
-  advantageGiven: false
-  advantageText: ''
 _key: '!items!LSGrfIisNOvyrVZR'
 

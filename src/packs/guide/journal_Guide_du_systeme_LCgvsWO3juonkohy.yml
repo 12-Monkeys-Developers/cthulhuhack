@@ -223,7 +223,7 @@ pages:
             <li>de modifier les sauvegardes, les ressources (valeur et maximum), le maximum des points de vie et les dés de dégâts ;</li>
             <li>de choisir la <strong>Sauvegarde primaire</strong>, d'un clic sur l'étoile d'une sauvegarde ;</li>
             <li>de créer des objets, armes, capacités et sorts avec les boutons <strong>+</strong> ;</li>
-            <li>de déposer des éléments venus de la barre latérale ou d'un compendium : <strong>une fiche verrouillée refuse les dépôts</strong>.</li>
+            <li>de déposer des éléments venus de la barre latérale ou d'un compendium : <strong>une fiche verrouillée refuse les dépôts</strong> et le signale par un message. Le MJ peut toutefois y déposer l'équipement, les capacités et la magie.</li>
           </ul>
           <p>
             Quelques valeurs changent sans déverrouiller la fiche : les points de vie, les dés (voir plus bas), la <strong>Description</strong> et les <strong>Notes</strong>.
@@ -302,7 +302,7 @@ pages:
           <p>
             Chaque arme ou objet peut avoir un <strong>dé de matériel</strong>, qui baisse d'un cran en cas d'échec au jet de matériel : cliquez sur ce dé
             pour faire le jet. Un dé épuisé reste affiché, grisé. Les armes affichent aussi leur <strong>portée</strong>. Fiche déverrouillée, choisissez le <strong>type</strong> : Outil, Protection, Vêtement ou Accessoire pour un objet ; Arme à distance, de contact, à distance et de contact, diverse ou Explosifs pour une arme, avec la case <strong>Sert aussi d'outil</strong> pour une arme comme la machette (affichée « Arme de contact / Outil »). Une Protection a des <strong>Points d'Armure</strong> et peut être une <strong>armure lourde</strong>.
-            Une arme ou un objet peut <strong>donner un avantage</strong> (case à cocher et description, fiche déverrouillée) : il est alors proposé comme modificateur des sauvegardes et des tests de ressource, s'il est équipé quand l'encombrement est actif.
+            Une arme ou un objet peut <strong>donner un avantage</strong> (case à cocher, description et jets concernés, fiche déverrouillée) : il est alors proposé comme modificateur de ces jets, s'il est équipé quand l'encombrement est actif.
           </p>
           <p>
             L'<strong>Armure</strong> du personnage s'affiche à côté de ses points de vie : c'est la meilleure Protection qu'il porte (les armures ne s'additionnent pas ; avec l'encombrement, seules les Protections équipées comptent), plus un <strong>bonus temporaire</strong> à saisir fiche déverrouillée (Comme un roc, Loup solitaire, sorts). L'infobulle en donne le détail. Quand un Adversaire blesse le personnage, l'Armure est déduite des dégâts sur la carte. Un jet de matériel raté sur une Protection, par exemple en fin de combat, fait aussi perdre 1 Point d'Armure. Une armure lourde portée avec moins de 15 en Force donne un Désavantage aux Sauvegardes de Dextérité, attaques à distance comprises ; une icône de poids le signale près de l'Armure.
@@ -344,16 +344,10 @@ pages:
           </ul>
           <div class="guide-image"><img src="systems/cthack/ui/guide/fr/fiche-personnage-capacites.webp" alt="Capacités et magie du personnage" /></div>
           <p>
-            Les <strong>capacités standard</strong> du compendium sont reconnues par le système : déposées sur la fiche, elles sont proposées automatiquement comme avantage dans la
-            fenêtre de jet quand elles s'appliquent. Une capacité qui n'est pas « multiple » ne peut pas être ajoutée deux fois.
+            Pour qu'une capacité <strong>donne un avantage</strong>, cochez <em>Donne un avantage</em> sur sa fiche déverrouillée, décrivez l'avantage et choisissez les
+            <strong>jets concernés</strong>, sauvegardes ou ressources : il sera proposé dans la fenêtre de ces jets. Les capacités du compendium sont déjà réglées, et chacune peut être modifiée.
+            Une capacité qui n'est pas « multiple » ne peut pas être ajoutée deux fois sous le même nom.
           </p>
-          <p>
-            Pour une <strong>capacité personnelle</strong>, cochez <em>Personnalisée</em> : sa clé est alors calculée d'après son nom. Pour qu'une capacité donne un avantage, cochez
-            <em>Donne un avantage</em> et décrivez l'avantage : il sera proposé dans la fenêtre de jet, pour toutes les sauvegardes.
-          </p>
-          <div class="guide-astuce">
-            <p>Déposez les capacités standard depuis le compendium plutôt que de les recréer avec le bouton + : seules les capacités déposées sont reconnues par la fenêtre de jet.</p>
-          </div>
 
           <h3>Sortilèges et rituels</h3>
           <p>
@@ -522,8 +516,8 @@ pages:
             <li><strong>Valeur</strong> et <strong>Malus</strong> : la valeur de la sauvegarde et un malus de 0 à −10, prérempli avec celui de l'Adversaire ciblé.</li>
             <li><strong>Seuil</strong> : le seuil à atteindre, mis à jour à chaque changement.</li>
             <li>
-              <strong>Modificateurs</strong> : le métier, les compétences, les capacités standard qui s'appliquent et les capacités personnelles qui donnent un
-              avantage. Cliquer sur un modificateur ajoute un cran d'avantage ; cliquer de nouveau le retire. L'origine de chacun est indiquée. Le métier et les compétences sont aussi proposés pour les tests de Torche, Bagou, Richesse et Divers ; les armes et objets qui donnent un avantage, pour toutes les sauvegardes et tous les tests de ressource.
+              <strong>Modificateurs</strong> : le métier, les compétences, puis les capacités, objets et armes qui donnent un avantage
+              pour ce jet. Cliquer sur un modificateur ajoute un cran d'avantage ; cliquer de nouveau le retire. L'origine de chacun est indiquée. Le métier et les compétences sont aussi proposés pour les tests de Torche, Bagou, Richesse et Divers.
             </li>
             <li>
               <strong>Avantages et désavantages</strong> : cinq boutons, du double désavantage au double avantage. La phrase en dessous

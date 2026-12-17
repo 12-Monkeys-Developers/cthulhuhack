@@ -2121,6 +2121,35 @@ a.inline-roll {
   gap: 6px;
   white-space: nowrap;
 }
+.cthack.sheet.item .sheet-props .sheet-rolls {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  padding: 6px 0;
+}
+.cthack.sheet.item .sheet-props .sheet-rolls .checkbox-group {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: space-between;
+  gap: 2px 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.cthack.sheet.item .sheet-props .sheet-rolls legend {
+  padding: 0;
+  font-size: 0.8125rem;
+  color: var(--cthack-sheet-label-color);
+}
+.cthack.sheet.item .sheet-props .sheet-rolls .checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
 .cthack.sheet.item .sheet-props .sheet-key {
   font-family: var(--font-monospace);
   font-size: 0.875rem;

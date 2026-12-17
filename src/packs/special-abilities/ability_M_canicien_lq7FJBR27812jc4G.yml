@@ -26,6 +26,15 @@ system:
     <strong>Avantage</strong> lorsqu&rsquo;il r&eacute;pare des machines ou
     des&nbsp; v&eacute;hicules endommag&eacute;s.</p>
   key: MEC
+  advantageGiven: true
+  advantageText: 'réparer des machines ou des véhicules endommagés'
+  advantageRolls:
+    - str
+    - dex
+    - con
+    - wis
+    - int
+    - cha
   uses:
     value: 0
     max: 0

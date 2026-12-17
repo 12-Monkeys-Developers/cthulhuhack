@@ -12,23 +12,11 @@
         <span class="sheet-label">{{localize "CTHACK.AbilityOptions"}}</span>
         <div class="sheet-value">
           <label class="sheet-inline">
-            {{formInput systemFields.isCustom value=systemSource.isCustom name="system.isCustom"}}
-            {{systemFields.isCustom.label}}
-          </label>
-          <label class="sheet-inline">
             {{formInput systemFields.multiple value=systemSource.multiple name="system.multiple"}}
             {{systemFields.multiple.label}}
           </label>
         </div>
       </div>
-      {{#if system.isCustom}}
-        <div class="sheet-row">
-          <span class="sheet-label">{{systemFields.key.label}}</span>
-          <div class="sheet-value sheet-key">{{system.key}}</div>
-        </div>
-      {{else}}
-        {{formGroup systemFields.key value=systemSource.key name="system.key" localize=true}}
-      {{/if}}
     {{/if}}
   </div>
 

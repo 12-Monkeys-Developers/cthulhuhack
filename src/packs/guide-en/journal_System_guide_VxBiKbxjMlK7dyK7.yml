@@ -213,7 +213,7 @@ pages:
             <li>edit the saves, the resources (value and maximum), the maximum hit points and the damage dice;</li>
             <li>choose the <strong>Primary Save</strong>, by clicking the star of a save;</li>
             <li>create items, weapons, abilities and spells with the <strong>+</strong> buttons;</li>
-            <li>drop elements from the sidebar or a compendium: <strong>a locked sheet refuses drops</strong>.</li>
+            <li>drop elements from the sidebar or a compendium: <strong>a locked sheet refuses drops</strong> and says so in a message. The GM can still drop equipment, abilities and magic on it.</li>
           </ul>
           <p>
             Some values change without unlocking the sheet: the hit points, the dice (see below), the <strong>Description</strong> and the <strong>Notes</strong>.
@@ -291,7 +291,7 @@ pages:
           <p>
             Each weapon or item can have a <strong>material die</strong>, which goes down one step when the material check fails: click this die to
             roll it. An exhausted die stays visible, greyed out. Weapons also show their <strong>range</strong>. On an unlocked sheet, choose the <strong>type</strong>: Tool, Protection, Clothing or Accessory for an item; ranged, melee, ranged and melee, miscellaneous weapon or Explosives for a weapon, with the <strong>Also a tool</strong> checkbox for a weapon such as a machete (shown as "Melee weapon / Tool"). A Protection has <strong>Armor Points</strong> and can be a <strong>heavy armor</strong>.
-            A weapon or an item can <strong>give an advantage</strong> (checkbox and description, sheet unlocked): it is then offered as a modifier for saves and resource rolls, if equipped when encumbrance is enabled.
+            A weapon or an item can <strong>give an advantage</strong> (checkbox, description and rolls concerned, sheet unlocked): it is then offered as a modifier for these rolls, if equipped when encumbrance is enabled.
           </p>
           <p>
             The character's <strong>Armor</strong> is shown next to their hit points: it is the best Protection they wear (armors do not add up; with encumbrance, only equipped Protections count), plus a <strong>temporary bonus</strong> entered on the unlocked sheet (Like a Rock, Better Alone, spells). The tooltip gives the detail. When an Opponent wounds the character, the Armor is deducted from the damage on the card. A failed material roll on a Protection, for instance at the end of a fight, also removes 1 Armor Point. A heavy armor worn with less than 15 in Strength gives a disadvantage to Dexterity saves, ranged attacks included; a weight icon next to the Armor shows it.
@@ -333,16 +333,10 @@ pages:
           </ul>
           <div class="guide-image"><img src="systems/cthack/ui/guide/en/fiche-personnage-capacites.webp" alt="The character's abilities and magic" /></div>
           <p>
-            The <strong>standard abilities</strong> of the compendium are recognised by the system: once dropped on the sheet, they are offered automatically as an advantage in the roll
-            dialog when they apply. An ability that is not "Multiple" cannot be added twice.
+            For an ability to <strong>give an advantage</strong>, tick <em>Advantage given</em> on its unlocked sheet, describe the advantage and choose the <strong>rolls concerned</strong>,
+            saves or resources: it will be offered in the dialog of these rolls. The abilities of the compendium are already set, and each one can be changed. An ability that is not
+            "Multiple" cannot be added twice under the same name.
           </p>
-          <p>
-            For a <strong>personal ability</strong>, tick <em>Custom</em>: its key is then computed from its name. For an ability to give an advantage, tick <em>Advantage given</em>
-            and describe the advantage: it will be offered in the roll dialog, for every save.
-          </p>
-          <div class="guide-astuce">
-            <p>Drop standard abilities from the compendium rather than recreating them with the + button: only dropped abilities are recognised by the roll dialog.</p>
-          </div>
 
           <h3>Spells and rituals</h3>
           <p>
@@ -504,8 +498,8 @@ pages:
             <li><strong>Value</strong> and <strong>Malus</strong>: the save value and a malus from 0 to −10, pre-filled with the targeted Opponent's malus.</li>
             <li><strong>Threshold</strong>: the number to roll or less, updated on every change.</li>
             <li>
-              <strong>Modifiers</strong>: the occupation, the skills, the standard abilities that apply and the personal abilities that give an advantage. Clicking a
-              modifier adds one step of advantage; clicking it again removes it. The origin of each one is shown. The occupation and the skills are also offered for Flashlights, Smokes, Wealth and Miscellaneous rolls; weapons and items that give an advantage, for all saves and resource rolls.
+              <strong>Modifiers</strong>: the occupation, the skills, then the abilities, items and weapons that give an advantage for this roll. Clicking a
+              modifier adds one step of advantage; clicking it again removes it. The origin of each one is shown. The occupation and the skills are also offered for Flashlights, Smokes, Wealth and Miscellaneous rolls.
             </li>
             <li>
               <strong>Advantages and disadvantages</strong>: five buttons, from double disadvantage to double advantage. The sentence below explains the roll: the dice rolled, the one that is

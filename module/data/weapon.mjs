@@ -1,8 +1,9 @@
 import { SYSTEM } from "../config/system.mjs"
 import CommonItem from "./common-item.mjs"
+import AdvantageItem from "./advantage-item.mjs"
 import CtHackItem from "../documents/item.mjs"
 
-export default class CtHackWeapon extends CommonItem {
+export default class CtHackWeapon extends AdvantageItem(CommonItem, Object.keys(SYSTEM.ADVANTAGE_ROLLS)) {
   /** @inheritdoc */
   static LOCALIZATION_PREFIXES = ["CTHACK.Weapon"]
 
@@ -36,8 +37,6 @@ export default class CtHackWeapon extends CommonItem {
       }),
       status: new fields.StringField({ required: true, choices: SYSTEM.SIZE, initial: SYSTEM.SIZE.equipped.id }),
     })
-    schema.advantageGiven = new fields.BooleanField({ required: true, nullable: false, initial: false })
-    schema.advantageText = new fields.StringField({ required: true, nullable: false, initial: "" })
     schema.category = new fields.StringField({
       required: true,
       nullable: false,
@@ -64,11 +63,6 @@ export default class CtHackWeapon extends CommonItem {
     if (this.category !== "") parts.push(game.i18n.localize(SYSTEM.WEAPON_CATEGORY[this.category].label))
     if (this.tool) parts.push(game.i18n.localize("CTHACK.ItemCategory.tool"))
     return parts.join(" / ")
-  }
-
-  /** @type {boolean} Does the object give an advantage, offered as a modifier in the roll dialog */
-  get hasAdvantage() {
-    return this.advantageGiven && this.advantageText !== ""
   }
 
   get hasRange() {

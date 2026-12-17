@@ -28,6 +28,15 @@ system:
     like sleight of hand,&nbsp;picking pockets, and manipulating&nbsp;small and
     fragile tools and objects.</p>
   key: LEG
+  advantageGiven: true
+  advantageText: 'You roll with Advantage with tasks of hand-eye coordination, like sleight of hand, picking pockets, and manipulating small and fragile tools and objects.'
+  advantageRolls:
+    - str
+    - dex
+    - con
+    - wis
+    - int
+    - cha
   uses:
     value: 0
     max: 0
@@ -35,8 +44,6 @@ system:
     last: ''
   multiple: false
   isCustom: false
-  advantageGiven: false
-  advantageText: ''
   name: ''
 _key: '!items!qZBqXVXYiMTd1A5Q'
 

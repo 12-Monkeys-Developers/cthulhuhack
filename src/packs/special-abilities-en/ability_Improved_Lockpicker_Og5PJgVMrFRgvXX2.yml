@@ -25,6 +25,10 @@ system:
     - description
   description: <p>Requires&nbsp;Lockpicker but, you can roll with Advantage.</p>
   key: IMPLOC
+  advantageGiven: true
+  advantageText: You roll with Advantage when cracking a lock with a Flashlights roll.
+  advantageRolls:
+    - flashlights
   uses:
     value: 0
     max: 0
@@ -32,7 +36,5 @@ system:
     last: ''
   multiple: false
   isCustom: false
-  advantageGiven: false
-  advantageText: ''
 _key: '!items!Og5PJgVMrFRgvXX2'
 

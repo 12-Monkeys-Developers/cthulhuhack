@@ -251,6 +251,37 @@
       white-space: nowrap;
     }
 
+    // Jets concernés par l'avantage : deux groupes, sauvegardes et ressources, sur trois colonnes
+    .sheet-rolls {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      width: 100%;
+      padding: 6px 0;
+      .checkbox-group {
+        display: grid;
+        grid-template-columns: repeat(3, auto);
+        justify-content: space-between;
+        gap: 2px 8px;
+        margin: 0;
+        padding: 0;
+        border: 0;
+      }
+      legend {
+        padding: 0;
+        font-size: 0.8125rem;
+        color: var(--cthack-sheet-label-color);
+      }
+      .checkbox {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        margin: 0;
+        font-size: 0.875rem;
+        white-space: nowrap;
+      }
+    }
+
     .sheet-key {
       font-family: var(--font-monospace);
       font-size: 0.875rem;
