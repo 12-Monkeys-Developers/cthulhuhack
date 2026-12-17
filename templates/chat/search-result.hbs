@@ -3,7 +3,8 @@
   <h3>{{localize "SEARCHTOOL.ChatIntro"}}</h3>
   <div class="motif">{{localize "SEARCHTOOL.ChatText"}}{{searchPattern}}</div>
   <div class="btn-highlight">
-    <button id="highlight" data-tooltip="SEARCHTOOL.{{#if highlighted}}HighlightedTooltip{{else}}UnhighlightedTooltip{{/if}}">{{#if highlighted}}{{localize "SEARCHTOOL.HighlightedButton"}}{{else}}{{localize "SEARCHTOOL.UnhighlightedButton"}}{{/if}}</button>
+    {{!-- Libellé et infobulle posés à l'affichage du message, selon le surlignage en cours (SearchChat.activateHighlightButton) --}}
+    <button type="button" id="highlight"></button>
   </div>
   {{#if hasresults}}
     {{#if tooMuchResults}}
@@ -34,6 +35,18 @@
         <div>
           {{#each itemResultCollection as |id|}}
             <div class="result">@UUID[Item.{{id}}]</div>
+          {{/each}}
+        </div>
+      {{/if}}
+      {{#if owneditemresults}}
+        <h4>{{localize "SEARCHTOOL.OwnedItems"}}</h4>
+        <div>
+          {{#each ownedItemResultCollection as |owner|}}
+            <div class="journal">{{owner.name}}<br />
+              {{#each owner.items as |uuid|}}
+                <div class="result">@UUID[{{uuid}}]</div>
+              {{/each}}
+            </div>
           {{/each}}
         </div>
       {{/if}}

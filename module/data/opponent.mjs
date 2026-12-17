@@ -2,7 +2,7 @@ import CtHackRoll from "../documents/roll.mjs"
 import { ROLL_TYPE } from "../config/system.mjs"
 import { CthackUtils } from "../utils.mjs"
 import { CombatCard } from "../chat/combat-card.mjs"
-export default class CtHackOpponent extends foundry.abstract.DataModel {
+export default class CtHackOpponent extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     const fields = foundry.data.fields
     const schema = {}

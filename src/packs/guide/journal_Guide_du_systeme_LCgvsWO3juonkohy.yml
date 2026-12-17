@@ -744,15 +744,16 @@ pages:
 
           <h3>La recherche</h3>
           <p>
-            Le bouton <strong>Recherche</strong> de l'onglet Cthulhu Hack ouvre une fenêtre où saisir un texte. Le système cherche dans les journaux, les acteurs et les objets du monde
-            (pas dans les compendiums) et envoie, aux MJ seulement, la liste des résultats sous forme de liens. Au-delà de 20 résultats, il vous invite à affiner la recherche.
+            Le bouton <strong>Recherche</strong> de l'onglet Cthulhu Hack ouvre une fenêtre où saisir un texte. Le système cherche dans les journaux, les acteurs et les objets du monde,
+            y compris ceux que portent les personnages et les adversaires (pas dans les compendiums), et envoie, aux MJ seulement, la liste des résultats sous forme de liens. Au-delà de 20 résultats, il vous invite à affiner la recherche.
           </p>
           <div class="guide-row">
             <div class="guide-image guide-image-half"><img src="systems/cthack/ui/guide/fr/recherche.webp" alt="Fenêtre de recherche" /></div>
             <div class="guide-image guide-image-card"><img src="systems/cthack/ui/guide/fr/recherche-resultats.webp" alt="Résultats de la recherche" /></div>
           </div>
           <p>
-            Le bouton <strong>Surligner On / Off</strong> du message met en évidence le texte cherché dans les journaux ouverts. Raccourci : un clic droit sur le nom d'un personnage ou
+            Le bouton <strong>Surligner On / Off</strong> du message met en évidence le texte cherché dans les journaux, pour vous seul et jusqu'au prochain
+            rechargement de la page. Raccourci : un clic droit sur le nom d'un personnage ou
             d'un Adversaire, dans sa fiche, cherche ce nom.
           </p>
 

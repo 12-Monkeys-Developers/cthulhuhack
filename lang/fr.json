@@ -789,6 +789,7 @@
     "DialogInput": "Texte à rechercher :",
     "ChatIntro": "Résultat de la recherche",
     "ChatText": "Texte recherché : ",
+    "OwnedItems": "Objets des personnages et adversaires",
     "NoResults": "Aucun résultat",
     "TooManyResults": "Plus de 20 résultats, affinez votre recherche.",
     "HighlightButton": "Surligner on/off",

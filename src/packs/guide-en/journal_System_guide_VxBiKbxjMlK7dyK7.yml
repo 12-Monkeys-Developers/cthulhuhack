@@ -716,15 +716,15 @@ pages:
 
           <h3>Search</h3>
           <p>
-            The <strong>Search</strong> button of the Cthulhu Hack tab opens a window where you type a text. The system searches the world's journals, actors and items (not the
-            compendiums) and sends the GMs, and only them, the list of results as links. Above 20 results it asks you to refine your search.
+            The <strong>Search</strong> button of the Cthulhu Hack tab opens a window where you type a text. The system searches the world's journals, actors and items,
+            including those owned by characters and opponents (not the compendiums), and sends the GMs, and only them, the list of results as links. Above 20 results it asks you to refine your search.
           </p>
           <div class="guide-row">
             <div class="guide-image guide-image-half"><img src="systems/cthack/ui/guide/en/recherche.webp" alt="Search window" /></div>
             <div class="guide-image guide-image-card"><img src="systems/cthack/ui/guide/en/recherche-resultats.webp" alt="Search results" /></div>
           </div>
           <p>
-            The <strong>Highlight On / Off</strong> button of the message highlights the searched text in open journals. Shortcut: right-clicking the name of a character or an
+            The <strong>Highlight On / Off</strong> button of the message highlights the searched text in journals, for you only and until the page is reloaded. Shortcut: right-clicking the name of a character or an
             Opponent, on its sheet, searches for that name.
           </p>
 

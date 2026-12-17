@@ -18,8 +18,6 @@ import * as models from "./module/data/_module.mjs"
 import * as applications from "./module/applications/_module.mjs"
 import * as documents from "./module/documents/_module.mjs"
 
-export default class FullsearchJournalSheet extends foundry.applications.sheets.journal.JournalEntrySheet {}
-
 Hooks.once("init", function () {
   console.log(LOG_HEAD + "Initialization of Cthulhu Hack system")
   console.log(ASCII)
@@ -172,9 +170,6 @@ Hooks.once("init", function () {
   CONFIG.queries["cthack.updateCard"] = CombatCard._handleUpdateQuery
   // Queries : a player's roll against an opponent asks the active GM to use one of its attacks
   CONFIG.queries["cthack.useOpponentAction"] = documents.CtHackCombat._handleUseActionQuery
-
-  // Search
-  foundry.documents.collections.Journal.registerSheet(game.system.id, FullsearchJournalSheet, { makeDefault: false })
 
   console.log(LOG_HEAD + "Cthulhu Hack system initialized")
 })
