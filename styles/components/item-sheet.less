@@ -330,6 +330,10 @@
           border: var(--border-standard);
           border-radius: 3px;
         }
+        // Texte remis dans le flux : en position absolue (cœur de Foundry), il ne donnerait pas sa hauteur à la fenêtre
+        &.inactive .editor-content {
+          position: static;
+        }
         .editor-content {
           padding-right: 36px;
         }

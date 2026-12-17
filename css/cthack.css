@@ -2191,6 +2191,9 @@ a.inline-roll {
   border: var(--border-standard);
   border-radius: 3px;
 }
+.cthack.sheet.item .sheet-desc .description-content prose-mirror.inactive .editor-content {
+  position: static;
+}
 .cthack.sheet.item .sheet-desc .description-content prose-mirror .editor-content {
   padding-right: 36px;
 }
