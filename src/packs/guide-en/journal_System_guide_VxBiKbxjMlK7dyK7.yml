@@ -211,7 +211,7 @@ pages:
           <ul>
             <li>enter the name, occupation, skills, archetype and a short description;</li>
             <li>edit the saves, the resources (value and maximum), the maximum hit points and the damage dice;</li>
-            <li>choose the <strong>Primary Save</strong>, by clicking the circle of a save;</li>
+            <li>choose the <strong>Primary Save</strong>, by clicking the star of a save;</li>
             <li>create items, weapons, abilities and spells with the <strong>+</strong> buttons;</li>
             <li>drop elements from the sidebar or a compendium: <strong>a locked sheet refuses drops</strong> and says so in a message. The GM can still drop equipment, abilities, magic and conditions on it.</li>
           </ul>
@@ -234,7 +234,7 @@ pages:
             <li>the <strong>Fortune</strong> tokens, when the option is on (see @UUID[Compendium.cthack.guide-en.JournalEntry.VxBiKbxjMlK7dyK7.JournalEntryPage.KsksA2v9ze5O80AW]{System settings});</li>
             <li>the <strong>Conditions</strong> the character suffers (see below);</li>
             <li>
-              the six <strong>Saves</strong>: click a name to roll it (see @UUID[Compendium.cthack.guide-en.JournalEntry.VxBiKbxjMlK7dyK7.JournalEntryPage.MkpSqd2pzzBsYpRB]{Rolls and messages}). The value of the <strong>Primary Save</strong> is circled in red: it gives an advantage on the experience roll between
+              the six <strong>Saves</strong>: click a name to roll it (see @UUID[Compendium.cthack.guide-en.JournalEntry.VxBiKbxjMlK7dyK7.JournalEntryPage.MkpSqd2pzzBsYpRB]{Rolls and messages}). A star marks the <strong>Primary Save</strong>: it gives an advantage on the experience roll between
               two scenarios, not on saves in play;
             </li>
             <li>

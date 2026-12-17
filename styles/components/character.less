@@ -145,14 +145,14 @@
       }
     }
 
-    .save-value.primary-save {
-      margin-right: 8px;
-      .hand-drawn-circle();
+    // Sauvegarde primaire : petite étoile couleur os ; en édition, une étoile à cliquer par sauvegarde
+    .primary-save {
+      flex: none;
+      font-size: var(--cthack-fs-xs);
+      color: var(--cthack-sheet-star-color);
     }
 
-    // Choix de la sauvegarde primaire : un rond par sauvegarde, celui de la primaire est rouge
     button.primary-save {
-      flex: none;
       width: 24px;
       height: 24px;
       min-height: 0;
@@ -162,15 +162,13 @@
       box-shadow: none;
       i {
         margin: 0;
-        font-size: 0.875rem;
-        color: var(--cthack-field-border);
+        color: var(--cthack-sheet-star-color);
+      }
+      &[aria-pressed="false"] i {
+        opacity: 0.5;
       }
       &:hover:enabled i {
-        color: var(--cthack-sheet-label-color);
-      }
-      &[aria-pressed="true"] i,
-      &[aria-pressed="true"]:hover:enabled i {
-        color: var(--cthack-sheet-accent);
+        opacity: 1;
       }
     }
 

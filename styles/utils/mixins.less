@@ -26,17 +26,3 @@
     }
   }
 }
-
-// Sauvegarde primaire : valeur cerclée à la main, comme une note dans un dossier d'enquête
-.hand-drawn-circle() {
-  position: relative;
-  &::after {
-    content: "";
-    position: absolute;
-    inset: -4px -8px;
-    background: var(--cthack-sheet-accent);
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-2 -1 48 32' preserveAspectRatio='none' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M30 4C18 0 3 5 2.5 15S15 28.5 26 27.5 43 20 41.5 12 27 1.5 14 4.5'/%3E%3C/svg%3E")
-      center / 100% 100% no-repeat;
-    pointer-events: none;
-  }
-}

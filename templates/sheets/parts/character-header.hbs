@@ -101,10 +101,11 @@
             <div class="save draggable" data-save="{{save.key}}" data-drag="true" data-drag-type="save" data-drag-target="{{save.key}}" data-drag-value="{{save.value}}">
               <a class="save-name rollable" data-action="rollSave" data-tooltip="{{localize (toDesc save.key)}}" data-tooltip-direction="UP" data-tooltip-class="tooltip-save">{{localize save.label}}</a>
               {{#if @root.unlocked}}
-                <button type="button" class="primary-save" data-action="togglePrimarySave" data-tooltip="CTHACK.PrimarySaveHint" aria-label="{{localize 'CTHACK.PrimarySave'}} : {{localize save.label}}" aria-pressed="{{save.advantage}}"><i class="{{#if save.advantage}}fa-solid fa-circle-dot{{else}}fa-regular fa-circle{{/if}}" inert></i></button>
+                <button type="button" class="primary-save" data-action="togglePrimarySave" data-tooltip="CTHACK.PrimarySaveHint" aria-label="{{localize 'CTHACK.PrimarySave'}} : {{localize save.label}}" aria-pressed="{{save.advantage}}"><i class="{{#if save.advantage}}fa-solid{{else}}fa-regular{{/if}} fa-star" inert></i></button>
                 {{formInput save.valueField value=save.sourceValue name=save.valueName}}
               {{else}}
-                <b class="save-value {{#if save.advantage}}primary-save{{/if}}" {{#if save.advantage}}data-tooltip="CTHACK.PrimarySaveHint" role="img" aria-label="{{save.value}}, {{localize 'CTHACK.PrimarySave'}}"{{/if}}>{{save.value}}</b>
+                {{#if save.advantage}}<i class="primary-save fa-solid fa-star" data-tooltip="CTHACK.PrimarySaveHint" role="img" aria-label="{{localize 'CTHACK.PrimarySave'}}"></i>{{/if}}
+                <b class="save-value">{{save.value}}</b>
               {{/if}}
             </div>
           {{/each}}
