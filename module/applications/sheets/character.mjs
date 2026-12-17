@@ -415,8 +415,8 @@ export default class CtHackCharacterSheet extends CtHackActorSheet {
     const item = await fromUuid(data.uuid)
     // An item already owned by this character is being sorted, not added
     if (item.parent === this.document) return this._onSortItem(event, item)
-    // In play mode, the GM can still give equipment, abilities and magic
-    const isAllowed = this.isEditMode || (game.user.isGM && ["item", "weapon", "ability", "magic"].includes(item.type))
+    // In play mode, the GM can still give everything but an archetype, which replaces the dice of the character
+    const isAllowed = this.isEditMode || (game.user.isGM && item.type !== "archetype")
     if (!isAllowed) {
       ui.notifications.warn(game.i18n.format("CTHACK.Notifications.DropNeedsEditMode", { name: item.name }))
       return false
