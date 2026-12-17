@@ -179,7 +179,7 @@ pages:
           <h3>Utiliser l'option d'encombrement (Section 13)</h3>
           <p>
             Ajoute un encombrement aux armes et aux objets : taille quand l'objet est équipé, quand il ne l'est pas, et un statut <em>Équipé</em>, <em>Non équipé</em> ou <em>Chez
-            soi</em>. La page Équipement &amp; Capacités de la fiche affiche l'encombrement actuel, calculé automatiquement, face au maximum que vous saisissez, et le signale en rouge quand il le dépasse. Les objets laissés chez soi ne comptent
+            soi</em>. La page Équipement, Capacités et Magie de la fiche affiche l'encombrement actuel, calculé automatiquement, face au maximum que vous saisissez, et le signale en rouge quand il le dépasse. Les objets laissés chez soi ne comptent
             pas.
           </p>
 
@@ -268,7 +268,7 @@ pages:
           <p>Trois boutons, en haut à droite de l'en-tête, choisissent la page affichée :</p>
           <ul>
             <li>
-              <strong>Équipement &amp; Capacités</strong> (ouverte par défaut) : à gauche, les armes, les objets, l'encombrement si l'option est active et une zone de texte libre,
+              <strong>Équipement, Capacités et Magie</strong> (ouverte par défaut) : à gauche, les armes, les objets, l'encombrement si l'option est active et une zone de texte libre,
               <strong>Autre équipement</strong> ; à droite, les capacités spéciales, puis les sortilèges et rituels ;
             </li>
             <li><strong>Description</strong> : la biographie ;</li>
@@ -285,7 +285,7 @@ pages:
             revient à la fiche complète. Le choix vaut pour toutes les fiches de personnage que vous ouvrez ensuite, et seulement pour vous.
           </p>
           <ul>
-            <li>L'en-tête garde le portrait, les points de vie, l'Armure et la Fortune.</li>
+            <li>L'en-tête garde le portrait, les points de vie (une barre, entre les boutons − et +), l'Armure et la Fortune.</li>
             <li>
               Quatre boutons choisissent la page : sauvegardes, ressources et dégâts ; équipement ; capacités et magie ; conditions (avec leur nombre, en évidence si l'une d'elles donne un
               désavantage).

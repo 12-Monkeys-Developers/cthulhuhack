@@ -1,6 +1,6 @@
 import { SYSTEM } from "../config/system.mjs"
 import { createDieMenu, getDieMenuItems } from "./die-menu.mjs"
-import { SIZE_ICONS, changeItemSize, removeCondition } from "./item-actions.mjs"
+import { SIZE_ICONS, changeItemSize, getSizeLabel, removeCondition } from "./item-actions.mjs"
 
 const { HandlebarsApplicationMixin, ApplicationV2 } = foundry.applications.api
 const { ux } = foundry.applications
@@ -72,10 +72,10 @@ export default class CtHackCharacterDetails extends HandlebarsApplicationMixin(A
             ...getData(item.system),
           })),
       )
-    const equipment = ({ size }) => ({
+    const equipment = ({ size, parent }) => ({
       hasDie: true,
       sizeIcon: useSize ? SIZE_ICONS[size.status] : "",
-      sizeLabel: useSize ? `${game.i18n.localize("CTHACK.Status")} : ${game.i18n.localize(SYSTEM.SIZE[size.status].label)}` : "",
+      sizeLabel: useSize ? getSizeLabel(parent) : "",
     })
 
     const sections = [

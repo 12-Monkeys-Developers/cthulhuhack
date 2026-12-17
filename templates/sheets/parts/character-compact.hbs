@@ -7,13 +7,15 @@
       {{#if (or system.hasOccupation system.hasSkills)}}
         <p class="compact-occupation">{{system.occupation}}{{#if (and system.hasOccupation system.hasSkills)}} · {{/if}}{{system.skills}}</p>
       {{/if}}
+      {{#if displayHP}}
+        <div class="compact-hp">
+          <button type="button" class="step" data-action="adjustHp" data-delta="-1" aria-label="{{localize 'CTHACK.HitPointsRemove'}}">−</button>
+          <div class="compact-hp-bar" style="--hp-percent: {{hpPercent}}%" data-tooltip="{{localize 'CTHACK.HitPoints'}}"><b>{{system.hp.value}}</b> / {{system.hp.max}}</div>
+          <button type="button" class="step" data-action="adjustHp" data-delta="1" aria-label="{{localize 'CTHACK.HitPointsAdd'}}">+</button>
+        </div>
+      {{/if}}
       <div class="compact-stats">
         {{#if displayHP}}
-          <span class="compact-hp" data-tooltip="{{localize 'CTHACK.HitPoints'}}">
-            <button type="button" class="step" data-action="adjustHp" data-delta="-1" aria-label="{{localize 'CTHACK.HitPointsRemove'}}">−</button>
-            <b>{{system.hp.value}}</b><span class="stat-of">/ {{system.hp.max}}</span>
-            <button type="button" class="step" data-action="adjustHp" data-delta="1" aria-label="{{localize 'CTHACK.HitPointsAdd'}}">+</button>
-          </span>
           {{#if system.armor}}
             <span class="compact-armor" data-tooltip="{{localize 'CTHACK.ArmorPoints'}}{{#if system.armorDetail}} : {{system.armorDetail}}{{/if}}"><i class="fa-solid fa-shield-halved" inert></i> <b>{{system.armor}}</b></span>
           {{/if}}

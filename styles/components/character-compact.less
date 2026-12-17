@@ -66,21 +66,40 @@
     align-items: center;
     gap: 12px;
     margin-top: 5px;
+    &:not(:has(*)) {
+      display: none;
+    }
   }
 
   .compact-hp {
     display: flex;
     align-items: center;
     gap: 5px;
-    b {
-      font-size: var(--cthack-fs-lg);
-      line-height: 1;
+    margin-top: 5px;
+    .step {
+      flex: none;
+      width: 24px;
+      height: 24px;
     }
-    .stat-of {
-      margin-right: 2px;
-      font-size: 0.9375rem;
-      white-space: nowrap;
-    }
+  }
+
+  // Barre remplie selon les points de vie restants. Fond sombre et texte clair dans tous les thèmes : les valeurs se lisent des deux côtés du remplissage
+  .compact-hp-bar {
+    flex: 1;
+    min-width: 0;
+    height: 24px;
+    font-size: 0.9375rem;
+    line-height: 22px;
+    text-align: center;
+    white-space: nowrap;
+    color: #fff;
+    background-color: #26221d;
+    background-image: linear-gradient(#782e22, #782e22);
+    background-repeat: no-repeat;
+    background-size: var(--hp-percent) 100%;
+    border: 1px solid #782e22;
+    border-radius: 4px;
+    transition: background-size 0.25s;
   }
 
   .step {

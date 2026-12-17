@@ -1,5 +1,5 @@
 import CtHackActorSheet from "./actor.mjs"
-import { SIZE_ICONS, changeItemSize, removeCondition } from "../item-actions.mjs"
+import { SIZE_ICONS, changeItemSize, getSizeLabel, removeCondition } from "../item-actions.mjs"
 
 const { ux } = foundry.applications
 
@@ -278,6 +278,8 @@ export default class CtHackCharacterSheet extends CtHackActorSheet {
     context.isEncumbranceEnabled = game.settings.get("cthack", "useSize")
 
     if (this.isCompact) {
+      const { hp } = this.document.system
+      context.hpPercent = hp.max > 0 ? Math.clamp(Math.round((100 * hp.value) / hp.max), 0, 100) : 0
       context.hasDisadvantage = this.document.system.hasOutOfActionDisadvantage
       context.equipmentGroups = [
         { label: "CTHACK.Manager.Weapons", isWeapons: true, items: context.weapons },
@@ -285,9 +287,8 @@ export default class CtHackCharacterSheet extends CtHackActorSheet {
       ].filter(({ items }) => items.length)
       for (const { items } of context.equipmentGroups) {
         for (const item of items) {
-          const { status } = item.system.size
-          item.sizeIcon = SIZE_ICONS[status]
-          item.sizeLabel = `${game.i18n.localize("CTHACK.Status")} : ${game.i18n.localize(SYSTEM.SIZE[status].label)}`
+          item.sizeIcon = SIZE_ICONS[item.system.size.status]
+          item.sizeLabel = getSizeLabel(item)
         }
       }
     }

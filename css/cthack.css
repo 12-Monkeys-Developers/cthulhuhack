@@ -954,6 +954,9 @@ a.inline-roll {
 .cthack .item-line:hover {
   background-color: var(--item-line-hover-background-color);
   color: var(--item-line-hover-color);
+  --cthack-sheet-text-color: var(--item-line-hover-color);
+  --cthack-sheet-label-color: var(--item-line-hover-color);
+  --cthack-field-background: rgba(0, 0, 0, 0.35);
   border-radius: 5px 5px 5px 5px;
 }
 .cthack .input-small,
@@ -1732,19 +1735,36 @@ a.inline-roll {
   gap: 12px;
   margin-top: 5px;
 }
+.cthack.sheet.actor.character.is-compact .compact-stats:not(:has(*)) {
+  display: none;
+}
 .cthack.sheet.actor.character.is-compact .compact-hp {
   display: flex;
   align-items: center;
   gap: 5px;
+  margin-top: 5px;
 }
-.cthack.sheet.actor.character.is-compact .compact-hp b {
-  font-size: var(--cthack-fs-lg);
-  line-height: 1;
+.cthack.sheet.actor.character.is-compact .compact-hp .step {
+  flex: none;
+  width: 24px;
+  height: 24px;
 }
-.cthack.sheet.actor.character.is-compact .compact-hp .stat-of {
-  margin-right: 2px;
+.cthack.sheet.actor.character.is-compact .compact-hp-bar {
+  flex: 1;
+  min-width: 0;
+  height: 24px;
   font-size: 0.9375rem;
+  line-height: 22px;
+  text-align: center;
   white-space: nowrap;
+  color: #fff;
+  background-color: #26221d;
+  background-image: linear-gradient(#782e22, #782e22);
+  background-repeat: no-repeat;
+  background-size: var(--hp-percent) 100%;
+  border: 1px solid #782e22;
+  border-radius: 4px;
+  transition: background-size 0.25s;
 }
 .cthack.sheet.actor.character.is-compact .step {
   display: inline-flex;
