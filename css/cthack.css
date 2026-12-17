@@ -23,7 +23,8 @@
   --cthack-sheet-pip-color: #e8dcc4;
   --cthack-sheet-accent: #c4553b;
   --cthack-sheet-lost-color: #e8957c;
-  --cthack-sheet-star-color: #e9bd5a;
+  --cthack-sheet-star-color: #e8dcc4;
+  /* icônes et valeur courante des menus, avertissement des fenêtres de jet */
   --cthack-sheet-divider: 1px solid rgba(120, 46, 34, 0.6);
   --cthack-field-background: rgba(0, 0, 0, 0.35);
   --cthack-field-border: #6b6455;
@@ -918,6 +919,10 @@ a.inline-roll {
 .cthack .field-name.description {
   font-weight: bold;
 }
+.cthack input[type="checkbox"] {
+  --checkbox-checked-color: #782e22;
+  --checkbox-checkmark-color: #f3ece0;
+}
 .cthack.sheet.actor .window-content {
   min-height: 0;
   overflow: hidden;
@@ -1380,11 +1385,20 @@ a.inline-roll {
   width: 36px;
   height: 26px;
 }
-.cthack.sheet.actor.character .character-sheet-header .primary-save {
-  flex: none;
-  color: var(--cthack-sheet-star-color);
+.cthack.sheet.actor.character .character-sheet-header .save-value.primary-save {
+  margin-right: 8px;
+  position: relative;
+}
+.cthack.sheet.actor.character .character-sheet-header .save-value.primary-save::after {
+  content: "";
+  position: absolute;
+  inset: -4px -8px;
+  background: var(--cthack-sheet-accent);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-2 -1 48 32' preserveAspectRatio='none' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M30 4C18 0 3 5 2.5 15S15 28.5 26 27.5 43 20 41.5 12 27 1.5 14 4.5'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  pointer-events: none;
 }
 .cthack.sheet.actor.character .character-sheet-header button.primary-save {
+  flex: none;
   width: 24px;
   height: 24px;
   min-height: 0;
@@ -1393,12 +1407,17 @@ a.inline-roll {
   border: 0;
   box-shadow: none;
 }
-.cthack.sheet.actor.character .character-sheet-header button.primary-save:hover:enabled i {
-  filter: drop-shadow(0 0 4px var(--cthack-sheet-star-color));
-}
 .cthack.sheet.actor.character .character-sheet-header button.primary-save i {
   margin: 0;
-  color: var(--cthack-sheet-star-color);
+  font-size: 0.875rem;
+  color: var(--cthack-field-border);
+}
+.cthack.sheet.actor.character .character-sheet-header button.primary-save:hover:enabled i {
+  color: var(--cthack-sheet-label-color);
+}
+.cthack.sheet.actor.character .character-sheet-header button.primary-save[aria-pressed="true"] i,
+.cthack.sheet.actor.character .character-sheet-header button.primary-save[aria-pressed="true"]:hover:enabled i {
+  color: var(--cthack-sheet-accent);
 }
 .cthack.sheet.actor.character .character-sheet-header .dice-group {
   flex: 1 1 0;
@@ -1719,8 +1738,16 @@ a.inline-roll {
   white-space: nowrap;
 }
 .cthack.sheet.actor.character.is-compact .primary-save {
-  font-size: var(--cthack-fs-xs);
-  color: var(--cthack-sheet-star-color);
+  margin-right: 8px;
+  position: relative;
+}
+.cthack.sheet.actor.character.is-compact .primary-save::after {
+  content: "";
+  position: absolute;
+  inset: -4px -8px;
+  background: var(--cthack-sheet-accent);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-2 -1 48 32' preserveAspectRatio='none' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M30 4C18 0 3 5 2.5 15S15 28.5 26 27.5 43 20 41.5 12 27 1.5 14 4.5'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  pointer-events: none;
 }
 .cthack.sheet.actor.character.is-compact .item-line {
   min-height: 42px;
@@ -2964,7 +2991,7 @@ cthack-toggle-switch {
   --toggle-switch-width: 36px;
   --toggle-switch-padding: 3px;
   --toggle-switch-track-color-unchecked: black;
-  --toggle-switch-track-color-checked: #3ba55d;
+  --toggle-switch-track-color-checked: #782e22;
   --toggle-switch-thumb-color: white;
   --toggle-switch-thumb-width: calc(var(--toggle-switch-height) - var(--toggle-switch-padding) * 2);
   --toggle-switch-thumb-height: var(--toggle-switch-thumb-width);

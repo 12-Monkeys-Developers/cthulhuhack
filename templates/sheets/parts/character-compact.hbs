@@ -42,8 +42,7 @@
         {{#each savesContext as |save|}}
           <a class="compact-cell rollable draggable" data-action="rollSave" data-save="{{save.key}}" data-drag="true" data-drag-type="save" data-drag-target="{{save.key}}" data-drag-value="{{save.value}}" data-tooltip="{{localize (toDesc save.key)}}" data-tooltip-class="tooltip-save">
             <span class="compact-label">{{localize save.label}}</span>
-            {{#if save.advantage}}<i class="primary-save fa-solid fa-star" data-tooltip="CTHACK.PrimarySaveHint" role="img" aria-label="{{localize 'CTHACK.PrimarySave'}}"></i>{{/if}}
-            <b>{{save.value}}</b>
+            <b {{#if save.advantage}}class="primary-save" data-tooltip="CTHACK.PrimarySaveHint" role="img" aria-label="{{save.value}}, {{localize 'CTHACK.PrimarySave'}}"{{/if}}>{{save.value}}</b>
           </a>
         {{/each}}
       </div>

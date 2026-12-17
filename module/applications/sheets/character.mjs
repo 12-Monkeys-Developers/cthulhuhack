@@ -437,7 +437,7 @@ export default class CtHackCharacterSheet extends CtHackActorSheet {
   }
 
   /**
-   * Update data setting the primary save of the character, marked by a star. The field is named "advantage" because the primary save
+   * Update data setting the primary save of the character, whose value is circled. The field is named "advantage" because the primary save
    * gives an advantage to the experience roll made between two scenarios, not to the saves.
    * @param {string|null} primary Key of the primary save, null for none
    * @returns {Record<string, boolean>}

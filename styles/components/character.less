@@ -145,12 +145,14 @@
       }
     }
 
-    .primary-save {
-      flex: none;
-      color: var(--cthack-sheet-star-color);
+    .save-value.primary-save {
+      margin-right: 8px;
+      .hand-drawn-circle();
     }
 
+    // Choix de la sauvegarde primaire : un rond par sauvegarde, celui de la primaire est rouge
     button.primary-save {
+      flex: none;
       width: 24px;
       height: 24px;
       min-height: 0;
@@ -158,12 +160,17 @@
       background: none;
       border: 0;
       box-shadow: none;
-      &:hover:enabled i {
-        filter: drop-shadow(0 0 4px var(--cthack-sheet-star-color));
-      }
       i {
         margin: 0;
-        color: var(--cthack-sheet-star-color);
+        font-size: 0.875rem;
+        color: var(--cthack-field-border);
+      }
+      &:hover:enabled i {
+        color: var(--cthack-sheet-label-color);
+      }
+      &[aria-pressed="true"] i,
+      &[aria-pressed="true"]:hover:enabled i {
+        color: var(--cthack-sheet-accent);
       }
     }
 
