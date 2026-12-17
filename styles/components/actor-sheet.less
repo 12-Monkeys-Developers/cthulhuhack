@@ -341,7 +341,10 @@
     }
   }
 
-  // Éditeurs de texte : menu en clair quel que soit le thème de Foundry, bouton d'édition toujours visible
+  // Éditeurs de texte : menu en clair quel que soit le thème de Foundry, bouton d'édition visible, au seul survol pour les pages de texte en mode jeu
+  .text-page.is-locked prose-mirror:not(:hover) button.toggle:not(:focus-visible) {
+    opacity: 0;
+  }
   prose-mirror {
     button,
     button i,

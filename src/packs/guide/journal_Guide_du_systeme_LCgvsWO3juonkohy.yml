@@ -179,7 +179,7 @@ pages:
           <h3>Utiliser l'option d'encombrement (Section 13)</h3>
           <p>
             Ajoute un encombrement aux armes et aux objets : taille quand l'objet est équipé, quand il ne l'est pas, et un statut <em>Équipé</em>, <em>Non équipé</em> ou <em>Chez
-            soi</em>. La page Équipement &amp; Capacités de la fiche affiche l'encombrement actuel, calculé automatiquement, face au maximum que vous saisissez. Les objets laissés chez soi ne comptent
+            soi</em>. La page Équipement &amp; Capacités de la fiche affiche l'encombrement actuel, calculé automatiquement, face au maximum que vous saisissez, et le signale en rouge quand il le dépasse. Les objets laissés chez soi ne comptent
             pas.
           </p>
 
@@ -226,7 +226,7 @@ pages:
             <li>de déposer des éléments venus de la barre latérale ou d'un compendium : <strong>une fiche verrouillée refuse les dépôts</strong> et le signale par un message. Le MJ peut toutefois y déposer l'équipement, les capacités, la magie et les conditions.</li>
           </ul>
           <p>
-            Quelques valeurs changent sans déverrouiller la fiche : les points de vie, les dés (voir plus bas), la <strong>Description</strong> et les <strong>Notes</strong>.
+            Quelques valeurs changent sans déverrouiller la fiche : les points de vie, les dés (voir plus bas), la <strong>Description</strong> et les <strong>Notes</strong> (survolez le texte pour faire apparaître le bouton d'édition).
           </p>
           <div class="guide-image"><img src="systems/cthack/ui/guide/fr/fiche-personnage-edition.webp" alt="Fiche déverrouillée" /></div>
           <p>
@@ -749,6 +749,12 @@ pages:
             Le bouton <strong>Surligner On / Off</strong> du message met en évidence le texte cherché dans les journaux, pour vous seul et jusqu'au prochain
             rechargement de la page. Raccourci : un clic droit sur le nom d'un personnage ou
             d'un Adversaire, dans sa fiche, cherche ce nom.
+          </p>
+
+          <h3>Les notes de version</h3>
+          <p>
+            Après une mise à jour du système, une fenêtre présente les nouveautés au MJ. Cochez <strong>Ne plus afficher les notes de ces versions</strong> pour qu'elle ne s'ouvre plus avant
+            la prochaine mise à jour. Le bouton <strong>Notes de version</strong> de l'onglet Cthulhu Hack de la barre latérale la rouvre à tout moment.
           </p>
 
           <h3>Partager une description</h3>

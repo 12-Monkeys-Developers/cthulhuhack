@@ -6,7 +6,7 @@ This file provides guidance to AI coding agents (Claude Code, Codex) when workin
 
 Système **Cthulhu Hack** pour Foundry VTT (id `cthack`, V14 uniquement : `minimum`/`maximum` = 14). Le dépôt est installé directement dans `Data/systems/cthack` ; il n'y a ni bundler ni suite de tests. Foundry charge `cthack.mjs` (ES modules natifs) et `css/cthack.css`. Voir `/mnt/c/dataPath/dataPath14/Data/references.md` pour les chemins du cœur Foundry V14 (`/mnt/c/Foundry14`) quand il faut consulter l'API.
 
-`system.json` contient des jetons `#{VERSION}#` et `#{URL}#` remplacés par le workflow GitHub Actions (`.github/workflows/main.yml`) lors de la publication d'une release : ne pas les remplacer à la main. `CHANGELOG.md` (en français, une section par version) est à tenir à jour.
+`system.json` contient des jetons `#{VERSION}#` et `#{URL}#` remplacés par le workflow GitHub Actions (`.github/workflows/main.yml`) lors de la publication d'une release : ne pas les remplacer à la main. `CHANGELOG.md` (en français, une section par version) est à tenir à jour. `release-notes.md` et `release-notes.en.md` (un titre `# <version>` par version) alimentent la fenêtre « Notes de version » montrée au MJ après une mise à jour : y résumer les nouveautés utiles à la table, dans les deux langues.
 
 ## Commandes
 

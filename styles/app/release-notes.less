@@ -1,0 +1,110 @@
+// Notes de version : même apparence que les fiches
+.cthack.release-notes .window-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 20px 16px;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--cthack-sheet-text-color);
+  background:
+    linear-gradient(var(--cthack-sheet-veil), var(--cthack-sheet-veil)),
+    var(--background-image-standard) center / 100% 100% no-repeat;
+
+  h1,
+  h2,
+  h3 {
+    margin: 0;
+    color: var(--cthack-sheet-text-color);
+    border: 0;
+    text-shadow: none;
+  }
+
+  h1 {
+    font-family: var(--font-primary);
+    font-size: 1.875rem;
+    font-weight: 500;
+  }
+
+  .release-notes-header {
+    flex: none;
+    padding-bottom: 8px;
+    border-bottom: var(--border-standard);
+  }
+
+  .release-notes-body {
+    flex: 1;
+    padding-right: 8px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+
+  .release-note + .release-note {
+    margin-top: 20px;
+    padding-top: 14px;
+    border-top: var(--cthack-sheet-divider);
+  }
+
+  .release-note {
+    h2 {
+      font-family: var(--font-primary);
+      font-size: 1.375rem;
+      font-weight: 500;
+    }
+
+    // Titres des fichiers : « ## Fiches »
+    h2 ~ h2 {
+      margin: 16px 0 4px;
+      font-family: var(--font-sans);
+      font-size: var(--cthack-fs-sm);
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--cthack-sheet-label-color);
+    }
+
+    p {
+      margin: 6px 0;
+    }
+
+    ul {
+      margin: 4px 0;
+      padding-left: 20px;
+    }
+
+    li {
+      margin: 4px 0;
+    }
+
+    // Message important
+    blockquote {
+      margin: 10px 0;
+      padding: 8px 12px;
+      color: inherit;
+      background: rgba(120, 46, 34, 0.35);
+      border: 0;
+      border-left: 3px solid var(--cthack-sheet-accent);
+      p {
+        margin: 4px 0;
+      }
+    }
+  }
+
+  .release-notes-footer {
+    flex: none;
+    padding-top: 10px;
+    border-top: var(--border-standard);
+    label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+    input {
+      flex: none;
+      margin: 0;
+    }
+  }
+}

@@ -5,7 +5,7 @@
     <div class="section-head">
       <h2 class="sheet-section">{{localize "CTHACK.Items"}}</h2>
       {{#if isEncumbranceEnabled}}
-        <span class="encumbrance">{{localize "CTHACK.Encumbrance"}} <b>{{system.encumbrance.value}}</b> /
+        <span class="encumbrance {{#if system.isOverloaded}}is-over{{/if}}">{{localize "CTHACK.Encumbrance"}} <b>{{system.encumbrance.value}}</b> /
           {{#if unlocked}}
             {{formInput systemFields.encumbrance.fields.max value=system.encumbrance.max aria=(object label=(localize "CTHACK.EncumbranceMax"))}}
           {{else}}
@@ -37,9 +37,9 @@
             </span>
             <span class="slot">
               {{#if item.system.isDice}}
-                <img class="item-dice rollable" {{{getDiceImg item.system.dice}}} data-action="rollMaterial" data-die="item" data-tooltip="{{localize 'CTHACK.MaterialRollPromptTitle'}} ({{item.system.dice}}){{@root.dieHint}}" alt="{{item.system.dice}}"/>
+                <img class="item-dice rollable" {{{getDiceImg item.system.dice}}} data-action="rollMaterial" data-die="item" data-tooltip="{{localize 'CTHACK.MaterialRollPromptTitle'}} ({{item.system.dice}})" alt="{{item.system.dice}}"/>
               {{else if item.system.hasMaterialDice}}
-                <img class="item-dice is-empty" {{{getDiceImg item.system.dice}}} data-die="item" data-tooltip="{{localize 'CTHACK.Material'}} : {{item.system.dice}}{{@root.dieHint}}" alt="{{item.system.dice}}"/>
+                <img class="item-dice is-empty" {{{getDiceImg item.system.dice}}} data-die="item" data-tooltip="{{localize 'CTHACK.Material'}} : {{item.system.dice}}" alt="{{item.system.dice}}"/>
               {{/if}}
             </span>
           </summary>
@@ -60,9 +60,9 @@
             <span class="slot"></span>
             <span class="slot">
               {{#if item.system.isDice}}
-                <img class="item-dice rollable" {{{getDiceImg item.system.dice}}} data-action="rollMaterial" data-die="item" data-tooltip="{{localize 'CTHACK.MaterialRollPromptTitle'}} ({{item.system.dice}}){{@root.dieHint}}" alt="{{item.system.dice}}"/>
+                <img class="item-dice rollable" {{{getDiceImg item.system.dice}}} data-action="rollMaterial" data-die="item" data-tooltip="{{localize 'CTHACK.MaterialRollPromptTitle'}} ({{item.system.dice}})" alt="{{item.system.dice}}"/>
               {{else if item.system.hasMaterialDice}}
-                <img class="item-dice is-empty" {{{getDiceImg item.system.dice}}} data-die="item" data-tooltip="{{localize 'CTHACK.Material'}} : {{item.system.dice}}{{@root.dieHint}}" alt="{{item.system.dice}}"/>
+                <img class="item-dice is-empty" {{{getDiceImg item.system.dice}}} data-die="item" data-tooltip="{{localize 'CTHACK.Material'}} : {{item.system.dice}}" alt="{{item.system.dice}}"/>
               {{/if}}
             </span>
           </summary>
@@ -137,7 +137,7 @@
                   {{#if item.system.isDice}}<img class="dice-d20 sanity rollable" data-action="rollSanity" data-tooltip="{{localize 'CTHACK.Roll.sanity'}}" src="systems/cthack/ui/dice/d20.webp" alt="{{localize 'CTHACK.Roll.sanity'}}"/>{{/if}}
                 </span>
                 <span class="slot">
-                  {{#if item.system.hasMaterialDice}}<img class="item-dice {{#unless item.system.isDice}}is-empty{{/unless}}" {{{getDiceImg item.system.dice}}} data-die="item" data-tooltip="{{item.system.dice}}{{@root.dieHint}}" alt="{{item.system.dice}}"/>{{/if}}
+                  {{#if item.system.hasMaterialDice}}<img class="item-dice {{#unless item.system.isDice}}is-empty{{/unless}}" {{{getDiceImg item.system.dice}}} data-die="item" data-tooltip="{{item.system.dice}}" alt="{{item.system.dice}}"/>{{/if}}
                 </span>
               </summary>
               <div class="item-description">{{{item.enrichedDescription}}}</div>

@@ -63,7 +63,7 @@
 
     <section class="tab {{tabs.equipment.cssClass}}" data-group="compact" data-tab="equipment">
       {{#if isEncumbranceEnabled}}
-        <p class="encumbrance">{{localize "CTHACK.Encumbrance"}} <b>{{system.encumbrance.value}}</b> / <b>{{system.encumbrance.max}}</b></p>
+        <p class="encumbrance {{#if system.isOverloaded}}is-over{{/if}}">{{localize "CTHACK.Encumbrance"}} <b>{{system.encumbrance.value}}</b> / <b>{{system.encumbrance.max}}</b></p>
       {{/if}}
       {{#each equipmentGroups as |group|}}
         <h2 class="sheet-section">{{localize group.label}}</h2>
@@ -77,9 +77,9 @@
                 </span>
                 {{#if group.isWeapons}}<a class="compact-attack rollable" data-action="rollWeapon" data-tooltip="{{localize 'CTHACK.Dialog.titleWeapon'}}" aria-label="{{localize 'CTHACK.Dialog.titleWeapon'}} : {{item.name}}"><i class="fa-solid fa-dice-d20" inert></i></a>{{/if}}
                 {{#if item.system.isDice}}
-                  <a class="compact-die rollable" data-action="rollMaterial" data-die="item" data-tooltip="{{localize 'CTHACK.MaterialRollPromptTitle'}}{{@root.dieHint}}">{{item.system.dice}}</a>
+                  <a class="compact-die rollable" data-action="rollMaterial" data-die="item" data-tooltip="{{localize 'CTHACK.MaterialRollPromptTitle'}}">{{item.system.dice}}</a>
                 {{else if item.system.hasMaterialDice}}
-                  <span class="compact-die is-empty" data-die="item" data-tooltip="{{localize 'CTHACK.Material'}}{{@root.dieHint}}">{{item.system.dice}}</span>
+                  <span class="compact-die is-empty" data-die="item" data-tooltip="{{localize 'CTHACK.Material'}}">{{item.system.dice}}</span>
                 {{else}}
                   <span class="compact-die is-none"></span>
                 {{/if}}
@@ -130,9 +130,9 @@
                   <span class="item-sub">{{magicTypeToString item.system.subtype}}{{#if item.system.incantation}} · {{item.system.incantation}}{{/if}}</span>
                 </span>
                 {{#if item.system.isDice}}
-                  <a class="compact-die rollable" data-action="rollSanity" data-die="item" data-tooltip="{{localize 'CTHACK.Roll.sanity'}}{{@root.dieHint}}">{{item.system.dice}}</a>
+                  <a class="compact-die rollable" data-action="rollSanity" data-die="item" data-tooltip="{{localize 'CTHACK.Roll.sanity'}}">{{item.system.dice}}</a>
                 {{else if item.system.hasMaterialDice}}
-                  <span class="compact-die is-empty" data-die="item" data-tooltip="{{item.system.dice}}{{@root.dieHint}}">{{item.system.dice}}</span>
+                  <span class="compact-die is-empty" data-die="item" data-tooltip="{{item.system.dice}}">{{item.system.dice}}</span>
                 {{/if}}
               </summary>
               <div class="item-description">{{{item.enrichedDescription}}}</div>

@@ -118,8 +118,6 @@ export default class CtHackActorSheet extends CtHackDocumentSheetMixin(sheets.Ac
       diceDamageValues: SYSTEM.DICE_DAMAGE_VALUES,
       unlocked: this.isEditMode,
       locked: this.isPlayMode,
-      // End of the tooltip of the dice, for the users allowed to change them
-      dieHint: this.isEditable ? ` — ${game.i18n.localize("CTHACK.DieHint")}` : "",
     })
     return context
   }

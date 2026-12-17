@@ -100,7 +100,7 @@ export default class CtHackCharacterDetails extends HandlebarsApplicationMixin(A
       sections,
       hasDisadvantage: system.hasOutOfActionDisadvantage,
       encumbrance: useSize ? system.encumbrance : null,
-      isOverloaded: system.encumbrance.max > 0 && system.encumbrance.value > system.encumbrance.max,
+      isOverloaded: system.isOverloaded,
     })
   }
 

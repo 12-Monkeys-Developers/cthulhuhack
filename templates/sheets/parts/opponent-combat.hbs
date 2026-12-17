@@ -85,7 +85,7 @@
               </span>
               {{#if item.system.hasMaterialDice}}
                 {{#if item.system.isDice}}<img class="dice-d20 sanity rollable" data-action="rollSanity" data-tooltip="{{localize 'CTHACK.Roll.sanity'}}" src="systems/cthack/ui/dice/d20.webp" alt="{{localize 'CTHACK.Roll.sanity'}}"/>{{/if}}
-                <img class="item-dice {{#unless item.system.isDice}}is-empty{{/unless}}" {{{getDiceImg item.system.dice}}} data-die="item" data-tooltip="{{item.system.dice}}{{@root.dieHint}}" alt="{{item.system.dice}}"/>
+                <img class="item-dice {{#unless item.system.isDice}}is-empty{{/unless}}" {{{getDiceImg item.system.dice}}} data-die="item" data-tooltip="{{item.system.dice}}" alt="{{item.system.dice}}"/>
               {{/if}}
             </summary>
             <div class="item-description">{{{item.enrichedDescription}}}</div>

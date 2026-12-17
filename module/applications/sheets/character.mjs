@@ -312,10 +312,10 @@ export default class CtHackCharacterSheet extends CtHackActorSheet {
 
   /**
    * Dice of the header, in two groups of tiles: the resources, then the fight dice. The tiles depend on the world settings.
-   * @param {object} context The render context, read for displayHD and dieHint
+   * @param {object} context The render context, read for displayHD
    * @returns {{id: string, label: string, tiles: object[]}[]}
    */
-  _prepareDiceGroups({ displayHD, dieHint }) {
+  _prepareDiceGroups({ displayHD }) {
     const attributes = this.document.system.attributes
     const fields = this.document.system.schema.fields.attributes.fields
     const wealth = game.settings.get("cthack", "Wealth")
@@ -327,7 +327,7 @@ export default class CtHackCharacterSheet extends CtHackActorSheet {
       return {
         key,
         label: game.i18n.localize(label),
-        tooltip: `${game.i18n.localize(tooltip || label)}${dieHint}`,
+        tooltip: game.i18n.localize(tooltip || label),
         value,
         max,
         img: `systems/cthack/ui/dice/${value || 0}.webp`,

@@ -217,6 +217,9 @@ Hooks.once("ready", function () {
     game.system.applicationManager.render(true)
   }
 
+  // Release notes, for the GM after an update of the system
+  applications.ReleaseNotes.displayUnseen()
+
   // Compact sheet left open by the user
   const sheet = game.user.character?.sheet
   if (sheet instanceof applications.PersonnageSheet) sheet.reopenCompact()

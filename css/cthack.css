@@ -815,6 +815,97 @@ a.inline-roll {
   color: var(--cthack-sheet-star-color);
   border-color: var(--cthack-sheet-star-color);
 }
+.cthack.release-notes .window-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 20px 16px;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--cthack-sheet-text-color);
+  background: linear-gradient(var(--cthack-sheet-veil), var(--cthack-sheet-veil)), var(--background-image-standard) center / 100% 100% no-repeat;
+}
+.cthack.release-notes .window-content h1,
+.cthack.release-notes .window-content h2,
+.cthack.release-notes .window-content h3 {
+  margin: 0;
+  color: var(--cthack-sheet-text-color);
+  border: 0;
+  text-shadow: none;
+}
+.cthack.release-notes .window-content h1 {
+  font-family: var(--font-primary);
+  font-size: 1.875rem;
+  font-weight: 500;
+}
+.cthack.release-notes .window-content .release-notes-header {
+  flex: none;
+  padding-bottom: 8px;
+  border-bottom: var(--border-standard);
+}
+.cthack.release-notes .window-content .release-notes-body {
+  flex: 1;
+  padding-right: 8px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.cthack.release-notes .window-content .release-note + .release-note {
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: var(--cthack-sheet-divider);
+}
+.cthack.release-notes .window-content .release-note h2 {
+  font-family: var(--font-primary);
+  font-size: 1.375rem;
+  font-weight: 500;
+}
+.cthack.release-notes .window-content .release-note h2 ~ h2 {
+  margin: 16px 0 4px;
+  font-family: var(--font-sans);
+  font-size: var(--cthack-fs-sm);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cthack-sheet-label-color);
+}
+.cthack.release-notes .window-content .release-note p {
+  margin: 6px 0;
+}
+.cthack.release-notes .window-content .release-note ul {
+  margin: 4px 0;
+  padding-left: 20px;
+}
+.cthack.release-notes .window-content .release-note li {
+  margin: 4px 0;
+}
+.cthack.release-notes .window-content .release-note blockquote {
+  margin: 10px 0;
+  padding: 8px 12px;
+  color: inherit;
+  background: rgba(120, 46, 34, 0.35);
+  border: 0;
+  border-left: 3px solid var(--cthack-sheet-accent);
+}
+.cthack.release-notes .window-content .release-note blockquote p {
+  margin: 4px 0;
+}
+.cthack.release-notes .window-content .release-notes-footer {
+  flex: none;
+  padding-top: 10px;
+  border-top: var(--border-standard);
+}
+.cthack.release-notes .window-content .release-notes-footer label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.cthack.release-notes .window-content .release-notes-footer input {
+  flex: none;
+  margin: 0;
+}
 /* Styles limited to cthack sheets */
 .cthack .window-content {
   background: var(--background-standard);
@@ -1233,6 +1324,9 @@ a.inline-roll {
 .cthack.sheet.actor .item-description p {
   margin: 0 0 6px;
 }
+.cthack.sheet.actor .text-page.is-locked prose-mirror:not(:hover) button.toggle:not(:focus-visible) {
+  opacity: 0;
+}
 .cthack.sheet.actor prose-mirror button,
 .cthack.sheet.actor prose-mirror button i,
 .cthack.sheet.actor prose-mirror button span {
@@ -1521,6 +1615,9 @@ a.inline-roll {
 .cthack.sheet.actor.character .encumbrance b {
   font-size: 0.9375rem;
   color: var(--cthack-sheet-text-color);
+}
+.cthack.sheet.actor.character .encumbrance.is-over b {
+  color: var(--cthack-sheet-lost-color);
 }
 .cthack.sheet.actor.character .encumbrance input[type="number"] {
   width: 36px;
@@ -2588,7 +2685,7 @@ a.inline-roll {
   display: flex;
   flex-direction: column;
   gap: 5px;
-  width: 170px;
+  min-width: 170px;
 }
 .application.dialog.cthack .dialog-visibility select {
   width: 100%;

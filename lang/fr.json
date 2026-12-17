@@ -345,7 +345,6 @@
     "Resources": "Ressources",
     "Fight": "Combat",
     "EquipmentAndAbilities": "Équipement & Capacités",
-    "DieHint": "clic droit pour changer la valeur",
     "AttacksPerRound": "Attaques par round",
     "OpponentHitDiceHint": "Changer les Dés de Vie recalcule les points de vie et le malus",
     "OtherEquipment": "Autre équipement",
@@ -663,7 +662,16 @@
       "gmManager": "Gestionnaire de joueurs",
       "gmManagerTooltip": "Ouvre le gestionnaire de joueurs",
       "search": "Recherche",
-      "searchTooltip": "Ouvre la fenêtre de recherche"
+      "searchTooltip": "Ouvre la fenêtre de recherche",
+      "releaseNotesTooltip": "Ouvre les nouveautés des versions du système"
+    },
+    "ReleaseNotes": {
+      "Title": "Notes de version",
+      "Heading": "Quoi de neuf ?",
+      "Version": "Version {version}",
+      "Empty": "Aucune note de version disponible.",
+      "Hide": "Ne plus afficher les notes de ces versions",
+      "HideHint": "La fenêtre se rouvrira à la prochaine mise à jour du système, avec ses seules nouveautés."
     },
     "Combat": {
       "Drag": "Glisser pour réordonner",

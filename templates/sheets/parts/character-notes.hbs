@@ -1,4 +1,4 @@
-<section class="tab text-page character-notes {{tabs.notes.cssClass}}" data-group="primary" data-tab="notes">
+<section class="tab text-page character-notes {{tabs.notes.cssClass}}{{#if locked}} is-locked{{/if}}" data-group="primary" data-tab="notes">
   <h2 class="sheet-section">{{localize "CTHACK.Notes"}}</h2>
   {{!-- Modifiable aussi en mode jeu ; simple texte pour qui ne peut que consulter la fiche --}}
   {{#if editable}}

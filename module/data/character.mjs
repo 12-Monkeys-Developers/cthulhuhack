@@ -115,6 +115,11 @@ export default class CtHackCharacter extends foundry.abstract.TypeDataModel {
   }
 
   //#region Getters
+  /** @type {boolean} Does the encumbrance exceed the maximum, when there is one */
+  get isOverloaded() {
+    return this.encumbrance.max > 0 && this.encumbrance.value > this.encumbrance.max
+  }
+
   get hasShortDescription() {
     return !!this.shortDescription
   }

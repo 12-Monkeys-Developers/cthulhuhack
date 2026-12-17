@@ -173,7 +173,7 @@ pages:
           <h3>Use the encumbrance option</h3>
           <p>
             Adds encumbrance to weapons and items: a size when equipped, a size when not equipped, and a status <em>Equipped</em>, <em>Unequipped</em> or <em>Home</em>. The sheet's
-            Equipment &amp; Abilities page shows the current encumbrance, computed automatically, against the maximum you enter. Items left at home do not count.
+            Equipment &amp; Abilities page shows the current encumbrance, computed automatically, against the maximum you enter, and turns red when it exceeds it. Items left at home do not count.
           </p>
 
           <h3>Customising the look</h3>
@@ -216,7 +216,7 @@ pages:
             <li>drop elements from the sidebar or a compendium: <strong>a locked sheet refuses drops</strong> and says so in a message. The GM can still drop equipment, abilities, magic and conditions on it.</li>
           </ul>
           <p>
-            Some values change without unlocking the sheet: the hit points, the dice (see below), the <strong>Description</strong> and the <strong>Notes</strong>.
+            Some values change without unlocking the sheet: the hit points, the dice (see below), the <strong>Description</strong> and the <strong>Notes</strong> (hover over the text to show the edit button).
           </p>
           <div class="guide-image"><img src="systems/cthack/ui/guide/en/fiche-personnage-edition.webp" alt="Unlocked sheet" /></div>
           <p>
@@ -720,6 +720,12 @@ pages:
           <p>
             The <strong>Highlight On / Off</strong> button of the message highlights the searched text in journals, for you only and until the page is reloaded. Shortcut: right-clicking the name of a character or an
             Opponent, on its sheet, searches for that name.
+          </p>
+
+          <h3>Release notes</h3>
+          <p>
+            After an update of the system, a window presents the news to the GM. Tick <strong>Do not show the notes of these versions again</strong> to keep it closed until the next
+            update. The <strong>Release Notes</strong> button of the Cthulhu Hack tab of the sidebar opens it again at any time.
           </p>
 
           <h3>Sharing a description</h3>

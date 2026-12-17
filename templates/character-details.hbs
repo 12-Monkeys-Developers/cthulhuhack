@@ -19,7 +19,7 @@
             <button type="button" data-action="useAbility" {{disabled (not item.system.isUsable)}} data-tooltip aria-label="{{localize 'CTHACK.ContextMenuUse'}}"><i class="fa-solid fa-minus" inert></i></button>
             <button type="button" data-action="increaseAbility" {{disabled (not item.system.isIncreaseable)}} data-tooltip aria-label="{{localize 'CTHACK.ContextMenuIncreaseUse'}}"><i class="fa-solid fa-plus" inert></i></button>
           {{/if}}
-          {{#if item.hasDie}}{{#if item.system.dice}}<b class="line-die" data-die="item" data-tooltip="{{localize 'CTHACK.DieHint'}}">{{item.system.dice}}</b>{{/if}}{{/if}}
+          {{#if item.hasDie}}{{#if item.system.dice}}<b class="line-die" data-die="item">{{item.system.dice}}</b>{{/if}}{{/if}}
           {{#if item.sizeIcon}}<button type="button" data-action="changeSize" data-tooltip aria-label="{{item.sizeLabel}}"><i class="fa-solid {{item.sizeIcon}}" inert></i></button>{{/if}}
           {{#if item.isCondition}}
             <button type="button" data-action="removeCondition" data-tooltip aria-label="{{localize 'CTHACK.Manager.RemoveCondition'}}"><i class="fa-solid fa-trash" inert></i></button>

@@ -163,6 +163,17 @@ export const registerSystemSettings = function () {
   })
 
   /**
+   * Newest version whose release notes have been hidden by the user.
+   */
+  game.settings.register("cthack", "lastReleaseNotesSeen", {
+    name: "Release notes hidden",
+    scope: "user",
+    config: false,
+    type: String,
+    default: "",
+  })
+
+  /**
    * Display of the players window, normal or compact. Changed by the button of its title bar.
    */
   game.settings.register("cthack", "gmManagerCompact", {

@@ -345,7 +345,6 @@
     "Resources": "Resources",
     "Fight": "Combat",
     "EquipmentAndAbilities": "Equipment & Abilities",
-    "DieHint": "right click to change the value",
     "AttacksPerRound": "Attacks per round",
     "OpponentHitDiceHint": "Changing the Hit Dice recalculates the Hit Points and the malus",
     "OtherEquipment": "Other equipment",
@@ -663,7 +662,16 @@
       "gmManager": "Players Manager",
       "gmManagerTooltip": "Open players manager",
       "search": "Search",
-      "searchTooltip": "Open search window"
+      "searchTooltip": "Open search window",
+      "releaseNotesTooltip": "Open the news of the versions of the system"
+    },
+    "ReleaseNotes": {
+      "Title": "Release Notes",
+      "Heading": "What's new?",
+      "Version": "Version {version}",
+      "Empty": "No release notes available.",
+      "Hide": "Do not show the notes of these versions again",
+      "HideHint": "The window will open again after the next update of the system, with its news only."
     },
     "Combat": {
       "Drag": "Drag to reorder",
