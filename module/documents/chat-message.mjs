@@ -218,6 +218,15 @@ export default class CtHackChatMessage extends ChatMessage {
     const avatarImg = document.createElement("img")
     Object.assign(avatarImg, { src: img, alt: nameText })
     avatar.append(avatarImg)
+    // Carte de jet : un clic sur le portrait centre la vue sur le token de celui qui agit
+    const tokenUuid = this.type === "card" && this.isContentVisible ? this.system.actor.tokenUuid : ""
+    if (tokenUuid) {
+      avatar.classList.add("pan-to-token")
+      avatar.addEventListener("click", (event) => {
+        event.preventDefault()
+        CombatCard.panToToken(tokenUuid)
+      })
+    }
 
     const name = document.createElement("span")
     name.classList.add("name-stacked")

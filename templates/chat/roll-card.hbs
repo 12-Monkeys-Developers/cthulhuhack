@@ -1,17 +1,14 @@
 <article class="cthack-card {{system.rollType}}{{#if isCombat}} combat{{/if}}{{#unless isPrivate}}{{#if result}} {{result}}{{/if}}{{/unless}}">
-  {{!-- En-tête : qui agit, contre qui --}}
+  {{!-- En-tête : la cible et le titre ; celui qui agit est déjà dans l'en-tête du message --}}
   <header class="card-header">
-    <div class="card-duel">
-      <a class="card-token" data-action="panToToken" data-token-uuid="{{actor.tokenUuid}}" data-tooltip="{{actor.name}}">
-        <img src="{{actor.img}}" alt="{{actor.name}}">
-      </a>
-      {{#if target}}
+    {{#if target}}
+      <div class="card-duel">
         <i class="fa-solid fa-angles-right card-duel-arrow"></i>
         <a class="card-token target" data-action="panToToken" data-token-uuid="{{target.tokenUuid}}" data-tooltip="{{target.name}}">
           <img src="{{target.img}}" alt="{{target.name}}">
         </a>
-      {{/if}}
-    </div>
+      </div>
+    {{/if}}
     <div class="card-title">
       <span class="card-kind">{{title}}</span>
       <span class="card-label">{{subtitle}}</span>

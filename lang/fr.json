@@ -776,9 +776,9 @@
     "TooManyResults": "Plus de 20 résultats, affinez votre recherche.",
     "HighlightButton": "Surligner on/off",
     "HighlightTooltip": "Basculer le surlignage du texte recherché dans les documents",
-    "HighlightedButton": "Surligner Off",
+    "HighlightedButton": "Ne plus surligner",
     "HighlightedTooltip": "Ne plus surligner le texte recherché dans les documents",
-    "UnhighlightedButton": "Surligner On",
+    "UnhighlightedButton": "Surligner le texte",
     "UnhighlightedTooltip": "Surligner le texte recherché dans les documents"
   }
 }

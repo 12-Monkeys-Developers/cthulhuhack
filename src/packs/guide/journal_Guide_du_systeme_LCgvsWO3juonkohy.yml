@@ -545,7 +545,7 @@ pages:
                 <li>le bandeau <strong>Réussite</strong> ou <strong>Échec</strong> ;</li>
                 <li>pour une ressource perdue, l'évolution du dé (par exemple « d4 → 0 »).</li>
               </ul>
-              <p>Un clic sur le portrait d'un token dans la carte centre la scène sur ce token.</p>
+              <p>Un clic sur le portrait du personnage, en tête de carte, ou sur celui de la cible centre la scène sur son token.</p>
             </div>
           </div>
           <div class="guide-image guide-image-card"><img src="systems/cthack/ui/guide/fr/carte-ressource.webp" alt="Carte de jet de ressource raté" /></div>
@@ -746,7 +746,7 @@ pages:
             <div class="guide-image guide-image-card"><img src="systems/cthack/ui/guide/fr/recherche-resultats.webp" alt="Résultats de la recherche" /></div>
           </div>
           <p>
-            Le bouton <strong>Surligner On / Off</strong> du message met en évidence le texte cherché dans les journaux, pour vous seul et jusqu'au prochain
+            Le bouton <strong>Surligner le texte</strong> du message met en évidence le texte cherché dans les journaux, pour vous seul et jusqu'au prochain
             rechargement de la page. Raccourci : un clic droit sur le nom d'un personnage ou
             d'un Adversaire, dans sa fiche, cherche ce nom.
           </p>

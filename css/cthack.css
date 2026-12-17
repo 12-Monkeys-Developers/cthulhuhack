@@ -149,6 +149,9 @@ a.inline-roll {
   align-items: center;
   font-weight: bold;
 }
+.chat-message .message-header .avatar.pan-to-token:hover img {
+  box-shadow: 0 0 6px var(--font-color-primary);
+}
 .chat-message .message,
 .chat-message .message-header,
 .chat-message .message-content {
@@ -532,50 +535,85 @@ a.inline-roll {
   min-width: 32px;
   text-align: center;
 }
-.search-chat {
-  padding: 0 0 5px 0;
+.chat-message .cthack-card.search-chat .search-icon {
+  flex: none;
+  font-size: var(--cthack-fs-xl);
+  color: var(--card-muted);
 }
-.search-chat h3 {
-  padding-top: 10px;
-  margin: 10px;
-  color: var(--font-color-primary);
-  font-size: var(--cthack-fs-base);
-  text-align: center;
-  border: none;
+.chat-message .cthack-card.search-chat .card-label {
+  overflow-wrap: anywhere;
 }
-.search-chat h4 {
-  margin: 10px;
+.chat-message .cthack-card.search-chat .search-count {
+  flex: none;
+  min-width: 30px;
+  margin-left: auto;
+  padding: 0 4px;
+  border: 1px solid var(--card-ink);
+  border-radius: 4px;
+  font-size: var(--cthack-fs-md);
   font-weight: bold;
   text-align: center;
 }
-.search-chat .motif {
-  padding-bottom: 5px;
+.chat-message .cthack-card.search-chat .search-section {
+  padding: 4px 6px 6px;
+  border: 1px solid var(--card-line);
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.3);
 }
-.search-chat .search-header {
-  padding-top: 10px;
+.chat-message .cthack-card.search-chat h4 {
+  margin: 0 0 4px;
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--card-line);
+  font-family: var(--font-secondary);
+  font-size: var(--cthack-fs-xs);
+  font-weight: normal;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--card-muted);
 }
-.search-chat .search-result {
-  padding: 5px 0 5px 0;
+.chat-message .cthack-card.search-chat .search-group {
+  margin-top: 4px;
+  font-size: var(--cthack-fs-sm);
+  font-style: italic;
+  color: var(--card-muted);
 }
-.search-chat .journal {
-  margin: 10px 0 10px 0;
+.chat-message .cthack-card.search-chat ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
-.search-chat .result {
-  margin-top: 5px;
+.chat-message .cthack-card.search-chat li {
+  margin: 0;
+  padding: 2px 0;
+}
+.chat-message .cthack-card.search-chat a.content-link {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 2px 4px;
   border: none;
+  border-radius: 3px;
   background: none;
-  color: var(--font-color-primary);
+  color: var(--card-ink);
+  white-space: normal;
 }
-.search-chat .result .content-link {
-  color: var(--font-color-primary);
-  background: none;
-  border: none;
+.chat-message .cthack-card.search-chat a.content-link i {
+  flex: none;
+  width: 16px;
+  margin: 0;
+  text-align: center;
+  color: var(--card-muted);
 }
-.search-chat .btn-highlight button {
-  color: var(--font-color-primary);
-  padding: 5px;
-  margin: 5px;
-  line-height: 18px;
+.chat-message .cthack-card.search-chat a.content-link:hover {
+  background: rgba(120, 46, 34, 0.6);
+  text-shadow: none;
+}
+.chat-message .cthack-card.search-chat .search-empty {
+  margin: 0;
+  font-size: var(--cthack-fs-sm);
+  font-style: italic;
+  text-align: center;
+  color: var(--card-muted);
 }
 .search-dialog {
   display: flex;

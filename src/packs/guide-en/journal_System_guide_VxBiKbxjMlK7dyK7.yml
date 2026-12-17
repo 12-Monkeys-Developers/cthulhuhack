@@ -527,7 +527,7 @@ pages:
                 <li>the <strong>Success</strong> or <strong>Failure</strong> banner;</li>
                 <li>for a lost resource, how the die changed (for example "d4 → 0").</li>
               </ul>
-              <p>Clicking a token portrait in the card pans the scene to that token.</p>
+              <p>Clicking the character's portrait, at the top of the card, or the target's portrait pans the scene to their token.</p>
             </div>
           </div>
           <div class="guide-image guide-image-card"><img src="systems/cthack/ui/guide/en/carte-ressource.webp" alt="Failed resource roll card" /></div>
@@ -718,7 +718,7 @@ pages:
             <div class="guide-image guide-image-card"><img src="systems/cthack/ui/guide/en/recherche-resultats.webp" alt="Search results" /></div>
           </div>
           <p>
-            The <strong>Highlight On / Off</strong> button of the message highlights the searched text in journals, for you only and until the page is reloaded. Shortcut: right-clicking the name of a character or an
+            The <strong>Highlight the text</strong> button of the message highlights the searched text in journals, for you only and until the page is reloaded. Shortcut: right-clicking the name of a character or an
             Opponent, on its sheet, searches for that name.
           </p>
 

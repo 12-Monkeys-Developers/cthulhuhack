@@ -1,48 +1,85 @@
-.search-chat {
-  padding: 0 0 5px 0;
-  h3 {
-    padding-top: 10px;
-    margin: 10px;
-    color: var(--font-color-primary);
-    font-size: var(--cthack-fs-base);
-    text-align: center;
-    border: none;
+// Résultats dans le chat : le cadre, l'en-tête et le bouton viennent des cartes de jet (chat-card.less)
+.chat-message .cthack-card.search-chat {
+  .search-icon {
+    flex: none;
+    font-size: var(--cthack-fs-xl);
+    color: var(--card-muted);
   }
-  h4 {
-    margin: 10px;
+  .card-label {
+    overflow-wrap: anywhere;
+  }
+  .search-count {
+    flex: none;
+    min-width: 30px;
+    margin-left: auto;
+    padding: 0 4px;
+    border: 1px solid var(--card-ink);
+    border-radius: 4px;
+    font-size: var(--cthack-fs-md);
     font-weight: bold;
     text-align: center;
   }
-  .motif {
-    padding-bottom: 5px;
+  .search-section {
+    padding: 4px 6px 6px;
+    border: 1px solid var(--card-line);
+    border-radius: 4px;
+    background: rgba(0, 0, 0, 0.3);
   }
-  .search-header {
-    padding-top: 10px;
+  h4 {
+    margin: 0 0 4px;
+    padding-bottom: 2px;
+    border-bottom: 1px solid var(--card-line);
+    font-family: var(--font-secondary);
+    font-size: var(--cthack-fs-xs);
+    font-weight: normal;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--card-muted);
   }
-  .search-result {
-    padding: 5px 0 5px 0;
+  .search-group {
+    margin-top: 4px;
+    font-size: var(--cthack-fs-sm);
+    font-style: italic;
+    color: var(--card-muted);
   }
-  .journal {
-    margin: 10px 0 10px 0;
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
-  .result {
-    margin-top: 5px;
+  li {
+    margin: 0;
+    padding: 2px 0;
+  }
+  a.content-link {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    padding: 2px 4px;
     border: none;
+    border-radius: 3px;
     background: none;
-    color: var(--font-color-primary);
-    .content-link {
-      color: var(--font-color-primary);
-      background: none;
-      border: none;
+    color: var(--card-ink);
+    white-space: normal;
+
+    i {
+      flex: none;
+      width: 16px;
+      margin: 0;
+      text-align: center;
+      color: var(--card-muted);
+    }
+    &:hover {
+      background: rgba(120, 46, 34, 0.6);
+      text-shadow: none;
     }
   }
-  .btn-highlight {
-    button {
-      color: var(--font-color-primary);
-      padding: 5px;
-      margin: 5px;
-      line-height: 18px;
-    }
+  .search-empty {
+    margin: 0;
+    font-size: var(--cthack-fs-sm);
+    font-style: italic;
+    text-align: center;
+    color: var(--card-muted);
   }
 }
 

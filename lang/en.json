@@ -776,9 +776,9 @@
     "TooManyResults": "More than 20 results, refine your search.",
     "HighlightButton": "Highlight on/off",
     "HighlightTooltip": "Toggle highlighting of pattern in documents",
-    "HighlightedButton": "Highlight Off",
+    "HighlightedButton": "Stop highlighting",
     "HighlightedTooltip": "Toggle off highlighting of pattern in documents",
-    "UnhighlightedButton": "Highlight On",
+    "UnhighlightedButton": "Highlight the text",
     "UnhighlightedTooltip": "Toggle on highlighting of pattern in documents"
   }
 }

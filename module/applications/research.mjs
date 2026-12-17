@@ -2,6 +2,9 @@ import { SYSTEM } from "../config/system.mjs"
 import { RollDialog } from "./roll-dialog.mjs"
 
 export class SearchChat {
+  /** The highlight button of a result message (#highlight: messages created before 7.0.0) */
+  static HIGHLIGHT_BUTTON = ".search-chat .search-highlight, .search-chat #highlight"
+
   /**
    * Constructor.
    */
@@ -139,7 +142,9 @@ export class SearchChat {
   /** @param {HTMLButtonElement} button */
   static #updateHighlightButton(button) {
     const state = SearchChat.isHighlighted(button.dataset.pattern) ? "Highlighted" : "Unhighlighted"
-    button.textContent = game.i18n.localize(`SEARCHTOOL.${state}Button`)
+    const icon = document.createElement("i")
+    icon.className = "fa-solid fa-highlighter"
+    button.replaceChildren(icon, game.i18n.localize(`SEARCHTOOL.${state}Button`))
     button.dataset.tooltip = `SEARCHTOOL.${state}Tooltip`
   }
 
@@ -175,7 +180,7 @@ export class SearchChat {
       foundry.applications.instances.get(journal.id).render(true)
     }
 
-    for (const button of document.querySelectorAll(".search-chat #highlight")) {
+    for (const button of document.querySelectorAll(SearchChat.HIGHLIGHT_BUTTON)) {
       if (button.dataset.pattern === searchPattern) SearchChat.#updateHighlightButton(button)
     }
   }

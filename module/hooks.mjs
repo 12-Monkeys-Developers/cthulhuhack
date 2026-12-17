@@ -63,7 +63,7 @@ export function registerHooks() {
     } // Search feature
     const typeMessage = data.message.flags.world?.type
     if (typeMessage === "searchPage") {
-      const highlightBtn = html.querySelector("#highlight")
+      const highlightBtn = html.querySelector(SearchChat.HIGHLIGHT_BUTTON)
       if (highlightBtn) SearchChat.activateHighlightButton(highlightBtn, data.message.flags.world.searchPattern)
     }
   })
