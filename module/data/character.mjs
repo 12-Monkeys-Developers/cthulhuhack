@@ -186,7 +186,7 @@ export default class CtHackCharacter extends foundry.abstract.TypeDataModel {
     const abilitiesName = abilities.map((ability) => ability.name)
 
     const magics = this.parent.itemTypes.magic
-    const magicsTitle = game.i18n.localize("CTHACK.Magic")
+    const magicsTitle = game.i18n.localize("CTHACK.Ui.Magic")
     const magicsName = magics.map((magic) => magic.name)
 
     if (abilities.length === 0 && magics.length === 0) return ""
