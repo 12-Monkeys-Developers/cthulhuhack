@@ -712,6 +712,9 @@
       "noResource": "You have no more resource {ressource}"
     },
     "CompactSheet": {
+      "EmptyEquipment": "Empty pockets, for now.",
+      "EmptyAbilities": "No ability or magic.",
+      "EmptyConditions": "Sound of body and mind… for now.",
       "Rolls": "Saves, resources and damage",
       "Abilities": "Abilities and magic"
     },
@@ -741,7 +744,6 @@
       "Details": "Equipment, abilities, magic and conditions",
       "Weapons": "Weapons",
       "Objects": "Objects",
-      "Nothing": "Nothing to display",
       "RemoveCondition": "Remove the condition",
       "RemoveConditionConfirm": "Remove the condition “{name}”?",
       "ItemAdded": "“{name}” added to {actor}",

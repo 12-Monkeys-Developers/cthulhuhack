@@ -102,7 +102,7 @@
         <h2 class="sheet-section">{{localize "CTHACK.OtherEquipment"}}</h2>
         <div class="equipment-content">{{{enrichedEquipment}}}</div>
       {{else unless equipmentGroups.length}}
-        <p class="is-nothing">{{localize "CTHACK.Manager.Nothing"}}</p>
+        <p class="compact-empty"><i class="{{@root.tabs.equipment.icon}}" inert></i>{{localize "CTHACK.CompactSheet.EmptyEquipment"}}</p>
       {{/if}}
     </section>
 
@@ -150,7 +150,7 @@
           </div>
         {{/each}}
       {{/if}}
-      {{#unless (or abilities.length magics.length)}}<p class="is-nothing">{{localize "CTHACK.Manager.Nothing"}}</p>{{/unless}}
+      {{#unless (or abilities.length magics.length)}}<p class="compact-empty"><i class="{{@root.tabs.abilities.icon}}" inert></i>{{localize "CTHACK.CompactSheet.EmptyAbilities"}}</p>{{/unless}}
     </section>
 
     <section class="tab {{tabs.conditions.cssClass}}" data-group="compact" data-tab="conditions">
@@ -169,7 +169,7 @@
           </details>
         </div>
       {{else}}
-        <p class="is-nothing">{{localize "CTHACK.Manager.Nothing"}}</p>
+        <p class="compact-empty"><i class="{{@root.tabs.conditions.icon}}" inert></i>{{localize "CTHACK.CompactSheet.EmptyConditions"}}</p>
       {{/each}}
     </section>
   </div>

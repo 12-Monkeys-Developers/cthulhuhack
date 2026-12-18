@@ -712,6 +712,9 @@
       "noResource": "Vous n'avez plus de ressource {ressource}"
     },
     "CompactSheet": {
+      "EmptyEquipment": "Les poches vides, pour l'instant.",
+      "EmptyAbilities": "Aucune capacité ni magie.",
+      "EmptyConditions": "Sain de corps et d'esprit… pour l'instant.",
       "Rolls": "Sauvegardes, ressources et dégâts",
       "Abilities": "Capacités et magie"
     },
@@ -741,7 +744,6 @@
       "Details": "Équipement, capacités, magie et conditions",
       "Weapons": "Armes",
       "Objects": "Objets",
-      "Nothing": "Rien à afficher",
       "RemoveCondition": "Retirer la condition",
       "RemoveConditionConfirm": "Retirer la condition « {name} » ?",
       "ItemAdded": "« {name} » ajouté à {actor}",
