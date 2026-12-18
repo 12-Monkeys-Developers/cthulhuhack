@@ -3,7 +3,7 @@ name: Mitraillette
 type: weapon
 img: systems/cthack/ui/weapons/ak47.png
 system:
-  description: '<p>Possibilité de tirer en rafale : la cible est automatiquement touchée, tester le dé de Matériel.</p>'
+  description: '<p>Possibilité de tirer en rafale : la cible est automatiquement touchée, tester le <strong>dé de Matériel</strong>.</p>'
   locked: true
   dice: d8
   range: near

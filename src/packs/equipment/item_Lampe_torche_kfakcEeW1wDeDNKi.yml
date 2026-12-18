@@ -3,7 +3,7 @@ name: Lampe-torche
 type: item
 img: systems/cthack/ui/gear/flashlight.webp
 system:
-  description: <p>Éclaire en ligne droite jusqu’à une portée Loin. En époque contemporaine, le dé de Matériel passe à d10.</p>
+  description: <p>Éclaire en ligne droite jusqu’à une portée Loin. En époque contemporaine, le <strong>dé de Matériel</strong> passe à d10.</p>
   locked: true
   dice: d8
   size:

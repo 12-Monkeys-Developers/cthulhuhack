@@ -16,9 +16,7 @@ system:
     last: ''
   multiple: false
   isCustom: true
-  description: >-
-    <p>Le personnage bénéficie d’un Avantage aux tests visant à obtenir des
-    aveux ou des confidences.</p>
+  description: <p>Le personnage bénéficie d’un <strong>Avantage</strong> aux tests visant à obtenir des aveux ou des confidences.</p>
 effects: []
 folder: null
 ownership:

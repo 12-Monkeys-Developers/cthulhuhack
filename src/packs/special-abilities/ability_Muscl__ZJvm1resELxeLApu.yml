@@ -19,10 +19,7 @@ ownership:
 system:
   htmlFields:
     - description
-  description: >-
-    <p>Le personnage b&eacute;n&eacute;ficie d'un <strong>Avantage </strong>pour
-    les <strong>Sauvegardes </strong>lorsqu'il utilise sa force pour soulever,
-    d&eacute;placer ou lutter.</p>
+  description: <p>Le personnage bénéficie d'un <strong>Avantage</strong> pour les <strong>Sauvegardes</strong> lorsqu'il utilise sa force pour soulever, déplacer ou lutter.</p>
   key: RIP
   advantageGiven: true
   advantageText: 'utiliser sa force pour soulever, déplacer ou lutter'

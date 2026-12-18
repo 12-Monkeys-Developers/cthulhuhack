@@ -19,7 +19,7 @@ ownership:
 system:
   htmlFields:
     - description
-  description: "<p>Le personnage n’a plus aucune réaction aux stimulus extérieurs, il est totalement figé durant <strong>[[/roll 1d6]] Minutes</strong>.</p><p>Les autres personnages peuvent tenter de le déplacer ou de le porter, mais le personnage est un poids mort jusqu’à ce qu’il retrouve ses esprits.</p>"
+  description: <p>Le personnage n’a plus aucune réaction aux stimulus extérieurs, il est totalement figé durant [[/roll 1d6]] Minutes.</p><p>Les autres personnages peuvent tenter de le déplacer ou de le porter, mais le personnage est un poids mort jusqu’à ce qu’il retrouve ses esprits.</p>
   definitionType: TemporaryInsanity
   key: TI-PAS
   creationDate: ''

@@ -19,7 +19,7 @@ ownership:
 system:
   htmlFields:
     - description
-  description: "<p>Lancez [[/roll 1d6]] : 1-2 Rétrograde ; 3-5 Antérograde ; 6 Dissociative.</p><p>L’investigateur fait face à des difficultés de mémorisation. Dans tous les cas, l’événement déclencheur est perdu. L’amnésie rétrograde signifie qu’il ne parvient plus à se souvenir d’événements antérieurs. L’amnésie antérograde signifie qu’il ne parvient pas à former de souvenirs postérieurs à cet événement. L’amnésie dissociative provoque une dislocation de tous les souvenirs.</p><p>Dans tous les cas, l’amnésie dure <strong>[[/roll 1d10]] heures</strong>.</p>"
+  description: '<p>Lancez [[/roll 1d6]] : 1-2 Rétrograde ; 3-5 Antérograde ; 6 Dissociative.</p><p>L’investigateur fait face à des difficultés de mémorisation. Dans tous les cas, l’événement déclencheur est perdu. L’amnésie rétrograde signifie qu’il ne parvient plus à se souvenir d’événements antérieurs. L’amnésie antérograde signifie qu’il ne parvient pas à former de souvenirs postérieurs à cet événement. L’amnésie dissociative provoque une dislocation de tous les souvenirs.</p><p>Dans tous les cas, l’amnésie dure [[/roll 1d10]] heures.</p>'
   definitionType: TemporaryInsanity
   key: TI-AMN
   creationDate: ''

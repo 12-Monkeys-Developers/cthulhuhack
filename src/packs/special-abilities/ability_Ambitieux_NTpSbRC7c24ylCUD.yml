@@ -13,9 +13,7 @@ system:
   isCustom: true
   advantageGiven: false
   advantageText: ''
-  description: >-
-    <p>Le personnage a un bonus de 2 points aux Sauvegardes associées à un ou
-    plusieurs Désavantage(s).</p>
+  description: <p>Le personnage a un bonus de 2 points aux <strong>Sauvegardes</strong> associées à un ou plusieurs <strong>Désavantage</strong>(s).</p>
 effects: []
 folder: null
 ownership:

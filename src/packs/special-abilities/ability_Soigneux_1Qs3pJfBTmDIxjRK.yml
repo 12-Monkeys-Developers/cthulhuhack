@@ -13,10 +13,7 @@ system:
   isCustom: true
   advantageGiven: false
   advantageText: ''
-  description: >-
-    <p>Le personnage sait utiliser ses possessions jusqu’à leur dernier souffle.
-    Il bénéficie d’un Avantage lors des tests de Matériel lorsque le dé de
-    Matériel est à d4.</p>
+  description: <p>Le personnage sait utiliser ses possessions jusqu’à leur dernier souffle. Il bénéficie d’un <strong>Avantage</strong> lors des tests de <strong>Matériel</strong> lorsque le <strong>dé de Matériel</strong> est à d4.</p>
 effects: []
 folder: null
 ownership:

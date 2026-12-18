@@ -3,7 +3,7 @@ name: Bombe lacrymogène
 type: item
 img: systems/cthack/ui/gear/spray.webp
 system:
-  description: <p>Utilisée à la place d’occasionner des dégâts, octroie un Désavantage à la victime (ou un Avantage à ses adversaires) pendant [[/r 1d6]] rounds.</p>
+  description: <p>Utilisée à la place d’occasionner des dégâts, octroie un <strong>Désavantage</strong> à la victime (ou un <strong>Avantage</strong> à ses adversaires) pendant [[/r 1d6]] rounds.</p>
   locked: true
   dice: d6
   size:

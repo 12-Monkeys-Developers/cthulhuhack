@@ -3,7 +3,7 @@ name: Symbole sacré
 type: item
 img: systems/cthack/ui/gear/ankh.webp
 system:
-  description: <p>Rassure son porteur et octroie un Avantage aux tests de Santé mentale.</p>
+  description: <p>Rassure son porteur et octroie un <strong>Avantage</strong> aux tests de <strong>Santé mentale</strong>.</p>
   locked: true
   dice: d4
   size:

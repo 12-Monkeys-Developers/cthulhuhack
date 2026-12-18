@@ -3,7 +3,7 @@ name: Chloroforme, anesthésiant
 type: item
 img: systems/cthack/ui/gear/poison-bottle.webp
 system:
-  description: <p>Placé sur le visage d’une cible, la fait sombrer dans l’inconscience si elle échoue à une Sauvegarde de Constitution (un test chaque Moment). Sur un PNJ, le Malus au toucher indique le nombre de Moments où elle résiste.</p>
+  description: <p>Placé sur le visage d’une cible, la fait sombrer dans l’inconscience si elle échoue à une <strong>Sauvegarde de Constitution</strong> (un test chaque Moment). Sur un PNJ, le Malus au toucher indique le nombre de Moments où elle résiste.</p>
   locked: true
   dice: d6
   size:

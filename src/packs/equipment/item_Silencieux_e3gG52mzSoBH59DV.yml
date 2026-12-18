@@ -3,7 +3,7 @@ name: Silencieux
 type: item
 img: systems/cthack/ui/icons/gunshot.png
 system:
-  description: <p>Monté sur le canon d’une arme à feu, réduit la portée d’un niveau mais atténue grandement le bruit. Tester le dé de Matériel en même temps que celui de l’arme.</p>
+  description: <p>Monté sur le canon d’une arme à feu, réduit la portée d’un niveau mais atténue grandement le bruit. Tester le <strong>dé de Matériel</strong> en même temps que celui de l’arme.</p>
   locked: true
   dice: d12
   size:

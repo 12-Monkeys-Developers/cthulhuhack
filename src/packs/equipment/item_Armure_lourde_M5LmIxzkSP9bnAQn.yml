@@ -3,7 +3,7 @@ name: Armure lourde
 type: item
 img: systems/cthack/ui/gear/plastron.webp
 system:
-  description: <p>3 Points d’Armure. Occasionne un Désavantage aux Sauvegardes de Dextérité si la Force est strictement inférieure à 15.</p>
+  description: <p>3 <strong>Points d’Armure</strong>. Occasionne un <strong>Désavantage</strong> aux <strong>Sauvegardes de Dextérité</strong> si la <strong>Force</strong> est strictement inférieure à 15.</p>
   locked: true
   dice: d8
   size:

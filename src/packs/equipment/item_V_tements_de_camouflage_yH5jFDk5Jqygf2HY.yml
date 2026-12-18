@@ -3,7 +3,7 @@ name: Vêtements de camouflage
 type: item
 img: systems/cthack/ui/gear/robe.webp
 system:
-  description: <p>Donne un Avantage aux tests visant à être discret en milieu sauvage.</p>
+  description: <p>Donne un <strong>Avantage</strong> aux tests visant à être discret en milieu sauvage.</p>
   locked: true
   dice: d10
   size:

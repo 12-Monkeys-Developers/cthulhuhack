@@ -21,10 +21,7 @@ ownership:
 system:
   htmlFields:
     - description
-  description: >-
-    <p>Une fois par heure de jeu, en combat, lancez votre Dé de Vie et ajoutez
-    la valeur obtenue aux Points de Vie actuels du personnage (cela ne peut pas
-    vous permettre de dépasser vos Points de Vie maximum).</p>
+  description: <p>Une fois par heure de jeu, en combat, lancez votre <strong>Dé de Vie</strong> et ajoutez la valeur obtenue aux <strong>Points de Vie</strong> actuels du personnage (cela ne peut pas vous permettre de dépasser vos <strong>Points de Vie</strong> maximum).</p>
   key: ADRRUS
   uses:
     value: 1

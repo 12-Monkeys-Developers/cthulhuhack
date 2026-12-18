@@ -66,18 +66,7 @@ system:
     value: 8
     min: 0
     max: 8
-  description: >-
-    <p>Habitants immortels de royaumes souterrains, les goules sont en torpeur
-    et n’émergent que pour chercher de la nourriture. Aucune goule ne ressemble
-    à une autre. Elles ont quelquefois des ressemblances avec les êtres humains
-    et des similitudes avec les ancêtres des homo sapiens. Omnivores, elles se
-    nourrissent de morts ou de vivants. Leur apparence engourdit tant l’esprit
-    et les sens que leurs victimes consentent à se faire
-    dévorer.</p><h2>Capacités spéciales</h2><ul><li><p>Leur visage est si
-    horrible que, à moins de détourner le regard ou de se bander les yeux (ce
-    qui octroie un Désavantage), il est nécessaire de réussir une Sauvegarde de
-    Sagesse au début de chaque Moment afin d’éviter de subir un
-    Choc.</p></li></ul>
+  description: <p>Habitants immortels de royaumes souterrains, les goules sont en torpeur et n’émergent que pour chercher de la nourriture. Aucune goule ne ressemble à une autre. Elles ont quelquefois des ressemblances avec les êtres humains et des similitudes avec les ancêtres des homo sapiens. Omnivores, elles se nourrissent de morts ou de vivants. Leur apparence engourdit tant l’esprit et les sens que leurs victimes consentent à se faire dévorer.</p><h2>Capacités spéciales</h2><ul><li><p>Leur visage est si horrible que, à moins de détourner le regard ou de se bander les yeux (ce qui octroie un <strong>Désavantage</strong>), il est nécessaire de réussir une <strong>Sauvegarde de Sagesse</strong> au début de chaque Moment afin d’éviter de subir un <strong>Choc</strong>.</p></li></ul>
   hitDice: '2'
   armor: '1'
   abilities: []

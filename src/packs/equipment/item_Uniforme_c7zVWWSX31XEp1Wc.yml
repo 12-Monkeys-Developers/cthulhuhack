@@ -3,7 +3,7 @@ name: Uniforme
 type: item
 img: systems/cthack/ui/gear/sleeveless-jacket.webp
 system:
-  description: <p>Donne un Avantage aux tests liés à l’uniforme en question (passer inaperçu dans une base militaire avec un uniforme militaire, s’introduire dans un hôpital avec une tenue de chirurgien)…</p>
+  description: <p>Donne un <strong>Avantage</strong> aux tests liés à l’uniforme en question (passer inaperçu dans une base militaire avec un uniforme militaire, s’introduire dans un hôpital avec une tenue de chirurgien)…</p>
   locked: true
   dice: d8
   size:

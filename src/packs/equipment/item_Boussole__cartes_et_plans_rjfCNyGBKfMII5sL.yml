@@ -3,7 +3,7 @@ name: Boussole, cartes et plans
 type: item
 img: systems/cthack/ui/gear/compass.webp
 system:
-  description: <p>Donne un Avantage aux tests visant à s’orienter ou à retrouver un endroit précis.</p>
+  description: <p>Donne un <strong>Avantage</strong> aux tests visant à s’orienter ou à retrouver un endroit précis.</p>
   locked: true
   dice: d10
   size:

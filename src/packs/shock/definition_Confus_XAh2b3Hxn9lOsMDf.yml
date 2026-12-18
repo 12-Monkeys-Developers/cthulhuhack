@@ -21,7 +21,7 @@ ownership:
 system:
   htmlFields:
     - description
-  description: "<p>Les Sauvegardes d’Intelligence, Sagesse et Charisme ont un Désavantage durant [[/roll 1d6]] Moments.</p>"
+  description: <p>Les <strong>Sauvegardes d’Intelligence</strong>, <strong>Sagesse</strong> et <strong>Charisme</strong> ont un <strong>Désavantage</strong> durant [[/roll 1d6]] Moments.</p>
   definitionType: Shock
   key: SK-VAG
   creationDate: ''

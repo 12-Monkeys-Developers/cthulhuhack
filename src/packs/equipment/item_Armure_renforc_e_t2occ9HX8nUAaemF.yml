@@ -3,7 +3,7 @@ name: Armure renforcée
 type: item
 img: systems/cthack/ui/gear/kevlar-vest.webp
 system:
-  description: <p>2 Points d’Armure (gilet pare-balles).</p>
+  description: <p>2 <strong>Points d’Armure</strong> (gilet pare-balles).</p>
   locked: true
   dice: d6
   size:

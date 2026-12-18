@@ -3,7 +3,7 @@ name: Armure légère
 type: item
 img: systems/cthack/ui/gear/kevlar.webp
 system:
-  description: <p>1 Point d’Armure (cuir, vêtements rembourrés).</p>
+  description: <p>1 <strong>Point d’Armure</strong> (cuir, vêtements rembourrés).</p>
   locked: true
   dice: d4
   size:

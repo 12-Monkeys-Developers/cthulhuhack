@@ -3,7 +3,7 @@ name: Pied de biche
 type: weapon
 img: systems/cthack/ui/icons/toolbox.png
 system:
-  description: <p>Une Sauvegarde de Force avec Avantage permet d’ouvrir une porte verrouillée. Peut également servir d’arme.</p>
+  description: <p>Une <strong>Sauvegarde de Force</strong> avec <strong>Avantage</strong> permet d’ouvrir une porte verrouillée. Peut également servir d’arme.</p>
   locked: true
   dice: d10
   range: ''

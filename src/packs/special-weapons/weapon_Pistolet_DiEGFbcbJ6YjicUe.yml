@@ -3,7 +3,7 @@ name: Pistolet
 type: weapon
 img: systems/cthack/ui/weapons/colt-m1911.png
 system:
-  description: <p>Dissimulable. Si 1 sur la Sauvegarde, l’arme s’enraye et le dé de Matériel baisse d’un niveau immédiatement.</p>
+  description: <p>Dissimulable. Si 1 sur la <strong>Sauvegarde</strong>, l’arme s’enraye et le <strong>dé de Matériel</strong> baisse d’un niveau immédiatement.</p>
   locked: true
   dice: d8
   range: near

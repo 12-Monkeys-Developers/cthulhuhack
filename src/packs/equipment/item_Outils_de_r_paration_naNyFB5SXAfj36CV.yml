@@ -3,7 +3,7 @@ name: Outils de réparation
 type: item
 img: systems/cthack/ui/icons/auto-repair.png
 system:
-  description: <p>Donne un Avantage aux tests visant à réparer des objets, des armes ou des armures. Peut également servir d’arme (réduisez le score de dégât(s) armé d’un niveau).</p>
+  description: <p>Donne un <strong>Avantage</strong> aux tests visant à réparer des objets, des armes ou des armures. Peut également servir d’arme (réduisez le score de dégât(s) armé d’un niveau).</p>
   locked: true
   dice: d6
   size:

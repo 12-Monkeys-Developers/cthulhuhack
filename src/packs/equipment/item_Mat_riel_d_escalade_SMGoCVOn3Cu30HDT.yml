@@ -3,7 +3,7 @@ name: Matériel d’escalade
 type: item
 img: systems/cthack/ui/gear/carabiner.webp
 system:
-  description: <p>Donne un Avantage aux tests visant à escalader ou grimper sur un bâtiment, une paroi de montagne, etc.</p>
+  description: <p>Donne un <strong>Avantage</strong> aux tests visant à escalader ou grimper sur un bâtiment, une paroi de montagne, etc.</p>
   locked: true
   dice: d8
   size:

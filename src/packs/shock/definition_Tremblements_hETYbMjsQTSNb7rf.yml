@@ -21,7 +21,7 @@ ownership:
 system:
   htmlFields:
     - description
-  description: "<p>Modificateur de -[[/roll 1d6]] pour les Sauvegardes de Force et de Dextérité durant autant de Moments que la valeur du modificateur. La pénalité réduit d’un point chaque Moment écoulé.</p>"
+  description: <p>Modificateur de -[[/roll 1d6]] pour les <strong>Sauvegardes de Force</strong> et de <strong>Dextérité</strong> durant autant de Moments que la valeur du modificateur. La pénalité réduit d’un point chaque Moment écoulé.</p>
   definitionType: Shock
   key: SK-SHA
   creationDate: ''

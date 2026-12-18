@@ -13,10 +13,7 @@ system:
   isCustom: true
   advantageGiven: false
   advantageText: ''
-  description: >-
-    <p>Lorsqu’un allié épuise son score de Torche ou de Bagou et que votre
-    personnage est avec lui, vous pouvez décider de perdre un niveau en
-    (respectivement) Torche ou Bagou à sa place.</p>
+  description: <p>Lorsqu’un allié épuise son score de <strong>Torche</strong> ou de <strong>Bagou</strong> et que votre personnage est avec lui, vous pouvez décider de perdre un niveau en (respectivement) <strong>Torche</strong> ou <strong>Bagou</strong> à sa place.</p>
 effects: []
 folder: null
 ownership:

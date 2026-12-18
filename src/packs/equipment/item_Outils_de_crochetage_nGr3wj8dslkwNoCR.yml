@@ -3,7 +3,7 @@ name: Outils de crochetage
 type: item
 img: systems/cthack/ui/icons/lockpicks.png
 system:
-  description: <p>Donne un Avantage aux tests visant à crocheter.</p>
+  description: <p>Donne un <strong>Avantage</strong> aux tests visant à crocheter.</p>
   locked: true
   dice: d6
   size:

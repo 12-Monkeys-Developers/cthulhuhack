@@ -21,11 +21,7 @@ ownership:
 system:
   htmlFields:
     - description
-  description: >-
-    <p>Une fois par session de jeu, vous pouvez &eacute;viter les
-    cons&eacute;quences d&rsquo;une Sauvegarde de Charisme ou de Sagesse
-    rat&eacute;e, en tirant parti de votre r&eacute;seau d&rsquo;amis,
-    d&rsquo;associ&eacute;s&nbsp; ou de faveurs que l&rsquo;on vous doit.</p>
+  description: <p>Une fois par session de jeu, vous pouvez éviter les conséquences d’une <strong>Sauvegarde de Charisme</strong> ou de <strong>Sagesse</strong> ratée, en tirant parti de votre réseau d’amis, d’associés&nbsp; ou de faveurs que l’on vous doit.</p>
   key: JACHOL
   uses:
     value: 1

@@ -21,12 +21,7 @@ ownership:
 system:
   htmlFields:
     - description
-  description: >-
-    <p>Vous pouvez utiliser Charisme pour les attaques (au lieu de Force ou
-    Dext&eacute;rit&eacute;), du moment que les adversaires peuvent entendre
-    votre personnage et le comprendre. Lancez les d&eacute;g&acirc;ts comme si
-    le personnage &eacute;tait arm&eacute;. Si la victime tombe &agrave; 0 Point
-    de Vie, elle est Hors Jeu mais n&rsquo;est pas tu&eacute;e.</p>
+  description: <p>Vous pouvez utiliser <strong>Charisme</strong> pour les attaques (au lieu de <strong>Force</strong> ou <strong>Dextérité</strong>), du moment que les adversaires peuvent entendre votre personnage et le comprendre. Lancez les dégâts comme si le personnage était armé. Si la victime tombe à 0 <strong>Point de Vie</strong>, elle est <strong>Hors Jeu</strong> mais n’est pas tuée.</p>
   key: WITWOR
   uses:
     value: 0

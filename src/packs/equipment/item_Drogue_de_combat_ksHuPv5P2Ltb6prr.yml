@@ -3,7 +3,7 @@ name: Drogue de combat
 type: item
 img: systems/cthack/ui/gear/medicines.webp
 system:
-  description: <p>Augmente la résistance à la douleur et la concentration. Un personnage Hors Jeu regagne [[/r 1d4]] Points de Vie sans lancer les dés sur la table Hors Jeu.</p>
+  description: <p>Augmente la résistance à la douleur et la concentration. Un personnage <strong>Hors Jeu</strong> regagne [[/r 1d4]] <strong>Points de Vie</strong> sans lancer les dés sur la table <strong>Hors Jeu</strong>.</p>
   locked: true
   dice: d6
   size:

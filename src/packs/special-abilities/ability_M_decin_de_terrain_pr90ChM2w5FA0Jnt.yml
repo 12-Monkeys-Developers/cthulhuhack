@@ -21,9 +21,7 @@ ownership:
 system:
   htmlFields:
     - description
-  description: >-
-    <p>Une fois par heure de jeu, en dehors d’un combat vous pouvez soigner la
-    perte de [[/roll 1d6]] Points de Vie perdus.</p>
+  description: <p>Une fois par heure de jeu, en dehors d’un combat vous pouvez soigner la perte de [[/roll 1d6]] <strong>Points de Vie</strong> perdus.</p>
   key: FIEMED
   uses:
     value: 1

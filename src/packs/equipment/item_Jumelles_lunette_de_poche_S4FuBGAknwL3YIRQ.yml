@@ -3,7 +3,7 @@ name: Jumelles/lunette de poche
 type: item
 img: systems/cthack/ui/gear/binoculars.webp
 system:
-  description: <p>Donne(nt) un Avantage aux tests de Torche.</p>
+  description: <p>Donne(nt) un <strong>Avantage</strong> aux tests de <strong>Torche</strong>.</p>
   locked: true
   dice: d10
   size:

@@ -21,7 +21,7 @@ ownership:
 system:
   htmlFields:
     - description
-  description: <p><em>Nécessite d’avoir la capacité spéciale « Pugiliste »</em>. Si le personnage obtient un score inférieur au score Dé de Vie de l’adversaire, un membre de l’adversaire est paralysé (brisé ou bloqué par exemple).</p>
+  description: <p><em>Nécessite d’avoir la capacité spéciale « Pugiliste »</em>. Si le personnage obtient un score inférieur au score <strong>Dé de Vie</strong> de l’adversaire, un membre de l’adversaire est paralysé (brisé ou bloqué par exemple).</p>
   key: IMPPUG
   uses:
     value: 0

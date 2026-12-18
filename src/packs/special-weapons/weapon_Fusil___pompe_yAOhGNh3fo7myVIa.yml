@@ -3,7 +3,7 @@ name: Fusil à pompe
 type: weapon
 img: systems/cthack/ui/weapons/sawed-off-shotgun.png
 system:
-  description: <p>+ 2 niveaux de dégâts / -2 au test de Sauvegarde. Les Points d’Armure de la cible comptent double.</p>
+  description: <p>+ 2 niveaux de dégâts / -2 au test de <strong>Sauvegarde</strong>. Les <strong>Points d’Armure</strong> de la cible comptent double.</p>
   locked: true
   dice: d6
   range: near

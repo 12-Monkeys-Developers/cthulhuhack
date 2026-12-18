@@ -3,7 +3,7 @@ name: Paire de menottes
 type: item
 img: systems/cthack/ui/gear/handcuffs.webp
 system:
-  description: <p>Dissimulable. En situation de combat, une Sauvegarde de Dextérité avec Désavantage permet de menotter une cible.</p>
+  description: <p>Dissimulable. En situation de combat, une <strong>Sauvegarde de Dextérité</strong> avec <strong>Désavantage</strong> permet de menotter une cible.</p>
   locked: true
   dice: d8
   size:

@@ -3,7 +3,7 @@ name: Rations de survie
 type: item
 img: systems/cthack/ui/gear/opened-food-can.webp
 system:
-  description: <p>Rations d’eau et de nourriture compactes, suffisantes pour un groupe de 3 à 6 personnes. Tester le dé de Matériel chaque jour.</p>
+  description: <p>Rations d’eau et de nourriture compactes, suffisantes pour un groupe de 3 à 6 personnes. Tester le <strong>dé de Matériel</strong> chaque jour.</p>
   locked: true
   dice: d8
   size:

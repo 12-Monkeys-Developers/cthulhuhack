@@ -3,7 +3,7 @@ name: Grenade fumigène
 type: weapon
 img: systems/cthack/ui/weapons/grenade.png
 system:
-  description: <p>Donne un Avantage sur toute la zone Proche de la zone d’impact pour se dissimuler, les tests d’attaque subissent un Désavantage, ceux pour se défendre un Avantage.</p>
+  description: <p>Donne un <strong>Avantage</strong> sur toute la zone Proche de la zone d’impact pour se dissimuler, les tests d’attaque subissent un <strong>Désavantage</strong>, ceux pour se défendre un <strong>Avantage</strong>.</p>
   locked: true
   dice: ''
   range: 3str

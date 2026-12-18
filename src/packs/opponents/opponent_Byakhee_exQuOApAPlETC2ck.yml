@@ -150,9 +150,7 @@ items:
         max: 0
         per: Permanent
         last: ''
-      description: >-
-        <p>Si le dé de Sauvegarde indique 1 ou 2, ajouter une attaque Chute (6
-        dégâts).</p>
+      description: <p>Si le dé de <strong>Sauvegarde</strong> indique 1 ou 2, ajouter une attaque Chute (6 dégâts).</p>
     effects: []
     folder: null
     sort: 0

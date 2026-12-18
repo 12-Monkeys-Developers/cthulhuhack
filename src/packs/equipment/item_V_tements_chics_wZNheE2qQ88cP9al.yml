@@ -3,7 +3,7 @@ name: Vêtements chics
 type: item
 img: systems/cthack/ui/gear/bow-tie.webp
 system:
-  description: <p>Donne un Avantage aux Sauvegardes de Charisme ou aux tests de Bagou dans la haute société.</p>
+  description: <p>Donne un <strong>Avantage</strong> aux <strong>Sauvegardes de Charisme</strong> ou aux tests de <strong>Bagou</strong> dans la haute société.</p>
   locked: true
   dice: d10
   size:

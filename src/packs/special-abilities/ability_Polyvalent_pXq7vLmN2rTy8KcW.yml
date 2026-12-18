@@ -13,7 +13,7 @@ system:
   isCustom: true
   advantageGiven: false
   advantageText: ''
-  description: <p>Une fois par session vous pouvez relancer un test de Sauvegarde que vous avez échoué.</p>
+  description: <p>Une fois par session vous pouvez relancer un test de <strong>Sauvegarde</strong> que vous avez échoué.</p>
 effects: []
 folder: null
 ownership:

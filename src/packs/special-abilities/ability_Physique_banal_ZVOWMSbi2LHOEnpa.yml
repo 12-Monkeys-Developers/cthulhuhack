@@ -13,9 +13,7 @@ system:
   isCustom: true
   advantageGiven: true
   advantageText: Passer inaperçu
-  description: >-
-    <p>Le personnage bénéficie d’un Avantage pour tous les tests visant à passer
-    inaperçu.</p>
+  description: <p>Le personnage bénéficie d’un <strong>Avantage</strong> pour tous les tests visant à passer inaperçu.</p>
 effects: []
 folder: null
 ownership:

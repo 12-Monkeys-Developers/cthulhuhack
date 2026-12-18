@@ -3,7 +3,7 @@ name: Masque filtrant
 type: item
 img: systems/cthack/ui/gear/gas-mask.webp
 system:
-  description: <p>Immunise contre la plupart des armes chimiques ou biologiques, contre les autres donne un Avantage au test de Constitution.</p>
+  description: <p>Immunise contre la plupart des armes chimiques ou biologiques, contre les autres donne un <strong>Avantage</strong> au test de <strong>Constitution</strong>.</p>
   locked: true
   dice: d10
   size:

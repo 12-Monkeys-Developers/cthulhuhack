@@ -13,10 +13,7 @@ system:
   isCustom: true
   advantageGiven: false
   advantageText: ''
-  description: >-
-    <p>Une fois par session, vous pouvez baisser d’un niveau le Bagou de votre
-    personnage pour mettre hors jeu un adversaire qui n’est pas une créature du
-    Mythe et qui a actuellement 15 Points de Vie ou moins.</p>
+  description: <p>Une fois par session, vous pouvez baisser d’un niveau le <strong>Bagou</strong> de votre personnage pour mettre <strong>hors jeu</strong> un adversaire qui n’est pas une créature du Mythe et qui a actuellement 15 <strong>Points de Vie</strong> ou moins.</p>
 effects: []
 folder: null
 ownership:

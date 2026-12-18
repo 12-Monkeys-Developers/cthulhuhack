@@ -3,7 +3,7 @@ name: Ouvrage/carnet de notes
 type: item
 img: systems/cthack/ui/icons/inspiration.png
 system:
-  description: <p>Permet de consulter des informations avec un test de Torche avec Avantage ou de prendre des notes.</p>
+  description: <p>Permet de consulter des informations avec un test de <strong>Torche</strong> avec <strong>Avantage</strong> ou de prendre des notes.</p>
   locked: true
   dice: ''
   size:

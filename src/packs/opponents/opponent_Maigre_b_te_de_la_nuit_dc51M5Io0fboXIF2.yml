@@ -63,17 +63,7 @@ system:
     value: 20
     min: 0
     max: 20
-  description: >-
-    <p>Les Maigres bêtes de la nuit sont recouvertes d’une membrane et de
-    tendons luisants. Leur tête sans visage est ornée de cornes. Asservies par
-    magie, elles deviennent des gardiennes inconditionnelles.</p><h2>Capacités
-    spéciales</h2><ul><li><p>Chaque adversaire qui échoue son attaque contre la
-    Maigre bête de la nuit doit réussir une Sauvegarde de Force, ou être emporté
-    dans les airs par la créature, ce qui occasionne un Désavantage pour agir.
-    La bête lâche son adversaire si sa proie continuer à lutter dans les airs,
-    causant autant de points de dégâts de chute que 2 fois le nombre de Moments
-    depuis que la proie a été soulevée par la
-    créature.</p></li><li><p>Vol.</p></li></ul>
+  description: <p>Les Maigres bêtes de la nuit sont recouvertes d’une membrane et de tendons luisants. Leur tête sans visage est ornée de cornes. Asservies par magie, elles deviennent des gardiennes inconditionnelles.</p><h2>Capacités spéciales</h2><ul><li><p>Chaque adversaire qui échoue son attaque contre la Maigre bête de la nuit doit réussir une <strong>Sauvegarde de Force</strong>, ou être emporté dans les airs par la créature, ce qui occasionne un <strong>Désavantage</strong> pour agir. La bête lâche son adversaire si sa proie continuer à lutter dans les airs, causant autant de points de dégâts de chute que 2 fois le nombre de Moments depuis que la proie a été soulevée par la créature.</p></li><li><p>Vol.</p></li></ul>
   hitDice: '5'
   armor: '4'
   abilities: []

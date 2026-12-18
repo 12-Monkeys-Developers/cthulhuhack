@@ -21,12 +21,7 @@ ownership:
 system:
   htmlFields:
     - description
-  description: >-
-    <p><em>N&eacute;cessite d&rsquo;avoir la capacit&eacute; sp&eacute;ciale
-    &laquo; Main s&ucirc;re &raquo;</em>. Vous n&rsquo;avez pas besoin de faire
-    une Sauvegarde de Dext&eacute;rit&eacute; pour toucher avec une arme
-    &agrave; distance (&agrave; moins d&rsquo;avoir un D&eacute;savantage), mais
-    vous devez faire un test de Mat&eacute;riel imm&eacute;diatement.</p>
+  description: <p><em>Nécessite d’avoir la capacité spéciale « Main sûre »</em>. Vous n’avez pas besoin de faire une <strong>Sauvegarde de Dextérité</strong> pour toucher avec une arme à distance (à moins d’avoir un <strong>Désavantage</strong>), mais vous devez faire un test de <strong>Matériel</strong> immédiatement.</p>
   key: IMPSTEHAN
   uses:
     value: 0

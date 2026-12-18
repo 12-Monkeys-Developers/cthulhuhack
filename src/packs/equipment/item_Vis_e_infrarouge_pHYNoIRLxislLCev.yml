@@ -3,7 +3,7 @@ name: Visée infrarouge
 type: item
 img: systems/cthack/ui/gear/steampunk-goggles.webp
 system:
-  description: <p>Montée sur le canon d’une arme à feu, donne un Avantage à la Sauvegarde de Dextérité pour attaquer.</p>
+  description: <p>Montée sur le canon d’une arme à feu, donne un <strong>Avantage</strong> à la <strong>Sauvegarde de Dextérité</strong> pour attaquer.</p>
   locked: true
   dice: d12
   size:

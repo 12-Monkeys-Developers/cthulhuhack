@@ -39,7 +39,7 @@ system:
     value: 4
     min: 0
     max: 4
-  description: "<p>Les morts-vivants sont souvent des serviteurs de ceux qui pratiquent les arts sombres, mais ils peuvent également provenir de l’abus de drogues ou de technologie. Certaines cérémonies ou rituels relèvent les morts à partir des sels essentiels qui constituaient leur corps vivant. D’autres peuvent animer les carcasses et leur donner un semblant de vie à l’aide de produits chimiques, tandis que les mémoires résiduelles guident le corps à la recherche de chair fraîche.</p><h2>Capacités spéciales</h2><ul><li><p>Dés de Vie : 1 à 3\_</p></li><li><p>Points d’Armure : Dés de Vie + 2</p></li><li><p>Quiconque se défend contre un mort-vivant a un Avantage, à cause de la lenteur de ses mouvements</p></li><li><p>Immunisé à la douleur, à la séduction et à l’hypnose.</p></li></ul>"
+  description: '<p>Les morts-vivants sont souvent des serviteurs de ceux qui pratiquent les arts sombres, mais ils peuvent également provenir de l’abus de drogues ou de technologie. Certaines cérémonies ou rituels relèvent les morts à partir des sels essentiels qui constituaient leur corps vivant. D’autres peuvent animer les carcasses et leur donner un semblant de vie à l’aide de produits chimiques, tandis que les mémoires résiduelles guident le corps à la recherche de chair fraîche.</p><h2>Capacités spéciales</h2><ul><li><p><strong>Dés de Vie</strong> : 1 à 3 </p></li><li><p><strong>Points d’Armure</strong> : <strong>Dés de Vie</strong> + 2</p></li><li><p>Quiconque se défend contre un mort-vivant a un <strong>Avantage</strong>, à cause de la lenteur de ses mouvements</p></li><li><p>Immunisé à la douleur, à la séduction et à l’hypnose.</p></li></ul>'
   hitDice: '1'
   armor: '3'
   abilities: []

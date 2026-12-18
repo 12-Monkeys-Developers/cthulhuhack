@@ -21,10 +21,7 @@ ownership:
 system:
   htmlFields:
     - description
-  description: >-
-    <p><em>Nécessite d’avoir la capacité spéciale « Profiteur »</em>.<br
-    />Lorsque vous faites un test de Matériel pour vérifier si votre personnage
-    est à court de munitions, vous bénéficiez d’un Avantage.</p>
+  description: <p><em>Nécessite d’avoir la capacité spéciale « Profiteur »</em>.<br />Lorsque vous faites un test de <strong>Matériel</strong> pour vérifier si votre personnage est à court de munitions, vous bénéficiez d’un <strong>Avantage</strong>.</p>
   key: IMPSCR
   uses:
     value: 0

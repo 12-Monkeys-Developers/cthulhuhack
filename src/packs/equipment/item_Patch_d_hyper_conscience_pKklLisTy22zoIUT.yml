@@ -3,7 +3,7 @@ name: Patch d’hyper-conscience
 type: item
 img: systems/cthack/ui/gear/syringe.webp
 system:
-  description: <p>Chaque utilisation octroie un Avantage aux Sauvegardes mentales pendant dix minutes. Lancer le dé de Matériel après chaque utilisation.</p>
+  description: <p>Chaque utilisation octroie un <strong>Avantage</strong> aux <strong>Sauvegardes</strong> mentales pendant dix minutes. Lancer le <strong>dé de Matériel</strong> après chaque utilisation.</p>
   locked: true
   dice: d10
   size:

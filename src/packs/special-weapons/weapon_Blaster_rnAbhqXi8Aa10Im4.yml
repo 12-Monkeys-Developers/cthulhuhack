@@ -3,7 +3,7 @@ name: Blaster
 type: weapon
 img: systems/cthack/ui/weapons/ray-gun.png
 system:
-  description: <p>Lancez 1d12 pour le dé de Dégâts armé, lancez le dé de Matériel avec un Désavantage.</p>
+  description: <p>Lancez 1d12 pour le dé de Dégâts armé, lancez le <strong>dé de Matériel</strong> avec un <strong>Désavantage</strong>.</p>
   locked: true
   dice: d8
   range: far

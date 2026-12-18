@@ -3,7 +3,7 @@ name: Couteaux de lancer
 type: weapon
 img: systems/cthack/ui/icons/backstab.png
 system:
-  description: <p>Dissimulable. N’utiliser le dé de Matériel que si les couteaux sont lancés. Peuvent être utilisés en combat rapproché.</p>
+  description: <p>Dissimulable. N’utiliser le <strong>dé de Matériel</strong> que si les couteaux sont lancés. Peuvent être utilisés en combat rapproché.</p>
   locked: true
   dice: d4
   range: contactNear

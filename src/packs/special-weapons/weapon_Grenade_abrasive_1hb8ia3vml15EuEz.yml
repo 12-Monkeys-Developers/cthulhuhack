@@ -3,7 +3,7 @@ name: Grenade abrasive
 type: weapon
 img: systems/cthack/ui/weapons/grenade.png
 system:
-  description: <p>-1 niveau de dégâts. Réduit définitivement les Points d’Armure de la cible et des personnages Proches de la cible de [[/r 1d4]].</p>
+  description: <p>-1 niveau de dégâts. Réduit définitivement les <strong>Points d’Armure</strong> de la cible et des personnages Proches de la cible de [[/r 1d4]].</p>
   locked: true
   dice: ''
   range: 3str

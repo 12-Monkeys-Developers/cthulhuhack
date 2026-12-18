@@ -19,7 +19,7 @@ ownership:
 system:
   htmlFields:
     - description
-  description: "<p>L’investigateur s’évanouit. Il n’a plus aucune conscience de ce qui se déroule durant cet évanouissement. Le joueur doit effectuer une <strong>Sauvegarde de Constitution</strong> pour éviter que son personnage s’étouffe (en cas d’échec, perte de 1 PV).</p><p>L’évanouissement dure <strong>[[/roll 1d20]] minutes</strong> (sur un 20, lancez un nouveau d20 et additionnez les résultats, et ainsi de suite), ou jusqu’à la fin de la scène (le plus long des deux).</p>"
+  description: <p>L’investigateur s’évanouit. Il n’a plus aucune conscience de ce qui se déroule durant cet évanouissement. Le joueur doit effectuer une <strong>Sauvegarde de Constitution</strong> pour éviter que son personnage s’étouffe (en cas d’échec, perte de 1 PV).</p><p>L’évanouissement dure [[/roll 1d20]] minutes (sur un 20, lancez un nouveau d20 et additionnez les résultats, et ainsi de suite), ou jusqu’à la fin de la scène (le plus long des deux).</p>
   definitionType: TemporaryInsanity
   key: TI-BLA
   creationDate: ''

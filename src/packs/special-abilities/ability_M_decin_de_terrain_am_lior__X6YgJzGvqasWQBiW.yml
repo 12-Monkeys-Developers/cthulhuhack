@@ -13,7 +13,7 @@ system:
   isCustom: true
   advantageGiven: false
   advantageText: ''
-  description: <p><em>Nécessite d’avoir la capacité spéciale « Médecin de terrain ».</em><br />Une fois par heure de jeu, en dehors d’un combat vous pouvez soigner la perte de [[/r 2d4]] Points de Vie perdus.</p>
+  description: <p><em>Nécessite d’avoir la capacité spéciale « Médecin de terrain ».</em><br />Une fois par heure de jeu, en dehors d’un combat vous pouvez soigner la perte de [[/r 2d4]] <strong>Points de Vie</strong> perdus.</p>
 effects: []
 folder: null
 ownership:

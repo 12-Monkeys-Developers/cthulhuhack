@@ -3,7 +3,7 @@ name: Grenade explosive
 type: weapon
 img: systems/cthack/ui/weapons/grenade.png
 system:
-  description: '<p>+ 3 niveaux de dégâts : -3 au test de Sauvegarde, touche [[/r 1d4]] cibles aléatoires Proches.</p>'
+  description: '<p>+ 3 niveaux de dégâts : -3 au test de <strong>Sauvegarde</strong>, touche [[/r 1d4]] cibles aléatoires Proches.</p>'
   locked: true
   dice: ''
   range: 3str

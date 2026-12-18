@@ -100,18 +100,7 @@ system:
     value: 33
     min: 0
     max: 33
-  description: >-
-    <p>Invoqué pour assassiner, Celui-qui-hante est un limier vicieux et sans
-    merci, capable de voler sur de courtes distances et doté d’une patience
-    infinie. Il peut voyager entre les mondes clandestinement, son essence étant
-    attachée à des cristaux d’obsidienne extra-dimensionnels. Un sorcier peut
-    demander à Celui-qui-hante de traquer une proie à l’aide d’un sort qui doit
-    inclure trois formes différentes de marqueurs biologiques, comme des
-    cheveux, du sang, des ongles ou des larmes.</p><h2>Capacités
-    spéciales</h2><ul><li><p>Tant que l’on ne sait pas où est Celui-qui-hante,
-    toutes les attaques échouent automatiquement</p></li><li><p>Les Sauvegardes
-    ont un Désavantage si Celui qui hante est invisible mais
-    localisable.</p></li></ul>
+  description: <p>Invoqué pour assassiner, Celui-qui-hante est un limier vicieux et sans merci, capable de voler sur de courtes distances et doté d’une patience infinie. Il peut voyager entre les mondes clandestinement, son essence étant attachée à des cristaux d’obsidienne extra-dimensionnels. Un sorcier peut demander à Celui-qui-hante de traquer une proie à l’aide d’un sort qui doit inclure trois formes différentes de marqueurs biologiques, comme des cheveux, du sang, des ongles ou des larmes.</p><h2>Capacités spéciales</h2><ul><li><p>Tant que l’on ne sait pas où est Celui-qui-hante, toutes les attaques échouent automatiquement</p></li><li><p>Les <strong>Sauvegardes</strong> ont un <strong>Désavantage</strong> si Celui qui hante est invisible mais localisable.</p></li></ul>
   hitDice: '9'
   armor: '8'
   abilities: []

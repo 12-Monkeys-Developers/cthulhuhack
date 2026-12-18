@@ -3,7 +3,7 @@ name: Matraque
 type: weapon
 img: systems/cthack/ui/icons/punch-blast.png
 system:
-  description: <p>Effectuer une Sauvegarde avec Désavantage pour attaquer l’adversaire, en cas de réussite il est assommé s’il a perdu au moins la moitié de ses PV.</p>
+  description: <p>Effectuer une <strong>Sauvegarde</strong> avec <strong>Désavantage</strong> pour attaquer l’adversaire, en cas de réussite il est assommé s’il a perdu au moins la moitié de ses PV.</p>
   locked: true
   dice: ''
   range: ''

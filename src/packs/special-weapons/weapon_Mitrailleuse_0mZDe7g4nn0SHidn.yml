@@ -3,7 +3,7 @@ name: Mitrailleuse
 type: weapon
 img: systems/cthack/ui/icons/rifle.png
 system:
-  description: <p>Nécessite 15 en Force pour le porter, sans quoi il faut installer un Trépied (prend 1 Minute). Inflige le maximum de dégâts. Après 3 Moments, doit refroidir [[/r 1d6]] Moments.</p>
+  description: <p>Nécessite 15 en <strong>Force</strong> pour le porter, sans quoi il faut installer un Trépied (prend 1 Minute). Inflige le maximum de dégâts. Après 3 Moments, doit refroidir [[/r 1d6]] Moments.</p>
   locked: true
   dice: d8
   range: far

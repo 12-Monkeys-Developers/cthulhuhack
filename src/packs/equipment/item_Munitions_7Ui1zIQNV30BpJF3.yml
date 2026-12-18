@@ -3,7 +3,7 @@ name: Munitions
 type: item
 img: systems/cthack/ui/icons/shotgun-rounds.png
 system:
-  description: <p>Utiliser les munitions permet de recharger une arme et de remonter d’un niveau son dé de Matériel. Lancer le dé de Matériel de Munitions à chaque usage.</p>
+  description: <p>Utiliser les munitions permet de recharger une arme et de remonter d’un niveau son <strong>dé de Matériel</strong>. Lancer le <strong>dé de Matériel</strong> de Munitions à chaque usage.</p>
   locked: true
   dice: d8
   size:

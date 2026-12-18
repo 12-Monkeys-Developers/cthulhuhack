@@ -3,7 +3,7 @@ name: Papiers officiels
 type: item
 img: systems/cthack/ui/gear/id-card.webp
 system:
-  description: '<p>Donne un Avantage aux Sauvegardes de Charisme ou aux tests de Bagou face aux autorités. Si les papiers sont faux, tester le dé de Matériel avant chaque utilisation (1 ou 2 : les papiers sont reconnus comme des faux).</p>'
+  description: '<p>Donne un <strong>Avantage</strong> aux <strong>Sauvegardes de Charisme</strong> ou aux tests de <strong>Bagou</strong> face aux autorités. Si les papiers sont faux, tester le <strong>dé de Matériel</strong> avant chaque utilisation (1 ou 2 : les papiers sont reconnus comme des faux).</p>'
   locked: true
   dice: d6
   size:
