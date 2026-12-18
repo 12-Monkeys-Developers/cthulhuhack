@@ -11,7 +11,7 @@ items:
     type: attack
     sort: 100000
     flags: {}
-    img: icons/svg/mystery-man.svg
+    img: icons/weapons/guns/pistol-energy-blaster.webp
     effects: []
     system:
       htmlFields:
@@ -25,7 +25,7 @@ items:
       default: 0
     _stats:
       systemId: cthack
-      systemVersion: '4.3.1#'
+      systemVersion: 4.3.1#
       coreVersion: '12.327'
       createdTime: null
       modifiedTime: 1711903140019
@@ -33,6 +33,93 @@ items:
       compendiumSource: null
       duplicateSource: null
     _key: '!actors.items!a603g9o6yt8cvh21.Fz2pjYRjs5N16a3T'
+  - _id: zaYTOQCTpYGeWzwI
+    name: Forme changeante
+    type: opponentAbility
+    img: icons/magic/defensive/illusion-evasion-echo-purple.webp
+    system:
+      description: <p>Leur forme changeante octroie un <strong>Désavantage</strong> pour les <strong>Sauvegardes de Dextérité</strong>.</p>
+      locked: true
+      uses:
+        value: 0
+        max: 0
+        per: Permanent
+        last: ''
+    effects: []
+    folder: null
+    sort: 100000
+    ownership:
+      default: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '14.371'
+      systemId: cthack
+      systemVersion: 7.0.0
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!actors.items!a603g9o6yt8cvh21.zaYTOQCTpYGeWzwI'
+  - _id: BCB36Zw6yTr2IqSv
+    name: Sortilèges
+    type: opponentAbility
+    img: icons/sundries/books/book-eye-red.webp
+    system:
+      description: <p>Peut jeter [[/r 1d3]] sortilèges choisis de manière aléatoire.</p>
+      locked: true
+      uses:
+        value: 0
+        max: 0
+        per: Permanent
+        last: ''
+    effects: []
+    folder: null
+    sort: 200000
+    ownership:
+      default: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '14.371'
+      systemId: cthack
+      systemVersion: 7.0.0
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!actors.items!a603g9o6yt8cvh21.BCB36Zw6yTr2IqSv'
+  - _id: Yld5ED9UXKpknEAi
+    name: Voyage dans le temps
+    type: opponentAbility
+    img: icons/magic/time/clock-spinning-gold-pink.webp
+    system:
+      description: <p>Peut voyager dans le temps.</p>
+      locked: true
+      uses:
+        value: 0
+        max: 0
+        per: Permanent
+        last: ''
+    effects: []
+    folder: null
+    sort: 300000
+    ownership:
+      default: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '14.371'
+      systemId: cthack
+      systemVersion: 7.0.0
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!actors.items!a603g9o6yt8cvh21.Yld5ED9UXKpknEAi'
 effects: []
 system:
   htmlFields:
@@ -42,7 +129,14 @@ system:
     value: 36
     min: 0
     max: 36
-  description: <p>La grande race de Yith est formée de voyageurs temporels de forme conique, venus d’un lointain passé et ayant une grande soif de connaissance, qu’ils acquièrent en changeant de corps. Gardiens de bibliothèques-villes cachées dans le temps au commencement de notre univers, ils tentent de cataloguer toutes les choses et tous les moments. La grande race recherche la la vérité à propos de leur propre destruction à venir et les moyens de l’empêcher.</p><h2>Capacités spéciales</h2><ul><li><p>Leur forme changeante octroie un <strong>Désavantage</strong> pour les <strong>Sauvegardes de Dextérité</strong>.</p></li><li><p>Peut jeter 1d3 sortilèges choisis de manière aléatoire.</p></li><li><p>Peut voyager dans le temps.</p></li></ul>
+  description: >-
+    <p>La grande race de Yith est formée de voyageurs temporels de forme
+    conique, venus d’un lointain passé et ayant une grande soif de connaissance,
+    qu’ils acquièrent en changeant de corps. Gardiens de bibliothèques-villes
+    cachées dans le temps au commencement de notre univers, ils tentent de
+    cataloguer toutes les choses et tous les moments. La grande race recherche
+    la vérité à propos de leur propre destruction à venir et les moyens de
+    l’empêcher.</p>
   hitDice: '9'
   armor: '4'
   abilities: []
@@ -127,10 +221,10 @@ prototypeToken:
     subject:
       scale: 1
       texture: null
-folder: null
+folder: sD6pdnVxCJnpYm1G
 _stats:
   systemId: cthack
-  systemVersion: '4.3.1#'
+  systemVersion: 4.3.1#
   coreVersion: '12.327'
   createdTime: 1711903139091
   modifiedTime: 1711903164423
@@ -138,4 +232,3 @@ _stats:
   compendiumSource: null
   duplicateSource: null
 _key: '!actors!a603g9o6yt8cvh21'
-

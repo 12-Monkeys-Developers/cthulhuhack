@@ -11,7 +11,7 @@ items:
     type: attack
     sort: 100000
     flags: {}
-    img: icons/svg/mystery-man.svg
+    img: icons/creatures/claws/claw-scaled-red.webp
     effects: []
     system:
       htmlFields:
@@ -25,7 +25,7 @@ items:
       default: 0
     _stats:
       systemId: cthack
-      systemVersion: '4.3.1#'
+      systemVersion: 4.3.1#
       coreVersion: '12.327'
       createdTime: null
       modifiedTime: 1711903331544
@@ -33,6 +33,93 @@ items:
       compendiumSource: null
       duplicateSource: null
     _key: '!actors.items!XwR89pwi3SZVCFp1.ewV905Xi7Bax9j4f'
+  - _id: tZe2EBgSU0NlgGrf
+    name: Amphibie
+    type: opponentAbility
+    img: icons/magic/water/bubbles-air-water-blue.webp
+    system:
+      description: <p>La créature vit aussi bien sur terre que sous l’eau.</p>
+      locked: true
+      uses:
+        value: 0
+        max: 0
+        per: Permanent
+        last: ''
+    effects: []
+    folder: null
+    sort: 100000
+    ownership:
+      default: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '14.371'
+      systemId: cthack
+      systemVersion: 7.0.0
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!actors.items!XwR89pwi3SZVCFp1.tZe2EBgSU0NlgGrf'
+  - _id: d6r2DEvWNTIxppzp
+    name: Combat sous l’eau
+    type: opponentAbility
+    img: icons/magic/water/vortex-water-whirlpool.webp
+    system:
+      description: <p>Se défendre contre un Profond sous l’eau octroie un <strong>Désavantage</strong>.</p>
+      locked: true
+      uses:
+        value: 0
+        max: 0
+        per: Permanent
+        last: ''
+    effects: []
+    folder: null
+    sort: 200000
+    ownership:
+      default: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '14.371'
+      systemId: cthack
+      systemVersion: 7.0.0
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!actors.items!XwR89pwi3SZVCFp1.d6r2DEvWNTIxppzp'
+  - _id: FeLVgp5YSWjvpBpS
+    name: Mouler le métal
+    type: opponentAbility
+    img: icons/magic/earth/lava-stone-fire-yellow.webp
+    system:
+      description: <p>Le Profond peut liquéfier et mouler le métal avec ses mains.</p>
+      locked: true
+      uses:
+        value: 0
+        max: 0
+        per: Permanent
+        last: ''
+    effects: []
+    folder: null
+    sort: 300000
+    ownership:
+      default: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '14.371'
+      systemId: cthack
+      systemVersion: 7.0.0
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!actors.items!XwR89pwi3SZVCFp1.FeLVgp5YSWjvpBpS'
 effects: []
 system:
   htmlFields:
@@ -42,7 +129,7 @@ system:
     value: 8
     min: 0
     max: 8
-  description: '<p>Prédécesseurs aquatiques de l’humanité, les Profonds sont des explorateurs et des conquérants plongés en torpeur sous les océans. Ils souhaitent répandre leur patrimoine génétique en subjuguant et en asservissant les autres espèces, car ils peuvent mélanger leur ADN avec les autres espèces. Ils sont peut-être à l’origine des mythes concernant les changelins. Les signes visibles de leur espèce deviennent en effet visibles à l’adolescence. Bien que doués de sentiments, ils sont violemment xénophobes.</p><h2>Capacités spéciales</h2><ul><li><p><strong>Dés de vie</strong> : 2+</p></li><li><p>Armure : <strong>Dé de Vie</strong> + 2</p></li><li><p>Attaques : Griffer (<strong>Dé de Vie</strong> + 1 dégâts) x2</p></li><li><p>Amphibie.</p></li><li><p>Se défendre contre un Profond sous l’eau octroie un <strong>Désavantage</strong>.</p></li><li><p>Le Profond peut liquéfier et mouler le métal avec ses mains.</p></li></ul>'
+  description: '<ul><li><p><strong>Dés de Vie</strong> : 2 ou plus</p></li><li><p><strong>Points de Vie</strong> : 8 ou plus</p></li><li><p><strong>Points d’Armure</strong> : <strong>Dés de Vie</strong> + 2</p></li><li><p>Malus au toucher : <strong>Dés de Vie</strong> - 1</p></li><li><p>Griffes : <strong>Dés de Vie</strong> + 1 dégâts</p></li></ul><p>Les valeurs de la fiche sont celles d’un Profond à 2 <strong>Dés de Vie</strong>.</p><p>Prédécesseurs aquatiques de l’humanité, les Profonds sont des explorateurs et des conquérants plongés en torpeur sous les océans. Ils souhaitent répandre leur patrimoine génétique en subjuguant et en asservissant les autres espèces, car ils peuvent mélanger leur ADN avec les autres espèces. Ils sont peut-être à l’origine des mythes concernant les changelins. Les signes visibles de leur espèce deviennent en effet visibles à l’adolescence. Bien que doués de sentiments, ils sont violemment xénophobes.</p>'
   hitDice: '2'
   armor: '4'
   abilities: []
@@ -127,10 +214,10 @@ prototypeToken:
     subject:
       scale: 1
       texture: null
-folder: null
+folder: sD6pdnVxCJnpYm1G
 _stats:
   systemId: cthack
-  systemVersion: '4.3.1#'
+  systemVersion: 4.3.1#
   coreVersion: '12.327'
   createdTime: 1711903316295
   modifiedTime: 1711903411290
@@ -138,4 +225,3 @@ _stats:
   compendiumSource: null
   duplicateSource: null
 _key: '!actors!XwR89pwi3SZVCFp1'
-

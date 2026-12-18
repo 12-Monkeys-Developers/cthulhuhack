@@ -11,7 +11,7 @@ items:
     type: attack
     sort: 100000
     flags: {}
-    img: icons/svg/mystery-man.svg
+    img: icons/creatures/claws/claw-curved-jagged-gray.webp
     effects: []
     system:
       htmlFields:
@@ -24,7 +24,7 @@ items:
       default: 0
     _stats:
       systemId: cthack
-      systemVersion: '4.3.1#'
+      systemVersion: 4.3.1#
       coreVersion: '12.327'
       createdTime: null
       modifiedTime: 1711902537919
@@ -37,7 +37,7 @@ items:
     type: attack
     sort: 200000
     flags: {}
-    img: icons/svg/mystery-man.svg
+    img: icons/creatures/abilities/fangs-teeth-bite.webp
     effects: []
     _stats:
       coreVersion: '12.327'
@@ -61,7 +61,7 @@ items:
     type: attack
     sort: 300000
     flags: {}
-    img: icons/svg/mystery-man.svg
+    img: icons/skills/wounds/injury-triple-slash-bleed.webp
     effects: []
     _stats:
       coreVersion: '12.327'
@@ -85,7 +85,7 @@ items:
     type: attack
     sort: 400000
     flags: {}
-    img: icons/svg/mystery-man.svg
+    img: icons/skills/movement/arrow-down-pink.webp
     effects: []
     _stats:
       coreVersion: '12.327'
@@ -107,7 +107,7 @@ items:
   - name: Déchirer
     type: opponentAbility
     _id: 5QSWhmzRrqZFUKej
-    img: icons/svg/item-bag.svg
+    img: icons/skills/wounds/injury-triple-slash-bleed.webp
     system:
       htmlFields:
         - description
@@ -129,7 +129,7 @@ items:
     flags: {}
     _stats:
       systemId: cthack
-      systemVersion: '4.3.1#'
+      systemVersion: 4.3.1#
       coreVersion: '12.327'
       createdTime: 1711902568393
       modifiedTime: 1711902598541
@@ -140,7 +140,7 @@ items:
   - name: Chuter
     type: opponentAbility
     _id: zs71Ur804gZDFLJW
-    img: icons/svg/item-bag.svg
+    img: icons/skills/movement/arrow-down-pink.webp
     system:
       htmlFields:
         - description
@@ -150,7 +150,9 @@ items:
         max: 0
         per: Permanent
         last: ''
-      description: <p>Si le dé de <strong>Sauvegarde</strong> indique 1 ou 2, ajouter une attaque Chute (6 dégâts).</p>
+      description: >-
+        <p>Si la défense est un échec critique, ajouter une attaque Chute (6
+        dégâts).</p>
     effects: []
     folder: null
     sort: 0
@@ -160,7 +162,7 @@ items:
     flags: {}
     _stats:
       systemId: cthack
-      systemVersion: '4.3.1#'
+      systemVersion: 4.3.1#
       coreVersion: '12.327'
       createdTime: 1711902611052
       modifiedTime: 1711902631647
@@ -288,10 +290,10 @@ prototypeToken:
     subject:
       scale: 1
       texture: null
-folder: null
+folder: sD6pdnVxCJnpYm1G
 _stats:
   systemId: cthack
-  systemVersion: '4.3.1#'
+  systemVersion: 4.3.1#
   coreVersion: '12.327'
   createdTime: 1711902537919
   modifiedTime: 1711902640906
@@ -299,4 +301,3 @@ _stats:
   compendiumSource: null
   duplicateSource: null
 _key: '!actors!exQuOApAPlETC2ck'
-

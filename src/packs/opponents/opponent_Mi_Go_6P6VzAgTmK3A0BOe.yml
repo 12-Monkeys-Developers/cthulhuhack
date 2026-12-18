@@ -11,21 +11,21 @@ items:
     type: attack
     sort: 100000
     flags: {}
-    img: icons/svg/mystery-man.svg
+    img: icons/magic/air/fog-gas-smoke-dense-blue.webp
     effects: []
     system:
       htmlFields:
         - description
       damage: '6'
       damageDice: '0'
-      description: <p>Peut atteindre des cibles Distantes.</p>
+      description: <p>Dégâts de froid. Peut atteindre des cibles Distantes.</p>
       locked: true
     folder: null
     ownership:
       default: 0
     _stats:
       systemId: cthack
-      systemVersion: '4.3.1#'
+      systemVersion: 4.3.1#
       coreVersion: '12.327'
       createdTime: null
       modifiedTime: 1711903232202
@@ -33,6 +33,64 @@ items:
       compendiumSource: null
       duplicateSource: null
     _key: '!actors.items!6P6VzAgTmK3A0BOe.YUOYhJyJXNbphBYx'
+  - _id: 4NhXGzJunj5k7efU
+    name: Sortilèges
+    type: opponentAbility
+    img: icons/sundries/books/book-eye-red.webp
+    system:
+      description: <p>Peut jeter 3 sortilèges choisis par le MJ.</p>
+      locked: true
+      uses:
+        value: 0
+        max: 0
+        per: Permanent
+        last: ''
+    effects: []
+    folder: null
+    sort: 100000
+    ownership:
+      default: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '14.371'
+      systemId: cthack
+      systemVersion: 7.0.0
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!actors.items!6P6VzAgTmK3A0BOe.4NhXGzJunj5k7efU'
+  - _id: uq4DK2eewCBEFwnd
+    name: Vol
+    type: opponentAbility
+    img: icons/creatures/abilities/wing-batlike-purple-blue.webp
+    system:
+      description: <p>La créature peut voler.</p>
+      locked: true
+      uses:
+        value: 0
+        max: 0
+        per: Permanent
+        last: ''
+    effects: []
+    folder: null
+    sort: 200000
+    ownership:
+      default: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '14.371'
+      systemId: cthack
+      systemVersion: 7.0.0
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!actors.items!6P6VzAgTmK3A0BOe.uq4DK2eewCBEFwnd'
 effects: []
 system:
   htmlFields:
@@ -47,9 +105,7 @@ system:
     une apparence foncièrement inhumaine. Ils vivent pour posséder. Ils
     réduisent en esclavage les populations locales pour les aider à acquérir
     toute technologie ou ressource qu’ils découvrent. Les Mi-Go se livrent à
-    d’immondes expérimentations sur leurs prisonniers.</p><h2>Capacités
-    spéciales</h2><ul><li><p>Attaque : Projecteur de brume</p></li><li><p>Peut
-    jeter 3 sortilèges choisis par le MJ.</p></li><li><p>Vol.</p></li></ul>
+    d’immondes expérimentations sur leurs prisonniers.</p>
   hitDice: '3'
   armor: '3'
   abilities: []
@@ -134,10 +190,10 @@ prototypeToken:
     subject:
       scale: 1
       texture: null
-folder: null
+folder: sD6pdnVxCJnpYm1G
 _stats:
   systemId: cthack
-  systemVersion: '4.3.1#'
+  systemVersion: 4.3.1#
   coreVersion: '12.327'
   createdTime: 1711903231265
   modifiedTime: 1711903256218
@@ -145,4 +201,3 @@ _stats:
   compendiumSource: null
   duplicateSource: null
 _key: '!actors!6P6VzAgTmK3A0BOe'
-
