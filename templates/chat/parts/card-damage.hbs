@@ -43,10 +43,10 @@
         <div class="card-pending"><span><i class="fa-solid fa-hourglass-half"></i> {{localize "CTHACK.Card.awaitingHitDice" name=damage.victim.name}}</span></div>
       {{/if}}
     {{/if}}
-    {{#if damage.applied}}
+    {{#if (and damage.isGM damage.applied)}}
       <div class="card-applied">
         <i class="fa-solid fa-check"></i> {{localize "CTHACK.Card.applied"}}
-        {{#if damage.isGM}}<span class="card-hp">{{localize "CTHACK.Card.appliedHp" before=damage.hpBefore after=damage.hpAfter}}</span>{{/if}}
+        <span class="card-hp">{{localize "CTHACK.Card.appliedHp" before=damage.hpBefore after=damage.hpAfter}}</span>
       </div>
     {{/if}}
   {{/if}}
