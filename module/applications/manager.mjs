@@ -27,7 +27,7 @@ export default class CtHackManager extends HandlebarsApplicationMixin(Applicatio
   }
 
   /**
-   * Window of the equipment, abilities, magic and conditions of a character.
+   * Window of the summary of a character.
    * @type {CtHackCharacterDetails|null}
    */
   #details = null
@@ -320,9 +320,8 @@ export default class CtHackManager extends HandlebarsApplicationMixin(Applicatio
     this.#details = null
     if (isOpen) return
 
-    this.#details = new CtHackCharacterDetails({ actor })
+    this.#details = new CtHackCharacterDetails({ document: actor })
     await this.#details.render({ force: true, position: this.#getDetailsPosition(target) })
-    this.#allowDrop(this.#details.element, () => actor, ".window-content")
   }
 
   static async askRollForAll(type, value, title = null, avantage = null) {

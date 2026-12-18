@@ -1,4 +1,4 @@
-{{!-- Fiche de personnage compacte, en mode jeu seulement : identité et santé, puis une page à la fois --}}
+{{!-- Fiche de personnage compacte, en mode jeu seulement : identité et santé, puis une page à la fois. Sans les jets (canRoll) pour le résumé ouvert par le MJ --}}
 <div class="character-compact">
   <header class="compact-header">
     <img class="compact-portrait" src="{{actor.img}}" alt="{{actor.name}}" data-action="shareImage" data-image="{{actor.img}}" data-name="{{actor.name}}" data-tooltip="{{localize 'TOOLTIPS.ShowImage'}}"/>
@@ -42,11 +42,11 @@
       <h2 class="sheet-section">{{localize "CTHACK.Saves"}}</h2>
       <div class="compact-grid is-saves">
         {{#each savesContext as |save|}}
-          <a class="compact-cell rollable draggable" data-action="rollSave" data-save="{{save.key}}" data-drag="true" data-drag-type="save" data-drag-target="{{save.key}}" data-drag-value="{{save.value}}" data-tooltip="{{localize (toDesc save.key)}}" data-tooltip-class="tooltip-save">
+          <{{#if @root.canRoll}}a{{else}}div{{/if}} class="compact-cell {{#if @root.canRoll}}rollable draggable{{/if}}" {{#if @root.canRoll}}data-action="rollSave" data-save="{{save.key}}" data-drag="true" data-drag-type="save" data-drag-target="{{save.key}}" data-drag-value="{{save.value}}"{{/if}} data-tooltip="{{localize (toDesc save.key)}}" data-tooltip-class="tooltip-save">
             <span class="compact-label">{{localize save.label}}</span>
             {{#if save.advantage}}<i class="primary-save fa-solid fa-star" data-tooltip="CTHACK.PrimarySaveHint" role="img" aria-label="{{localize 'CTHACK.PrimarySave'}}"></i>{{/if}}
             <b>{{save.value}}</b>
-          </a>
+          </{{#if @root.canRoll}}a{{else}}div{{/if}}>
         {{/each}}
       </div>
 
@@ -54,10 +54,10 @@
         <h2 class="sheet-section">{{localize group.label}}</h2>
         <div class="compact-grid">
           {{#each group.tiles as |tile|}}
-            <a class="compact-cell {{#if tile.rollable}}rollable draggable{{else}}is-fixed{{/if}} {{#if tile.lost}}is-lost{{/if}}" data-die="{{tile.key}}" data-resource="{{tile.key}}" {{#if tile.rollable}}data-action="{{tile.action}}" data-drag="true" data-drag-type="{{tile.dragType}}" data-drag-target="{{tile.key}}" data-drag-value="{{tile.value}}"{{/if}} data-tooltip="{{tile.tooltip}}">
+            <{{#if @root.canRoll}}a{{else}}div{{/if}} class="compact-cell {{#if (not tile.rollable)}}is-fixed{{else if @root.canRoll}}rollable draggable{{/if}} {{#if tile.lost}}is-lost{{/if}}" data-die="{{tile.key}}" data-resource="{{tile.key}}" {{#if (and tile.rollable @root.canRoll)}}data-action="{{tile.action}}" data-drag="true" data-drag-type="{{tile.dragType}}" data-drag-target="{{tile.key}}" data-drag-value="{{tile.value}}"{{/if}} data-tooltip="{{tile.tooltip}}">
               <span class="compact-label">{{tile.label}}</span>
               <span class="compact-value"><b>{{#if tile.value}}{{tile.value}}{{else}}—{{/if}}</b>{{#if tile.lost}}<span class="die-max">max {{tile.max}}</span>{{/if}}</span>
-            </a>
+            </{{#if @root.canRoll}}a{{else}}div{{/if}}>
           {{/each}}
         </div>
       {{/each}}
@@ -78,8 +78,10 @@
                   <span class="item-sub">{{item.system.categoryLabel}}{{#if item.system.hasRange}}{{#if item.system.categoryLabel}} · {{/if}}{{rangeDesc item.system.range}}{{/if}}{{#if item.system.isProtection}} · {{localize "CTHACK.ArmorPointsAbbr"}} {{item.system.armor}}{{/if}}</span>
                 </span>
                 {{#if item.sizeIcon}}<button type="button" class="step" data-action="changeSize" data-tooltip aria-label="{{item.sizeLabel}}"><i class="fa-solid {{item.sizeIcon}}" inert></i></button>{{/if}}
-                {{#if (and group.isWeapons (not item.system.noAttack))}}<a class="compact-attack rollable" data-action="rollWeapon" data-tooltip="{{localize 'CTHACK.Dialog.titleWeapon'}}" aria-label="{{localize 'CTHACK.Dialog.titleWeapon'}} : {{item.name}}"><i class="fa-solid fa-dice-d20" inert></i></a>{{/if}}
-                {{#if item.system.isDice}}
+                {{#if (and @root.canRoll group.isWeapons (not item.system.noAttack))}}<a class="compact-attack rollable" data-action="rollWeapon" data-tooltip="{{localize 'CTHACK.Dialog.titleWeapon'}}" aria-label="{{localize 'CTHACK.Dialog.titleWeapon'}} : {{item.name}}"><i class="fa-solid fa-dice-d20" inert></i></a>{{/if}}
+                {{#if (and item.system.isDice (not @root.canRoll))}}
+                  <span class="compact-die" data-die="item" data-tooltip="{{localize 'CTHACK.Material'}}">{{item.system.dice}}</span>
+                {{else if item.system.isDice}}
                   <a class="compact-die rollable" data-action="rollMaterial" data-die="item" data-tooltip="{{localize 'CTHACK.MaterialRollPromptTitle'}}">{{item.system.dice}}</a>
                 {{else if item.system.hasMaterialDice}}
                   <span class="compact-die is-empty" data-die="item" data-tooltip="{{localize 'CTHACK.Material'}}">{{item.system.dice}}</span>
@@ -135,7 +137,9 @@
                   <span class="item-name">{{item.name}}</span>
                   <span class="item-sub">{{magicTypeToString item.system.subtype}}{{#if item.system.incantation}} · {{item.system.incantation}}{{/if}}</span>
                 </span>
-                {{#if item.system.isDice}}
+                {{#if (and (or item.system.isDice item.system.isExhausted) (not @root.canRoll))}}
+                  <span class="compact-die {{#if item.system.isExhausted}}is-empty{{/if}}" data-die="item">{{item.system.dice}}</span>
+                {{else if item.system.isDice}}
                   <a class="compact-die rollable" data-action="rollSanity" data-die="item" data-tooltip="{{localize 'CTHACK.Roll.sanity'}}">{{item.system.dice}}</a>
                 {{else if item.system.isExhausted}}
                   <a class="compact-die is-empty rollable" data-action="rollSanity" data-die="item" data-tooltip="{{localize 'CTHACK.ExhaustedSpell.cast'}}">{{item.system.dice}}</a>

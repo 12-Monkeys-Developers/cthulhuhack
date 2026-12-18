@@ -106,6 +106,14 @@ export default class CtHackCharacterSheet extends CtHackActorSheet {
   }
 
   /**
+   * Can the dice be rolled from the compact display?
+   * @returns {boolean}
+   */
+  get canRoll() {
+    return true
+  }
+
+  /**
    * Is it the sheet of the character linked to the user? In compact display it stays open when pressing Escape, finds its place again and
    * opens with Foundry.
    * @returns {boolean}
@@ -283,6 +291,7 @@ export default class CtHackCharacterSheet extends CtHackActorSheet {
     for (const item of [...context.weapons, ...context.otheritems]) Object.assign(item, getSizeDisplay(item))
 
     if (this.isCompact) {
+      context.canRoll = this.canRoll
       const { hp } = this.document.system
       context.hpPercent = hp.max > 0 ? Math.clamp(Math.round((100 * hp.value) / hp.max), 0, 100) : 0
       context.hasDisadvantage = this.document.system.hasOutOfActionDisadvantage

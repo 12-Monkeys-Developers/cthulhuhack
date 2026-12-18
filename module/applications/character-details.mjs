@@ -1,161 +1,55 @@
-import { SYSTEM } from "../config/system.mjs"
-import { createDieMenu, getDieMenuItems } from "./die-menu.mjs"
-import { changeItemSize, getSizeDisplay, removeCondition } from "./item-actions.mjs"
-
-const { HandlebarsApplicationMixin, ApplicationV2 } = foundry.applications.api
-const { ux } = foundry.applications
+import CtHackCharacterSheet from "./sheets/character.mjs"
 
 /**
- * Equipment, abilities, magic and conditions of a character, opened by the GM from the players window to manage them without the sheet.
- * Rolls are left to the player.
- * @extends ApplicationV2
- * @mixes HandlebarsApplication
+ * Summary of a character, opened by the GM from the players window to manage it without its sheet : the compact display of the sheet,
+ * without the rolls, which are left to the player.
+ * @extends CtHackCharacterSheet
  */
-export default class CtHackCharacterDetails extends HandlebarsApplicationMixin(ApplicationV2) {
-  /**
-   * @param {object} options
-   * @param {CtHackActor} options.actor The character
-   */
-  constructor({ actor, ...options }) {
-    super(options)
-    this.actor = actor
-  }
-
+export default class CtHackCharacterDetails extends CtHackCharacterSheet {
   /** @override */
   static DEFAULT_OPTIONS = {
-    id: "cthack-character-details",
-    classes: ["themed", "theme-dark"],
-    window: {
-      contentClasses: ["cthack", "gm-manager", "gm-details"],
-    },
     position: {
-      width: 380,
+      width: 340,
       height: "auto",
-    },
-    actions: {
-      useAbility: CtHackCharacterDetails.#onUseAbility,
-      increaseAbility: CtHackCharacterDetails.#onIncreaseAbility,
-      sendToChat: CtHackCharacterDetails.#onSendToChat,
-      changeSize: CtHackCharacterDetails.#onChangeSize,
-      removeCondition: CtHackCharacterDetails.#onRemoveCondition,
-      changeDuration: CtHackCharacterDetails.#onChangeDuration,
-    },
-  }
-
-  /** @override */
-  static PARTS = {
-    main: {
-      template: "systems/cthack/templates/character-details.hbs",
-      scrollable: [""],
     },
   }
 
   /** @override */
   get title() {
-    return this.actor.name
+    return this.document.name
   }
 
   /** @override */
-  async _prepareContext(options) {
-    const context = await super._prepareContext(options)
-    const { itemTypes, system } = this.actor
-    const useSize = game.settings.get("cthack", "useSize")
-
-    const prepare = (items, getData) =>
-      Promise.all(
-        items
-          .toSorted((a, b) => a.sort - b.sort)
-          .map(async (item) => ({
-            id: item.id,
-            name: item.name,
-            system: item.system,
-            description: item.system.description ? await ux.TextEditor.implementation.enrichHTML(item.system.description) : "",
-            ...getData(item.system),
-          })),
-      )
-    const equipment = ({ parent }) => ({ hasDie: true, ...getSizeDisplay(parent) })
-
-    const sections = [
-      { label: "CTHACK.Manager.Weapons", items: await prepare(itemTypes.weapon, equipment) },
-      { label: "CTHACK.Manager.Objects", items: await prepare(itemTypes.item, equipment) },
-      {
-        label: "CTHACK.Abilities",
-        items: await prepare(itemTypes.ability, ({ hasUse, uses }) => ({
-          hasUse,
-          details: hasUse ? [game.i18n.localize(SYSTEM.ABILITY_USAGE[uses.per].label), uses.last] : [],
-        })),
-      },
-      { label: "CTHACK.Ui.Magic", items: await prepare(itemTypes.magic, (magic) => ({ hasDie: true, details: [magic.subtypeLabel, magic.incantation] })) },
-      {
-        label: "CTHACK.Conditions",
-        items: await prepare(itemTypes.definition, ({ typeLabel, creationDate, disadvantageLabel, isOver }) => ({
-          isCondition: true,
-          details: [typeLabel, creationDate, disadvantageLabel, isOver ? game.i18n.localize("CTHACK.DurationOver") : ""],
-        })),
-      },
-    ].filter(({ items }) => items.length)
-    for (const { items } of sections) for (const item of items) item.details = item.details?.filter(Boolean).join(" · ")
-
-    return Object.assign(context, {
-      sections,
-      encumbrance: useSize ? system.encumbrance : null,
-      isOverloaded: system.isOverloaded,
-    })
+  get isCompact() {
+    return true
   }
 
   /** @override */
-  async _onFirstRender(context, options) {
-    await super._onFirstRender(context, options)
-    // Rendered again with the sheets of the actor, and closed if it is deleted
-    this.actor.apps[this.id] = this
-    createDieMenu(this.element, (target) => getDieMenuItems(this.actor, target))
-    this.element.addEventListener("contextmenu", (event) => {
-      if (event.target.closest("[data-die]")) return
-      const item = this.#getItem(event.target)
-      if (!item) return
-      event.preventDefault()
-      item.sheet.render({ force: true })
-    })
-  }
-
-  /** @override */
-  _onClose(options) {
-    super._onClose(options)
-    delete this.actor.apps[this.id]
+  get canRoll() {
+    return false
   }
 
   /**
-   * Item of the line of an element.
-   * @param {HTMLElement} target
-   * @returns {CtHackItem|undefined}
+   * The place and the state of the compact sheet of the user are not the ones of this window.
+   * @override
    */
-  #getItem(target) {
-    return this.actor.items.get(target.closest("[data-item-id]")?.dataset.itemId)
+  get isOwnCharacter() {
+    return false
   }
 
-  static async #onUseAbility(event, target) {
-    await this.#getItem(target)?.system.use()
+  /** @override */
+  _getFrameButtons(options) {
+    return super._getFrameButtons(options).filter(({ action }) => action !== "toggleCompact")
   }
 
-  static async #onIncreaseAbility(event, target) {
-    await this.#getItem(target)?.system.increase()
+  /** @override */
+  _getHeaderControls() {
+    return []
   }
 
-  static async #onSendToChat(event, target) {
-    await this.#getItem(target)?.sendToChat()
-  }
-
-  static async #onChangeSize(event, target) {
-    const item = this.#getItem(target)
-    if (item) await changeItemSize(item)
-  }
-
-  static async #onRemoveCondition(event, target) {
-    const item = this.#getItem(target)
-    if (item) await removeCondition(item)
-  }
-
-  static async #onChangeDuration(event, target) {
-    await this.#getItem(target)?.system.changeDuration(Number(target.dataset.delta))
-  }
+  /**
+   * Always in play mode : no toggle.
+   * @override
+   */
+  _renderModeToggle() {}
 }

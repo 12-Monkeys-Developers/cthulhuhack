@@ -499,68 +499,6 @@ a.inline-roll {
   height: 20px;
   margin: 0 1px;
 }
-.cthack.gm-manager.gm-details {
-  max-height: 60vh;
-  padding: 10px 16px 14px;
-  overflow-y: auto;
-  scrollbar-width: thin;
-}
-.cthack.gm-manager.gm-details p {
-  margin: 4px 0;
-}
-.cthack.gm-manager.gm-details .encumbrance.is-over b {
-  color: var(--cthack-sheet-lost-color);
-}
-.cthack.gm-manager.gm-details .encumbrance {
-  display: flex;
-  justify-content: space-between;
-}
-.cthack.gm-manager.gm-details h2 {
-  margin: 10px 0 0;
-  padding-bottom: 5px;
-  font-family: var(--font-sans);
-  font-size: var(--cthack-fs-xs);
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--cthack-sheet-text-color);
-  border: 0;
-  border-bottom: var(--border-standard);
-}
-.cthack.gm-manager.gm-details .line {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 40px;
-  border-bottom: var(--cthack-sheet-divider);
-}
-.cthack.gm-manager.gm-details .line:last-child {
-  border-bottom: 0;
-}
-.cthack.gm-manager.gm-details .line-text {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  line-height: 1.25;
-}
-.cthack.gm-manager.gm-details .line-name,
-.cthack.gm-manager.gm-details .line-details {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.cthack.gm-manager.gm-details .line-name {
-  font-weight: 600;
-}
-.cthack.gm-manager.gm-details .line-details {
-  font-size: var(--cthack-fs-xs);
-  color: var(--cthack-sheet-label-color);
-}
-.cthack.gm-manager.gm-details .line-die {
-  min-width: 32px;
-  text-align: center;
-}
 .chat-message .cthack-card.search-chat .search-icon {
   flex: none;
   font-size: var(--cthack-fs-xl);

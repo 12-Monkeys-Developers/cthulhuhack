@@ -36,6 +36,7 @@
 - États : dé de durée lancé quand l'état est appliqué, et sauvegardes soumises à un Désavantage. Compendium français des chocs : durées, malus de Tremblements et Désavantage de Confus automatiques. Corrige https://github.com/12-Monkeys-Developers/cthulhuhack/issues/56
 - États : avantage proposé comme modificateur et rappel affiché dans la fenêtre des sauvegardes. Compendium français des folies passagères : durées lancées au dé, Avantage de Paranoïa et rappel d'Hystérie. Corrige https://github.com/12-Monkeys-Developers/cthulhuhack/issues/57
 - Fiche compacte et résumé du personnage : le message général de Désavantage laisse la place à une mention sur la ligne de l'état responsable. Corrige https://github.com/12-Monkeys-Developers/cthulhuhack/issues/58
+- Fenêtre des joueurs : le résumé d'un personnage reprend la fiche compacte, sans les jets. Corrige https://github.com/12-Monkeys-Developers/cthulhuhack/issues/59
 - Fenêtres de jet et d'attaque redessinées dans le style des fiches : seuil ou dé en grand, dé de dégâts affiché pour une attaque armée ou sans arme, modificateurs avec leur origine, cinq boutons d'avantage à la place de la glissière, et une phrase qui explique le jet. Mêmes fenêtres pour l'attaque d'un adversaire : la défense du personnage indique l'attaque subie et ses dégâts
 - Attaque d'un adversaire sans personnage ciblé : les dégâts se lancent, comme pour un personnage, au lieu d'être refusés. Dans un combat, l'attaque est décomptée du round
 - Carte de dégâts : pas de bouton d'application quand l'armure absorbe tous les dégâts
