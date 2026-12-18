@@ -49,6 +49,68 @@ export default class CtHackOpponentSheet extends CtHackActorSheet {
     },
   }
 
+  // #region Reduced sheet
+
+  /**
+   * Is the sheet displayed with its left column only.
+   * @type {boolean}
+   */
+  #reducedShown = false
+
+  /**
+   * Size of the full sheet, to give it back when the sheet is enlarged.
+   * @type {{width: number, height: number|"auto"}|null}
+   */
+  #fullSize = null
+
+  /**
+   * An opponent without attack, ability and magic has nothing to show on the main page: in play mode, the sheet is reduced to its left column.
+   * @returns {boolean}
+   */
+  get isReduced() {
+    if (!this.isPlayMode || (this.tabGroups.primary ?? "combat") !== "combat") return false
+    const { attack, opponentAbility, magic } = this.document.itemTypes
+    return !attack.length && !opponentAbility.length && !magic.length
+  }
+
+  /**
+   * The size to apply when the sheet is reduced or enlarged.
+   * @returns {{width: number, height: number|"auto"}|null} Null if the display does not change
+   */
+  #switchReduced() {
+    const { isReduced } = this
+    if (isReduced === this.#reducedShown) return null
+    this.#reducedShown = isReduced
+    if (!isReduced) return this.#fullSize
+    const { width, height } = this.position
+    this.#fullSize = { width, height }
+    return { width: 340, height: "auto" }
+  }
+
+  /** @override */
+  _configureRenderOptions(options) {
+    super._configureRenderOptions(options)
+    const size = this.#switchReduced()
+    if (size) options.position = { ...options.position, ...size }
+  }
+
+  /** @override */
+  _replaceHTML(result, content, options) {
+    this.element.classList.toggle("is-reduced", this.#reducedShown)
+    super._replaceHTML(result, content, options)
+  }
+
+  /** @override */
+  changeTab(tab, group, options) {
+    super.changeTab(tab, group, options)
+    const size = this.#switchReduced()
+    if (!size) return
+    this.element.classList.toggle("is-reduced", this.#reducedShown)
+    this.setPosition(size)
+  }
+
+  // #endregion
+
   /** @override */
   async _prepareContext(options) {
     const context = await super._prepareContext(options)

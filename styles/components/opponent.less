@@ -9,6 +9,17 @@
     gap: 28px;
   }
 
+  // Ni attaque, ni capacité, ni sort, en mode jeu : la colonne de gauche seule
+  &.is-reduced {
+    min-width: 300px;
+    .opponent-content {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .tab.combat.active {
+      display: none;
+    }
+  }
+
   .sheet-header {
     display: flex;
     flex-direction: column;

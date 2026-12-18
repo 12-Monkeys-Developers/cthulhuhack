@@ -1969,6 +1969,15 @@ a.inline-roll {
   grid-template-rows: minmax(0, 1fr);
   gap: 28px;
 }
+.cthack.sheet.actor.opponent.is-reduced {
+  min-width: 300px;
+}
+.cthack.sheet.actor.opponent.is-reduced .opponent-content {
+  grid-template-columns: minmax(0, 1fr);
+}
+.cthack.sheet.actor.opponent.is-reduced .tab.combat.active {
+  display: none;
+}
 .cthack.sheet.actor.opponent .sheet-header {
   display: flex;
   flex-direction: column;
