@@ -212,7 +212,7 @@ export default class CtHackCharacter extends foundry.abstract.TypeDataModel {
    * @type {CtHackItem[]}
    */
   get disadvantageConditions() {
-    return this.parent.itemTypes.definition.filter((item) => ["OOA-MIC", "OOA-STA", "OOA-WIN"].includes(item.system.key) && !item.system.isOver)
+    return this.parent.itemTypes.definition.filter(({ system }) => system.hasGeneralDisadvantage)
   }
 
   /**

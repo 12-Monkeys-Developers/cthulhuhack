@@ -508,7 +508,6 @@ a.inline-roll {
 .cthack.gm-manager.gm-details p {
   margin: 4px 0;
 }
-.cthack.gm-manager.gm-details .disadvantage,
 .cthack.gm-manager.gm-details .encumbrance.is-over b {
   color: var(--cthack-sheet-lost-color);
 }
@@ -1972,9 +1971,6 @@ a.inline-roll {
 }
 .cthack.sheet.actor.character.is-compact .item-description {
   padding: 4px 4px 8px;
-}
-.cthack.sheet.actor.character.is-compact .compact-disadvantage {
-  color: var(--cthack-sheet-lost-color);
 }
 .cthack.sheet.actor.opponent {
   min-width: 620px;

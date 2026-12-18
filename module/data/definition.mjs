@@ -62,6 +62,18 @@ export default class CtHackDefinition extends AdvantageItem(CommonItem, Object.k
     return formula && `${formula} ${game.i18n.localize(SYSTEM.DURATION_UNITS[unit].label)}`
   }
 
+  /** @type {boolean} Does the condition give a disadvantage to every roll : Mild concussion, Staggered, Winded, until the duration is over */
+  get hasGeneralDisadvantage() {
+    return ["OOA-MIC", "OOA-STA", "OOA-WIN"].includes(this.key) && !this.isOver
+  }
+
+  /** @type {string} The current disadvantage, e.g. "Désavantage" or "Désavantage : Sagesse". Empty if none, or if the duration is over */
+  get disadvantageLabel() {
+    const label = game.i18n.localize("CTHACK.Disadvantage")
+    if (this.hasGeneralDisadvantage) return label
+    return this.disadvantageSavesLabel && !this.isOver ? `${label} : ${this.disadvantageSavesLabel}` : ""
+  }
+
   /** @type {string} The saves with a disadvantage, e.g. "Sagesse, Intelligence" */
   get disadvantageSavesLabel() {
     return Object.values(SYSTEM.SAVES)

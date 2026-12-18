@@ -88,9 +88,9 @@ export default class CtHackCharacterDetails extends HandlebarsApplicationMixin(A
       { label: "CTHACK.Ui.Magic", items: await prepare(itemTypes.magic, (magic) => ({ hasDie: true, details: [magic.subtypeLabel, magic.incantation] })) },
       {
         label: "CTHACK.Conditions",
-        items: await prepare(itemTypes.definition, ({ typeLabel, creationDate, isOver }) => ({
+        items: await prepare(itemTypes.definition, ({ typeLabel, creationDate, disadvantageLabel, isOver }) => ({
           isCondition: true,
-          details: [typeLabel, creationDate, isOver ? game.i18n.localize("CTHACK.DurationOver") : ""],
+          details: [typeLabel, creationDate, disadvantageLabel, isOver ? game.i18n.localize("CTHACK.DurationOver") : ""],
         })),
       },
     ].filter(({ items }) => items.length)
@@ -98,7 +98,6 @@ export default class CtHackCharacterDetails extends HandlebarsApplicationMixin(A
 
     return Object.assign(context, {
       sections,
-      hasDisadvantage: system.hasOutOfActionDisadvantage,
       encumbrance: useSize ? system.encumbrance : null,
       isOverloaded: system.isOverloaded,
     })

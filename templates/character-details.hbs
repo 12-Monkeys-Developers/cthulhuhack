@@ -1,7 +1,4 @@
 <div>
-  {{#if hasDisadvantage}}
-    <p class="disadvantage"><i class="fa-solid fa-triangle-exclamation" inert></i> {{localize "CTHACK.ConditionDisadvantage"}}</p>
-  {{/if}}
   {{#if encumbrance}}
     <p class="encumbrance {{#if isOverloaded}}is-over{{/if}}"><span>{{localize "CTHACK.ItemSizeName"}}</span> <b>{{encumbrance.value}}{{#if encumbrance.max}} / {{encumbrance.max}}{{/if}}</b></p>
   {{/if}}
