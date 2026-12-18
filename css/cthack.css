@@ -1448,9 +1448,16 @@ a.inline-roll {
   font-style: italic;
   color: var(--cthack-sheet-label-color);
 }
+.cthack.sheet.actor.character .character-sheet-header .identity .short-description .sheet-label {
+  font-style: normal;
+}
 .cthack.sheet.actor.character .character-sheet-header .identity .skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 14px;
   margin-top: 4px;
   font-size: 0.875rem;
+  white-space: normal;
 }
 .cthack.sheet.actor.character .character-sheet-header .identity-fields {
   display: grid;

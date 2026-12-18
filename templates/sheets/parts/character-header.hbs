@@ -15,12 +15,16 @@
         {{#if unlocked}}
           <input class="name" name="name" type="text" value="{{actor.name}}" aria-label="{{localize 'CTHACK.Name'}}"/>
         {{else}}
-          {{#if (or system.hasArchetype system.hasOccupation)}}
-            <p class="sheet-label">{{system.archetype}}{{#if (and system.hasArchetype system.hasOccupation)}} · {{/if}}{{system.occupation}}</p>
-          {{/if}}
           <h1 class="name" data-action="searchName" data-name="{{actor.name}}" data-tooltip="{{localize 'TOOLTIPS.SearchName'}}">{{actor.name}}</h1>
-          {{#if system.hasShortDescription}}<p class="short-description">{{system.shortDescription}}</p>{{/if}}
-          {{#if system.hasSkills}}<p class="skills"><span class="sheet-label">{{localize "CTHACK.Skills"}}</span> {{system.skills}}</p>{{/if}}
+          {{#if (or system.hasArchetype system.hasShortDescription)}}
+            <p class="short-description">{{#if system.hasArchetype}}<span class="sheet-label">{{system.archetype}}</span>{{/if}}{{#if (and system.hasArchetype system.hasShortDescription)}} · {{/if}}{{system.shortDescription}}</p>
+          {{/if}}
+          {{#if (or system.hasOccupation system.hasSkills)}}
+            <p class="skills">
+              {{#if system.hasOccupation}}<span class="skill-group"><span class="sheet-label">{{localize "CTHACK.Occupation"}}</span> {{system.occupation}}</span>{{/if}}
+              {{#if system.hasSkills}}<span class="skill-group"><span class="sheet-label">{{localize "CTHACK.Skills"}}</span> {{system.skills}}</span>{{/if}}
+            </p>
+          {{/if}}
         {{/if}}
       </div>
 

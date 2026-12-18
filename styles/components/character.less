@@ -45,10 +45,18 @@
         font-size: 0.875rem;
         font-style: italic;
         color: var(--cthack-sheet-label-color);
+        .sheet-label {
+          font-style: normal;
+        }
       }
+      // Métier et compétences : à la ligne plutôt que coupés
       .skills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0 14px;
         margin-top: 4px;
         font-size: 0.875rem;
+        white-space: normal;
       }
     }
 
