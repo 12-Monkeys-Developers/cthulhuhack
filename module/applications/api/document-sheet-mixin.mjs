@@ -66,8 +66,7 @@ export default (base) => {
       const doc = fromUuidSync(uuid)
       if (!doc) return
       if (doc instanceof Actor) await doc.update({ img: "icons/svg/mystery-man.svg" })
-      else if (doc.type === "magic") await doc.update({ img: "/systems/cthack/ui/icons/spell-book.png" })
-      else await doc.update({ img: "icons/svg/item-bag.svg" })
+      else await doc.update({ img: doc.constructor.getDefaultArtwork(doc).img })
     }
   }
 }

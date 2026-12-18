@@ -2,8 +2,20 @@
  * @extends {Item}
  */
 export default class CtHackItem extends Item {
-  static DEFAULT_ICON_MAGIC = "/systems/cthack/ui/icons/spell-book.png"
+  /** The icon of Foundry for every item, which was the default one of all the types except magic before 7.0.0. */
   static DEFAULT_ICON = "icons/svg/item-bag.svg"
+
+  /** The default icon of each type. */
+  static DEFAULT_ICONS = Object.freeze({
+    weapon: "systems/cthack/ui/weapons/colt-m1911.png",
+    item: "systems/cthack/ui/icons/backpack.png",
+    ability: "systems/cthack/ui/icons/inspiration.png",
+    magic: "systems/cthack/ui/icons/spell-book.png",
+    attack: "systems/cthack/ui/icons/punch-blast.png",
+    opponentAbility: "systems/cthack/ui/icons/sunken-eye.png",
+    definition: "systems/cthack/ui/icons/first-aid-kit.png",
+    archetype: "systems/cthack/ui/icons/drama-masks.png",
+  })
 
   async _preUpdate(changed, options, user) {
     const allowed = await super._preUpdate(changed, options, user)
@@ -33,12 +45,9 @@ export default class CtHackItem extends Item {
     if (this.type === "definition" && this.actor && userId === game.user.id) this.actor.deleteEffectFromItem(this)
   }
 
-  /** override */
+  /** @override */
   static getDefaultArtwork(itemData) {
-    if (itemData.type === "magic") {
-      return { img: this.DEFAULT_ICON_MAGIC }
-    }
-    return { img: this.DEFAULT_ICON }
+    return { img: this.DEFAULT_ICONS[itemData.type] ?? this.DEFAULT_ICON }
   }
 
   /**
@@ -51,12 +60,12 @@ export default class CtHackItem extends Item {
   }
 
   /**
-   * Checks if the item has an image.
-   * @returns {boolean} Returns true if the item has an image, false otherwise.
+   * The image to display : the default icon of the type instead of the bag of Foundry, kept by the items created before 7.0.0.
+   * @returns {string}
    */
-  get hasImage() {
-    if (this.type === "magic") return this.img && this.img !== CtHackItem.DEFAULT_ICON_MAGIC
-    else return this.img && this.img !== CtHackItem.DEFAULT_ICON
+  get displayImg() {
+    if (this.img && this.img !== CtHackItem.DEFAULT_ICON) return this.img
+    return CtHackItem.getDefaultArtwork(this).img
   }
 
   /**
@@ -70,7 +79,7 @@ export default class CtHackItem extends Item {
       user: game.user.id,
       speaker: ChatMessage.getSpeaker({ actor: this.actor, scene: canvas.scene }),
       content: await foundry.applications.handlebars.renderTemplate("systems/cthack/templates/chat/item-description.hbs", {
-        item: { img: this.img, name: this.name, enrichedDescription },
+        item: { img: this.displayImg, name: this.name, enrichedDescription },
       }),
       ...messageData,
     })

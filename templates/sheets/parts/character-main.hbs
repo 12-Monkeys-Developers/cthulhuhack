@@ -26,7 +26,7 @@
       <div class="item character-contextmenu draggable" data-item-id="{{item.id}}">
         <details data-sync="{{item.id}}">
           <summary class="item-line">
-            <span class="item-img">{{#if item.hasImage}}<img src="{{item.img}}" alt=""/>{{/if}}</span>
+            <span class="item-img"><img src="{{item.displayImg}}" alt=""/></span>
             <span class="item-text">
               <span class="item-name-img">{{item.name}}</span>
               <span class="item-sub">{{item.system.categoryLabel}}{{#if item.system.hasRange}}{{#if item.system.categoryLabel}} · {{/if}}<span data-tooltip="{{localize 'CTHACK.ItemRangeName'}}">{{rangeDesc item.system.range}}</span>{{/if}}</span>
@@ -53,7 +53,7 @@
       <div class="item {{#unless item.system.isWorn}}{{#if item.system.isProtection}}is-unworn{{/if}}{{/unless}} character-contextmenu draggable" data-item-id="{{item.id}}">
         <details data-sync="{{item.id}}">
           <summary class="item-line">
-            <span class="item-img">{{#if item.hasImage}}<img src="{{item.img}}" alt=""/>{{/if}}</span>
+            <span class="item-img"><img src="{{item.displayImg}}" alt=""/></span>
             <span class="item-text">
               <span class="item-name-img">{{item.name}}</span>
               <span class="item-sub">{{item.system.categoryLabel}}{{#if item.system.isProtection}} · <span data-tooltip="{{localize 'CTHACK.ArmorPoints'}}">{{localize "CTHACK.ArmorPointsAbbr"}} {{item.system.armor}}</span>{{/if}}</span>
@@ -98,7 +98,7 @@
         <div class="item character-contextmenu draggable" data-item-id="{{item.id}}">
           <details data-sync="{{item.id}}">
             <summary class="item-line">
-              <span class="item-img">{{#if item.hasImage}}<img src="{{item.img}}" alt=""/>{{/if}}</span>
+              <span class="item-img"><img src="{{item.displayImg}}" alt=""/></span>
               <span class="item-text">
                 <span class="item-name">{{item.name}}</span>
                 {{#if item.system.hasUse}}<span class="item-sub">{{abilityPeriodToString item.system.uses.per}}{{#if item.system.hasLastUse}} · {{localize "CTHACK.AbilityUseLast"}} : {{item.system.uses.last}}{{/if}}</span>{{/if}}
@@ -130,7 +130,7 @@
           <div class="item character-contextmenu draggable" data-item-id="{{item.id}}">
             <details data-sync="{{item.id}}">
               <summary class="item-line">
-                <span class="item-img"><img src="{{item.img}}" alt=""/></span>
+                <span class="item-img"><img src="{{item.displayImg}}" alt=""/></span>
                 <span class="item-text">
                   <span class="item-name">{{item.name}}</span>
                   <span class="item-sub">{{magicTypeToString item.system.subtype}}{{#if item.system.incantation}} · {{item.system.incantation}}{{/if}}</span>

@@ -92,7 +92,7 @@
       <div class="conditions">
         <span class="sheet-label">{{localize "CTHACK.Conditions"}}</span>
         {{#each conditions as |condition|}}
-          <span class="condition item character-contextmenu" data-item-id="{{condition.id}}" data-tooltip="{{condition.enrichedDescription}}">{{#if condition.hasImage}}<img src="{{condition.img}}" alt=""/>{{/if}}{{condition.name}}</span>
+          <span class="condition item character-contextmenu" data-item-id="{{condition.id}}" data-tooltip="{{condition.enrichedDescription}}"><img src="{{condition.displayImg}}" alt=""/>{{condition.name}}</span>
         {{/each}}
       </div>
     {{/if}}

@@ -1,6 +1,5 @@
 import { SYSTEM } from "../config/system.mjs"
 import CommonItem from "./common-item.mjs"
-import CtHackItem from "../documents/item.mjs"
 
 export default class CtHackAttack extends CommonItem {
   /** @inheritdoc */
@@ -66,9 +65,5 @@ export default class CtHackAttack extends CommonItem {
     if (this.hasDamageDice) parts.push(this.damageDice)
     if (this.damage > 0) parts.push(String(this.damage))
     return parts.join(" + ")
-  }
-
-  hasDefaultImage() {
-    return this.parent.img === CtHackItem.DEFAULT_ICON
   }
 }

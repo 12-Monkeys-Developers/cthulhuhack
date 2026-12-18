@@ -1,6 +1,5 @@
 import { SYSTEM } from "../config/system.mjs"
 import CommonItem from "./common-item.mjs"
-import CtHackItem from "../documents/item.mjs"
 
 export default class CtHackMagic extends CommonItem {
   /** @override */
@@ -37,9 +36,5 @@ export default class CtHackMagic extends CommonItem {
 
   get hasMaterialDice() {
     return this.dice !== ""
-  }
-
-  hasDefaultImage() {
-    return this.parent.img === CtHackItem.DEFAULT_ICON_MAGIC
   }
 }

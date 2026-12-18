@@ -1,7 +1,6 @@
 import { SYSTEM } from "../config/system.mjs"
 import CommonItem from "./common-item.mjs"
 import AdvantageItem from "./advantage-item.mjs"
-import CtHackItem from "../documents/item.mjs"
 
 export default class CtHackWeapon extends AdvantageItem(CommonItem, Object.keys(SYSTEM.ADVANTAGE_ROLLS)) {
   /** @inheritdoc */
@@ -79,9 +78,5 @@ export default class CtHackWeapon extends AdvantageItem(CommonItem, Object.keys(
 
   hasSizeUnequipped() {
     return this.size.unequipped > 0
-  }
-
-  hasDefaultImage() {
-    return this.parent.img === CtHackItem.DEFAULT_ICON
   }
 }

@@ -94,7 +94,6 @@ export default class CtHackItemSheet extends CtHackDocumentSheetMixin(sheets.Ite
       diceDamageValues: SYSTEM.DICE_DAMAGE_VALUES,
       typeLabel: game.i18n.localize(CONFIG.Item.typeLabels[this.document.type]),
       advantageRollOptions: this.document.system.constructor.advantageRollOptions,
-      hasDefaultImage: this.document.system.hasDefaultImage?.() ?? false,
       showDescription: this.isEditMode || this.document.system.hasDescription,
     })
     return context

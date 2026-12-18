@@ -95,7 +95,7 @@ export class Macros {
       }
 
       if (command !== null) {
-        await this.createMacro(slot, macroName, command, item.img)
+        await this.createMacro(slot, macroName, command, item.displayImg)
       }
     }
 

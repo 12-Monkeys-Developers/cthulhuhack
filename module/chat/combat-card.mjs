@@ -129,7 +129,7 @@ export class CombatCard {
     opponent = tokenDocument.actor
     const opponentInfo = CthackUtils.getActorInfo(opponent, tokenDocument)
     const victim = CthackUtils.getActorInfo(character, game.user.targets.first().document)
-    const attackInfo = { ...CombatCard.getAttackInfo(attack), img: attack.img, isFixed: !attack.system.hasDamageDice }
+    const attackInfo = { ...CombatCard.getAttackInfo(attack), img: attack.displayImg, isFixed: !attack.system.hasDamageDice }
     const choice = await CombatCard.chooseDefense({ opponent: opponentInfo, victim, attack: attackInfo })
     if (!choice) return null
 
@@ -231,7 +231,7 @@ export class CombatCard {
       attacks: attacks.map((a, index) => ({
         id: a.id,
         name: a.name,
-        img: a.img,
+        img: a.displayImg,
         formula: a.system.damageFormula,
         dieImg: RollDialog.getDieImage(a.system.damageFormula),
         isFixed: !a.system.hasDamageDice,
