@@ -364,9 +364,9 @@ export default class CtHackActor extends Actor {
     const existingItem = this._findSameItem({ ...itemData, type: "definition" })
     if (existingItem) return [existingItem]
 
-    // Durée complète au moment où l'état est appliqué
-    const max = itemData.system?.duration?.max
-    if (max) itemData = foundry.utils.mergeObject(itemData, { "system.duration.value": max }, { inplace: false })
+    // Durée complète au moment où l'état est appliqué, d'après son dé s'il en a un
+    const max = (await this._rollConditionDuration(itemData)) ?? itemData.system?.duration?.max
+    if (max) itemData = foundry.utils.mergeObject(itemData, { "system.duration": { value: max, max } }, { inplace: false })
 
     // Create the owned item, then its effect which keeps the id of the item
     const items = await this.createEmbeddedDocuments("Item", [itemData])
@@ -375,9 +375,30 @@ export default class CtHackActor extends Actor {
   }
 
   /**
+   * Roll the die of the duration of a condition, shown in the chat.
+   * @param {object} itemData The data of the condition
+   * @returns {Promise<number|undefined>} The duration, undefined for a condition without die
+   */
+  async _rollConditionDuration({ name, system }) {
+    const { formula, unit } = system?.duration ?? {}
+    if (!formula) return
+    if (!Roll.validate(formula)) {
+      ui.notifications.warn(game.i18n.format("CTHACK.Notifications.DurationInvalid", { name, formula }))
+      return
+    }
+    const roll = await new Roll(formula).evaluate()
+    const { label } = SYSTEM.DURATION_UNITS[unit] ?? SYSTEM.DURATION_UNITS.minute
+    await roll.toMessage({
+      speaker: ChatMessage.getSpeaker({ actor: this }),
+      flavor: game.i18n.format("CTHACK.DurationRoll", { name: foundry.utils.escapeHTML(name), unit: game.i18n.localize(label) }),
+    })
+    return Math.max(0, Math.floor(roll.total))
+  }
+
+  /**
    * Create the Active Effect shown on the token for an Out of Action, Temporary Insanity or Shock condition.
-   * Out of Action "Cracked bones" also lowers the physical saves; the disadvantage of the other Out of Action
-   * conditions is computed from the condition items (CharacterData#hasOutOfActionDisadvantage).
+   * Some conditions also lower saves (CtHackDefinition#effectChanges); the disadvantages are computed from the condition items
+   * (CharacterData#getDisadvantageConditions).
    * @param {CtHackItem} item The condition (definition item) of the actor
    */
   async _createActiveEffect(item) {
@@ -401,11 +422,8 @@ export default class CtHackActor extends Actor {
       tint: "#BB0022",
       flags: { [SYSTEM.id]: { conditionId: item.id } },
     }
-    if (key === "OOA-CRB") {
-      effectData.system = {
-        changes: ["str", "dex", "con"].map((save) => ({ key: `system.saves.${save}.value`, type: "add", value: "-4", phase: "initial", priority: 20 })),
-      }
-    }
+    const changes = item.system.effectChanges
+    if (changes.length) effectData.system = { changes }
 
     // Create the Active Effect
     return this.createEmbeddedDocuments("ActiveEffect", [effectData], { renderSheet: false })

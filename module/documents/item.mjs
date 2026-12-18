@@ -41,7 +41,12 @@ export default class CtHackItem extends Item {
     if (!effect) return
     const update = {}
     if (effect.name !== this.name) update.name = this.name
-    if (changed.system?.duration && effect.disabled !== this.system.isOver) update.disabled = this.system.isOver
+    if (changed.system?.duration) {
+      if (effect.disabled !== this.system.isOver) update.disabled = this.system.isOver
+      // Tremblements : le malus suit la durée restante
+      const changes = this.system.effectChanges
+      if (changes.length) update.system = { changes }
+    }
     if (!foundry.utils.isEmpty(update)) effect.update(update)
   }
 

@@ -25,6 +25,11 @@ system:
   definitionType: Shock
   key: SK-FAI
   creationDate: ''
+  duration:
+    value: 0
+    max: 0
+    unit: moment
+    formula: 1d2
   locked: true
 _key: '!items!bE6J5phXRLBiQMr7'
 

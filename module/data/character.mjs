@@ -216,6 +216,19 @@ export default class CtHackCharacter extends foundry.abstract.TypeDataModel {
   }
 
   /**
+   * The conditions which give a disadvantage to a roll : the Out of Action ones to every roll, and the ones with a disadvantage to this save.
+   * @param {string} rollType The type of the roll.
+   * @param {string} rollTarget The save of a save or of a weapon roll.
+   * @returns {CtHackItem[]}
+   */
+  getDisadvantageConditions(rollType, rollTarget) {
+    const isCheck = [ROLL_TYPE.SAVE, ROLL_TYPE.WEAPON].includes(rollType)
+    if (!isCheck && ![ROLL_TYPE.RESOURCE, ROLL_TYPE.SANITY].includes(rollType)) return []
+    const isSaveCondition = ({ system }) => isCheck && system.disadvantageSaves.has(rollTarget) && !system.isOver
+    return [...new Set([...this.disadvantageConditions, ...this.parent.itemTypes.definition.filter(isSaveCondition)])]
+  }
+
+  /**
    * Perform a roll based on the specified roll type and target.
    *
    * @param {string} rollType - The type of roll to perform (e.g., SAVE, WEAPON, RESOURCE, DAMAGE, MATERIAL, SANITY).
@@ -237,9 +250,10 @@ export default class CtHackCharacter extends foundry.abstract.TypeDataModel {
     if (options.askedByGM && ["-", "--"].includes(rollAdvantage)) {
       addReason(rollAdvantage === "--" ? "CTHACK.DoubleDisadvantage" : "CTHACK.Disadvantage", game.i18n.localize("CTHACK.Roll.reasonGM"))
     }
-    if ([ROLL_TYPE.SAVE, ROLL_TYPE.WEAPON, ROLL_TYPE.RESOURCE, ROLL_TYPE.SANITY].includes(rollType) && this.hasOutOfActionDisadvantage) {
+    const conditions = this.getDisadvantageConditions(rollType, rollTarget)
+    if (conditions.length) {
       rollAdvantage = CtHackRoll.addDisadvantage(rollAdvantage)
-      addReason("CTHACK.Disadvantage", this.disadvantageConditions.map((item) => item.name).join(", "))
+      addReason("CTHACK.Disadvantage", conditions.map((item) => item.name).join(", "))
     }
     // Armure lourde sans 15 en Force : Désavantage aux Sauvegardes de Dextérité, attaques à distance comprises
     if ([ROLL_TYPE.SAVE, ROLL_TYPE.WEAPON].includes(rollType) && rollTarget === "dex" && this.hasHeavyArmorDisadvantage) {

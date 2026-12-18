@@ -169,6 +169,10 @@
       }
     },
     "Duration": "Durée",
+    "DurationDie": "Dé",
+    "DurationDieHint": "Lancé quand l'état est appliqué à un personnage : le résultat devient la durée",
+    "DurationRoll": "{name} : durée en {unit}",
+    "DisadvantageSaves": "Désavantage à",
     "DurationUnitName": "Unité de durée",
     "DurationOver": "Terminé",
     "DurationUnit": {
@@ -503,6 +507,7 @@
     "Notifications": {
       "NoCharacter": "Aucun personnage ne vous est attribué : demandez au MJ de vous en attribuer un.",
       "AbilityHasAlready": "La capacité {abilityName} n'a pas la propriété multiple et est déjà présente.",
+      "DurationInvalid": "La durée « {formula} » de « {name} » n'est pas une formule de dés valide.",
       "ConditionHasAlready": "La condition « {name} » est déjà présente.",
       "ItemUnsupported": "« {name} » ne peut pas être ajouté ici.",
       "DropNeedsEditMode": "Passez la fiche en mode édition (interrupteur en haut à gauche) pour y déposer « {name} »."

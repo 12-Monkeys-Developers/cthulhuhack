@@ -23,6 +23,11 @@ system:
   definitionType: Shock
   key: SK-RAB
   creationDate: ''
+  duration:
+    value: 0
+    max: 0
+    unit: moment
+    formula: 1d3
   locked: true
 folder: null
 sort: 0

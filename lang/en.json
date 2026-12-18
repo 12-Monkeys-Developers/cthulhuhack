@@ -169,6 +169,10 @@
       }
     },
     "Duration": "Duration",
+    "DurationDie": "Die",
+    "DurationDieHint": "Rolled when the condition is applied to a character: the result becomes the duration",
+    "DurationRoll": "{name}: duration in {unit}",
+    "DisadvantageSaves": "Disadvantage to",
     "DurationUnitName": "Duration unit",
     "DurationOver": "Over",
     "DurationUnit": {
@@ -503,6 +507,7 @@
     "Notifications": {
       "NoCharacter": "No character is assigned to you: ask the GM to assign you one.",
       "AbilityHasAlready": "The ability {abilityName} has not the multiple property and already exists.",
+      "DurationInvalid": "The duration “{formula}” of “{name}” is not a valid dice formula.",
       "ConditionHasAlready": "The condition “{name}” is already there.",
       "ItemUnsupported": "“{name}” can not be added here.",
       "DropNeedsEditMode": "Switch the sheet to edit mode (toggle at the top left) to drop \"{name}\" on it."

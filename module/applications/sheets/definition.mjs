@@ -21,6 +21,7 @@ export default class CtHackDefinitionSheet extends CtHackItemSheet {
   async _prepareContext() {
     const context = await super._prepareContext()
     context.definitionTypes = SYSTEM.DEFINITION_TYPE
+    context.saveOptions = Object.values(SYSTEM.SAVES).map(({ id, label }) => ({ value: id, label: game.i18n.localize(label), group: game.i18n.localize("CTHACK.Saves") }))
     return context
   }
 }

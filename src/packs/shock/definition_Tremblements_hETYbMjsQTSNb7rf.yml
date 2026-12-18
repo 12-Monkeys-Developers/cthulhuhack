@@ -25,6 +25,11 @@ system:
   definitionType: Shock
   key: SK-SHA
   creationDate: ''
+  duration:
+    value: 0
+    max: 0
+    unit: moment
+    formula: 1d6
   locked: true
 _key: '!items!hETYbMjsQTSNb7rf'
 

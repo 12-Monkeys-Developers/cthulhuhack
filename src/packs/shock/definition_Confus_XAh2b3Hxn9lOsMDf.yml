@@ -25,6 +25,15 @@ system:
   definitionType: Shock
   key: SK-VAG
   creationDate: ''
+  duration:
+    value: 0
+    max: 0
+    unit: moment
+    formula: 1d6
+  disadvantageSaves:
+    - wis
+    - int
+    - cha
   locked: true
 _key: '!items!XAh2b3Hxn9lOsMDf'
 
