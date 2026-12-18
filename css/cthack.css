@@ -795,13 +795,17 @@ a.inline-roll {
 }
 #context-menu.cthack-context-menu {
   min-width: 220px;
-  padding: 4px 0;
+  padding: 0;
   font-family: var(--font-sans);
   color: var(--cthack-sheet-text-color);
   background: #1b1916;
   border: 1px solid #782e22;
   border-radius: 4px;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.7);
+}
+#context-menu.cthack-context-menu .context-items {
+  margin: 0;
+  padding: 4px 0;
 }
 #context-menu.cthack-context-menu .context-group {
   margin: 0;
@@ -842,13 +846,11 @@ a.inline-roll {
 #context-menu.cthack-context-menu.die-menu {
   min-width: 0;
   max-width: none;
-  padding: 4px;
 }
 #context-menu.cthack-context-menu.die-menu .context-items {
   display: flex;
   gap: 4px;
-  margin: 0;
-  padding: 0;
+  padding: 4px;
 }
 #context-menu.cthack-context-menu.die-menu .context-item {
   justify-content: center;

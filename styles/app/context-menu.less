@@ -1,13 +1,18 @@
 // Menu du clic droit des fiches : Foundry l'ajoute à la fin de la page, hors de la fiche
 #context-menu.cthack-context-menu {
   min-width: 220px;
-  padding: 4px 0;
+  padding: 0; // Foundry l'annule pendant l'animation d'ouverture, puis la rétablit d'un coup : la marge est sur la liste
   font-family: var(--font-sans);
   color: var(--cthack-sheet-text-color);
   background: #1b1916;
   border: 1px solid #782e22;
   border-radius: 4px;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.7);
+
+  .context-items {
+    margin: 0;
+    padding: 4px 0;
+  }
 
   .context-group {
     margin: 0;
@@ -52,13 +57,11 @@
 #context-menu.cthack-context-menu.die-menu {
   min-width: 0;
   max-width: none;
-  padding: 4px;
 
   .context-items {
     display: flex;
     gap: 4px;
-    margin: 0;
-    padding: 0;
+    padding: 4px;
   }
 
   .context-item {
