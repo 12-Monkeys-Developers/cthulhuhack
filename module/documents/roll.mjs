@@ -238,19 +238,6 @@ export default class CtHackRoll extends Roll {
 
     const rollModes = CONFIG.ChatMessage.modes
     const defaultRollMode = game.settings.get("core", "messageMode") ?? CONST.DICE_ROLL_MODES.PUBLIC
-    const choiceModificateur = {
-      0: "0",
-      "-1": "-1",
-      "-2": "-2",
-      "-3": "-3",
-      "-4": "-4",
-      "-5": "-5",
-      "-6": "-6",
-      "-7": "-7",
-      "-8": "-8",
-      "-9": "-9",
-      "-10": "-10",
-    }
 
     let damageDice
 
@@ -281,6 +268,10 @@ export default class CtHackRoll extends Roll {
       if (displayOpponentMalus) malus = targetInfo.malus.toString()
       else targetMalus = targetInfo.malus.toString()
     }
+
+    // De +10 à -10, plus le malus de l'Opposant s'il en sort (Shoggoth : -11). Un tableau : un objet rangerait les clés positives en premier
+    const modifiers = new Set(Array.fromRange(21, -10)).add(parseInt(malus, 10))
+    const choiceModificateur = [...modifiers].sort((a, b) => b - a).map((value) => ({ value: String(value), label: value ? value.signedString() : "0" }))
 
     if (options.rollType === ROLL_TYPE.DAMAGE && targetInfo?.type === "opponent") {
       targetArmor = targetInfo.armor.toString()

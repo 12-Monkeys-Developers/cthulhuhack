@@ -44,13 +44,13 @@
             <summary>
               {{localize "CTHACK.Card.threshold"}} {{system.check.threshold}} =
               {{system.label}} {{system.check.base}}
-              {{#if system.check.adversity}}{{numberFormat system.check.adversity sign=true}} {{localize "CTHACK.Roll.adversite"}}{{/if}}
+              {{#if system.check.adversity}}{{numberFormat system.check.adversity sign=true}} {{localize "CTHACK.Label.modificateur"}}{{/if}}
               {{#if showHiddenMalus}}{{numberFormat system.check.hiddenMalus sign=true}} <i class="fa-solid fa-eye-slash"></i>{{/if}}
             </summary>
             <ul>
               <li><span>{{system.label}}</span><span>{{system.check.base}}</span></li>
               {{#if system.check.adversity}}
-                <li><span>{{localize "CTHACK.Roll.adversite"}}{{#if target}} ({{target.name}}){{/if}}</span><span>{{numberFormat system.check.adversity sign=true}}</span></li>
+                <li><span>{{localize "CTHACK.Label.modificateur"}}{{#if target}} ({{target.name}}){{/if}}</span><span>{{numberFormat system.check.adversity sign=true}}</span></li>
               {{/if}}
               {{#if showHiddenMalus}}
                 <li class="gm-only" data-tooltip="{{localize 'CTHACK.Card.hiddenMalusHint'}}"><span><i class="fa-solid fa-eye-slash"></i> {{localize "CTHACK.Card.hiddenMalus"}}</span><span>{{numberFormat system.check.hiddenMalus sign=true}}</span></li>
