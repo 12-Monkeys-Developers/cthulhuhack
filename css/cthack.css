@@ -2047,6 +2047,7 @@ a.inline-roll {
   line-height: 1.1;
 }
 .cthack.sheet.actor.opponent .chip input[type="number"],
+.cthack.sheet.actor.opponent .chip input[type="text"],
 .cthack.sheet.actor.opponent .chip select {
   width: 56px;
   height: 26px;

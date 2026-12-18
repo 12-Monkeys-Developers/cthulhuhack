@@ -59,12 +59,12 @@
         <b>{{system.armor}}</b>
       {{/if}}
     </div>
-    <div class="chip" data-tooltip="{{localize 'CTHACK.OpponentTouchMalus'}}">
+    <div class="chip" data-tooltip="{{localize (ifThen unlocked 'CTHACK.OpponentTouchMalusHint' 'CTHACK.OpponentTouchMalus')}}">
       <span class="sheet-label">{{localize "CTHACK.OpponentTouchMalusShort"}}</span>
       {{#if unlocked}}
-        {{formInput systemFields.malus value=system.malus name="system.malus" aria=(object label=(localize "CTHACK.OpponentTouchMalus"))}}
+        <input type="text" name="system.malus" value="{{malus}}" autocomplete="off" aria-label="{{localize 'CTHACK.OpponentTouchMalus'}}">
       {{else}}
-        <b>{{system.malus}}</b>
+        <b>{{malus}}</b>
       {{/if}}
     </div>
   </div>

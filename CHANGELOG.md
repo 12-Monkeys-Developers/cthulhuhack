@@ -23,6 +23,7 @@
 - Fenêtre de jet : le malus devient un modificateur, de +10 à -10. Le malus d'un Opposant au-delà de -10 (Shoggoth) est pris en compte. Corrige https://github.com/12-Monkeys-Developers/cthulhuhack/issues/43
 - Capacités appliquées par les jets : Ambitieux (+2 au seuil avec un Désavantage), Soigneux et Profiteur amélioré (Avantage aux tests de Matériel), Verbe blessant (attaque avec le Charisme). Sept capacités du compendium français corrigées. Corrige https://github.com/12-Monkeys-Developers/cthulhuhack/issues/44
 - Attaque et défense contre un Opposant : un 1 naturel est une réussite critique et double les dégâts infligés, un 20 naturel est un échec critique et double les dégâts subis, avant l'armure. https://github.com/12-Monkeys-Developers/cthulhuhack/issues/45
+- Fiche d'Opposant : un malus au toucher saisi sans signe devient négatif (5 donne -5). Corrige https://github.com/12-Monkeys-Developers/cthulhuhack/issues/46
 - Fenêtres de jet et d'attaque redessinées dans le style des fiches : seuil ou dé en grand, dé de dégâts affiché pour une attaque armée ou sans arme, modificateurs avec leur origine, cinq boutons d'avantage à la place de la glissière, et une phrase qui explique le jet. Mêmes fenêtres pour l'attaque d'un adversaire : la défense du personnage indique l'attaque subie et ses dégâts
 - Attaque d'un adversaire sans personnage ciblé : les dégâts se lancent, comme pour un personnage, au lieu d'être refusés. Dans un combat, l'attaque est décomptée du round
 - Carte de dégâts : pas de bouton d'application quand l'armure absorbe tous les dégâts

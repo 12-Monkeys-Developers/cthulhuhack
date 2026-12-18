@@ -410,6 +410,7 @@
     "OpponentArmor": "Armor Points",
     "OpponentArmorShort": "AP",
     "OpponentTouchMalus": "Touch Penalty",
+    "OpponentTouchMalusHint": "Touch Penalty: 5 becomes -5. Write +1 for a bonus to the attackers, very rare.",
     "OpponentTouchMalusShort": "Penalty",
     "OpponentAttacks": "Attacks",
     "OpponentMagics": "Magic",

@@ -147,6 +147,7 @@ export default class CtHackOpponentSheet extends CtHackActorSheet {
     })
     context.hasShortDescription = !!this.document.system.shortDescription
     context.opponentHitDice = SYSTEM.OPPONENT_HIT_DICE
+    context.malus = CtHackOpponentSheet.#formatMalus(this.document.system.malus)
 
     return context
   }
@@ -182,6 +183,40 @@ export default class CtHackOpponentSheet extends CtHackActorSheet {
   }
 
   /**
+   * The malus as it is written in its field : a rare positive one keeps its sign, see #parseMalus.
+   * @param {number} malus
+   * @returns {string}
+   */
+  static #formatMalus(malus) {
+    return malus > 0 ? `+${malus}` : String(malus)
+  }
+
+  /**
+   * Read the malus : a number without sign is a malus, so 5 means -5. Only an explicit plus gives a bonus to the attackers.
+   * @param {string} text
+   * @param {number} fallback The malus kept when the text is not a number
+   * @returns {number}
+   */
+  static #parseMalus(text, fallback) {
+    const value = text.replace(/\s/g, "").replace("−", "-").replace(",", ".")
+    const number = Number(value)
+    if (value === "" || !Number.isFinite(number) || number === 0) return Number.isFinite(number) ? 0 : fallback
+    return value.startsWith("+") ? number : -Math.abs(number)
+  }
+
+  /** @override */
+  _processFormData(event, form, formData) {
+    const submitData = super._processFormData(event, form, formData)
+    const input = form.elements["system.malus"]
+    if (input && submitData.system?.malus !== undefined) {
+      submitData.system.malus = CtHackOpponentSheet.#parseMalus(input.value, this.document.system.malus)
+      // Sans changement de valeur la fiche n'est pas redessinée : le champ montre quand même la valeur retenue
+      input.value = CtHackOpponentSheet.#formatMalus(submitData.system.malus)
+    }
+    return submitData
+  }
+
+  /**
    * Intercept form submission to compute derived values when hitDice changes.
    * @override
    */
@@ -197,7 +232,7 @@ export default class CtHackOpponentSheet extends CtHackActorSheet {
       submitData.system.hp ??= {}
       submitData.system.hp.max = newMax
       submitData.system.hp.value = Math.clamp(newMax - wound, 0, newMax)
-      submitData.system.malus = -1 * (newHitDice - 1)
+      submitData.system.malus = 1 - newHitDice
     }
     return submitData
   }

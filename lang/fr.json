@@ -410,6 +410,7 @@
     "OpponentArmor": "Points d'Armure",
     "OpponentArmorShort": "PA",
     "OpponentTouchMalus": "Malus au toucher",
+    "OpponentTouchMalusHint": "Malus au toucher : 5 devient -5. Écrivez +1 pour un bonus aux attaquants, très rare.",
     "OpponentTouchMalusShort": "Malus",
     "OpponentAttacks": "Attaques",
     "OpponentMagics": "Magie",
