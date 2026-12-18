@@ -614,8 +614,16 @@ export default class CtHackRoll extends Roll {
     await roll.evaluate()
 
     let resultType
+    // Attaque ou défense contre un Opposant : un 1 naturel est une réussite critique, un 20 naturel un échec critique, quel que soit le seuil
+    let critical = ""
     if (options.rollType === ROLL_TYPE.SAVE || options.rollType === ROLL_TYPE.WEAPON) {
       resultType = roll.total <= treshold ? "success" : "failure"
+      const isAttack = !!rollContext.attack && targetInfo?.type === "opponent"
+      if (isAttack || options.isDefense) {
+        // La formule ne contient que le d20 : le total est le dé conservé
+        if (roll.total === 1) critical = resultType = "success"
+        else if (roll.total === 20) critical = resultType = "failure"
+      }
     } else if (options.rollType === ROLL_TYPE.RESOURCE) {
       resultType = roll.total === 1 || roll.total === 2 ? "failure" : "success"
     } else if (options.rollType === ROLL_TYPE.MATERIAL) {
@@ -632,6 +640,7 @@ export default class CtHackRoll extends Roll {
 
     if (SYSTEM.debug) console.debug("roll", roll)
     roll.options.resultType = resultType
+    roll.options.critical = critical
     roll.options.treshold = treshold
     roll.options.introText = roll._createIntroText()
     roll.options.introTextTooltip = roll._createIntroTextTooltip()
@@ -858,6 +867,7 @@ export default class CtHackRoll extends Roll {
       advantages: ["avantage", "doubleAvantage"].includes(this.avantages) ? (this.options.advantages ?? []) : [],
       disadvantages: ["desavantage", "doubleDesavantage"].includes(this.avantages) ? (this.options.disadvantages ?? []) : [],
       result: this.resultType ?? "",
+      critical: this.options.critical ?? "",
     }
     if (this.isSave || this.isWeapon) {
       const hiddenMalus = parseInt(this.options.targetMalus, 10) || 0
@@ -885,9 +895,11 @@ export default class CtHackRoll extends Roll {
    * @param {"character"|"opponent"} options.side Who deals the damage.
    * @param {string} options.source The name of the damage or of the attack.
    * @param {Object|null} options.target The target data of the card.
+   * @param {boolean} [options.isCritical] A natural 1 of the character who hits, or a natural 20 of the one who is hit : the damage is doubled, before the armor.
    * @returns {Object} The damage data of the card.
    */
-  static computeDamage(roll, { side, source, target }) {
+  static computeDamage(roll, { side, source, target, isCritical = false }) {
+    const multiplier = isCritical ? 2 : 1
     let armor = 0
     if (side === "character" && target?.type === "opponent") armor = target.armor ?? 0
     // Armure du personnage blessé : sa meilleure protection portée et son bonus temporaire, lus au moment des dégâts
@@ -897,8 +909,9 @@ export default class CtHackRoll extends Roll {
       source,
       formula: roll.formula,
       total: roll.total,
+      multiplier,
       armor,
-      real: Math.max(0, roll.total - armor),
+      real: Math.max(0, roll.total * multiplier - armor),
       applied: false,
       hpBefore: null,
       hpAfter: null,

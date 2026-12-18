@@ -76,6 +76,9 @@ export default class CtHackChatMessage extends ChatMessage {
       isCombat: system.isCombat,
       result: system.result,
       isSuccess: system.result === "success",
+      resultLabel: system.result ? game.i18n.localize(system.isCritical ? `CTHACK.Roll.critical${system.result.capitalize()}` : `CTHACK.Roll.${system.result}`) : "",
+      // Un critique l'emporte sur le seuil : pas de signe de comparaison quand il le contredit
+      showCompare: !system.isCritical || mainRoll?.total <= system.check.threshold === (system.result === "success"),
       mainDice: CtHackChatMessage._getDiceResults(mainRoll),
       mainTotal: mainRoll?.total,
       mainFormula: mainRoll?.formula,
@@ -127,6 +130,8 @@ export default class CtHackChatMessage extends ChatMessage {
     const victim = system.victim
     return {
       ...damage,
+      isDoubled: damage.multiplier > 1,
+      doubled: damage.total * damage.multiplier,
       dice: CtHackChatMessage._getDiceResults(roll),
       isFixed: roll.dice.length === 0,
       fromOpponent,

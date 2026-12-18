@@ -367,7 +367,7 @@ export default class CtHackCharacter extends foundry.abstract.TypeDataModel {
     // Défense contre une attaque d'Opposant : l'échec inflige les dégâts de cette attaque
     let defenseRoll
     if (rollOptions.defenseAttack) {
-      const defense = await CombatCard.resolveDefense(roll.resultType, rollOptions.defenseAttack, CthackUtils.getActorInfo(this.parent))
+      const defense = await CombatCard.resolveDefense(roll.resultType, rollOptions.defenseAttack, CthackUtils.getActorInfo(this.parent), !!roll.options.critical)
       Object.assign(system, defense.system)
       defenseRoll = defense.roll
     }

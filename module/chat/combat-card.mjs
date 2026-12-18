@@ -32,6 +32,7 @@ export class CombatCard {
       side: "character",
       source: game.i18n.localize(`CTHACK.Character.damage.${damageId}`),
       target: system.target,
+      isCritical: system.isCritical,
     })
     await CombatCard.updateCard(message, { combat: COMBAT_STATUS.RESOLVED, damage }, roll)
   }
@@ -52,7 +53,7 @@ export class CombatCard {
       await CombatCard.updateCard(message, { combat: COMBAT_STATUS.AWAITING_OPPONENT_DICE, opponentAttack: CombatCard.getAttackInfo(attack) })
       return
     }
-    await CombatCard.updateCard(message, ...(await CombatCard.fixedDamage(attack, system.actor)))
+    await CombatCard.updateCard(message, ...(await CombatCard.fixedDamage(attack, system.actor, system.isCritical)))
   }
 
   /**
@@ -64,7 +65,7 @@ export class CombatCard {
     const system = message.system
     if (!system.canRollOpponentDice()) return
     const roll = await new Roll(system.opponentAttack.formula).evaluate()
-    const damage = CtHackRoll.computeDamage(roll, { side: "opponent", source: system.opponentAttack.name, target: system.actor })
+    const damage = CtHackRoll.computeDamage(roll, { side: "opponent", source: system.opponentAttack.name, target: system.actor, isCritical: system.isCritical })
     await CombatCard.updateCard(message, { combat: COMBAT_STATUS.RESOLVED, damage }, roll)
   }
 
@@ -72,11 +73,12 @@ export class CombatCard {
    * The damage of an attack without damage dice : a constant roll, displayed as the other damage rolls.
    * @param {Item} attack The attack of the opponent.
    * @param {Object} victim The participant who takes the damage.
+   * @param {boolean} [isCritical] Is the damage doubled.
    * @returns {Promise<[Object, Roll]>} The card changes and the roll.
    */
-  static async fixedDamage(attack, victim) {
+  static async fixedDamage(attack, victim, isCritical = false) {
     const roll = await new Roll(attack.system.damageFormula).evaluate()
-    const damage = CtHackRoll.computeDamage(roll, { side: "opponent", source: attack.name, target: victim })
+    const damage = CtHackRoll.computeDamage(roll, { side: "opponent", source: attack.name, target: victim, isCritical })
     return [{ combat: COMBAT_STATUS.RESOLVED, damage }, roll]
   }
 
@@ -95,15 +97,16 @@ export class CombatCard {
    * @param {string} resultType The result of the save : success or failure.
    * @param {Item} attack The attack of the opponent.
    * @param {Object} victim The defending character.
+   * @param {boolean} [isCritical] Is the save a critical one : on a failure, the damage is doubled.
    * @returns {Promise<{system: Object, roll: Roll|undefined}>} The card data and the fixed damage roll, if any.
    */
-  static async resolveDefense(resultType, attack, victim) {
+  static async resolveDefense(resultType, attack, victim, isCritical = false) {
     const system = { defense: true, opponentAttack: CombatCard.getAttackInfo(attack) }
     if (resultType === "success") return { system: { ...system, combat: COMBAT_STATUS.NO_DAMAGE } }
     // Santé en Dés de vie : le personnage fait directement son jet de Dé de vie
     if (game.settings.get("cthack", "HealthDisplay") === "hd") return { system: { ...system, combat: COMBAT_STATUS.AWAITING_HIT_DICE } }
     if (attack.system.hasDamageDice) return { system: { ...system, combat: COMBAT_STATUS.AWAITING_OPPONENT_DICE } }
-    const [changes, roll] = await CombatCard.fixedDamage(attack, victim)
+    const [changes, roll] = await CombatCard.fixedDamage(attack, victim, isCritical)
     return { system: { ...system, ...changes }, roll }
   }
 

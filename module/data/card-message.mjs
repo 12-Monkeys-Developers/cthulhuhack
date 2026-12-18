@@ -64,6 +64,8 @@ export default class CtHackCardMessage extends foundry.abstract.TypeDataModel {
       // Disadvantage : its reasons (heavy armor, condition, GM)
       disadvantages: new fields.ArrayField(new fields.StringField()),
       result: new fields.StringField({ required: true, blank: true, choices: ["", "success", "failure"], initial: "" }),
+      // Attack or defense against an opponent : natural 1 (success) or natural 20 (failure)
+      critical: new fields.StringField({ required: true, blank: true, choices: ["", "success", "failure"], initial: "" }),
       // Resource, material or sanity roll : dice lost on a failure
       resource: new fields.SchemaField({
         from: new fields.StringField({ required: true, blank: true, initial: "" }),
@@ -89,6 +91,8 @@ export default class CtHackCardMessage extends foundry.abstract.TypeDataModel {
           source: new fields.StringField({ required: true, blank: true, initial: "" }),
           formula: new fields.StringField({ required: true, blank: true, initial: "" }),
           total: new fields.NumberField({ required: true, nullable: false, initial: 0 }),
+          // 2 for a critical : the damage is doubled before the armor
+          multiplier: new fields.NumberField({ required: true, nullable: false, integer: true, min: 1, initial: 1 }),
           armor: new fields.NumberField({ required: true, nullable: false, min: 0, initial: 0 }),
           real: new fields.NumberField({ required: true, nullable: false, min: 0, initial: 0 }),
           applied: new fields.BooleanField({ required: true, initial: false }),
@@ -119,6 +123,11 @@ export default class CtHackCardMessage extends foundry.abstract.TypeDataModel {
   /** @type {boolean} Is it a combat card : weapon roll then damage on the same card */
   get isCombat() {
     return this.combat !== COMBAT_STATUS.NONE
+  }
+
+  /** @type {boolean} Is it a critical success or failure : the damage of the card is doubled */
+  get isCritical() {
+    return this.critical !== ""
   }
 
   /** @type {boolean} Is the declared attack unarmed */

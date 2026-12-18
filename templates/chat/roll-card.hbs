@@ -29,7 +29,7 @@
           {{> "cthack.card-dice" dice=mainDice}}
           <div class="card-versus">
             <span class="card-roll-total">{{mainTotal}}</span>
-            <span class="card-compare">{{#if isSuccess}}≤{{else}}&gt;{{/if}}</span>
+            <span class="card-compare">{{#if showCompare}}{{#if isSuccess}}≤{{else}}&gt;{{/if}}{{else}}/{{/if}}</span>
             <span class="card-threshold" data-tooltip="{{localize 'CTHACK.Card.finalThreshold'}}">{{#if hideThreshold}}?{{else}}{{system.check.threshold}}{{/if}}</span>
           </div>
         </div>
@@ -67,7 +67,7 @@
           <div class="card-breakdown">{{localize "CTHACK.Card.threshold"}} {{system.check.threshold}} : {{system.label}}</div>
         {{/if}}
       {{/if}}
-      <div class="card-result">{{#if isPrivate}}?{{else}}{{#if isSuccess}}{{localize "CTHACK.Roll.success"}}{{else}}{{localize "CTHACK.Roll.failure"}}{{/if}}{{/if}}</div>
+      <div class="card-result{{#if (and system.isCritical (not isPrivate))}} is-critical{{/if}}">{{#if isPrivate}}?{{else}}{{resultLabel}}{{/if}}</div>
     </section>
   {{/if}}
 

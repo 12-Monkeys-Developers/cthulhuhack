@@ -212,6 +212,11 @@
     font-size: var(--cthack-fs-sm);
   }
 
+  .card-multiplier {
+    font-size: var(--cthack-fs-md);
+    font-weight: bold;
+  }
+
   .card-formula {
     font-size: var(--cthack-fs-sm);
     color: var(--card-muted);
@@ -277,6 +282,13 @@
   &.failure > .card-check .card-result {
     border-color: var(--card-failure-edge);
     background: var(--card-failure);
+  }
+
+  // Critique : bandeau cerclé et en gras
+  .card-result.is-critical {
+    font-weight: bold;
+    outline: 1px solid currentColor;
+    outline-offset: -3px;
   }
 
   .card-resource-lost {

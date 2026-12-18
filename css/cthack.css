@@ -3111,6 +3111,10 @@ a.inline-roll {
   color: var(--card-muted);
   font-size: var(--cthack-fs-sm);
 }
+.chat-message .cthack-card .card-multiplier {
+  font-size: var(--cthack-fs-md);
+  font-weight: bold;
+}
 .chat-message .cthack-card .card-formula {
   font-size: var(--cthack-fs-sm);
   color: var(--card-muted);
@@ -3167,6 +3171,11 @@ a.inline-roll {
 .chat-message .cthack-card.failure > .card-check .card-result {
   border-color: var(--card-failure-edge);
   background: var(--card-failure);
+}
+.chat-message .cthack-card .card-result.is-critical {
+  font-weight: bold;
+  outline: 1px solid currentColor;
+  outline-offset: -3px;
 }
 .chat-message .cthack-card .card-resource-lost {
   font-size: var(--cthack-fs-sm);

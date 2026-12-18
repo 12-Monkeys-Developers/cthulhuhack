@@ -14,12 +14,18 @@
       {{/if}}
       <div class="card-versus">
         <span class="card-roll-total">{{damage.total}}</span>
+        {{#if damage.isDoubled}}
+          <span class="card-multiplier" data-tooltip="{{localize 'CTHACK.Card.criticalDamage'}}">×{{damage.multiplier}}</span>
+        {{/if}}
         {{#if damage.showArmor}}
           <span class="card-armor" data-tooltip="{{localize 'CTHACK.Card.armor'}}"><i class="fa-solid fa-shield-halved"></i> −{{damage.armor}}</span>
         {{/if}}
         {{#if damage.showReal}}
           <span class="card-compare">=</span>
           <span class="card-real" data-tooltip="{{localize 'CTHACK.Card.realDamage'}}">{{damage.real}}</span>
+        {{else if damage.isDoubled}}
+          <span class="card-compare">=</span>
+          <span class="card-real">{{damage.doubled}}</span>
         {{/if}}
       </div>
     </div>
