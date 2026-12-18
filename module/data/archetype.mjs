@@ -30,6 +30,7 @@ export default class CtHackArchetype extends CommonItem {
       initial: "d6",
     })
     schema.hitpoints = new fields.StringField({ required: true, nullable: false, initial: "d6" })
+    // Richesse de départ de la 1re édition : plus affichée, gardée pour les mondes et les modules qui la lisent
     schema.wealthStart = new fields.StringField({
       required: true,
       nullable: false,

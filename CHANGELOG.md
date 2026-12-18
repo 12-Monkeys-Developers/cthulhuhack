@@ -18,6 +18,7 @@
 - Fenêtre de jet : un modificateur au texte long tient sur une ligne, avec le texte complet en infobulle. Corrige https://github.com/12-Monkeys-Developers/cthulhuhack/issues/38
 - Carte de dégâts : quand l'armure absorbe tout, la carte le dit au MJ, et aux joueurs si la victime est un personnage. Corrige https://github.com/12-Monkeys-Developers/cthulhuhack/issues/39
 - Carte de dégâts : la mention « Dégâts appliqués » n'est plus visible que du MJ. Corrige https://github.com/12-Monkeys-Developers/cthulhuhack/issues/40
+- Fiche d'archétype : la Richesse de départ, reliquat de la 1re édition, n'est plus affichée ; sa valeur reste enregistrée. Corrige https://github.com/12-Monkeys-Developers/cthulhuhack/issues/41
 - Fenêtres de jet et d'attaque redessinées dans le style des fiches : seuil ou dé en grand, dé de dégâts affiché pour une attaque armée ou sans arme, modificateurs avec leur origine, cinq boutons d'avantage à la place de la glissière, et une phrase qui explique le jet. Mêmes fenêtres pour l'attaque d'un adversaire : la défense du personnage indique l'attaque subie et ses dégâts
 - Attaque d'un adversaire sans personnage ciblé : les dégâts se lancent, comme pour un personnage, au lieu d'être refusés. Dans un combat, l'attaque est décomptée du round
 - Carte de dégâts : pas de bouton d'application quand l'armure absorbe tous les dégâts

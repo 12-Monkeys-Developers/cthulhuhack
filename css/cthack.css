@@ -2308,6 +2308,9 @@ a.inline-roll {
   margin: 0;
   line-height: 1.2;
 }
+.cthack.sheet.item .sheet-props .form-group.is-wide > .form-fields {
+  grid-column: 2 / -1;
+}
 .cthack.sheet.item .sheet-props .sheet-value,
 .cthack.sheet.item .sheet-props .form-group > .form-fields {
   display: flex;
@@ -2321,7 +2324,7 @@ a.inline-roll {
   line-height: 1.35;
 }
 .cthack.sheet.item .sheet-props .form-group > .hint {
-  grid-column: -2;
+  grid-column: 2 / -1;
   margin: 0 0 4px;
 }
 .cthack.sheet.item .sheet-props .form-group.grow input {

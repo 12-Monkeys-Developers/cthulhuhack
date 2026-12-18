@@ -221,6 +221,11 @@
       line-height: 1.2;
     }
 
+    // Seul sur sa ligne, dans les deux colonnes de l'archétype
+    .form-group.is-wide > .form-fields {
+      grid-column: ~"2 / -1";
+    }
+
     .sheet-value,
     .form-group > .form-fields {
       display: flex;
@@ -235,7 +240,7 @@
     }
 
     .form-group > .hint {
-      grid-column: 2 / -1;
+      grid-column: ~"2 / -1";
       margin: 0 0 4px;
     }
 

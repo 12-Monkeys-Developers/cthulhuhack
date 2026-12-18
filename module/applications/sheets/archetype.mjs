@@ -18,11 +18,4 @@ export default class CtHackArchetypeSheet extends CtHackItemSheet {
       template: "systems/cthack/templates/sheets/archetype.hbs",
     },
   }
-
-  /** @override */
-  async _prepareContext() {
-    const context = await super._prepareContext()
-    context.wealthStart = SYSTEM.WEALTH_START
-    return context
-  }
 }
