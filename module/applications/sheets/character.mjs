@@ -1,5 +1,5 @@
 import CtHackActorSheet from "./actor.mjs"
-import { SIZE_ICONS, changeItemSize, getSizeLabel, removeCondition } from "../item-actions.mjs"
+import { changeItemSize, getSizeDisplay, removeCondition } from "../item-actions.mjs"
 
 const { ux } = foundry.applications
 
@@ -277,6 +277,9 @@ export default class CtHackCharacterSheet extends CtHackActorSheet {
     // Encumbrance
     context.isEncumbranceEnabled = game.settings.get("cthack", "useSize")
 
+    // Status button of the equipment
+    for (const item of [...context.weapons, ...context.otheritems]) Object.assign(item, getSizeDisplay(item))
+
     if (this.isCompact) {
       const { hp } = this.document.system
       context.hpPercent = hp.max > 0 ? Math.clamp(Math.round((100 * hp.value) / hp.max), 0, 100) : 0
@@ -285,12 +288,6 @@ export default class CtHackCharacterSheet extends CtHackActorSheet {
         { label: "CTHACK.Manager.Weapons", isWeapons: true, items: context.weapons },
         { label: "CTHACK.Manager.Objects", items: context.otheritems },
       ].filter(({ items }) => items.length)
-      for (const { items } of context.equipmentGroups) {
-        for (const item of items) {
-          item.sizeIcon = SIZE_ICONS[item.system.size.status]
-          item.sizeLabel = getSizeLabel(item)
-        }
-      }
     }
 
     // Pre-computed saves context for formInput (Handlebars can't do dynamic schema lookups)
@@ -600,7 +597,7 @@ export default class CtHackCharacterSheet extends CtHackActorSheet {
   }
 
   /**
-   * Handle changing the status of an item: equipped, unequipped, home.
+   * Handle changing the status of an item: equipped, unequipped, home (only for a Protection, and without home, when the Size setting is off).
    * @param {PointerEvent} event
    * @param {HTMLElement} target
    */

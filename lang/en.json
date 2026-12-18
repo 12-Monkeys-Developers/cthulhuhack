@@ -452,6 +452,8 @@
       "Div": "Dive",
       "Scr": "Scream"
     },
+    "ContextMenuEquip": "Equip",
+    "ContextMenuUnequip": "Unequip",
     "ContextMenuEdit": "Edit",
     "ContextMenuDelete": "Delete",
     "ContextMenuUse": "Spend one use",

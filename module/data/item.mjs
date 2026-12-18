@@ -63,9 +63,9 @@ export default class CtHackItemData extends AdvantageItem(CommonItem, Object.key
     return this.isProtection && this.heavy
   }
 
-  /** @type {boolean} Does the object count for its owner : always without the Size setting, else only when equipped */
+  /** @type {boolean} Does the object count for its owner : a Protection only when equipped, as any object with the Size setting */
   get isWorn() {
-    return !game.settings.get("cthack", "useSize") || this.size.status === SYSTEM.SIZE.equipped.id
+    return (!this.isProtection && !game.settings.get("cthack", "useSize")) || this.size.status === SYSTEM.SIZE.equipped.id
   }
 
   get isDice() {

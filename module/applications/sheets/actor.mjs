@@ -1,6 +1,7 @@
 import { CtHackDocumentSheetMixin } from "../api/_module.mjs"
 import { SearchChat } from "../research.mjs"
 import { createDieMenu, getDieMenuItems } from "../die-menu.mjs"
+import { hasSizeStatus, toggleEquipped } from "../item-actions.mjs"
 
 const { sheets, ux } = foundry.applications
 
@@ -166,6 +167,8 @@ export default class CtHackActorSheet extends CtHackDocumentSheetMixin(sheets.Ac
       onClick: (event, li) => onClick(getItem(li)),
     })
     const hasChat = (item) => this.document.type === "character" && item.system.hasDescription
+    const canEquip = (item) => this.document.type === "character" && hasSizeStatus(item)
+    const isEquipped = (item) => item.system.size.status === SYSTEM.SIZE.equipped.id
 
     return [
       entry(
@@ -198,6 +201,8 @@ export default class CtHackActorSheet extends CtHackDocumentSheetMixin(sheets.Ac
         (item) => hasChat(item) && !game.user.isGM,
         (item) => item.sendToChat({ whisper: ChatMessage.getWhisperRecipients("GM").map((u) => u.id) }),
       ),
+      entry("manage", "CTHACK.ContextMenuEquip", "fa-user-shield", (item) => canEquip(item) && !isEquipped(item), toggleEquipped),
+      entry("manage", "CTHACK.ContextMenuUnequip", "fa-suitcase", (item) => canEquip(item) && isEquipped(item), toggleEquipped),
       entry(
         "manage",
         "CTHACK.ContextMenuEdit",

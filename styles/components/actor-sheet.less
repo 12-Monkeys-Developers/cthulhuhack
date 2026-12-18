@@ -308,6 +308,17 @@
     }
   }
 
+  // Protection non équipée : elle ne compte pas
+  .item.is-unworn .item-line > :not(.item-size, .step) {
+    opacity: 0.5;
+  }
+
+  .item-line .item-size {
+    width: 28px;
+    height: 28px;
+    font-size: var(--cthack-fs-sm);
+  }
+
   // Dé épuisé
   .item-dice.is-empty {
     opacity: 0.5;

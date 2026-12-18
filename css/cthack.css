@@ -1367,6 +1367,14 @@ a.inline-roll {
   line-height: 1.25;
   color: var(--cthack-sheet-label-color);
 }
+.cthack.sheet.actor .item.is-unworn .item-line > :not(.item-size, .step) {
+  opacity: 0.5;
+}
+.cthack.sheet.actor .item-line .item-size {
+  width: 28px;
+  height: 28px;
+  font-size: var(--cthack-fs-sm);
+}
 .cthack.sheet.actor .item-dice.is-empty {
   opacity: 0.5;
 }

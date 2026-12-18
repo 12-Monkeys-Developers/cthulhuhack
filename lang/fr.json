@@ -452,6 +452,8 @@
       "Div": "Frayeur",
       "Scr": "Hurlement"
     },
+    "ContextMenuEquip": "Équiper",
+    "ContextMenuUnequip": "Déséquiper",
     "ContextMenuEdit": "Modifier",
     "ContextMenuDelete": "Supprimer",
     "ContextMenuUse": "Dépenser une utilisation",

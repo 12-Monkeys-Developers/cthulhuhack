@@ -283,7 +283,7 @@ export default class CtHackActor extends Actor {
 
   /**
    * Advantages given by the abilities, objects and weapons of the character for a save or a resource roll.
-   * With the Size setting, an object only gives its advantage when it is equipped. An ability owned several times counts once.
+   * A Protection, and any object or weapon with the Size setting, only gives its advantage when it is equipped. An ability owned several times counts once.
    * @param {string} rollId Id of the save or of the resource
    * @returns {{text: string, origin: string}[]}
    */
@@ -292,7 +292,8 @@ export default class CtHackActor extends Actor {
     const { ability, item, weapon } = this.itemTypes
     const toAdvantage = (document) => ({ text: document.system.advantage.text, origin: document.name })
     const abilities = new Map(ability.filter(({ system }) => system.hasAdvantageFor(rollId)).map((document) => [document.name, toAdvantage(document)]))
-    const objects = [...item, ...weapon].filter(({ system }) => system.hasAdvantageFor(rollId) && (!useSize || system.size.status === SYSTEM.SIZE.equipped.id))
+    const isWeaponWorn = ({ system }) => !useSize || system.size.status === SYSTEM.SIZE.equipped.id
+    const objects = [...item.filter(({ system }) => system.isWorn), ...weapon.filter(isWeaponWorn)].filter(({ system }) => system.hasAdvantageFor(rollId))
     return [...abilities.values(), ...objects.map(toAdvantage)]
   }
 

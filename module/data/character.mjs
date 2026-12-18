@@ -137,7 +137,7 @@ export default class CtHackCharacter extends foundry.abstract.TypeDataModel {
   }
 
   /**
-   * Protections worn by the character : objects of type Protection, equipped when the Size setting is on.
+   * Protections worn by the character : the equipped objects of type Protection, with or without the Size setting.
    * @type {Item[]}
    */
   get wornProtections() {
