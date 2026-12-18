@@ -284,15 +284,20 @@ pages:
             Le bouton <strong>Affichage compact</strong> de la barre de titre réduit la fiche à une petite fenêtre, à garder ouverte pendant la partie ; <strong>Affichage normal</strong>
             revient à la fiche complète. Le choix vaut pour toutes les fiches de personnage que vous ouvrez ensuite, et seulement pour vous.
           </p>
-          <ul>
-            <li>L'en-tête garde le portrait, les points de vie (une barre, entre les boutons − et +), l'Armure et la Fortune.</li>
-            <li>
-              Quatre boutons choisissent la page : sauvegardes, ressources et dégâts ; équipement ; capacités et magie ; conditions (avec leur nombre, en évidence si l'une d'elles donne un
-              désavantage).
-            </li>
-            <li>Les jets, les clics droits et les macros fonctionnent comme sur la fiche normale. Avec l'encombrement, une icône change le statut de chaque objet (équipé, non équipé, chez soi).</li>
-            <li>La fiche compacte sert à jouer : la déverrouiller affiche la fiche normale.</li>
-          </ul>
+          <div class="guide-row">
+            <div class="guide-image guide-image-card"><img src="systems/cthack/ui/guide/fr/fiche-compacte.webp" alt="Fiche de personnage compacte" /></div>
+            <div>
+              <ul>
+                <li>L'en-tête garde le portrait, les points de vie (une barre, entre les boutons − et +), l'Armure et la Fortune.</li>
+                <li>
+                  Quatre boutons choisissent la page : sauvegardes, ressources et dégâts ; équipement ; capacités et magie ; conditions (avec leur nombre, en évidence si l'une d'elles donne un
+                  désavantage).
+                </li>
+                <li>Les jets, les clics droits et les macros fonctionnent comme sur la fiche normale. Avec l'encombrement, une icône change le statut de chaque objet (équipé, non équipé, chez soi).</li>
+                <li>La fiche compacte sert à jouer : la déverrouiller affiche la fiche normale.</li>
+              </ul>
+            </div>
+          </div>
           <p>
             Pour le personnage attribué au joueur, la fiche compacte retrouve sa place à l'écran, reste ouverte quand on appuie sur Échap et se rouvre au démarrage de Foundry. La touche
             <strong>C</strong> l'ouvre ou la ferme.
@@ -692,21 +697,27 @@ pages:
             Un bouton de la barre de titre passe la fenêtre en <strong>affichage compact</strong>, où des icônes remplacent le nom des ressources, et revient à l'affichage normal. Les mêmes
             actions sont disponibles dans les deux, et Foundry retient votre choix.
           </p>
+          <div class="guide-image"><img src="systems/cthack/ui/guide/fr/gestionnaire-compact.webp" alt="Statut des joueurs, affichage compact" /></div>
 
           <h3>Les détails d'un personnage</h3>
           <p>
             Au bout de chaque ligne, l'icône de caisse ouvre à côté l'équipement, les capacités, la magie et les conditions du personnage. Un nombre indique combien de conditions il subit.
             Dans cette fenêtre, vous pouvez :
           </p>
-          <ul>
-            <li>dépenser ou récupérer une utilisation d'une capacité ;</li>
-            <li>changer un dé de matériel ou de sort, d'un clic droit ;</li>
-            <li>changer le statut d'un objet (équipé, non équipé, chez soi), si l'encombrement est actif ;</li>
-            <li>envoyer une description dans le tchat ;</li>
-            <li>retirer une condition, après confirmation ;</li>
-            <li>ouvrir la fiche d'un élément, d'un clic droit sur sa ligne ;</li>
-            <li>déposer un élément, comme sur la ligne du personnage.</li>
-          </ul>
+          <div class="guide-row">
+            <div class="guide-image guide-image-card"><img src="systems/cthack/ui/guide/fr/gestionnaire-details.webp" alt="Détails d'un personnage" /></div>
+            <div>
+              <ul>
+                <li>dépenser ou récupérer une utilisation d'une capacité ;</li>
+                <li>changer un dé de matériel ou de sort, d'un clic droit ;</li>
+                <li>changer le statut d'un objet (équipé, non équipé, chez soi), si l'encombrement est actif ;</li>
+                <li>envoyer une description dans le tchat ;</li>
+                <li>retirer une condition, après confirmation ;</li>
+                <li>ouvrir la fiche d'un élément, d'un clic droit sur sa ligne ;</li>
+                <li>déposer un élément, comme sur la ligne du personnage.</li>
+              </ul>
+            </div>
+          </div>
 
           <h3>Le suivi de combat</h3>
           <p>

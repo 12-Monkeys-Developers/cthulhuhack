@@ -274,14 +274,19 @@ pages:
             The <strong>Compact display</strong> button of the title bar reduces the sheet to a small window, to keep open during the game; <strong>Normal display</strong> goes back to the
             full sheet. The choice applies to every character sheet you open afterwards, and only for you.
           </p>
-          <ul>
-            <li>The header keeps the portrait, the hit points (a bar, between the − and + buttons), the Armor and the Fortune tokens.</li>
-            <li>
-              Four buttons choose the page: saves, resources and damage; equipment; abilities and magic; conditions (with their number, highlighted when one of them gives a disadvantage).
-            </li>
-            <li>Rolls, right clicks and macros work as on the normal sheet. With encumbrance, an icon changes the status of each item (equipped, unequipped, home).</li>
-            <li>The compact sheet is made for playing: unlocking it shows the normal sheet.</li>
-          </ul>
+          <div class="guide-row">
+            <div class="guide-image guide-image-card"><img src="systems/cthack/ui/guide/en/fiche-compacte.webp" alt="Compact character sheet" /></div>
+            <div>
+              <ul>
+                <li>The header keeps the portrait, the hit points (a bar, between the − and + buttons), the Armor and the Fortune tokens.</li>
+                <li>
+                  Four buttons choose the page: saves, resources and damage; equipment; abilities and magic; conditions (with their number, highlighted when one of them gives a disadvantage).
+                </li>
+                <li>Rolls, right clicks and macros work as on the normal sheet. With encumbrance, an icon changes the status of each item (equipped, unequipped, home).</li>
+                <li>The compact sheet is made for playing: unlocking it shows the normal sheet.</li>
+              </ul>
+            </div>
+          </div>
           <p>
             For the character assigned to the player, the compact sheet finds its place on the screen again, stays open when pressing Escape and reopens when Foundry starts. The
             <strong>C</strong> key opens or closes it.
@@ -667,21 +672,27 @@ pages:
             A button of the title bar switches the window to the <strong>compact display</strong>, where icons replace the names of the resources, and back to the normal display. The same
             actions are available in both, and Foundry remembers your choice.
           </p>
+          <div class="guide-image"><img src="systems/cthack/ui/guide/en/gestionnaire-compact.webp" alt="Players status, compact display" /></div>
 
           <h3>A character's details</h3>
           <p>
             At the end of each line, the box icon opens the character's equipment, abilities, magic and conditions beside the window. A number shows how many conditions they suffer. In this
             window, you can:
           </p>
-          <ul>
-            <li>spend or recover a use of an ability;</li>
-            <li>change a material or spell die, with a right click;</li>
-            <li>change the status of an item (equipped, unequipped, home), when encumbrance is on;</li>
-            <li>send a description to the chat;</li>
-            <li>remove a condition, after a confirmation;</li>
-            <li>open an element's sheet, with a right click on its line;</li>
-            <li>drop an element, as on the character's line.</li>
-          </ul>
+          <div class="guide-row">
+            <div class="guide-image guide-image-card"><img src="systems/cthack/ui/guide/en/gestionnaire-details.webp" alt="A character's details" /></div>
+            <div>
+              <ul>
+                <li>spend or recover a use of an ability;</li>
+                <li>change a material or spell die, with a right click;</li>
+                <li>change the status of an item (equipped, unequipped, home), when encumbrance is on;</li>
+                <li>send a description to the chat;</li>
+                <li>remove a condition, after a confirmation;</li>
+                <li>open an element's sheet, with a right click on its line;</li>
+                <li>drop an element, as on the character's line.</li>
+              </ul>
+            </div>
+          </div>
 
           <h3>Combat tracking</h3>
           <p>
