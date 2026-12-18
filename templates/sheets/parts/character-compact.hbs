@@ -40,7 +40,7 @@
   <div class="compact-pages">
     <section class="tab {{tabs.rolls.cssClass}}" data-group="compact" data-tab="rolls">
       <h2 class="sheet-section">{{localize "CTHACK.Saves"}}</h2>
-      <div class="compact-grid">
+      <div class="compact-grid is-saves">
         {{#each savesContext as |save|}}
           <a class="compact-cell rollable draggable" data-action="rollSave" data-save="{{save.key}}" data-drag="true" data-drag-type="save" data-drag-target="{{save.key}}" data-drag-value="{{save.value}}" data-tooltip="{{localize (toDesc save.key)}}" data-tooltip-class="tooltip-save">
             <span class="compact-label">{{localize save.label}}</span>

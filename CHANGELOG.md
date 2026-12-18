@@ -31,6 +31,7 @@
 - Fiche de personnage : l'avantage d'un équipement et les réglages d'attaque d'une arme s'affichent au-dessus de sa description. Corrige https://github.com/12-Monkeys-Developers/cthulhuhack/issues/51
 - Avantage d'un objet, d'une arme ou d'une capacité : nouveau choix « Attaque à distance » dans les jets concernés. Compendium français : l'avantage de chaque équipement n'est proposé que pour ses jets. Corrige https://github.com/12-Monkeys-Developers/cthulhuhack/issues/52
 - Compendium français des adversaires : les 10 ennemis communs du livre, les capacités spéciales des créatures du Mythe en objets, des icônes pour les attaques et les capacités, deux dossiers. Corrige https://github.com/12-Monkeys-Developers/cthulhuhack/issues/53
+- Fiche de personnage : les sauvegardes sont en colonnes, physiques à gauche et mentales à droite. Corrige https://github.com/12-Monkeys-Developers/cthulhuhack/issues/54
 - Fenêtres de jet et d'attaque redessinées dans le style des fiches : seuil ou dé en grand, dé de dégâts affiché pour une attaque armée ou sans arme, modificateurs avec leur origine, cinq boutons d'avantage à la place de la glissière, et une phrase qui explique le jet. Mêmes fenêtres pour l'attaque d'un adversaire : la défense du personnage indique l'attaque subie et ses dégâts
 - Attaque d'un adversaire sans personnage ciblé : les dégâts se lancent, comme pour un personnage, au lieu d'être refusés. Dans un combat, l'attaque est décomptée du round
 - Carte de dégâts : pas de bouton d'application quand l'armure absorbe tous les dégâts

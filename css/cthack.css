@@ -1542,6 +1542,8 @@ a.inline-roll {
 .cthack.sheet.actor.character .character-sheet-header .saves-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(3, auto);
+  grid-auto-flow: column;
   column-gap: 16px;
   padding-top: 2px;
 }
@@ -1888,6 +1890,10 @@ a.inline-roll {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: 14px;
+}
+.cthack.sheet.actor.character.is-compact .compact-grid.is-saves {
+  grid-template-rows: repeat(3, auto);
+  grid-auto-flow: column;
 }
 .cthack.sheet.actor.character.is-compact .compact-cell {
   display: flex;
