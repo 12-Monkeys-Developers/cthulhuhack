@@ -2725,6 +2725,7 @@ a.inline-roll {
   justify-content: center;
   gap: 2px;
   width: auto;
+  max-width: calc(50% - 4px);
   height: auto;
   min-height: 44px;
   padding: 4px 14px;
@@ -2733,12 +2734,18 @@ a.inline-roll {
   font-weight: 600;
   line-height: 1.2;
   text-align: left;
-  white-space: normal;
   color: var(--cthack-sheet-text-color);
   background: var(--cthack-field-background);
   border: 1px solid var(--cthack-field-border);
   border-radius: 4px;
   box-shadow: none;
+}
+.application.dialog.cthack .bonus span,
+.application.dialog.cthack .bonus small {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .application.dialog.cthack .bonus small {
   font-size: var(--cthack-fs-xs);

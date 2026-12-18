@@ -306,6 +306,7 @@
     justify-content: center;
     gap: 2px;
     width: auto;
+    max-width: calc(50% - 4px); // Deux par ligne, même longs
     height: auto;
     min-height: 44px;
     padding: 4px 14px;
@@ -314,12 +315,19 @@
     font-weight: 600;
     line-height: 1.2;
     text-align: left;
-    white-space: normal;
     color: var(--cthack-sheet-text-color);
     background: var(--cthack-field-background);
     border: 1px solid var(--cthack-field-border);
     border-radius: 4px;
     box-shadow: none;
+    // Texte coupé s'il est trop long : l'infobulle le donne en entier
+    span,
+    small {
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
     small {
       font-size: var(--cthack-fs-xs);
       font-weight: 400;

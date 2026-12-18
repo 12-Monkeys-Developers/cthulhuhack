@@ -469,6 +469,15 @@ export default class CtHackRoll extends Roll {
           }),
         )
 
+        // Modificateur coupé : son texte complet en infobulle, à la souris comme au clavier
+        bonusElements.forEach((element) => {
+          const texts = Array.from(element.children)
+          if (!texts.some((text) => text.scrollWidth > text.clientWidth)) return
+          element.dataset.tooltipText = texts.map((text) => text.textContent).join(" · ")
+          element.addEventListener("focus", () => element.matches(":focus-visible") && game.tooltip.activate(element))
+          element.addEventListener("blur", () => game.tooltip.deactivate())
+        })
+
         // Chaque modificateur choisi monte d'un niveau, à partir de l'avantage initial
         bonusElements.forEach((element) => {
           element.addEventListener("click", () => {
