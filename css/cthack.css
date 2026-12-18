@@ -192,6 +192,18 @@ a.inline-roll {
 .chat-message .table-result a.content-link {
   color: var(--content-link-color);
 }
+.chat-message a.inline-roll {
+  color: var(--font-color-primary);
+  background: color-mix(in srgb, var(--font-color-primary) 15%, transparent);
+}
+.chat-message a.inline-roll > i {
+  color: inherit;
+}
+.chat-message a.inline-roll:hover {
+  color: #f3ece0;
+  background: #782e22;
+  text-shadow: none;
+}
 .chat-message .roll.die {
   color: var(--font-color-primary);
 }

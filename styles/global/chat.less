@@ -92,6 +92,20 @@
     color: var(--content-link-color);
   }
 
+  // Jet en ligne dans un message : à la couleur du texte, qui suit le fond du chat (clair dans certains modules)
+  a.inline-roll {
+    color: var(--font-color-primary);
+    background: color-mix(in srgb, var(--font-color-primary) 15%, transparent);
+    > i {
+      color: inherit;
+    }
+    &:hover {
+      color: #f3ece0;
+      background: #782e22;
+      text-shadow: none;
+    }
+  }
+
   .roll.die {
     color: var(--font-color-primary);
   }
