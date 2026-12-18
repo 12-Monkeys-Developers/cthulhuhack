@@ -16,6 +16,9 @@
   {{#each disadvantages as |reason|}}
     <p class="dialog-reason"><i class="fa-solid fa-triangle-exclamation" inert></i> {{reason}}</p>
   {{/each}}
+  {{#each reminders as |reminder|}}
+    <p class="dialog-reason"><i class="fa-solid fa-circle-info" inert></i> {{reminder}}</p>
+  {{/each}}
   {{#if abilityBonus}}
     <p class="dialog-reason" data-ability-bonus {{#unless abilityBonus.isActive}}hidden{{/unless}}><i class="fa-solid fa-circle-check" inert></i> {{abilityBonus.label}}</p>
   {{/if}}

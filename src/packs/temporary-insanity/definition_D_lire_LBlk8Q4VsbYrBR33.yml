@@ -23,6 +23,11 @@ system:
   definitionType: TemporaryInsanity
   key: TI-DEL
   creationDate: ''
+  duration:
+    value: 0
+    max: 0
+    unit: minute
+    formula: 1d20x
   locked: true
 folder: null
 sort: 0

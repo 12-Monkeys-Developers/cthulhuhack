@@ -1,7 +1,8 @@
 import { SYSTEM } from "../config/system.mjs"
 import CommonItem from "./common-item.mjs"
+import AdvantageItem from "./advantage-item.mjs"
 
-export default class CtHackDefinition extends CommonItem {
+export default class CtHackDefinition extends AdvantageItem(CommonItem, Object.keys(SYSTEM.SAVES)) {
   /** @inheritdoc */
   static LOCALIZATION_PREFIXES = ["CTHACK.Definition"]
 
@@ -25,6 +26,8 @@ export default class CtHackDefinition extends CommonItem {
       // Dé lancé quand l'état est appliqué à un personnage, par exemple "1d6"
       formula: new fields.StringField({ required: true, nullable: false, blank: true, initial: "" }),
     })
+    // Rappel affiché dans la fenêtre des sauvegardes, pour un effet que le système ne peut pas décider
+    schema.saveReminder = new fields.StringField({ required: true, nullable: false, blank: true, initial: "" })
     // Sauvegardes faites avec un Désavantage
     schema.disadvantageSaves = new fields.SetField(new fields.StringField({ required: true, blank: false, choices: CtHackDefinition.saveLabels }))
     return schema

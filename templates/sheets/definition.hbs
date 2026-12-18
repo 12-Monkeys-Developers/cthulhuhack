@@ -23,6 +23,12 @@
           {{formInput systemFields.disadvantageSaves name="system.disadvantageSaves" value=system.disadvantageSaves type="checkboxes" options=saveOptions classes="sheet-rolls" aria=(object label=(localize "CTHACK.DisadvantageSaves"))}}
         </div>
       </div>
+      <div class="sheet-row">
+        <span class="sheet-label">{{localize "CTHACK.SaveReminder"}}</span>
+        <div class="sheet-value">
+          {{formInput systemFields.saveReminder name="system.saveReminder" value=systemSource.saveReminder placeholder=(localize "CTHACK.SaveReminderHint") classes="sheet-field sheet-field-grow" aria=(object label=(localize "CTHACK.SaveReminder"))}}
+        </div>
+      </div>
     {{else}}
       <div class="sheet-row">
         <span class="sheet-label">{{systemFields.definitionType.label}}</span>
@@ -44,7 +50,15 @@
           <div class="sheet-value">{{system.disadvantageSavesLabel}}</div>
         </div>
       {{/if}}
+      {{#if system.saveReminder}}
+        <div class="sheet-row">
+          <span class="sheet-label">{{localize "CTHACK.SaveReminder"}}</span>
+          <div class="sheet-value">{{system.saveReminder}}</div>
+        </div>
+      {{/if}}
     {{/if}}
+
+    {{> cthack.item-advantage}}
   </div>
 
   {{> cthack.item-description}}

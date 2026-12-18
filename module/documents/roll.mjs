@@ -398,6 +398,7 @@ export default class CtHackRoll extends Roll {
       initialAvantages: avantages,
       advantages: options.advantages,
       disadvantages: options.disadvantages,
+      reminders: options.reminders,
       abilityBonus: ambitious ? { label: `${ambitious.name} : ${SYSTEM.AMBITIOUS_BONUS.signedString()}`, isActive: getAbilityBonus(avantages) !== 0 } : null,
       // Sauvegarde et arme sans cible : pas de bloc Cible
       showTarget: (isCheckRoll && !!targetInfo) || isDamageRoll,

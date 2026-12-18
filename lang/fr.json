@@ -173,6 +173,8 @@
     "DurationDieHint": "Lancé quand l'état est appliqué à un personnage : le résultat devient la durée",
     "DurationRoll": "{name} : durée en {unit}",
     "DisadvantageSaves": "Désavantage à",
+    "SaveReminder": "Rappel",
+    "SaveReminderHint": "Affiché dans la fenêtre des sauvegardes",
     "DurationUnitName": "Unité de durée",
     "DurationOver": "Terminé",
     "DurationUnit": {
@@ -193,6 +195,15 @@
         },
         "creationDate": {
           "label": "Date de création"
+        },
+        "advantageGiven": {
+          "label": "Donne un avantage"
+        },
+        "advantageText": {
+          "label": "Description avantage"
+        },
+        "advantageRolls": {
+          "label": "Jets concernés"
         }
       }
     },

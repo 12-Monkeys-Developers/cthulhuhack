@@ -273,6 +273,12 @@ export default class CtHackCharacter extends foundry.abstract.TypeDataModel {
     }
     let rollValue, opponentTarget
     let rollOptions = { advantages, disadvantages }
+    // Rappels des états, par exemple l'Hystérie qui n'agit que sur le sens affecté
+    if ([ROLL_TYPE.SAVE, ROLL_TYPE.WEAPON].includes(rollType)) {
+      rollOptions.reminders = this.parent.itemTypes.definition
+        .filter(({ system }) => system.saveReminder && !system.isOver)
+        .map(({ name, system }) => `${name} : ${system.saveReminder}`)
+    }
     switch (rollType) {
       case ROLL_TYPE.SAVE:
         rollValue = this.saves[rollTarget].value
@@ -338,6 +344,7 @@ export default class CtHackCharacter extends foundry.abstract.TypeDataModel {
       defenseAttack: rollOptions.defenseAttack,
       advantages: rollOptions.advantages,
       disadvantages: rollOptions.disadvantages,
+      reminders: rollOptions.reminders,
     })
     if (!roll) return null
 

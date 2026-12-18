@@ -23,6 +23,12 @@ system:
   definitionType: TemporaryInsanity
   key: TI-HYS
   creationDate: ''
+  duration:
+    value: 0
+    max: 0
+    unit: hour
+    formula: 1d6
+  saveReminder: Désavantage si le jet concerne le sens affecté
   locked: true
 folder: null
 sort: 0

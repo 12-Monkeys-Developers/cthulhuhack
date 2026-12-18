@@ -173,6 +173,8 @@
     "DurationDieHint": "Rolled when the condition is applied to a character: the result becomes the duration",
     "DurationRoll": "{name}: duration in {unit}",
     "DisadvantageSaves": "Disadvantage to",
+    "SaveReminder": "Reminder",
+    "SaveReminderHint": "Shown in the save dialog",
     "DurationUnitName": "Duration unit",
     "DurationOver": "Over",
     "DurationUnit": {
@@ -193,6 +195,15 @@
         },
         "creationDate": {
           "label": "Creation Date"
+        },
+        "advantageGiven": {
+          "label": "Advantage given"
+        },
+        "advantageText": {
+          "label": "Advantage description"
+        },
+        "advantageRolls": {
+          "label": "Rolls concerned"
         }
       }
     },
