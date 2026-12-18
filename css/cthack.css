@@ -1532,6 +1532,16 @@ a.inline-roll {
   height: 16px;
   border: 0;
 }
+.cthack.sheet.actor.character .character-sheet-header .condition .use {
+  height: 18px;
+  margin-right: -5px;
+  padding: 0 8px;
+  font-size: var(--cthack-fs-xs);
+}
+.cthack.sheet.actor.character .character-sheet-header .condition.is-over {
+  background: none;
+  border-style: dashed;
+}
 .cthack.sheet.actor.character .character-sheet-header .header-groups {
   display: flex;
   gap: 24px;

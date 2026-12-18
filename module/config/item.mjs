@@ -50,6 +50,13 @@ export const WEAPON_CATEGORY = Object.freeze({
 /**
  * Types of definitions (conditions) : the stored value is the id, kept as in the compendiums
  */
+/** Units of the duration of a condition, counted by hand : labels for one and for several */
+export const DURATION_UNITS = Object.freeze({
+  moment: { id: "moment", one: "CTHACK.DurationUnit.moment", label: "CTHACK.DurationUnit.moments" },
+  minute: { id: "minute", one: "CTHACK.DurationUnit.minute", label: "CTHACK.DurationUnit.minutes" },
+  hour: { id: "hour", one: "CTHACK.DurationUnit.hour", label: "CTHACK.DurationUnit.hours" },
+})
+
 export const DEFINITION_TYPE = Object.freeze({
   OutOfAction: {
     id: "OutOfAction",

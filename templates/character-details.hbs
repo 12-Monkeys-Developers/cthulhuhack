@@ -22,6 +22,10 @@
           {{#if item.hasDie}}{{#if item.system.dice}}<b class="line-die" data-die="item">{{item.system.dice}}</b>{{/if}}{{/if}}
           {{#if item.sizeIcon}}<button type="button" data-action="changeSize" data-tooltip aria-label="{{item.sizeLabel}}"><i class="fa-solid {{item.sizeIcon}}" inert></i></button>{{/if}}
           {{#if item.isCondition}}
+            {{#if item.system.hasDuration}}<b>{{item.system.durationLabel}}</b>
+              <button type="button" data-action="changeDuration" data-delta="-1" {{disabled item.system.isOver}} data-tooltip aria-label="{{localize 'CTHACK.ContextMenuDecreaseDuration'}}"><i class="fa-solid fa-minus" inert></i></button>
+              <button type="button" data-action="changeDuration" data-delta="1" {{disabled (not item.system.isDurationIncreaseable)}} data-tooltip aria-label="{{localize 'CTHACK.ContextMenuIncreaseDuration'}}"><i class="fa-solid fa-plus" inert></i></button>
+            {{/if}}
             <button type="button" data-action="removeCondition" data-tooltip aria-label="{{localize 'CTHACK.Manager.RemoveCondition'}}"><i class="fa-solid fa-trash" inert></i></button>
           {{else}}
             <button type="button" data-action="sendToChat" data-tooltip aria-label="{{localize 'CTHACK.ContextMenuSendToChatAll'}}"><i class="fa-solid fa-comment" inert></i></button>

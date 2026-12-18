@@ -6,6 +6,13 @@
     {{#if unlocked}}
       {{formGroup systemFields.definitionType name="system.definitionType" value=systemSource.definitionType choices=definitionTypes localize=true}}
       {{formGroup systemFields.key name="system.key" value=systemSource.key localize=true}}
+      <div class="sheet-row">
+        <span class="sheet-label">{{localize "CTHACK.Duration"}}</span>
+        <div class="sheet-value">
+          {{formInput systemFields.duration.fields.max name="system.duration.max" value=systemSource.duration.max classes="sheet-field" aria=(object label=(localize "CTHACK.Duration"))}}
+          {{formInput systemFields.duration.fields.unit name="system.duration.unit" value=systemSource.duration.unit localize=true classes="sheet-field" aria=(object label=(localize "CTHACK.DurationUnitName"))}}
+        </div>
+      </div>
     {{else}}
       <div class="sheet-row">
         <span class="sheet-label">{{systemFields.definitionType.label}}</span>
@@ -15,6 +22,12 @@
         <span class="sheet-label">{{systemFields.key.label}}</span>
         <div class="sheet-value sheet-key">{{system.key}}</div>
       </div>
+      {{#if system.hasDuration}}
+        <div class="sheet-row">
+          <span class="sheet-label">{{localize "CTHACK.Duration"}}</span>
+          <div class="sheet-value">{{system.durationLabel}}{{#if system.isOver}} · {{localize "CTHACK.DurationOver"}}{{/if}}</div>
+        </div>
+      {{/if}}
     {{/if}}
   </div>
 

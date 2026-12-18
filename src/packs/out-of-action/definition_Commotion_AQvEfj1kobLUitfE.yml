@@ -23,6 +23,10 @@ system:
   definitionType: OutOfAction
   key: OOA-MIC
   creationDate: ''
+  duration:
+    value: 20
+    max: 20
+    unit: minute
   locked: true
 folder: null
 sort: 0

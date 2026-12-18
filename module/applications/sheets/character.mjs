@@ -28,6 +28,7 @@ export default class CtHackCharacterSheet extends CtHackActorSheet {
       toggleCompact: CtHackCharacterSheet.#onToggleCompact,
       changeSize: CtHackCharacterSheet.#onChangeSize,
       removeCondition: CtHackCharacterSheet.#onRemoveCondition,
+      decreaseDuration: CtHackCharacterSheet.#onDecreaseDuration,
     },
   }
 
@@ -621,6 +622,16 @@ export default class CtHackCharacterSheet extends CtHackActorSheet {
   static async #onRemoveCondition(event, target) {
     const item = this.document.items.get(target.closest("[data-item-id]").dataset.itemId)
     if (item) await removeCondition(item)
+  }
+
+  /**
+   * Handle spending a unit of the duration of a condition.
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static async #onDecreaseDuration(event, target) {
+    event.preventDefault()
+    await this.document.items.get(target.closest("[data-item-id]").dataset.itemId)?.system.changeDuration(-1)
   }
 
   // #endregion

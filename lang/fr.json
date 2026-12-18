@@ -168,6 +168,17 @@
         }
       }
     },
+    "Duration": "Durée",
+    "DurationUnitName": "Unité de durée",
+    "DurationOver": "Terminé",
+    "DurationUnit": {
+      "moment": "moment",
+      "moments": "moments",
+      "minute": "minute",
+      "minutes": "minutes",
+      "hour": "heure",
+      "hours": "heures"
+    },
     "Definition": {
       "FIELDS": {
         "definitionType": {
@@ -484,6 +495,8 @@
     "ContextMenuDelete": "Supprimer",
     "ContextMenuUse": "Dépenser une utilisation",
     "ContextMenuResetUse": "Récupérer toutes les utilisations",
+    "ContextMenuDecreaseDuration": "Retirer une unité de durée",
+    "ContextMenuIncreaseDuration": "Rendre une unité de durée",
     "ContextMenuIncreaseUse": "Récupérer une utilisation",
     "ContextMenuSendToChatAll": "Envoyer dans le tchat",
     "ContextMenuSendToChatGM": "Envoyer au MJ seulement",

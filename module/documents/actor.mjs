@@ -364,6 +364,10 @@ export default class CtHackActor extends Actor {
     const existingItem = this._findSameItem({ ...itemData, type: "definition" })
     if (existingItem) return [existingItem]
 
+    // Durée complète au moment où l'état est appliqué
+    const max = itemData.system?.duration?.max
+    if (max) itemData = foundry.utils.mergeObject(itemData, { "system.duration.value": max }, { inplace: false })
+
     // Create the owned item, then its effect which keeps the id of the item
     const items = await this.createEmbeddedDocuments("Item", [itemData])
     if (items[0] && this._hasConditionEffect(items[0].system.key)) await this._createActiveEffect(items[0])

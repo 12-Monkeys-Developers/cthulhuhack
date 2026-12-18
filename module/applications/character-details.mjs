@@ -38,6 +38,7 @@ export default class CtHackCharacterDetails extends HandlebarsApplicationMixin(A
       sendToChat: CtHackCharacterDetails.#onSendToChat,
       changeSize: CtHackCharacterDetails.#onChangeSize,
       removeCondition: CtHackCharacterDetails.#onRemoveCondition,
+      changeDuration: CtHackCharacterDetails.#onChangeDuration,
     },
   }
 
@@ -87,7 +88,10 @@ export default class CtHackCharacterDetails extends HandlebarsApplicationMixin(A
       { label: "CTHACK.Ui.Magic", items: await prepare(itemTypes.magic, (magic) => ({ hasDie: true, details: [magic.subtypeLabel, magic.incantation] })) },
       {
         label: "CTHACK.Conditions",
-        items: await prepare(itemTypes.definition, ({ typeLabel, creationDate }) => ({ isCondition: true, details: [typeLabel, creationDate] })),
+        items: await prepare(itemTypes.definition, ({ typeLabel, creationDate, isOver }) => ({
+          isCondition: true,
+          details: [typeLabel, creationDate, isOver ? game.i18n.localize("CTHACK.DurationOver") : ""],
+        })),
       },
     ].filter(({ items }) => items.length)
     for (const { items } of sections) for (const item of items) item.details = item.details?.filter(Boolean).join(" · ")
@@ -150,5 +154,9 @@ export default class CtHackCharacterDetails extends HandlebarsApplicationMixin(A
   static async #onRemoveCondition(event, target) {
     const item = this.#getItem(target)
     if (item) await removeCondition(item)
+  }
+
+  static async #onChangeDuration(event, target) {
+    await this.#getItem(target)?.system.changeDuration(Number(target.dataset.delta))
   }
 }

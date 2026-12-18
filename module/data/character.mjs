@@ -208,11 +208,11 @@ export default class CtHackCharacter extends foundry.abstract.TypeDataModel {
   }
 
   /**
-   * The conditions which give a disadvantage : Mild concussion, Staggered, Winded.
+   * The conditions which give a disadvantage : Mild concussion, Staggered, Winded, until their duration is over.
    * @type {CtHackItem[]}
    */
   get disadvantageConditions() {
-    return this.parent.itemTypes.definition.filter((item) => ["OOA-MIC", "OOA-STA", "OOA-WIN"].includes(item.system.key))
+    return this.parent.itemTypes.definition.filter((item) => ["OOA-MIC", "OOA-STA", "OOA-WIN"].includes(item.system.key) && !item.system.isOver)
   }
 
   /**

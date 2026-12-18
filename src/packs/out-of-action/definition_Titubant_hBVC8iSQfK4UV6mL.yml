@@ -23,6 +23,10 @@ system:
   definitionType: OutOfAction
   key: OOA-STA
   creationDate: ''
+  duration:
+    value: 10
+    max: 10
+    unit: minute
   locked: true
 folder: null
 sort: 0

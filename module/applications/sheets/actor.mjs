@@ -193,6 +193,20 @@ export default class CtHackActorSheet extends CtHackDocumentSheetMixin(sheets.Ac
         (item) => item.system.isResetable,
         (item) => item.system.resetUse(),
       ),
+      entry(
+        "uses",
+        "CTHACK.ContextMenuDecreaseDuration",
+        "fa-hourglass-half",
+        (item) => item.type === "definition" && item.system.duration.value > 0,
+        (item) => item.system.changeDuration(-1),
+      ),
+      entry(
+        "uses",
+        "CTHACK.ContextMenuIncreaseDuration",
+        "fa-rotate-left",
+        (item) => item.type === "definition" && item.system.isDurationIncreaseable,
+        (item) => item.system.changeDuration(1),
+      ),
       entry("chat", "CTHACK.ContextMenuSendToChatAll", "fa-comments", hasChat, (item) => item.sendToChat()),
       entry(
         "chat",
