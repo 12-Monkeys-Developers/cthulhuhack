@@ -14,6 +14,15 @@ system:
   advantageGiven: false
   advantageText: ''
   category: misc
+  damage:
+    dice: '0'
+    levels: 0
+    bonus: 0
+    maximum: false
+    armorEffect: normal
+  hitModifier: 0
+  noAttack: false
+  jams: false
   tool: false
 effects: []
 folder: XCibapzPrO8hVdMn

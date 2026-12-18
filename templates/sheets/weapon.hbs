@@ -88,6 +88,19 @@
           {{formInput systemFields.damage.fields.armorEffect name="system.damage.armorEffect" value=systemSource.damage.armorEffect localize=true classes="sheet-field" aria=(object label=(localize "CTHACK.WeaponAttack.armor"))}}
         </div>
       </div>
+      <div class="sheet-row">
+        <span class="sheet-label">{{localize "CTHACK.Card.attack"}}</span>
+        <div class="sheet-value">
+          <label class="sheet-inline" data-tooltip="{{localize 'CTHACK.WeaponAttack.noAttackHint'}}">
+            {{formInput systemFields.noAttack name="system.noAttack" value=systemSource.noAttack}}
+            {{localize "CTHACK.WeaponAttack.noAttack"}}
+          </label>
+          <label class="sheet-inline" data-tooltip="{{localize 'CTHACK.WeaponAttack.jamsHint'}}">
+            {{formInput systemFields.jams name="system.jams" value=systemSource.jams}}
+            {{localize "CTHACK.WeaponAttack.jams"}}
+          </label>
+        </div>
+      </div>
     {{else if system.attackLabel}}
       <div class="sheet-row">
         <span class="sheet-label">{{localize "CTHACK.Card.attack"}}</span>

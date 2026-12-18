@@ -3,7 +3,7 @@ name: Piège incendiaire
 type: weapon
 img: systems/cthack/ui/icons/flame.png
 system:
-  description: <p>Une fois placé, inflige d4 dégâts à la cible et aux cibles Proches. Chaque cible s’enflamme, elle subit d4 dégâts chaque round, jusqu’à ce que le dé de dégâts indique 1 ou 2.</p>
+  description: <p>Une fois placé, inflige [[/r 1d4]] dégâts à la cible et aux cibles Proches. Chaque cible s’enflamme, elle subit [[/r 1d4]] dégâts chaque round, jusqu’à ce que le dé de dégâts indique 1 ou 2.</p>
   locked: true
   dice: ''
   range: 3str
@@ -14,6 +14,15 @@ system:
   advantageGiven: false
   advantageText: ''
   category: explosive
+  damage:
+    dice: ''
+    levels: 0
+    bonus: 0
+    maximum: false
+    armorEffect: normal
+  hitModifier: 0
+  noAttack: true
+  jams: false
   tool: false
 effects: []
 folder: DMuSH6cFZX0Qedwd

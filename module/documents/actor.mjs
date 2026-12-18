@@ -121,6 +121,7 @@ export default class CtHackActor extends Actor {
    * @returns {Promise<Roll|null>}
    */
   async rollWeapon(item, options = {}) {
+    if (item.system.noAttack) return ui.notifications.warn(game.i18n.format("CTHACK.WeaponAttack.noAttackWarning", { name: item.name }))
     // Weapon with resource at 0
     if (item.system.dice === "0") {
       return ui.notifications.warn(game.i18n.format("MACROS.ObjectEmptyResource", { itemName: item.name }))

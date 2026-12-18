@@ -408,9 +408,7 @@ export default class CtHackRoll extends Roll {
       threshold: isCheckRoll ? getShownThreshold(avantages, parseInt(malus, 10)) : undefined,
       attackChoices,
       attackDetail: declaredAttack?.detail,
-      damageDice: attackChoices
-        ? { ...SYSTEM.WEAPON_DAMAGE_DICE, ...Object.fromEntries(attackChoices.filter(({ detail }) => detail).map(({ detail }) => [detail.dice, detail.dice])) }
-        : null,
+      damageDice: attackChoices ? { ...SYSTEM.WEAPON_DAMAGE_DICE, 0: game.i18n.localize(SYSTEM.WEAPON_DAMAGE_DICE[0]) } : null,
       hitModifier: options.weapon?.system.hitModifier
         ? { label: `${options.weapon.name} : ${options.weapon.system.hitModifier.signedString()}`, isActive: getHitModifier() !== 0 }
         : null,

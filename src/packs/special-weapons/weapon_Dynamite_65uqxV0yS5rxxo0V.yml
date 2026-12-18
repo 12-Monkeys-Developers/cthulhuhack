@@ -3,7 +3,7 @@ name: Dynamite
 type: weapon
 img: systems/cthack/ui/icons/dynamite.png
 system:
-  description: <p>Permet de faire exploser des pans de murs ou des bâtiments, Sauvegarde d’Intelligence pour les placer correctement. D20 dégâts si des personnages sont touchés.</p>
+  description: <p>Permet de faire exploser des pans de murs ou des bâtiments, Sauvegarde d’Intelligence pour les placer correctement. [[/r 1d20]] dégâts si des personnages sont touchés.</p>
   locked: true
   dice: d8
   range: ''
@@ -14,6 +14,15 @@ system:
   advantageGiven: false
   advantageText: ''
   category: explosive
+  damage:
+    dice: ''
+    levels: 0
+    bonus: 0
+    maximum: false
+    armorEffect: normal
+  hitModifier: 0
+  noAttack: true
+  jams: false
   tool: false
 effects: []
 folder: DMuSH6cFZX0Qedwd

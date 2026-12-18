@@ -68,6 +68,12 @@
         {{/if}}
       {{/if}}
       <div class="card-result{{#if (and system.isCritical (not isPrivate))}} is-critical{{/if}}">{{#if isPrivate}}?{{else}}{{resultLabel}}{{/if}}</div>
+      {{#if system.jammed}}{{#unless isPrivate}}
+        <div class="card-resource-lost">
+          {{localize "CTHACK.Card.jammed"}}
+          {{#if system.jammed.from}}: <span class="dice-from">{{system.jammed.from}}</span><i class="fa-solid fa-arrow-right"></i><span class="dice-to">{{system.jammed.to}}</span>{{/if}}
+        </div>
+      {{/unless}}{{/if}}
     </section>
   {{/if}}
 

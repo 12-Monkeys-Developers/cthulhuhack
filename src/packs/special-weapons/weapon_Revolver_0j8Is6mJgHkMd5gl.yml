@@ -1,0 +1,43 @@
+_id: 0j8Is6mJgHkMd5gl
+name: Revolver
+type: weapon
+img: systems/cthack/ui/weapons/revolver.png
+system:
+  description: <p>Dissimulable.</p>
+  locked: true
+  dice: d6
+  range: near
+  size:
+    equipped: 0
+    unequipped: 0
+    status: equipped
+  advantageGiven: false
+  advantageText: ''
+  category: ranged
+  damage:
+    dice: ''
+    levels: 0
+    bonus: 0
+    maximum: false
+    armorEffect: normal
+  hitModifier: 0
+  noAttack: false
+  jams: false
+  tool: false
+effects: []
+folder: sw7AwSNdVM09ZoOY
+sort: 150000
+ownership:
+  default: 0
+flags: {}
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '14.371'
+  systemId: cthack
+  systemVersion: 7.0.0
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!items!0j8Is6mJgHkMd5gl'

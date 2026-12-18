@@ -78,7 +78,7 @@
                   <span class="item-sub">{{item.system.categoryLabel}}{{#if item.system.hasRange}}{{#if item.system.categoryLabel}} · {{/if}}{{rangeDesc item.system.range}}{{/if}}{{#if item.system.isProtection}} · {{localize "CTHACK.ArmorPointsAbbr"}} {{item.system.armor}}{{/if}}</span>
                 </span>
                 {{#if item.sizeIcon}}<button type="button" class="step" data-action="changeSize" data-tooltip aria-label="{{item.sizeLabel}}"><i class="fa-solid {{item.sizeIcon}}" inert></i></button>{{/if}}
-                {{#if group.isWeapons}}<a class="compact-attack rollable" data-action="rollWeapon" data-tooltip="{{localize 'CTHACK.Dialog.titleWeapon'}}" aria-label="{{localize 'CTHACK.Dialog.titleWeapon'}} : {{item.name}}"><i class="fa-solid fa-dice-d20" inert></i></a>{{/if}}
+                {{#if (and group.isWeapons (not item.system.noAttack))}}<a class="compact-attack rollable" data-action="rollWeapon" data-tooltip="{{localize 'CTHACK.Dialog.titleWeapon'}}" aria-label="{{localize 'CTHACK.Dialog.titleWeapon'}} : {{item.name}}"><i class="fa-solid fa-dice-d20" inert></i></a>{{/if}}
                 {{#if item.system.isDice}}
                   <a class="compact-die rollable" data-action="rollMaterial" data-die="item" data-tooltip="{{localize 'CTHACK.MaterialRollPromptTitle'}}">{{item.system.dice}}</a>
                 {{else if item.system.hasMaterialDice}}

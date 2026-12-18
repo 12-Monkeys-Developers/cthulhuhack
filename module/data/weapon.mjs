@@ -55,6 +55,10 @@ export default class CtHackWeapon extends AdvantageItem(CommonItem, Object.keys(
     })
     // Modificateur de la Sauvegarde d'attaque
     schema.hitModifier = new fields.NumberField({ required: true, nullable: false, integer: true, initial: 0 })
+    // Arme qui ne se lance pas contre une cible (Dynamite) : pas de d20 sur la ligne
+    schema.noAttack = new fields.BooleanField({ required: true, nullable: false, initial: false })
+    // Arme qui s'enraye quand le d20 de l'attaque donne 1 (Pistolet)
+    schema.jams = new fields.BooleanField({ required: true, nullable: false, initial: false })
     schema.tool = new fields.BooleanField({ required: true, nullable: false, initial: false })
     return schema
   }
@@ -103,12 +107,15 @@ export default class CtHackWeapon extends AdvantageItem(CommonItem, Object.keys(
     const { dice, levels, bonus, maximum, armorEffect } = this.damage
     const format = (key, value) => game.i18n.format(`CTHACK.WeaponAttack.${key}`, { value })
     const parts = []
-    if (dice) parts.push(format("summaryDice", dice))
+    if (this.noAttack) parts.push(game.i18n.localize("CTHACK.WeaponAttack.noAttack"))
+    if (dice === "0") parts.push(game.i18n.localize("CTHACK.WeaponAttack.noDamage"))
+    else if (dice) parts.push(format("summaryDice", dice))
     else if (levels) parts.push(format(Math.abs(levels) > 1 ? "summaryLevels" : "summaryLevel", levels.signedString()))
     if (bonus) parts.push(format("summaryBonus", bonus.signedString()))
     if (maximum) parts.push(game.i18n.localize("CTHACK.WeaponAttack.maximum"))
     if (this.hitModifier) parts.push(format("summaryHit", this.hitModifier.signedString()))
     if (armorEffect !== "normal") parts.push(game.i18n.localize(SYSTEM.ARMOR_EFFECTS[armorEffect]))
+    if (this.jams) parts.push(game.i18n.localize("CTHACK.WeaponAttack.jams"))
     return parts.join(" · ")
   }
 

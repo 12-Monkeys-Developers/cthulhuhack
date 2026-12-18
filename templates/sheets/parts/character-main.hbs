@@ -34,7 +34,7 @@
             {{#if item.sizeIcon}}<button type="button" class="step item-size" data-action="changeSize" data-tooltip aria-label="{{item.sizeLabel}}"><i class="fa-solid {{item.sizeIcon}}" inert></i></button>{{/if}}
             <span class="slot">
               {{!-- d20 : jet d'attaque (FOR sans portée, DEX avec portée) ; dé de matériel : jet de matériel --}}
-              <img class="dice-d20 weapon rollable" data-action="rollWeapon" data-tooltip="{{localize 'CTHACK.Dialog.titleWeapon'}}" src="systems/cthack/ui/dice/d20.webp" alt="{{localize 'CTHACK.Dialog.titleWeapon'}}"/>
+              {{#unless item.system.noAttack}}<img class="dice-d20 weapon rollable" data-action="rollWeapon" data-tooltip="{{localize 'CTHACK.Dialog.titleWeapon'}}" src="systems/cthack/ui/dice/d20.webp" alt="{{localize 'CTHACK.Dialog.titleWeapon'}}"/>{{/unless}}
             </span>
             <span class="slot">
               {{#if item.system.isDice}}

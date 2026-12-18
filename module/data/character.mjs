@@ -359,6 +359,15 @@ export default class CtHackCharacter extends foundry.abstract.TypeDataModel {
       }
     }
 
+    // Arme qui s'enraye : un 1 au d20 baisse son dé de Matériel d'un cran, que l'attaque ait une cible ou non
+    const weapon = rollOptions.weapon
+    let jammedDice
+    if (weapon?.system.jams && roll.total === 1 && roll.options.attack !== "unarmedDamage") {
+      const from = weapon.system.isDice ? weapon.system.dice : ""
+      jammedDice = from ? CthackUtils.findLowerDice(from) : undefined
+      system.jammed = { from, to: jammedDice ?? "" }
+    }
+
     // Attaque déclarée contre un Opposant : carte de combat, les dégâts (armés ou sans arme) sont lancés ensuite sur la même carte
     const attackDamage = roll.options.attack
     if (attackDamage && opponentTarget?.actor?.type === "opponent") {
@@ -399,6 +408,7 @@ export default class CtHackCharacter extends foundry.abstract.TypeDataModel {
       if (rollType === ROLL_TYPE.RESOURCE) await this.parent.update({ [`system.attributes.${rollTarget}.value`]: lostResource.to })
       else await this.parent.items.get(rollTarget).update({ "system.dice": lostResource.to, ...(lostArmor ? { "system.armor": lostArmor.to } : {}) })
     }
+    if (jammedDice) await weapon.update({ "system.dice": jammedDice })
     if (lostSanity) {
       await this.parent.update({ "system.attributes.sanity.value": lostSanity.to })
     }
