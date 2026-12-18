@@ -25,7 +25,7 @@
     </div>
     {{#unless damage.isFixed}}<div class="card-formula">{{damage.formula}}</div>{{/unless}}
     {{#if damage.victim}}
-      <div class="card-victim">{{localize "CTHACK.Card.takesDamage" name=damage.victim.name}}</div>
+      <div class="card-victim">{{#if damage.showAbsorbed}}{{localize "CTHACK.Card.armorAbsorbs" name=damage.victim.name}}{{else}}{{localize "CTHACK.Card.takesDamage" name=damage.victim.name}}{{/if}}</div>
     {{/if}}
     {{#if damage.canApply}}
       <button type="button" class="card-apply" data-action="applyDamage">

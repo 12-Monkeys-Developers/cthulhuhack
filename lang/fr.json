@@ -547,6 +547,7 @@
       "damageDice": "Dés de dégâts",
       "realDamage": "Dégâts réels (armure déduite)",
       "takesDamage": "{name} subit les dégâts",
+      "armorAbsorbs": "L'armure de {name} absorbe tous les dégâts",
       "applyDamage": "Appliquer {value} dégâts à {name}",
       "applied": "Dégâts appliqués",
       "appliedHp": "(PV {before} → {after})",

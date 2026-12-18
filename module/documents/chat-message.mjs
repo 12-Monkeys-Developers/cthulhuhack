@@ -134,6 +134,8 @@ export default class CtHackChatMessage extends ChatMessage {
       isGM,
       // L'armure de l'Opposant et les dégâts réels ne sont connus que du MJ ; l'armure d'un personnage blessé est connue de tous
       showArmor: damage.armor > 0 && (isGM || fromOpponent),
+      // Dégâts entièrement absorbés : même règle, l'armure d'un Opposant ne doit pas être révélée aux joueurs
+      showAbsorbed: system.isDamageAbsorbed && damage.armor > 0 && damage.total > 0 && (isGM || fromOpponent),
       showReal: (isGM && damage.side === "character" && system.target?.type === "opponent") || (fromOpponent && damage.armor > 0),
       canApply: isGM && system.canApplyDamage && !damage.applied,
       // Santé en Dés de vie : le joueur du personnage blessé fait un jet de ressource de son Dé de vie

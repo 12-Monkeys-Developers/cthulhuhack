@@ -547,6 +547,7 @@
       "damageDice": "Damage dice",
       "realDamage": "Real damage (armor deducted)",
       "takesDamage": "{name} takes the damage",
+      "armorAbsorbs": "{name}'s armor absorbs all the damage",
       "applyDamage": "Apply {value} damage to {name}",
       "applied": "Damage applied",
       "appliedHp": "(HP {before} → {after})",
