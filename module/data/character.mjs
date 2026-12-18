@@ -204,7 +204,15 @@ export default class CtHackCharacter extends foundry.abstract.TypeDataModel {
    * @type {boolean}
    */
   get hasOutOfActionDisadvantage() {
-    return this.parent.itemTypes.definition.some((item) => ["OOA-MIC", "OOA-STA", "OOA-WIN"].includes(item.system.key))
+    return this.disadvantageConditions.length > 0
+  }
+
+  /**
+   * The conditions which give a disadvantage : Mild concussion, Staggered, Winded.
+   * @type {CtHackItem[]}
+   */
+  get disadvantageConditions() {
+    return this.parent.itemTypes.definition.filter((item) => ["OOA-MIC", "OOA-STA", "OOA-WIN"].includes(item.system.key))
   }
 
   /**
@@ -214,6 +222,7 @@ export default class CtHackCharacter extends foundry.abstract.TypeDataModel {
    * @param {string} rollTarget - The target of the roll, which can be a save, attribute, or item. If the roll is a damage roll, this is the id of the item.
    * @param {Object} [options={}] - Additional options for the roll.
    * @param {string} [options.rollAdvantage="="] - The advantage or disadvantage for the roll. If there is an avantage (+), a disadvantage (-), a double advantage (++), a double disadvantage (--) or a normal roll (=).
+   * @param {boolean} [options.askedByGM=false] - Is the roll, with its advantage, asked by the GM.
    * @param {Object} [options.defense] - A save asked by the GM to defend against an opponent's attack.
    * @param {string} options.defense.opponentTokenUuid - The uuid of the opponent's token.
    * @param {string} options.defense.attackId - The id of the attack.
@@ -222,15 +231,23 @@ export default class CtHackCharacter extends foundry.abstract.TypeDataModel {
   async roll(rollType, rollTarget, options = {}) {
     // "normal" : no advantage, as sent by roll requests created before 6.2.0
     let rollAdvantage = !options.rollAdvantage || options.rollAdvantage === "normal" ? "=" : options.rollAdvantage
+    // Les causes du Désavantage, expliquées dans la fenêtre de jet et sur la carte
+    const disadvantages = []
+    const addReason = (label, reason) => disadvantages.push(game.i18n.format("CTHACK.Roll.disadvantageReason", { label: game.i18n.localize(label), reason }))
+    if (options.askedByGM && ["-", "--"].includes(rollAdvantage)) {
+      addReason(rollAdvantage === "--" ? "CTHACK.DoubleDisadvantage" : "CTHACK.Disadvantage", game.i18n.localize("CTHACK.Roll.reasonGM"))
+    }
     if ([ROLL_TYPE.SAVE, ROLL_TYPE.WEAPON, ROLL_TYPE.RESOURCE, ROLL_TYPE.SANITY].includes(rollType) && this.hasOutOfActionDisadvantage) {
       rollAdvantage = CtHackRoll.addDisadvantage(rollAdvantage)
+      addReason("CTHACK.Disadvantage", this.disadvantageConditions.map((item) => item.name).join(", "))
     }
     // Armure lourde sans 15 en Force : Désavantage aux Sauvegardes de Dextérité, attaques à distance comprises
     if ([ROLL_TYPE.SAVE, ROLL_TYPE.WEAPON].includes(rollType) && rollTarget === "dex" && this.hasHeavyArmorDisadvantage) {
       rollAdvantage = CtHackRoll.addDisadvantage(rollAdvantage)
+      addReason("CTHACK.Disadvantage", game.i18n.localize("CTHACK.Roll.reasonHeavyArmor"))
     }
     let rollValue, opponentTarget
-    let rollOptions = {}
+    let rollOptions = { disadvantages }
     switch (rollType) {
       case ROLL_TYPE.SAVE:
         rollValue = this.saves[rollTarget].value
@@ -292,6 +309,7 @@ export default class CtHackCharacter extends foundry.abstract.TypeDataModel {
       itemName: rollOptions.itemName ? rollOptions.itemName : undefined,
       isDefense: !!rollOptions.defenseAttack,
       defenseAttack: rollOptions.defenseAttack,
+      disadvantages: rollOptions.disadvantages,
     })
     if (!roll) return null
 

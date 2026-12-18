@@ -2588,7 +2588,8 @@ a.inline-roll {
 .application.dialog.cthack .participant .attack-damage {
   gap: 0;
 }
-.application.dialog.cthack .target-warning {
+.application.dialog.cthack .target-warning,
+.application.dialog.cthack .dialog-reason {
   margin: 8px 0 0;
   font-size: var(--cthack-fs-sm);
   color: var(--cthack-sheet-star-color);
@@ -3029,6 +3030,11 @@ a.inline-roll {
 }
 .chat-message .cthack-card .card-formula .card-modifiers {
   color: var(--card-success-edge);
+}
+.chat-message .cthack-card .card-reason {
+  font-size: var(--cthack-fs-sm);
+  color: var(--card-muted);
+  text-align: right;
 }
 .chat-message .cthack-card .card-breakdown {
   font-size: var(--cthack-fs-sm);

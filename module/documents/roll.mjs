@@ -374,6 +374,7 @@ export default class CtHackRoll extends Roll {
       advantageChoices: RollDialog.getAdvantageChoices(avantages),
       hint: isDamageRoll ? "" : describe(avantages, parseInt(malus, 10)),
       initialAvantages: avantages,
+      disadvantages: options.disadvantages,
       // Sauvegarde et arme sans cible : pas de bloc Cible
       showTarget: (isCheckRoll && !!targetInfo) || isDamageRoll,
       target: targetInfo,
@@ -571,6 +572,7 @@ export default class CtHackRoll extends Roll {
       targetArmor,
       targetMalus,
       itemName: options.itemName ? options.itemName : undefined,
+      disadvantages: options.disadvantages,
       ...rollContext,
     }
 
@@ -831,6 +833,8 @@ export default class CtHackRoll extends Roll {
       target,
       targetsCount: this.options.targetsCount ?? 0,
       advantage: this.avantages ?? "",
+      // Les causes ne sont rappelées que si le jet est fait avec un Désavantage
+      disadvantages: ["desavantage", "doubleDesavantage"].includes(this.avantages) ? (this.options.disadvantages ?? []) : [],
       result: this.resultType ?? "",
     }
     if (this.isSave || this.isWeapon) {

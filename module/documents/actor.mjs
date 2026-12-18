@@ -30,6 +30,7 @@ export default class CtHackActor extends Actor {
    * @param {boolean} [options.isWeaponRoll=false] - Whether the roll is a weapon roll.
    * @param {boolean} [options.rollAdvantage=false] - Whether the roll has advantage (=, +, ++, -, --).
    * @param {string} [options.itemName] - The name of the item for weapon rolls.
+   * @param {boolean} [options.askedByGM] - Is the roll, with its advantage, asked by the GM.
    * @param {Object} [options.defense] - A save asked by the GM to defend against an opponent's attack : opponentTokenUuid and attackId.
    * @returns {Promise} - A promise that resolves with the result of the roll.
    */
@@ -44,7 +45,7 @@ export default class CtHackActor extends Actor {
     }
     // Save roll
     else {
-      return await this.system.roll(ROLL_TYPE.SAVE, saveId, { rollAdvantage, defense: options.defense })
+      return await this.system.roll(ROLL_TYPE.SAVE, saveId, { rollAdvantage, defense: options.defense, askedByGM: options.askedByGM })
     }
   }
 
@@ -84,7 +85,7 @@ export default class CtHackActor extends Actor {
       }
     }
 
-    return await this.system.roll(ROLL_TYPE.RESOURCE, resourceId, { rollAdvantage: options.rollAdvantage })
+    return await this.system.roll(ROLL_TYPE.RESOURCE, resourceId, { rollAdvantage: options.rollAdvantage, askedByGM: options.askedByGM })
   }
 
   /**

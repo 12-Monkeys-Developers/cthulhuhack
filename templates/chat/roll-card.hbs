@@ -37,6 +37,7 @@
           {{mainFormula}}{{#if advantageLabel}} — {{advantageLabel}}{{/if}}
           {{#if system.check.modifiers.length}}<span class="card-modifiers">({{#each system.check.modifiers as |modifier|}}{{#unless @first}}, {{/unless}}{{modifier}}{{/each}})</span>{{/if}}
         </div>
+        {{#each system.disadvantages as |reason|}}<div class="card-reason">{{reason}}</div>{{/each}}
         {{#if hideThreshold}}
         {{else if hasThresholdDetail}}
           <details class="card-breakdown">
@@ -78,6 +79,7 @@
           {{mainFormula}}{{#if advantageLabel}} — {{advantageLabel}}{{/if}}
           {{#if system.check.modifiers.length}}<span class="card-modifiers">({{#each system.check.modifiers as |modifier|}}{{#unless @first}}, {{/unless}}{{modifier}}{{/each}})</span>{{/if}}
         </div>
+        {{#each system.disadvantages as |reason|}}<div class="card-reason">{{reason}}</div>{{/each}}
       {{/if}}
       <div class="card-result">
         {{#if isPrivate}}?{{else}}{{#if isSuccess}}{{localize "CTHACK.Roll.success"}}{{else}}{{localize "CTHACK.Roll.failure"}}{{/if}}{{/if}}

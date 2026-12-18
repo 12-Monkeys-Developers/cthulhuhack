@@ -47,7 +47,7 @@ export function registerHooks() {
           return
         }
         btn.addEventListener("click", (event) => {
-          character.rollSave(save, { rollAdvantage: avantage || "=", defense: { opponentTokenUuid, attackId } })
+          character.rollSave(save, { rollAdvantage: avantage || "=", askedByGM: true, defense: { opponentTokenUuid, attackId } })
         })
       })
       html.querySelectorAll(".ask-roll-dice").forEach((btn) => {
@@ -58,8 +58,8 @@ export function registerHooks() {
           const avantage = !btn.dataset.avantage || btn.dataset.avantage === "normal" ? "=" : btn.dataset.avantage
           const character = game.user.character
           if (!character) return ui.notifications.warn(game.i18n.localize("CTHACK.Notifications.NoCharacter"))
-          if (type === "resource") character.rollResource(value, { rollAdvantage: avantage })
-          else if (type === "save") character.rollSave(value, { rollAdvantage: avantage })
+          if (type === "resource") character.rollResource(value, { rollAdvantage: avantage, askedByGM: true })
+          else if (type === "save") character.rollSave(value, { rollAdvantage: avantage, askedByGM: true })
         })
       })
     } // Search feature
