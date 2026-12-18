@@ -2055,10 +2055,6 @@ a.inline-roll {
   object-fit: contain;
   border: 0;
 }
-.cthack.sheet.actor.opponent .item-line > img.dice-d20 {
-  width: 28px;
-  height: 28px;
-}
 .cthack.sheet.actor.opponent .attack-use {
   display: flex;
   align-items: center;
