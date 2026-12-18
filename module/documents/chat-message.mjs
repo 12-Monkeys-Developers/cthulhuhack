@@ -95,6 +95,9 @@ export default class CtHackChatMessage extends ChatMessage {
       awaitingPlayer: status === COMBAT_STATUS.AWAITING_PLAYER,
       awaitingGm: status === COMBAT_STATUS.AWAITING_GM,
       noDamage: status === COMBAT_STATUS.NO_DAMAGE,
+      otherAction: status === COMBAT_STATUS.OTHER_ACTION,
+      noRiposte: status === COMBAT_STATUS.NO_RIPOSTE,
+      canDeclineRiposte: isGM && system.canDeclineRiposte,
       awaitingHitDice: status === COMBAT_STATUS.AWAITING_HIT_DICE,
       hitDiceDone: system.isCombat && !system.damage && system.hitDiceRolled,
       canRollHitDice: system.canRollHitDice(),
@@ -185,6 +188,10 @@ export default class CtHackChatMessage extends ChatMessage {
           return await CombatCard.rollPlayerDamage(this)
         case "rollOpponentDamage":
           return await CombatCard.rollOpponentDamage(this)
+        case "otherAction":
+          return await CombatCard.declineRiposte(this, COMBAT_STATUS.OTHER_ACTION)
+        case "noRiposte":
+          return await CombatCard.declineRiposte(this, COMBAT_STATUS.NO_RIPOSTE)
         case "rollOpponentDice":
           return await CombatCard.rollOpponentDice(this)
         case "applyDamage":

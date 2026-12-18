@@ -12,6 +12,8 @@ export const COMBAT_STATUS = Object.freeze({
   AWAITING_OPPONENT_DICE: "awaitingOpponentDice",
   RESOLVED: "resolved",
   NO_DAMAGE: "noDamage",
+  OTHER_ACTION: "otherAction",
+  NO_RIPOSTE: "noRiposte",
 })
 
 /**
@@ -106,6 +108,14 @@ export default class CtHackCardMessage extends foundry.abstract.TypeDataModel {
       // Attaque déclarée dans la fenêtre de jet : clé de l'attribut de dégâts du personnage (armé ou sans arme)
       attackDamage: new fields.StringField({ required: true, blank: true, choices: ["", "armedDamage", "unarmedDamage"], initial: "" }),
       combat: new fields.StringField({ required: true, blank: true, choices: Object.values(COMBAT_STATUS), initial: COMBAT_STATUS.NONE }),
+      // Attaque de l'Opposant décomptée par ce jet dans le suivi de combat, rendue s'il ne riposte pas
+      usedAction: new fields.SchemaField(
+        {
+          combatantUuid: new fields.StringField({ required: true, blank: true, initial: "" }),
+          round: new fields.NumberField({ required: true, nullable: false, integer: true, min: 0, initial: 0 }),
+        },
+        { nullable: true, initial: null },
+      ),
       // Sauvegarde demandée par le MJ pour se défendre d'une attaque d'Opposant (déjà décomptée à la demande)
       defense: new fields.BooleanField({ required: true, initial: false }),
       // Attaque de l'Opposant dont le dé de dégâts reste à lancer par le joueur : celle de la défense, ou celle choisie par le MJ pour la riposte
@@ -128,6 +138,15 @@ export default class CtHackCardMessage extends foundry.abstract.TypeDataModel {
   /** @type {boolean} Is it a critical success or failure : the damage of the card is doubled */
   get isCritical() {
     return this.critical !== ""
+  }
+
+  /**
+   * Can the GM declare that the opponent answers the failed attack of the character without attacking.
+   * Not for a defense : the GM has already chosen the attack.
+   * @type {boolean}
+   */
+  get canDeclineRiposte() {
+    return !this.defense && [COMBAT_STATUS.AWAITING_GM, COMBAT_STATUS.AWAITING_HIT_DICE].includes(this.combat)
   }
 
   /** @type {boolean} Is the declared attack unarmed */

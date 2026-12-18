@@ -378,7 +378,8 @@ export default class CtHackCharacter extends foundry.abstract.TypeDataModel {
 
     // Une sauvegarde ou un jet d'arme contre un Opposant utilise une de ses attaques du round, sauf une défense : l'attaque a été décomptée à la demande du MJ
     if ([ROLL_TYPE.SAVE, ROLL_TYPE.WEAPON].includes(rollType) && opponentTarget?.actor?.type === "opponent" && !rollOptions.defenseAttack) {
-      await CtHackCombat.useOpponentAction(opponentTarget.actor)
+      const usedAction = await CtHackCombat.useOpponentAction(opponentTarget.actor)
+      if (usedAction && message?.system.canDeclineRiposte) await CombatCard.updateCard(message, { usedAction })
     }
 
     // Dégâts simultanés : le dé de dégâts de l'attaque subie est lancé tout de suite par le joueur

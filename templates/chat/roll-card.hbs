@@ -128,6 +128,12 @@
           {{#if canRollOpponentDamage}}
             <button type="button" data-action="rollOpponentDamage"><i class="fa-solid fa-skull"></i> {{localize "CTHACK.Card.chooseAttack"}}</button>
           {{/if}}
+          {{#if canDeclineRiposte}}
+            <div class="card-choices">
+              <button type="button" data-action="otherAction" data-tooltip="{{localize 'CTHACK.Card.otherActionHint'}}">{{localize "CTHACK.Card.otherAction"}}</button>
+              <button type="button" data-action="noRiposte" data-tooltip="{{localize 'CTHACK.Card.noRiposteHint'}}">{{localize "CTHACK.Card.noRiposte"}}</button>
+            </div>
+          {{/if}}
         </div>
       {{/if}}
       {{#if awaitingOpponentDice}}
@@ -144,10 +150,22 @@
           {{#if canRollHitDice}}
             <button type="button" data-action="rollHitDice"><i class="fa-solid fa-dice"></i> {{localize "CTHACK.Card.rollHitDice" name=actor.name}}</button>
           {{/if}}
+          {{#if canDeclineRiposte}}
+            <div class="card-choices">
+              <button type="button" data-action="otherAction" data-tooltip="{{localize 'CTHACK.Card.otherActionHint'}}">{{localize "CTHACK.Card.otherAction"}}</button>
+              <button type="button" data-action="noRiposte" data-tooltip="{{localize 'CTHACK.Card.noRiposteHint'}}">{{localize "CTHACK.Card.noRiposte"}}</button>
+            </div>
+          {{/if}}
         </div>
       {{/if}}
       {{#if hitDiceDone}}
         <div class="card-applied"><i class="fa-solid fa-check"></i> {{localize "CTHACK.Card.hitDiceRolled"}}</div>
+      {{/if}}
+      {{#if otherAction}}
+        <div class="card-no-damage">{{localize "CTHACK.Card.otherActionDone" name=target.name}}</div>
+      {{/if}}
+      {{#if noRiposte}}
+        <div class="card-no-damage">{{localize "CTHACK.Card.noRiposteDone" name=target.name}}</div>
       {{/if}}
       {{#if noDamage}}
         <div class="card-no-damage">{{localize "CTHACK.Card.noDamage"}}</div>

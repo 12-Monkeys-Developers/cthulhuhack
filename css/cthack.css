@@ -3210,6 +3210,14 @@ a.inline-roll {
 .chat-message .cthack-card .card-pending.riposte {
   border-color: var(--card-failure-edge);
 }
+.chat-message .cthack-card .card-choices {
+  display: flex;
+  gap: 6px;
+}
+.chat-message .cthack-card .card-choices button {
+  flex: 1;
+  min-width: 0;
+}
 .chat-message .cthack-card .card-text {
   margin: 0;
   font-size: var(--cthack-fs-sm);

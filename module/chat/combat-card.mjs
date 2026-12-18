@@ -57,6 +57,20 @@ export class CombatCard {
   }
 
   /**
+   * The GM ends a combat card without damage, after a failed attack : the opponent does something else with its attack (move, spell),
+   * or keeps it for later, and the attack is given back.
+   * @param {ChatMessage} message The combat card.
+   * @param {"otherAction"|"noRiposte"} status The answer of the opponent, one of COMBAT_STATUS.
+   * @returns {Promise<void>}
+   */
+  static async declineRiposte(message, status) {
+    const { canDeclineRiposte, usedAction } = message.system
+    if (!game.user.isGM || !canDeclineRiposte) return
+    await CombatCard.updateCard(message, { combat: status })
+    if (status === COMBAT_STATUS.NO_RIPOSTE) await CtHackCombat.restoreOpponentAction(usedAction)
+  }
+
+  /**
    * Roll the damage dice of the opponent's attack, by the player of the character who takes it (or the GM).
    * @param {ChatMessage} message The combat card.
    * @returns {Promise<void>}
