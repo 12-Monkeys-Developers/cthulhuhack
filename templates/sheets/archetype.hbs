@@ -16,5 +16,25 @@
     {{formGroup systemFields.secondarysave2 name="system.secondarysave2" value=systemSource.secondarysave2 localize=true disabled=locked}}
   </div>
 
+  {{#if abilityRows.length}}
+    <div class="sheet-props">
+      {{#each abilityRows as |row|}}
+        <div class="sheet-row">
+          <span class="sheet-label">{{localize row.label}}</span>
+          <div class="sheet-value ability-slot {{#if @root.unlocked}}is-open{{/if}}" data-ability-slot="{{row.slot}}">
+            {{#each row.abilities as |ability|}}
+              <span class="ability-link {{#if ability.isMissing}}is-missing{{/if}}" data-uuid="{{ability.uuid}}">
+                <a data-action="openAbility"><img src="{{ability.img}}" alt=""/> {{ability.name}}</a>
+                {{#if @root.unlocked}}<a data-action="removeAbility" role="button" data-tooltip aria-label="{{localize 'CTHACK.ArchetypeAbilities.remove'}} : {{ability.name}}"><i class="fa-solid fa-xmark" inert></i></a>{{/if}}
+              </span>
+            {{else}}
+              <span class="ability-empty">{{localize "CTHACK.ArchetypeAbilities.dropHere"}}</span>
+            {{/each}}
+          </div>
+        </div>
+      {{/each}}
+    </div>
+  {{/if}}
+
   {{> cthack.item-description}}
 </section>

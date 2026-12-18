@@ -21,7 +21,7 @@ ownership:
 system:
   htmlFields:
     - description
-  description: "<p><em>Professeur, archiviste, employé de bureau, infirmière, créateur de jeu de société</em></p><p>\_</p><p><strong>Métiers (équipement)</strong></p><p>Académicien (lunettes de poche, ouvrage de référence), archiviste (carnet de notes, outils de réparation), astronome (ouvrage d’astronomie, jumelles), bibliothécaire (carnet de notes, roman favori), game designer (dictaphone, premier dé (porte-bonheur)), technicien de police (appareil photo, revolver)<br /></p><p><strong>Capacités spéciales</strong></p><p><strong>Primaire</strong> : Mental d’acier</p><p><strong>Secondaires</strong> : Déduction, Débrouillard, Érudit</p>"
+  description: "<p><em>Professeur, archiviste, employé de bureau, infirmière, créateur de jeu de société</em></p><p>\_</p><p><strong>Métiers (équipement)</strong></p><p>Académicien (lunettes de poche, ouvrage de référence), archiviste (carnet de notes, outils de réparation), astronome (ouvrage d’astronomie, jumelles), bibliothécaire (carnet de notes, roman favori), game designer (dictaphone, premier dé (porte-bonheur)), technicien de police (appareil photo, revolver)<br /></p>"
   flashlights: d12
   smokes: d10
   hitdice: d4
@@ -34,7 +34,12 @@ system:
   primarysave: int
   secondarysave1: cha
   secondarysave2: wis
-  capacities: []
+  abilities:
+    primary: Compendium.cthack.abilities.Item.gDgZlFhy8OIyktGM
+    secondary:
+      - Compendium.cthack.abilities.Item.7iUXbklurmmAcqMp
+      - Compendium.cthack.abilities.Item.7kjDhjZtUN2U7aX3
+      - Compendium.cthack.abilities.Item.HU5l7g4aYQNGLZxp
   locked: true
 _key: '!items!QfhSMDL2lyT4iUhH'
 

@@ -511,6 +511,19 @@
       "useAttack": "Utiliser {attack}",
       "attackNotFound": "L'Opposant ou son attaque est introuvable."
     },
+    "ArchetypeAbilities": {
+      "primary": "Capacité primaire",
+      "secondary": "Capacités secondaires",
+      "rule": "Le personnage reçoit la capacité primaire. Choisissez une capacité secondaire pour une campagne, deux pour un one-shot.",
+      "dropHere": "Déposez une capacité ici",
+      "remove": "Retirer",
+      "owned": "déjà possédée",
+      "skip": "Ne rien ajouter",
+      "add": "Ajouter les capacités",
+      "missing": "Capacité introuvable ou inaccessible",
+      "unavailable": "Des capacités de l'archétype « {name} » sont introuvables ou inaccessibles.",
+      "embedded": "« {name} » appartient à un acteur : déposez une capacité du monde ou d'un compendium."
+    },
     "ExhaustedSpell": {
       "title": "Sort épuisé",
       "cast": "Sort épuisé : le lancer malgré tout",

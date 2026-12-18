@@ -87,7 +87,12 @@ export default class CtHackArchetype extends CommonItem {
       choices: SYSTEM.SAVES,
       initial: SYSTEM.SAVES.str.id,
     })
-    schema.capacities = new fields.ArrayField(new fields.StringField())
+    // Capacités spéciales, par leur uuid : la primaire est donnée, les secondaires sont au choix
+    const abilityField = (options) => new fields.DocumentUUIDField({ type: "Item", embedded: false, ...options })
+    schema.abilities = new fields.SchemaField({
+      primary: abilityField({ nullable: true, initial: null }),
+      secondary: new fields.ArrayField(abilityField({ nullable: false, initial: undefined })),
+    })
     return schema
   }
 }

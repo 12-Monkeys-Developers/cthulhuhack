@@ -1,0 +1,25 @@
+{{!-- Capacités proposées au dépôt d'un archétype sur un personnage --}}
+<div class="cthack-roll-dialog">
+  <header class="dialog-header">
+    {{#if archetype.img}}<img class="dialog-die" src="{{archetype.img}}" alt="">{{/if}}
+    <div class="identity">
+      <p class="sheet-label">{{localize "TYPES.Item.archetype"}}</p>
+      <h1 class="name">{{archetype.name}}</h1>
+    </div>
+  </header>
+
+  {{#each groups as |group|}}
+    <fieldset class="dialog-section ability-list">
+      <legend>{{localize group.label}}</legend>
+      {{#if group.hint}}<p class="dialog-hint">{{localize group.hint}}</p>{{/if}}
+      {{#each group.abilities as |ability|}}
+        <label class="ability-choice {{#if ability.isOwned}}is-owned{{/if}}" data-tooltip="{{ability.description}}">
+          <input type="checkbox" name="ability" value="{{ability.uuid}}" {{checked ability.checked}} {{disabled ability.isOwned}}>
+          <img src="{{ability.img}}" alt="">
+          <span>{{ability.name}}</span>
+          {{#if ability.isOwned}}<small>{{localize "CTHACK.ArchetypeAbilities.owned"}}</small>{{/if}}
+        </label>
+      {{/each}}
+    </fieldset>
+  {{/each}}
+</div>

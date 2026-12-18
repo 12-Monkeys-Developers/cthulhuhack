@@ -511,6 +511,19 @@
       "useAttack": "Use {attack}",
       "attackNotFound": "The opponent or its attack cannot be found."
     },
+    "ArchetypeAbilities": {
+      "primary": "Primary ability",
+      "secondary": "Secondary abilities",
+      "rule": "The character receives the primary ability. Choose one secondary ability for a campaign, two for a one-shot.",
+      "dropHere": "Drop an ability here",
+      "remove": "Remove",
+      "owned": "already owned",
+      "skip": "Add nothing",
+      "add": "Add the abilities",
+      "missing": "Ability not found or not accessible",
+      "unavailable": "Some abilities of the archetype “{name}” are not found or not accessible.",
+      "embedded": "“{name}” belongs to an actor: drop an ability of the world or of a compendium."
+    },
     "ExhaustedSpell": {
       "title": "Exhausted spell",
       "cast": "Exhausted spell: cast it anyway",

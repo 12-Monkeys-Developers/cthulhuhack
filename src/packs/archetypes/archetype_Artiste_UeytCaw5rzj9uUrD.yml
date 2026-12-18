@@ -15,16 +15,18 @@ system:
   primarysave: dex
   secondarysave1: wis
   secondarysave2: cha
-  capacities: []
+  abilities:
+    primary: Compendium.cthack.abilities.Item.SSOfK5jrE5RIq5Gu
+    secondary:
+      - Compendium.cthack.abilities.Item.KY5HYXvazQjNP2ue
+      - Compendium.cthack.abilities.Item.yXVfdlPXJCQBm9iP
+      - Compendium.cthack.abilities.Item.UvYLkM4PPM5pCkS5
   description: >-
     <p><strong>Métiers (équipement)</strong></p><p>Acteur (porte-bonheur,
     vêtements chics), artisan (outils de réparation, tablier en cuir (1 PA)),
     escroc (papiers officiels (falsifiés), vêtements chics), guide touristique
     (boussole, cartes et plans, lanterne), magicien (porte-bonheur, canne-épée),
-    musicien (dictaphone, porte-bonheur).<br /></p><p><strong>Capacités
-    spéciales</strong></p><p><strong>Primaire</strong> :
-    Artiste</p><p><strong>Secondaires</strong> : Réseau, Ce ne sont pas vos
-    affaires, Inspiration</p>
+    musicien (dictaphone, porte-bonheur).<br /></p>
 effects: []
 folder: null
 ownership:

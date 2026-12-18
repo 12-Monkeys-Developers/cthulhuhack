@@ -28,10 +28,7 @@ system:
     biche), aviateur (fusées éclairantes, vêtements chauds), détective
     (revolver, papiers officiels), dilettante (pistolet, vêtements chics), 
     journaliste (dictaphone, appareil photo)), représentant de commerce (papiers
-    officiels, vêtements chics). <br /></p><p><strong>Capacités
-    spéciales</strong></p><p><strong>Primaire</strong> :
-    Agile</p><p><strong>Secondaires</strong> : Fuyant comme une anguille, Main
-    sûre, Profiteur</p>
+    officiels, vêtements chics). <br /></p>
   flashlights: d8
   smokes: d6
   hitdice: d8
@@ -44,7 +41,12 @@ system:
   primarysave: dex
   secondarysave1: con
   secondarysave2: str
-  capacities: []
+  abilities:
+    primary: Compendium.cthack.abilities.Item.cOow0hiXrMwQtD8J
+    secondary:
+      - Compendium.cthack.abilities.Item.TJn8Ph4FPBd63Ey1
+      - Compendium.cthack.abilities.Item.m8VF7ne8fWqwWRe2
+      - Compendium.cthack.abilities.Item.ynaUZNk9u5qBMqVB
   locked: true
 _key: '!items!v5XzA6Y4SwnlH3yH'
 

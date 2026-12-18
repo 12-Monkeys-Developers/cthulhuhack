@@ -287,6 +287,33 @@
       }
     }
 
+    // Capacités de l'archétype
+    .ability-slot.is-open {
+      margin: 3px 0;
+      padding: 4px 8px;
+      border: var(--cthack-field-border-dashed);
+      border-radius: 4px;
+    }
+    .ability-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      img {
+        width: 24px;
+        height: 24px;
+        border: 0;
+        vertical-align: middle;
+      }
+      &.is-missing {
+        opacity: 0.6;
+        font-style: italic;
+      }
+    }
+    .ability-empty {
+      font-size: 0.8125rem;
+      color: var(--cthack-sheet-label-color);
+    }
+
     .sheet-key {
       font-family: var(--font-monospace);
       font-size: 0.875rem;

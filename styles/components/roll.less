@@ -272,6 +272,44 @@
     }
   }
 
+  // Capacités d'un archétype, à cocher
+  .ability-choice {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    margin-top: 8px;
+    padding: 4px 14px;
+    font-weight: 600;
+    background: var(--cthack-field-background);
+    border: var(--border-standard);
+    border-radius: 4px;
+    cursor: pointer;
+    input[type="checkbox"] {
+      flex: none;
+      margin: 0;
+    }
+    img {
+      width: 32px;
+      height: 32px;
+      border: 0;
+    }
+    span {
+      flex: 1;
+    }
+    small {
+      font-weight: 400;
+      color: var(--cthack-sheet-label-color);
+    }
+    &:hover {
+      border-color: var(--cthack-sheet-accent);
+    }
+    &.is-owned {
+      opacity: 0.6;
+      cursor: default;
+    }
+  }
+
   // Attaques de l'Opposant, l'une sous l'autre
   .attack-list .attack-choice {
     justify-content: flex-start;

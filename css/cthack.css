@@ -2366,6 +2366,31 @@ a.inline-roll {
   font-size: 0.875rem;
   white-space: nowrap;
 }
+.cthack.sheet.item .sheet-props .ability-slot.is-open {
+  margin: 3px 0;
+  padding: 4px 8px;
+  border: var(--cthack-field-border-dashed);
+  border-radius: 4px;
+}
+.cthack.sheet.item .sheet-props .ability-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.cthack.sheet.item .sheet-props .ability-link img {
+  width: 24px;
+  height: 24px;
+  border: 0;
+  vertical-align: middle;
+}
+.cthack.sheet.item .sheet-props .ability-link.is-missing {
+  opacity: 0.6;
+  font-style: italic;
+}
+.cthack.sheet.item .sheet-props .ability-empty {
+  font-size: 0.8125rem;
+  color: var(--cthack-sheet-label-color);
+}
 .cthack.sheet.item .sheet-props .sheet-key {
   font-family: var(--font-monospace);
   font-size: 0.875rem;
@@ -2697,6 +2722,42 @@ a.inline-roll {
 }
 .application.dialog.cthack .dialog-attack .choice:has(img) {
   text-align: left;
+}
+.application.dialog.cthack .ability-choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-top: 8px;
+  padding: 4px 14px;
+  font-weight: 600;
+  background: var(--cthack-field-background);
+  border: var(--border-standard);
+  border-radius: 4px;
+  cursor: pointer;
+}
+.application.dialog.cthack .ability-choice input[type="checkbox"] {
+  flex: none;
+  margin: 0;
+}
+.application.dialog.cthack .ability-choice img {
+  width: 32px;
+  height: 32px;
+  border: 0;
+}
+.application.dialog.cthack .ability-choice span {
+  flex: 1;
+}
+.application.dialog.cthack .ability-choice small {
+  font-weight: 400;
+  color: var(--cthack-sheet-label-color);
+}
+.application.dialog.cthack .ability-choice:hover {
+  border-color: var(--cthack-sheet-accent);
+}
+.application.dialog.cthack .ability-choice.is-owned {
+  opacity: 0.6;
+  cursor: default;
 }
 .application.dialog.cthack .attack-list .attack-choice {
   justify-content: flex-start;

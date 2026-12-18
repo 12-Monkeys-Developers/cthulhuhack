@@ -1,4 +1,5 @@
 import CtHackActorSheet from "./actor.mjs"
+import { offerArchetypeAbilities } from "../archetype-abilities.mjs"
 import { changeItemSize, getSizeDisplay, removeCondition } from "../item-actions.mjs"
 
 const { ux } = foundry.applications
@@ -446,8 +447,13 @@ export default class CtHackCharacterSheet extends CtHackActorSheet {
 
   // #region Drop handlers
 
-  _onDropArchetypeItem(itemData) {
-    this.document.update({
+  /**
+   * Give the saves and the dice of an archetype to the character, then offer its abilities.
+   * @param {object} itemData The data of the archetype
+   * @returns {Promise<void>}
+   */
+  async _onDropArchetypeItem(itemData) {
+    await this.document.update({
       ...this._primarySaveUpdate(itemData.system.primarysave),
       "system.archetype": itemData.name,
       "system.attributes.flashlights": { value: itemData.system.flashlights, max: itemData.system.flashlights },
@@ -459,6 +465,7 @@ export default class CtHackCharacterSheet extends CtHackActorSheet {
       "system.attributes.unarmedDamage": { value: itemData.system.unarmeddamage },
     })
     this.render()
+    await offerArchetypeAbilities(this.document, itemData)
   }
 
   // #endregion
