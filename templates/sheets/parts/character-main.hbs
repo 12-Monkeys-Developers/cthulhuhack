@@ -136,8 +136,8 @@
                 <span class="slot">
                   {{#if item.system.isDice}}
                     <img class="item-dice rollable" {{{getDiceImg item.system.dice}}} data-action="rollSanity" data-die="item" data-tooltip="{{localize 'CTHACK.Roll.sanity'}} ({{item.system.dice}})" alt="{{item.system.dice}}"/>
-                  {{else if item.system.hasMaterialDice}}
-                    <img class="item-dice is-empty" {{{getDiceImg item.system.dice}}} data-die="item" data-tooltip="{{item.system.dice}}" alt="{{item.system.dice}}"/>
+                  {{else if item.system.isExhausted}}
+                    <img class="item-dice is-empty rollable" {{{getDiceImg item.system.dice}}} data-action="rollSanity" data-die="item" data-tooltip="{{localize 'CTHACK.ExhaustedSpell.cast'}}" alt="{{item.system.dice}}"/>
                   {{/if}}
                 </span>
               </summary>

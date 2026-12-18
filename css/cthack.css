@@ -3106,6 +3106,10 @@ a.inline-roll {
 .chat-message .cthack-card .card-pending.riposte {
   border-color: var(--card-failure-edge);
 }
+.chat-message .cthack-card .card-text {
+  margin: 0;
+  font-size: var(--cthack-fs-sm);
+}
 .chat-message .cthack-card .card-no-damage {
   font-size: var(--cthack-fs-sm);
   font-style: italic;

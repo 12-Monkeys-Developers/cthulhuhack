@@ -30,6 +30,11 @@ export default class CtHackMagic extends CommonItem {
     return this.dice !== "" && this.dice !== "0" && this.dice !== "1"
   }
 
+  /** @type {boolean} The Sanity die is at 0 */
+  get isExhausted() {
+    return this.dice === "0"
+  }
+
   get hasMaterialDice() {
     return this.dice !== ""
   }

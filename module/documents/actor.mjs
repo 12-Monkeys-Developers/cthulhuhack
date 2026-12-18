@@ -1,6 +1,7 @@
 import { CthackUtils, formatDate } from "../utils.mjs"
 import { LOG_HEAD } from "../constants.mjs"
 import { ROLL_TYPE, SYSTEM } from "../config/system.mjs"
+import { ExhaustedSpell } from "../chat/exhausted-spell.mjs"
 
 /**
  * @extends {Actor}
@@ -127,7 +128,7 @@ export default class CtHackActor extends Actor {
   }
 
   /**
-   * Roll a Sanity dice
+   * Roll a Sanity dice. A character casts an exhausted spell without any roll (ExhaustedSpell).
    * @param {Item} item         The item used for the roll
    * @param {Object} options      Options which configure how resource tests are rolled
    * @return {Promise<Roll>}      A Promise which resolves to the created Roll instance
@@ -141,8 +142,9 @@ export default class CtHackActor extends Actor {
     if (item.system.dice === "") {
       return ui.notifications.warn(game.i18n.format("MACROS.ObjectWithoutResource", { itemName: item.name }))
     }
-    // Sanity with resource at 0
+    // Sanity with resource at 0 : a character can still cast the spell, at the cost of a Temporary Insanity
     if (item.system.dice === "0") {
+      if (this.type === "character") return await ExhaustedSpell.cast(this, item)
       return ui.notifications.warn(game.i18n.format("MACROS.ObjectEmptyResource", { itemName: item.name }))
     }
 

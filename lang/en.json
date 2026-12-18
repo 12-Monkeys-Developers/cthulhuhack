@@ -509,6 +509,16 @@
       "useAttack": "Use {attack}",
       "attackNotFound": "The opponent or its attack cannot be found."
     },
+    "ExhaustedSpell": {
+      "title": "Exhausted spell",
+      "cast": "Exhausted spell: cast it anyway",
+      "confirm": "Cast \"{spell}\" although its Sanity is exhausted?",
+      "rule": "For extreme circumstances only, when the character's survival is at stake: they immediately suffer a random Temporary Insanity.",
+      "kind": "Spell cast despite exhaustion",
+      "text": "{actor} pushes their mind beyond its limits and immediately suffers a Temporary Insanity.",
+      "draw": "Draw the Temporary Insanity",
+      "noTable": "The Temporary Insanity table was not found in the system compendiums."
+    },
     "Card": {
       "attack": "Attack",
       "attackNone": "No attack",

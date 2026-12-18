@@ -133,8 +133,8 @@
                 </span>
                 {{#if item.system.isDice}}
                   <a class="compact-die rollable" data-action="rollSanity" data-die="item" data-tooltip="{{localize 'CTHACK.Roll.sanity'}}">{{item.system.dice}}</a>
-                {{else if item.system.hasMaterialDice}}
-                  <span class="compact-die is-empty" data-die="item" data-tooltip="{{item.system.dice}}">{{item.system.dice}}</span>
+                {{else if item.system.isExhausted}}
+                  <a class="compact-die is-empty rollable" data-action="rollSanity" data-die="item" data-tooltip="{{localize 'CTHACK.ExhaustedSpell.cast'}}">{{item.system.dice}}</a>
                 {{/if}}
               </summary>
               <div class="item-description">{{{item.enrichedDescription}}}</div>

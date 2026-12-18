@@ -2,6 +2,7 @@ import { highlightSuccessFailure } from "./chat.mjs"
 import { configureDiceSoNice } from "./dice.mjs"
 import { Macros } from "./macros.mjs"
 import { SearchChat } from "./applications/research.mjs"
+import { ExhaustedSpell } from "./chat/exhausted-spell.mjs"
 
 export function registerHooks() {
   Hooks.once("setup", function () {
@@ -31,6 +32,7 @@ export function registerHooks() {
 
   Hooks.on("renderChatMessageHTML", (app, html, data) => {
     highlightSuccessFailure(app, html, data)
+    ExhaustedSpell.activateButton(app, html)
     if (game.user.isGM) {
       html.querySelectorAll(".ask-roll-dice, .ask-defense-dice").forEach((btn) => {
         btn.style.display = "none"

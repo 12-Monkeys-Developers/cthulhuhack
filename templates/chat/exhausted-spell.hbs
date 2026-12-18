@@ -1,0 +1,16 @@
+<article class="cthack-card exhausted-spell">
+  <header class="card-header">
+    <div class="card-title">
+      <span class="card-kind">{{localize "CTHACK.ExhaustedSpell.kind"}}</span>
+      <span class="card-label">{{spell.name}}</span>
+    </div>
+  </header>
+
+  <p class="card-text">{{localize "CTHACK.ExhaustedSpell.text" actor=spell.actorName}}</p>
+
+  {{#if insanity}}
+    <div class="card-result">{{insanity}}</div>
+  {{else}}
+    <button type="button" class="draw-insanity"><i class="fa-solid fa-brain"></i> {{localize "CTHACK.ExhaustedSpell.draw"}}</button>
+  {{/if}}
+</article>

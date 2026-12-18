@@ -509,6 +509,16 @@
       "useAttack": "Utiliser {attack}",
       "attackNotFound": "L'Opposant ou son attaque est introuvable."
     },
+    "ExhaustedSpell": {
+      "title": "Sort épuisé",
+      "cast": "Sort épuisé : le lancer malgré tout",
+      "confirm": "Lancer « {spell} » alors que sa Sanité est épuisée ?",
+      "rule": "À réserver aux circonstances extrêmes, quand la survie du personnage est menacée : il subit aussitôt une Folie passagère, déterminée au hasard.",
+      "kind": "Sort lancé malgré l'épuisement",
+      "text": "{actor} pousse son esprit au-delà de ses limites et subit aussitôt une Folie passagère.",
+      "draw": "Tirer la Folie passagère",
+      "noTable": "La table des Folies passagères est introuvable dans les compendiums du système."
+    },
     "Card": {
       "attack": "Attaque",
       "attackNone": "Pas d'attaque",
