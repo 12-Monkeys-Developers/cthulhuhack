@@ -12,6 +12,9 @@ system:
     status: equipped
   advantageGiven: true
   advantageText: Tests visant à s’orienter ou à retrouver un endroit précis
+  advantageRolls:
+    - int
+    - wis
   category: accessory
   armor: 0
   heavy: false

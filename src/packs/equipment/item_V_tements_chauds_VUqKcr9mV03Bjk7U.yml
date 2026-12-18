@@ -12,6 +12,8 @@ system:
     status: equipped
   advantageGiven: true
   advantageText: Sauvegardes de Constitution pour résister au froid
+  advantageRolls:
+    - con
   category: clothing
   armor: 0
   heavy: false

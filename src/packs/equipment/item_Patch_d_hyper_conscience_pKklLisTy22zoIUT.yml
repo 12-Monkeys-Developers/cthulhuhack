@@ -12,6 +12,10 @@ system:
     status: equipped
   advantageGiven: true
   advantageText: Sauvegardes mentales pendant dix minutes
+  advantageRolls:
+    - int
+    - wis
+    - cha
   category: tool
   armor: 0
   heavy: false

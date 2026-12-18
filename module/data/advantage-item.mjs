@@ -40,10 +40,13 @@ export default (Base, defaultRolls) =>
     /**
      * Does the item give an advantage for this roll
      * @param {string} rollId Id of a save or of a resource
+     * @param {CtHackItem} [weapon] The weapon of an attack : the advantage can concern only the ranged attacks
      * @returns {boolean}
      */
-    hasAdvantageFor(rollId) {
-      return this.hasAdvantage && this.advantage.rolls.has(rollId)
+    hasAdvantageFor(rollId, weapon) {
+      if (!this.hasAdvantage) return false
+      const { rolls } = this.advantage
+      return rolls.has(rollId) || (!!weapon?.system.hasRange && rolls.has(SYSTEM.ATTACK_ROLLS.rangedAttack.id))
     }
 
     /** @type {string} Localized list of the rolls concerned, e.g. "Force, Torche" or "Toutes les sauvegardes" */
@@ -58,7 +61,8 @@ export default (Base, defaultRolls) =>
         if (chosen.length === choices.length) return [game.i18n.localize(all)]
         return chosen.map(AdvantageItem.#rollLabel)
       })
-      return labels.join(", ")
+      const attacks = Object.values(SYSTEM.ATTACK_ROLLS).filter(({ id }) => rolls.has(id))
+      return [...labels, ...attacks.map(AdvantageItem.#rollLabel)].join(", ")
     }
 
     /** @type {{id: string, label: string}[]} The resources rolled in this world : the miscellaneous one needs a name in the settings, and a fixed wealth is not rolled */
@@ -78,9 +82,13 @@ export default (Base, defaultRolls) =>
       return game.i18n.localize(id === "miscellaneous" ? game.settings.get("cthack", "MiscellaneousResource") : label)
     }
 
-    /** @type {object[]} The rolls which can be chosen on the sheet, grouped by saves and resources */
+    /** @type {object[]} The rolls which can be chosen on the sheet, grouped by saves, resources and attacks */
     static get advantageRollOptions() {
       const options = (choices, group) => choices.map((roll) => ({ value: roll.id, label: AdvantageItem.#rollLabel(roll), group: game.i18n.localize(group) }))
-      return [...options(Object.values(SYSTEM.SAVES), "CTHACK.Saves"), ...options(AdvantageItem.#availableResources, "CTHACK.Resources")]
+      return [
+        ...options(Object.values(SYSTEM.SAVES), "CTHACK.Saves"),
+        ...options(AdvantageItem.#availableResources, "CTHACK.Resources"),
+        ...options(Object.values(SYSTEM.ATTACK_ROLLS), "CTHACK.Card.attack"),
+      ]
     }
   }

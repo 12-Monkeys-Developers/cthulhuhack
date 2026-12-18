@@ -13,6 +13,8 @@ system:
     status: equipped
   advantageGiven: true
   advantageText: Sauvegarde de Force pour ouvrir une porte verrouillée
+  advantageRolls:
+    - str
   category: melee
   tool: true
 effects: []

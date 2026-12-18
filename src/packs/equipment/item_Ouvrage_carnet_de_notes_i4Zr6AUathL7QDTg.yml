@@ -12,6 +12,8 @@ system:
     status: equipped
   advantageGiven: true
   advantageText: Test de Torche pour consulter des informations
+  advantageRolls:
+    - flashlights
   category: accessory
   armor: 0
   heavy: false

@@ -11,7 +11,9 @@ system:
     unequipped: 0
     status: equipped
   advantageGiven: true
-  advantageText: Sauvegarde de Dextérité pour attaquer avec l’arme
+  advantageText: Attaquer avec une arme à distance
+  advantageRolls:
+    - rangedAttack
   category: tool
   armor: 0
   heavy: false

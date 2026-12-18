@@ -12,6 +12,8 @@ system:
     status: equipped
   advantageGiven: true
   advantageText: Tests visant à crocheter
+  advantageRolls:
+    - dex
   category: tool
   armor: 0
   heavy: false

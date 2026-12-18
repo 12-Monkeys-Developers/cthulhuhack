@@ -286,25 +286,27 @@ export default class CtHackActor extends Actor {
   /**
    * Modifiers offered for a save or an attack : occupation, skills, then the abilities, objects and weapons which concern it.
    * @param {string} saveId
+   * @param {CtHackItem} [weapon] The weapon of an attack
    * @returns {{text: string, origin: string}[]}
    */
-  findSavesAdvantages(saveId) {
-    return [...this.findOccupationAdvantages(), ...this.findItemAdvantages(saveId)]
+  findSavesAdvantages(saveId, weapon) {
+    return [...this.findOccupationAdvantages(), ...this.findItemAdvantages(saveId, weapon)]
   }
 
   /**
    * Advantages given by the abilities, objects and weapons of the character for a save or a resource roll.
    * A Protection, and any object or weapon with the Size setting, only gives its advantage when it is equipped. An ability owned several times counts once.
    * @param {string} rollId Id of the save or of the resource
+   * @param {CtHackItem} [attackWeapon] The weapon of an attack
    * @returns {{text: string, origin: string}[]}
    */
-  findItemAdvantages(rollId) {
+  findItemAdvantages(rollId, attackWeapon) {
     const useSize = game.settings.get("cthack", "useSize")
     const { ability, item, weapon } = this.itemTypes
     const toAdvantage = (document) => ({ text: document.system.advantage.text, origin: document.name })
-    const abilities = new Map(ability.filter(({ system }) => system.hasAdvantageFor(rollId)).map((document) => [document.name, toAdvantage(document)]))
+    const abilities = new Map(ability.filter(({ system }) => system.hasAdvantageFor(rollId, attackWeapon)).map((document) => [document.name, toAdvantage(document)]))
     const isWeaponWorn = ({ system }) => !useSize || system.size.status === SYSTEM.SIZE.equipped.id
-    const objects = [...item.filter(({ system }) => system.isWorn), ...weapon.filter(isWeaponWorn)].filter(({ system }) => system.hasAdvantageFor(rollId))
+    const objects = [...item.filter(({ system }) => system.isWorn), ...weapon.filter(isWeaponWorn)].filter(({ system }) => system.hasAdvantageFor(rollId, attackWeapon))
     return [...abilities.values(), ...objects.map(toAdvantage)]
   }
 

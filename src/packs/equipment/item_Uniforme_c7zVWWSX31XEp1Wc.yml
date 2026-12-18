@@ -12,6 +12,9 @@ system:
     status: equipped
   advantageGiven: true
   advantageText: Tests liés à l’uniforme en question
+  advantageRolls:
+    - dex
+    - cha
   category: clothing
   armor: 0
   heavy: false

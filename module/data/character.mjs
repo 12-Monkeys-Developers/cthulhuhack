@@ -452,7 +452,7 @@ export default class CtHackCharacter extends foundry.abstract.TypeDataModel {
     return COMBAT_STATUS.AWAITING_GM
   }
 
-  getSaveModifiers(saveId) {
-    return this.parent.findSavesAdvantages(saveId)
+  getSaveModifiers(saveId, weapon) {
+    return this.parent.findSavesAdvantages(saveId, weapon)
   }
 }

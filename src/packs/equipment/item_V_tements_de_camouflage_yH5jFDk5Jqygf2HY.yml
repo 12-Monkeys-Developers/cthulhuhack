@@ -12,6 +12,8 @@ system:
     status: equipped
   advantageGiven: true
   advantageText: Tests visant à être discret en milieu sauvage
+  advantageRolls:
+    - dex
   category: clothing
   armor: 0
   heavy: false

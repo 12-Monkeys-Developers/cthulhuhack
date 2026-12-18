@@ -12,6 +12,8 @@ system:
     status: equipped
   advantageGiven: true
   advantageText: Test de Constitution contre les armes chimiques ou biologiques
+  advantageRolls:
+    - con
   category: tool
   armor: 0
   heavy: false

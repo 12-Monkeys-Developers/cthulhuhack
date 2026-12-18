@@ -12,6 +12,9 @@ system:
     status: equipped
   advantageGiven: true
   advantageText: Sauvegardes de Charisme ou tests de Bagou face aux autorités
+  advantageRolls:
+    - cha
+    - smokes
   category: accessory
   armor: 0
   heavy: false

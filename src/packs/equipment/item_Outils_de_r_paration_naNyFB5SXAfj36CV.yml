@@ -12,6 +12,9 @@ system:
     status: equipped
   advantageGiven: true
   advantageText: Tests visant à réparer des objets, des armes ou des armures
+  advantageRolls:
+    - str
+    - dex
   category: tool
   armor: 0
   heavy: false
