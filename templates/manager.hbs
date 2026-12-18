@@ -2,7 +2,7 @@
   <table>
     <thead>
       <tr>
-        <th>{{localize "CTHACK.Manager.Player"}}</th>
+        {{#unless compact}}<th>{{localize "CTHACK.Manager.Player"}}</th>{{/unless}}
         <th>{{localize "CTHACK.Manager.Character"}}</th>
         {{#each columns as |column|}}
           <th {{#if column.actionAll}}data-action="{{column.actionAll}}" data-{{column.type}}="{{column.key}}"{{/if}} {{#if (or @root.compact (eq column.type "save"))}}data-tooltip="{{column.label}}"{{/if}}>
@@ -15,7 +15,7 @@
     <tbody>
       {{#each players as |player|}}
         <tr class="character-resume" data-user-id="{{player.id}}" data-character-name="{{player.character.name}}" data-character-id="{{player.character.id}}">
-          <td class="player">{{player.name}}</td>
+          {{#unless (and @root.compact player.character)}}<td class="player">{{player.name}}</td>{{/unless}}
           {{#if player.character}}
             <td class="character" data-tooltip="{{player.tooltip}}">
               <span class="character-name">{{player.character.name}}{{#if player.hasDisadvantage}} <i class="fa-solid fa-triangle-exclamation" data-tooltip="{{localize 'CTHACK.ConditionDisadvantage'}}"></i>{{/if}}</span>

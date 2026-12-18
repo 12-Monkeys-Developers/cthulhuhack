@@ -52,11 +52,13 @@
   }
 
   // Joueur et personnage
-  th:nth-child(-n + 2),
-  td:nth-child(-n + 2) {
+  th:first-child,
+  > :not(.is-compact) th:nth-child(2),
+  .player,
+  .character {
     text-align: left;
   }
-  td:first-child {
+  .player {
     font-size: 0.9375rem;
     font-weight: 400;
     color: var(--cthack-sheet-label-color);
@@ -193,35 +195,50 @@
   }
 }
 
-// Affichage compact : des icônes pour libellés, et la largeur du contenu
+// Affichage compact : des icônes pour libellés, la largeur du contenu, et le tableau contre les bords de la fenêtre
 .cthack.gm-manager:has(> .is-compact) {
-  padding: 8px 12px 10px;
+  padding: 0;
 
   th {
-    padding: 4px 6px;
+    padding: 4px;
     i {
-      font-size: 0.875rem;
+      font-size: var(--cthack-fs-sm);
     }
   }
 
   td {
-    height: 42px;
-    padding: 3px 6px;
-    font-size: 1rem;
+    height: 34px;
+    padding: 1px 4px;
+    font-size: 0.875rem;
     white-space: nowrap;
   }
 
-  td.player {
-    max-width: 110px;
-    padding-left: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
+  // Retrait des lignes, pour que le texte ne touche pas le bord
+  th:first-child,
+  td:first-child {
+    padding-left: 8px;
+  }
+  th:last-child,
+  td:last-child {
+    padding-right: 8px;
+  }
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .player,
+  .no-character {
     font-size: var(--cthack-fs-sm);
   }
 
+  .player,
   .character {
-    max-width: 220px;
-    line-height: 1.2;
+    max-width: 180px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .character {
+    line-height: 1.15;
   }
   .character-name,
   .character-occupation {
@@ -230,18 +247,44 @@
     text-overflow: ellipsis;
   }
   .character-occupation {
-    font-size: var(--cthack-fs-xs);
+    font-size: 0.6875rem;
     font-weight: 400;
     color: var(--cthack-sheet-label-color);
   }
 
+  .die-max {
+    margin-top: 1px;
+    font-size: 0.625rem;
+  }
   .of-max {
-    font-size: var(--cthack-fs-sm);
+    font-size: var(--cthack-fs-xs);
+  }
+
+  .details button {
+    width: 24px;
+    height: 24px;
+  }
+  .badge {
+    top: -5px;
+    right: -5px;
+    min-width: 14px;
+    height: 14px;
+    font-size: 0.625rem;
+    line-height: 14px;
+  }
+
+  .hp-content {
+    gap: 4px;
+    button {
+      width: 18px;
+      height: 18px;
+      font-size: var(--cthack-fs-xs);
+    }
   }
 
   .adrenaline .adrenaline-img {
-    width: 20px;
-    height: 20px;
+    width: 18px;
+    height: 18px;
     margin: 0 1px;
   }
 }

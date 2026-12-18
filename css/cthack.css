@@ -331,11 +331,13 @@ a.inline-roll {
   border: 0;
   border-bottom: var(--cthack-sheet-divider);
 }
-.cthack.gm-manager th:nth-child(-n + 2),
-.cthack.gm-manager td:nth-child(-n + 2) {
+.cthack.gm-manager th:first-child,
+.cthack.gm-manager > :not(.is-compact) th:nth-child(2),
+.cthack.gm-manager .player,
+.cthack.gm-manager .character {
   text-align: left;
 }
-.cthack.gm-manager td:first-child {
+.cthack.gm-manager .player {
   font-size: 0.9375rem;
   font-weight: 400;
   color: var(--cthack-sheet-label-color);
@@ -455,30 +457,43 @@ a.inline-roll {
   border: none;
 }
 .cthack.gm-manager:has(> .is-compact) {
-  padding: 8px 12px 10px;
+  padding: 0;
 }
 .cthack.gm-manager:has(> .is-compact) th {
-  padding: 4px 6px;
+  padding: 4px;
 }
 .cthack.gm-manager:has(> .is-compact) th i {
-  font-size: 0.875rem;
-}
-.cthack.gm-manager:has(> .is-compact) td {
-  height: 42px;
-  padding: 3px 6px;
-  font-size: 1rem;
-  white-space: nowrap;
-}
-.cthack.gm-manager:has(> .is-compact) td.player {
-  max-width: 110px;
-  padding-left: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
   font-size: var(--cthack-fs-sm);
 }
+.cthack.gm-manager:has(> .is-compact) td {
+  height: 34px;
+  padding: 1px 4px;
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+.cthack.gm-manager:has(> .is-compact) th:first-child,
+.cthack.gm-manager:has(> .is-compact) td:first-child {
+  padding-left: 8px;
+}
+.cthack.gm-manager:has(> .is-compact) th:last-child,
+.cthack.gm-manager:has(> .is-compact) td:last-child {
+  padding-right: 8px;
+}
+.cthack.gm-manager:has(> .is-compact) tbody tr:last-child td {
+  border-bottom: 0;
+}
+.cthack.gm-manager:has(> .is-compact) .player,
+.cthack.gm-manager:has(> .is-compact) .no-character {
+  font-size: var(--cthack-fs-sm);
+}
+.cthack.gm-manager:has(> .is-compact) .player,
 .cthack.gm-manager:has(> .is-compact) .character {
-  max-width: 220px;
-  line-height: 1.2;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cthack.gm-manager:has(> .is-compact) .character {
+  line-height: 1.15;
 }
 .cthack.gm-manager:has(> .is-compact) .character-name,
 .cthack.gm-manager:has(> .is-compact) .character-occupation {
@@ -487,16 +502,40 @@ a.inline-roll {
   text-overflow: ellipsis;
 }
 .cthack.gm-manager:has(> .is-compact) .character-occupation {
-  font-size: var(--cthack-fs-xs);
+  font-size: 0.6875rem;
   font-weight: 400;
   color: var(--cthack-sheet-label-color);
 }
+.cthack.gm-manager:has(> .is-compact) .die-max {
+  margin-top: 1px;
+  font-size: 0.625rem;
+}
 .cthack.gm-manager:has(> .is-compact) .of-max {
-  font-size: var(--cthack-fs-sm);
+  font-size: var(--cthack-fs-xs);
+}
+.cthack.gm-manager:has(> .is-compact) .details button {
+  width: 24px;
+  height: 24px;
+}
+.cthack.gm-manager:has(> .is-compact) .badge {
+  top: -5px;
+  right: -5px;
+  min-width: 14px;
+  height: 14px;
+  font-size: 0.625rem;
+  line-height: 14px;
+}
+.cthack.gm-manager:has(> .is-compact) .hp-content {
+  gap: 4px;
+}
+.cthack.gm-manager:has(> .is-compact) .hp-content button {
+  width: 18px;
+  height: 18px;
+  font-size: var(--cthack-fs-xs);
 }
 .cthack.gm-manager:has(> .is-compact) .adrenaline .adrenaline-img {
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
   margin: 0 1px;
 }
 .chat-message .cthack-card.search-chat .search-icon {

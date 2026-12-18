@@ -109,7 +109,8 @@ export default class CtHackManager extends HandlebarsApplicationMixin(Applicatio
       compact: this.isCompact,
       columns,
       players: game.users.filter((u) => u.hasPlayerOwner && u.active).map((user) => this._preparePlayer(user, columns)),
-      emptySpan: columns.length + 2,
+      // Le tableau compact n'a pas de colonne Joueur
+      emptySpan: columns.length + (this.isCompact ? 1 : 2),
     }
   }
 
@@ -168,7 +169,7 @@ export default class CtHackManager extends HandlebarsApplicationMixin(Applicatio
     })
 
     const occupationAndSkills = [occupation, skills].filter(Boolean).join(" · ")
-    const tooltip = [this.isCompact ? "" : foundry.utils.escapeHTML(occupationAndSkills), infos, game.i18n.localize("CTHACK.Manager.OpenSheet")]
+    const tooltip = [foundry.utils.escapeHTML(this.isCompact ? name : occupationAndSkills), infos, game.i18n.localize("CTHACK.Manager.OpenSheet")]
     return {
       id,
       name,
