@@ -274,6 +274,7 @@ export default class CtHackCharacter extends foundry.abstract.TypeDataModel {
         rollValue = this.saves[rollTarget].value
         opponentTarget = game.user.targets.first()
         rollOptions.itemName = options.itemName
+        rollOptions.weapon = options.weapon
         break
       case ROLL_TYPE.RESOURCE:
         rollValue = this.attributes[rollTarget].value
@@ -318,6 +319,7 @@ export default class CtHackCharacter extends foundry.abstract.TypeDataModel {
       target: opponentTarget,
       rollAdvantage,
       itemName: rollOptions.itemName ? rollOptions.itemName : undefined,
+      weapon: rollOptions.weapon,
       isDefense: !!rollOptions.defenseAttack,
       defenseAttack: rollOptions.defenseAttack,
       advantages: rollOptions.advantages,
@@ -361,7 +363,8 @@ export default class CtHackCharacter extends foundry.abstract.TypeDataModel {
     const attackDamage = roll.options.attack
     if (attackDamage && opponentTarget?.actor?.type === "opponent") {
       system.attackDamage = attackDamage
-      system.combat = this._getCombatStatus(roll.resultType, opponentTarget.actor, attackDamage)
+      system.attackDetail = roll.options.attackDetail
+      system.combat = this._getCombatStatus(roll.resultType, opponentTarget.actor, roll.options.attackDetail.dice)
     }
 
     // Défense contre une attaque d'Opposant : l'échec inflige les dégâts de cette attaque
@@ -426,12 +429,11 @@ export default class CtHackCharacter extends foundry.abstract.TypeDataModel {
    * or, when the health is managed with the Hit Dice, the character rolls its Hit Dice.
    * @param {"success"|"failure"} resultType The result of the weapon roll.
    * @param {CtHackActor} opponent The targeted opponent.
-   * @param {"armedDamage"|"unarmedDamage"} attackDamage The damage attribute of the declared attack.
+   * @param {string} dice The damage die of the declared attack.
    * @returns {string} The combat status of the card.
    */
-  _getCombatStatus(resultType, opponent, attackDamage) {
+  _getCombatStatus(resultType, opponent, dice) {
     if (resultType === "success") {
-      const dice = this.attributes[attackDamage].value
       return dice && dice !== "0" ? COMBAT_STATUS.AWAITING_PLAYER : COMBAT_STATUS.NO_DAMAGE
     }
     if (!CthackUtils.getDamagingAttacks(opponent).length) return COMBAT_STATUS.NO_DAMAGE

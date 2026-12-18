@@ -272,6 +272,32 @@
     }
   }
 
+  // Dégâts de l'attaque déclarée : dé, bonus, maximum
+  .attack-damage-fields {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 20px;
+    margin-top: 10px;
+    &[hidden] {
+      display: none;
+    }
+    label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+    }
+    select,
+    input[type="number"] {
+      width: 72px;
+      text-align: center;
+    }
+    input[type="checkbox"] {
+      margin: 0;
+    }
+  }
+
   // Capacités d'un archétype, à cocher
   .ability-choice {
     display: flex;

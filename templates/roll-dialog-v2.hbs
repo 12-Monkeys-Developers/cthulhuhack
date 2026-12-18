@@ -55,6 +55,20 @@
           </label>
         {{/each}}
       </div>
+      <div class="attack-damage-fields" data-attack-damage {{#unless attackDetail}}hidden{{/unless}}>
+        <label>
+          <span class="sheet-label">{{localize "CTHACK.WeaponAttack.damage"}}</span>
+          <select name="attackDice">{{selectOptions damageDice selected=attackDetail.dice}}</select>
+        </label>
+        <label>
+          <span class="sheet-label">{{localize "CTHACK.WeaponAttack.bonus"}}</span>
+          <input type="number" name="attackBonus" step="1" value="{{attackDetail.bonus}}">
+        </label>
+        <label data-tooltip="{{localize 'CTHACK.WeaponAttack.maximumHint'}}">
+          <input type="checkbox" name="attackMaximum" {{checked attackDetail.maximum}}>
+          <span>{{localize "CTHACK.WeaponAttack.maximum"}}</span>
+        </label>
+      </div>
     </fieldset>
   {{/if}}
 
@@ -75,7 +89,7 @@
   <input type="hidden" name="initialAvantages" value="{{initialAvantages}}">
 
   {{#if hasAdvantages}}
-    {{> "cthack.dialog-advantages" choices=advantageChoices hint=hint advantages=advantages disadvantages=disadvantages abilityBonus=abilityBonus}}
+    {{> "cthack.dialog-advantages" choices=advantageChoices hint=hint advantages=advantages disadvantages=disadvantages abilityBonus=abilityBonus hitModifier=hitModifier}}
   {{/if}}
 
   {{!-- Déplacé à côté du bouton de lancer à l'affichage de la fenêtre --}}

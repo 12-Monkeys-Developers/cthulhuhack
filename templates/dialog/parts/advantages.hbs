@@ -19,4 +19,7 @@
   {{#if abilityBonus}}
     <p class="dialog-reason" data-ability-bonus {{#unless abilityBonus.isActive}}hidden{{/unless}}><i class="fa-solid fa-circle-check" inert></i> {{abilityBonus.label}}</p>
   {{/if}}
+  {{#if hitModifier}}
+    <p class="dialog-reason" data-hit-modifier {{#unless hitModifier.isActive}}hidden{{/unless}}><i class="fa-solid fa-crosshairs" inert></i> {{hitModifier.label}}</p>
+  {{/if}}
 </fieldset>

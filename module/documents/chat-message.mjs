@@ -109,7 +109,7 @@ export default class CtHackChatMessage extends ChatMessage {
       rollPlayerDamageLabel:
         status === COMBAT_STATUS.AWAITING_PLAYER
           ? game.i18n.format(system.isUnarmed ? "CTHACK.Card.rollUnarmedDamage" : "CTHACK.Card.rollArmedDamage", {
-              dice: fromUuidSync(system.actor.uuid)?.system.attributes?.[system.playerDamageId]?.value ?? "",
+              dice: `${system.playerAttack.maximum ? "max " : ""}${system.playerAttack.dice}${system.playerAttack.bonus ? ` ${system.playerAttack.bonus.signedString()}` : ""}`,
             })
           : "",
       canRollOpponentDamage: isGM && status === COMBAT_STATUS.AWAITING_GM,
@@ -134,7 +134,11 @@ export default class CtHackChatMessage extends ChatMessage {
     return {
       ...damage,
       isDoubled: damage.multiplier > 1,
-      doubled: damage.total * damage.multiplier,
+      // Le résultat du dé changé par un critique ou un bonus, avant l'armure
+      hasSubtotal: damage.multiplier > 1 || damage.bonus !== 0,
+      subtotal: Math.max(0, damage.total * damage.multiplier + damage.bonus),
+      showArmorIgnored: isGM && damage.armorEffect === "ignore",
+      armorTooltip: damage.armorEffect === "double" ? "CTHACK.WeaponAttack.armorDouble" : "CTHACK.Card.armor",
       dice: CtHackChatMessage._getDiceResults(roll),
       isFixed: roll.dice.length === 0,
       fromOpponent,

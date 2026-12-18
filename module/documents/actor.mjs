@@ -30,6 +30,7 @@ export default class CtHackActor extends Actor {
    * @param {boolean} [options.isWeaponRoll=false] - Whether the roll is a weapon roll.
    * @param {boolean} [options.rollAdvantage=false] - Whether the roll has advantage (=, +, ++, -, --).
    * @param {string} [options.itemName] - The name of the item for weapon rolls.
+   * @param {CtHackItem} [options.weapon] - The weapon, for its damage and its modifier to hit.
    * @param {boolean} [options.askedByGM] - Is the roll, with its advantage, asked by the GM.
    * @param {Object} [options.defense] - A save asked by the GM to defend against an opponent's attack : opponentTokenUuid and attackId.
    * @returns {Promise} - A promise that resolves with the result of the roll.
@@ -41,7 +42,7 @@ export default class CtHackActor extends Actor {
 
     // Weapon roll
     if (options.isWeaponRoll) {
-      return await this.system.roll(ROLL_TYPE.WEAPON, saveId, { rollAdvantage, itemName: options.itemName })
+      return await this.system.roll(ROLL_TYPE.WEAPON, saveId, { rollAdvantage, itemName: options.itemName, weapon: options.weapon })
     }
     // Save roll
     else {
@@ -125,7 +126,7 @@ export default class CtHackActor extends Actor {
       return ui.notifications.warn(game.i18n.format("MACROS.ObjectEmptyResource", { itemName: item.name }))
     }
     const saveId = item.system.range === "" ? "str" : "dex"
-    return await this.rollSave(saveId, { rollAdvantage: options.rollAdvantage || "=", isWeaponRoll: true, itemName: item.name })
+    return await this.rollSave(saveId, { rollAdvantage: options.rollAdvantage || "=", isWeaponRoll: true, itemName: item.name, weapon: item })
   }
 
   /**

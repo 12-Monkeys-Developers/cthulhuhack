@@ -68,6 +68,24 @@
       "clothing": "Vêtement",
       "accessory": "Accessoire"
     },
+    "WeaponAttack": {
+      "damage": "Dégâts",
+      "characterDice": "Dé armé du personnage",
+      "levels": "Niveaux",
+      "bonus": "Bonus",
+      "maximum": "Dégâts maximum",
+      "maximumHint": "La plus haute valeur du dé, sans le lancer",
+      "hit": "Toucher",
+      "armor": "Armure de la cible",
+      "armorNormal": "Armure normale",
+      "armorDouble": "Armure doublée",
+      "armorIgnore": "Armure ignorée",
+      "summaryDice": "Dégâts {value}",
+      "summaryLevel": "{value} niveau de dégâts",
+      "summaryLevels": "{value} niveaux de dégâts",
+      "summaryBonus": "{value} aux dégâts",
+      "summaryHit": "{value} au toucher"
+    },
     "WeaponCategory": {
       "ranged": "Arme à distance",
       "melee": "Arme de contact",

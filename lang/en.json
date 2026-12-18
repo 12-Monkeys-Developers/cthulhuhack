@@ -68,6 +68,24 @@
       "clothing": "Clothing",
       "accessory": "Accessory"
     },
+    "WeaponAttack": {
+      "damage": "Damage",
+      "characterDice": "Armed die of the character",
+      "levels": "Levels",
+      "bonus": "Bonus",
+      "maximum": "Maximum damage",
+      "maximumHint": "The highest value of the die, without rolling it",
+      "hit": "To hit",
+      "armor": "Armor of the target",
+      "armorNormal": "Normal armor",
+      "armorDouble": "Doubled armor",
+      "armorIgnore": "Ignored armor",
+      "summaryDice": "Damage {value}",
+      "summaryLevel": "{value} damage level",
+      "summaryLevels": "{value} damage levels",
+      "summaryBonus": "{value} to damage",
+      "summaryHit": "{value} to hit"
+    },
     "WeaponCategory": {
       "ranged": "Ranged weapon",
       "melee": "Melee weapon",

@@ -24,15 +24,18 @@ export class CombatCard {
   static async rollPlayerDamage(message) {
     const system = message.system
     if (!system.canRollPlayerDamage()) return
-    const actor = await fromUuid(system.actor.uuid)
-    if (!actor) return
     const damageId = system.playerDamageId
-    const roll = await new Roll(actor.system.attributes[damageId].value).evaluate()
+    const { dice, bonus, maximum, armorEffect } = system.playerAttack
+    if (!dice) return
+    // Dégâts maximum : la plus haute valeur du dé, sans le lancer
+    const roll = await new Roll(maximum ? dice.replace(/^1?d/, "") : dice).evaluate()
     const damage = CtHackRoll.computeDamage(roll, {
       side: "character",
       source: game.i18n.localize(`CTHACK.Character.damage.${damageId}`),
       target: system.target,
       isCritical: system.isCritical,
+      bonus,
+      armorEffect,
     })
     await CombatCard.updateCard(message, { combat: COMBAT_STATUS.RESOLVED, damage }, roll)
   }

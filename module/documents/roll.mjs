@@ -197,8 +197,9 @@ export default class CtHackRoll extends Roll {
     const actor = fromUuidSync(options.actorUuid ?? "") ?? game.actors.get(options.actorId)
     if (actor?.type !== "character") return null
     const attack = (value, label) => {
-      const dice = actor.system.attributes[value].value
-      return { value, label, dice, img: RollDialog.getDieImage(dice), checked: false }
+      const detail = CtHackRoll._getAttackDetail(actor, value, options.weapon)
+      const dice = `${detail.maximum ? "max " : ""}${detail.dice}${detail.bonus ? ` ${detail.bonus.signedString()}` : ""}`
+      return { value, label, dice, detail, img: RollDialog.getDieImage(dice), checked: false }
     }
     let choices
     if (isAttackSave && options.rollTarget === "cha") {
@@ -211,6 +212,19 @@ export default class CtHackRoll extends Roll {
     if (isAttackSave) choices.unshift({ value: "", label: game.i18n.localize("CTHACK.Card.attackNone"), checked: false })
     choices[0].checked = true
     return choices
+  }
+
+  /**
+   * The damage of an attack of a character, before the choices made in the roll dialog.
+   * @param {CtHackActor} actor The character.
+   * @param {"armedDamage"|"unarmedDamage"} attack The declared attack.
+   * @param {CtHackItem} [weapon] The weapon used : only for an armed attack.
+   * @returns {{dice: string, bonus: number, maximum: boolean, armorEffect: string}}
+   */
+  static _getAttackDetail(actor, attack, weapon) {
+    const dice = actor.system.attributes[attack].value
+    if (weapon && attack === "armedDamage") return weapon.system.getAttackDetail(dice)
+    return { dice, bonus: 0, maximum: false, armorEffect: "normal" }
   }
 
   /**
@@ -227,6 +241,7 @@ export default class CtHackRoll extends Roll {
    * @param {Object} options.target The target of the roll, if any.
    * @param {Object} options.data Additional data for the roll.
    * @param {Object} options.rollAdvantage Default advantage for the roll : =, + , ++, -, --
+   * @param {CtHackItem} [options.weapon] The weapon of a weapon roll.
    * @param {boolean} [options.isDefense] A save asked by the GM to defend against an opponent's attack : the target is the opponent, whatever the targets of the user.
    * @param {Item} [options.defenseAttack] The attack of the opponent the save defends against, described in the dialog.
    *
@@ -334,7 +349,10 @@ export default class CtHackRoll extends Roll {
     const rollingActor = fromUuidSync(options.actorUuid ?? "") ?? game.actors.get(options.actorId)
     const ambitious = isCheckRoll ? rollingActor?.getAbility(SYSTEM.ABILITY_AUTOMATED.AMBITIOUS) : undefined
     const getAbilityBonus = (level) => (ambitious && level < 3 ? SYSTEM.AMBITIOUS_BONUS : 0)
-    const getShownThreshold = (level, adversity) => options.rollValue + adversity + getAbilityBonus(level)
+    // Arme : son modificateur au toucher, sauf si le joueur déclare une attaque sans arme
+    let declaredAttack = attackChoices?.find(({ checked }) => checked)
+    const getHitModifier = () => (options.weapon && (!attackChoices || declaredAttack?.value === "armedDamage") ? options.weapon.system.hitModifier : 0)
+    const getShownThreshold = (level, adversity) => options.rollValue + adversity + getAbilityBonus(level) + getHitModifier()
     const describe = (level, adversity) => {
       const parts = [RollDialog.describeRoll(die, level, isCheckRoll)]
       if (isCheckRoll) {
@@ -389,6 +407,13 @@ export default class CtHackRoll extends Roll {
       multipleTargets: !options.isDefense && game.user.targets.size > 1,
       threshold: isCheckRoll ? getShownThreshold(avantages, parseInt(malus, 10)) : undefined,
       attackChoices,
+      attackDetail: declaredAttack?.detail,
+      damageDice: attackChoices
+        ? { ...SYSTEM.WEAPON_DAMAGE_DICE, ...Object.fromEntries(attackChoices.filter(({ detail }) => detail).map(({ detail }) => [detail.dice, detail.dice])) }
+        : null,
+      hitModifier: options.weapon?.system.hitModifier
+        ? { label: `${options.weapon.name} : ${options.weapon.system.hitModifier.signedString()}`, isActive: getHitModifier() !== 0 }
+        : null,
     }
 
     const content = await RollDialog.renderContent("systems/cthack/templates/roll-dialog-v2.hbs", dialogContext)
@@ -405,8 +430,8 @@ export default class CtHackRoll extends Roll {
           label: buttonLabel(avantages),
           callback: (event, button, dialog) => {
             const output = Array.from(button.form.elements).reduce((obj, input) => {
-              // Boutons radio : seul le choix coché est retenu
-              if (input.type === "radio" && !input.checked) return obj
+              // Boutons radio et cases : seul un choix coché est retenu
+              if (["radio", "checkbox"].includes(input.type) && !input.checked) return obj
               if (input.name) obj[input.name] = input.value
               return obj
             }, {})
@@ -462,10 +487,27 @@ export default class CtHackRoll extends Roll {
           const level = parseInt(Array.from(levels).find((input) => input.checked).value, 10)
           if (modifierSelect) dialog.element.querySelector("[data-preview-threshold]").textContent = getShownThreshold(level, adversity)
           dialog.element.querySelector("[data-ability-bonus]")?.toggleAttribute("hidden", getAbilityBonus(level) === 0)
+          dialog.element.querySelector("[data-hit-modifier]")?.toggleAttribute("hidden", getHitModifier() === 0)
           dialog.element.querySelector("[data-roll-hint]").textContent = describe(level, adversity)
           button.querySelector("span").textContent = buttonLabel(level)
         }
         modifierSelect?.addEventListener("change", refresh)
+
+        // Attaque déclarée : ses dégâts préremplis, que le joueur peut changer
+        const damageFields = dialog.element.querySelector("[data-attack-damage]")
+        dialog.element.querySelectorAll('input[name="attack"]').forEach((input) =>
+          input.addEventListener("change", () => {
+            declaredAttack = attackChoices.find(({ value }) => value === input.value)
+            const detail = declaredAttack.detail
+            damageFields.toggleAttribute("hidden", !detail)
+            if (detail) {
+              damageFields.querySelector('[name="attackDice"]').value = detail.dice
+              damageFields.querySelector('[name="attackBonus"]').value = detail.bonus
+              damageFields.querySelector('[name="attackMaximum"]').checked = detail.maximum
+            }
+            refresh()
+          }),
+        )
 
         // Choix direct d'un niveau d'avantage : les modificateurs sont remis à zéro
         levels.forEach((input) =>
@@ -521,6 +563,7 @@ export default class CtHackRoll extends Roll {
       // The Opponent's malus hidden from the players (setting "displayOpponentMalus" off) still applies
       const isDisadvantage = ["desavantage", "doubleDesavantage"].includes(rollContext.avantages)
       if (ambitious && isDisadvantage) bonuses.push({ label: ambitious.name, value: SYSTEM.AMBITIOUS_BONUS })
+      if (getHitModifier()) bonuses.push({ label: options.weapon.name, value: getHitModifier() })
       treshold = options.rollValue + modificateur + (parseInt(targetMalus, 10) || 0) + bonuses.reduce((sum, { value }) => sum + value, 0)
     }
 
@@ -574,6 +617,17 @@ export default class CtHackRoll extends Roll {
       formula = damageDice
     }
 
+    // Dégâts de l'attaque déclarée, tels que choisis dans la fenêtre
+    let attackDetail
+    if (rollContext.attack) {
+      attackDetail = {
+        dice: rollContext.attackDice,
+        bonus: parseInt(rollContext.attackBonus, 10) || 0,
+        maximum: "attackMaximum" in rollContext,
+        armorEffect: declaredAttack.detail.armorEffect,
+      }
+    }
+
     const rollData = {
       type: options.rollType,
       target: options.rollTarget,
@@ -594,6 +648,7 @@ export default class CtHackRoll extends Roll {
       advantages: options.advantages,
       disadvantages: options.disadvantages,
       bonuses,
+      attackDetail,
       ...rollContext,
     }
 
@@ -896,22 +951,29 @@ export default class CtHackRoll extends Roll {
    * @param {string} options.source The name of the damage or of the attack.
    * @param {Object|null} options.target The target data of the card.
    * @param {boolean} [options.isCritical] A natural 1 of the character who hits, or a natural 20 of the one who is hit : the damage is doubled, before the armor.
+   * @param {number} [options.bonus] Added to the result of the dice, not doubled by a critical.
+   * @param {"normal"|"double"|"ignore"} [options.armorEffect] How the armor of the victim applies.
    * @returns {Object} The damage data of the card.
    */
-  static computeDamage(roll, { side, source, target, isCritical = false }) {
+  static computeDamage(roll, { side, source, target, isCritical = false, bonus = 0, armorEffect = "normal" }) {
     const multiplier = isCritical ? 2 : 1
     let armor = 0
     if (side === "character" && target?.type === "opponent") armor = target.armor ?? 0
     // Armure du personnage blessé : sa meilleure protection portée et son bonus temporaire, lus au moment des dégâts
     else if (side === "opponent" && target?.type === "character") armor = fromUuidSync(target.uuid)?.system.armor ?? 0
+    const isArmorIgnored = armorEffect === "ignore" && armor > 0
+    if (armorEffect === "double") armor *= 2
+    else if (armorEffect === "ignore") armor = 0
     return {
       side,
       source,
       formula: roll.formula,
       total: roll.total,
       multiplier,
+      bonus,
       armor,
-      real: Math.max(0, roll.total * multiplier - armor),
+      armorEffect: armor > 0 || isArmorIgnored ? armorEffect : "normal",
+      real: Math.max(0, roll.total * multiplier + bonus - armor),
       applied: false,
       hpBefore: null,
       hpAfter: null,

@@ -1,4 +1,4 @@
-import { ROLL_TYPE } from "../config/system.mjs"
+import { ROLL_TYPE, SYSTEM } from "../config/system.mjs"
 
 /**
  * Card status of a combat card (weapon roll with simultaneous damage).
@@ -95,6 +95,9 @@ export default class CtHackCardMessage extends foundry.abstract.TypeDataModel {
           total: new fields.NumberField({ required: true, nullable: false, initial: 0 }),
           // 2 for a critical : the damage is doubled before the armor
           multiplier: new fields.NumberField({ required: true, nullable: false, integer: true, min: 1, initial: 1 }),
+          bonus: new fields.NumberField({ required: true, nullable: false, integer: true, initial: 0 }),
+          // The armor below is already doubled or ignored
+          armorEffect: new fields.StringField({ required: true, choices: Object.keys(SYSTEM.ARMOR_EFFECTS), initial: "normal" }),
           armor: new fields.NumberField({ required: true, nullable: false, min: 0, initial: 0 }),
           real: new fields.NumberField({ required: true, nullable: false, min: 0, initial: 0 }),
           applied: new fields.BooleanField({ required: true, initial: false }),
@@ -107,6 +110,16 @@ export default class CtHackCardMessage extends foundry.abstract.TypeDataModel {
       hitDiceRolled: new fields.BooleanField({ required: true, initial: false }),
       // Attaque déclarée dans la fenêtre de jet : clé de l'attribut de dégâts du personnage (armé ou sans arme)
       attackDamage: new fields.StringField({ required: true, blank: true, choices: ["", "armedDamage", "unarmedDamage"], initial: "" }),
+      // Dégâts de l'attaque déclarée, d'après l'arme et les choix du joueur. Absent des cartes d'avant la 7.0.0 : dé du personnage
+      attackDetail: new fields.SchemaField(
+        {
+          dice: new fields.StringField({ required: true, blank: true, initial: "" }),
+          bonus: new fields.NumberField({ required: true, nullable: false, integer: true, initial: 0 }),
+          maximum: new fields.BooleanField({ required: true, initial: false }),
+          armorEffect: new fields.StringField({ required: true, choices: Object.keys(SYSTEM.ARMOR_EFFECTS), initial: "normal" }),
+        },
+        { nullable: true, initial: null },
+      ),
       combat: new fields.StringField({ required: true, blank: true, choices: Object.values(COMBAT_STATUS), initial: COMBAT_STATUS.NONE }),
       // Attaque de l'Opposant décomptée par ce jet dans le suivi de combat, rendue s'il ne riposte pas
       usedAction: new fields.SchemaField(
@@ -157,6 +170,13 @@ export default class CtHackCardMessage extends foundry.abstract.TypeDataModel {
   /** @type {string} The damage attribute of the character for a combat card : armed by default (cards created before the attack choice) */
   get playerDamageId() {
     return this.attackDamage || "armedDamage"
+  }
+
+  /** @type {{dice: string, bonus: number, maximum: boolean, armorEffect: string}} The damage of the character for a combat card */
+  get playerAttack() {
+    if (this.attackDetail) return this.attackDetail
+    const dice = fromUuidSync(this.actor.uuid)?.system.attributes?.[this.playerDamageId]?.value ?? ""
+    return { dice, bonus: 0, maximum: false, armorEffect: "normal" }
   }
 
   /** @type {boolean} Is it a save or a weapon roll */

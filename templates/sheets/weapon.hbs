@@ -55,6 +55,46 @@
       </div>
     {{/if}}
 
+    {{#if unlocked}}
+      <div class="sheet-row">
+        <span class="sheet-label">{{localize "CTHACK.WeaponAttack.damage"}}</span>
+        <div class="sheet-value">
+          {{formInput systemFields.damage.fields.dice name="system.damage.dice" value=systemSource.damage.dice blank="CTHACK.WeaponAttack.characterDice" localize=true classes="sheet-field" aria=(object label=(localize "CTHACK.WeaponAttack.damage"))}}
+          {{#unless systemSource.damage.dice}}
+            <label class="sheet-inline">
+              {{localize "CTHACK.WeaponAttack.levels"}}
+              {{formInput systemFields.damage.fields.levels name="system.damage.levels" value=systemSource.damage.levels classes="sheet-field"}}
+            </label>
+          {{/unless}}
+          <label class="sheet-inline">
+            {{localize "CTHACK.WeaponAttack.bonus"}}
+            {{formInput systemFields.damage.fields.bonus name="system.damage.bonus" value=systemSource.damage.bonus classes="sheet-field"}}
+          </label>
+          <label class="sheet-inline" data-tooltip="{{localize 'CTHACK.WeaponAttack.maximumHint'}}">
+            {{formInput systemFields.damage.fields.maximum name="system.damage.maximum" value=systemSource.damage.maximum}}
+            {{localize "CTHACK.WeaponAttack.maximum"}}
+          </label>
+        </div>
+      </div>
+      <div class="sheet-row">
+        <span class="sheet-label">{{localize "CTHACK.WeaponAttack.hit"}}</span>
+        <div class="sheet-value">
+          {{formInput systemFields.hitModifier name="system.hitModifier" value=systemSource.hitModifier classes="sheet-field" aria=(object label=(localize "CTHACK.WeaponAttack.hit"))}}
+        </div>
+      </div>
+      <div class="sheet-row">
+        <span class="sheet-label">{{localize "CTHACK.WeaponAttack.armor"}}</span>
+        <div class="sheet-value">
+          {{formInput systemFields.damage.fields.armorEffect name="system.damage.armorEffect" value=systemSource.damage.armorEffect localize=true classes="sheet-field" aria=(object label=(localize "CTHACK.WeaponAttack.armor"))}}
+        </div>
+      </div>
+    {{else if system.attackLabel}}
+      <div class="sheet-row">
+        <span class="sheet-label">{{localize "CTHACK.Card.attack"}}</span>
+        <div class="sheet-value">{{system.attackLabel}}</div>
+      </div>
+    {{/if}}
+
     {{> cthack.item-advantage}}
   </div>
 

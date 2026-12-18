@@ -43,6 +43,18 @@ export default class CtHackWeapon extends AdvantageItem(CommonItem, Object.keys(
       choices: SYSTEM.WEAPON_CATEGORY,
       initial: "",
     })
+    // Attaque : sans réglage, les dégâts armés du personnage
+    schema.damage = new fields.SchemaField({
+      // Dé fixe, vide pour le dé armé du personnage
+      dice: new fields.StringField({ required: true, nullable: false, blank: true, choices: SYSTEM.WEAPON_DAMAGE_DICE, initial: "" }),
+      // Niveaux ajoutés au dé armé du personnage
+      levels: new fields.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: -3, max: 3 }),
+      bonus: new fields.NumberField({ required: true, nullable: false, integer: true, initial: 0 }),
+      maximum: new fields.BooleanField({ required: true, nullable: false, initial: false }),
+      armorEffect: new fields.StringField({ required: true, nullable: false, blank: false, choices: SYSTEM.ARMOR_EFFECTS, initial: "normal" }),
+    })
+    // Modificateur de la Sauvegarde d'attaque
+    schema.hitModifier = new fields.NumberField({ required: true, nullable: false, integer: true, initial: 0 })
     schema.tool = new fields.BooleanField({ required: true, nullable: false, initial: false })
     return schema
   }
@@ -62,6 +74,42 @@ export default class CtHackWeapon extends AdvantageItem(CommonItem, Object.keys(
     if (this.category !== "") parts.push(game.i18n.localize(SYSTEM.WEAPON_CATEGORY[this.category].label))
     if (this.tool) parts.push(game.i18n.localize("CTHACK.ItemCategory.tool"))
     return parts.join(" / ")
+  }
+
+  /**
+   * The damage of an armed attack with this weapon.
+   * @param {string} characterDice The armed damage of the character : "1" or a die.
+   * @returns {{dice: string, bonus: number, maximum: boolean, armorEffect: string}}
+   */
+  getAttackDetail(characterDice) {
+    const { dice, levels, bonus, maximum, armorEffect } = this.damage
+    return { dice: dice || CtHackWeapon.#shiftDice(characterDice, levels), bonus, maximum, armorEffect }
+  }
+
+  /**
+   * Change a damage die by some levels, between 1 and d12. A die out of the levels, as 0, is unchanged.
+   * @param {string} dice
+   * @param {number} levels
+   * @returns {string}
+   */
+  static #shiftDice(dice, levels) {
+    const scale = SYSTEM.WEAPON_DAMAGE_LEVELS
+    const index = scale.indexOf(dice)
+    return index < 0 ? dice : scale[Math.clamp(index + levels, 0, scale.length - 1)]
+  }
+
+  /** @type {string} Localized list of what the weapon changes to an attack, e.g. "+2 niveaux de dégâts · -2 au toucher". Empty if nothing. */
+  get attackLabel() {
+    const { dice, levels, bonus, maximum, armorEffect } = this.damage
+    const format = (key, value) => game.i18n.format(`CTHACK.WeaponAttack.${key}`, { value })
+    const parts = []
+    if (dice) parts.push(format("summaryDice", dice))
+    else if (levels) parts.push(format(Math.abs(levels) > 1 ? "summaryLevels" : "summaryLevel", levels.signedString()))
+    if (bonus) parts.push(format("summaryBonus", bonus.signedString()))
+    if (maximum) parts.push(game.i18n.localize("CTHACK.WeaponAttack.maximum"))
+    if (this.hitModifier) parts.push(format("summaryHit", this.hitModifier.signedString()))
+    if (armorEffect !== "normal") parts.push(game.i18n.localize(SYSTEM.ARMOR_EFFECTS[armorEffect]))
+    return parts.join(" · ")
   }
 
   get hasRange() {

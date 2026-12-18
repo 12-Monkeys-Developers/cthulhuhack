@@ -2724,6 +2724,30 @@ a.inline-roll {
 .application.dialog.cthack .dialog-attack .choice:has(img) {
   text-align: left;
 }
+.application.dialog.cthack .attack-damage-fields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  margin-top: 10px;
+}
+.application.dialog.cthack .attack-damage-fields[hidden] {
+  display: none;
+}
+.application.dialog.cthack .attack-damage-fields label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+.application.dialog.cthack .attack-damage-fields select,
+.application.dialog.cthack .attack-damage-fields input[type="number"] {
+  width: 72px;
+  text-align: center;
+}
+.application.dialog.cthack .attack-damage-fields input[type="checkbox"] {
+  margin: 0;
+}
 .application.dialog.cthack .ability-choice {
   display: flex;
   align-items: center;
