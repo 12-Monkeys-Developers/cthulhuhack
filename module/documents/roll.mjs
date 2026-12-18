@@ -183,6 +183,7 @@ export default class CtHackRoll extends Roll {
   /**
    * The attack choices of the roll dialog, against a targeted opponent :
    * a weapon roll is armed by default, a Strength or Dexterity save is not an attack by default.
+   * With the Withering Words ability, a Charisma save can be an attack too, with the armed damage.
    * @param {Object} options The options of the prompt.
    * @param {Object|null} targetInfo The target of the roll.
    * @returns {Array<{value: string, label: string, dice: string, img: string|null, checked: boolean}>|null} The choices, or null when the dialog does not offer them.
@@ -191,15 +192,22 @@ export default class CtHackRoll extends Roll {
     // Une défense contre une attaque d'Opposant n'est pas une attaque du personnage
     if (targetInfo?.type !== "opponent" || options.isDefense) return null
     const isWeapon = options.rollType === ROLL_TYPE.WEAPON
-    const isAttackSave = options.rollType === ROLL_TYPE.SAVE && ["str", "dex"].includes(options.rollTarget)
+    const isAttackSave = options.rollType === ROLL_TYPE.SAVE && ["str", "dex", "cha"].includes(options.rollTarget)
     if (!isWeapon && !isAttackSave) return null
     const actor = fromUuidSync(options.actorUuid ?? "") ?? game.actors.get(options.actorId)
     if (actor?.type !== "character") return null
-    const attack = (value, labelKey) => {
+    const attack = (value, label) => {
       const dice = actor.system.attributes[value].value
-      return { value, label: game.i18n.localize(labelKey), dice, img: RollDialog.getDieImage(dice), checked: false }
+      return { value, label, dice, img: RollDialog.getDieImage(dice), checked: false }
     }
-    const choices = [attack("armedDamage", "CTHACK.Card.attackArmed"), attack("unarmedDamage", "CTHACK.Card.attackUnarmed")]
+    let choices
+    if (isAttackSave && options.rollTarget === "cha") {
+      const witheringWords = actor.getAbility(SYSTEM.ABILITY_AUTOMATED.WITHERING_WORDS)
+      if (!witheringWords) return null
+      choices = [attack("armedDamage", witheringWords.name)]
+    } else {
+      choices = [attack("armedDamage", game.i18n.localize("CTHACK.Card.attackArmed")), attack("unarmedDamage", game.i18n.localize("CTHACK.Card.attackUnarmed"))]
+    }
     if (isAttackSave) choices.unshift({ value: "", label: game.i18n.localize("CTHACK.Card.attackNone"), checked: false })
     choices[0].checked = true
     return choices
@@ -322,10 +330,15 @@ export default class CtHackRoll extends Roll {
     const showTargetArmor = options.rollType === ROLL_TYPE.DAMAGE && targetInfo?.type === "opponent" && game.user.isGM
     // Malus caché par le réglage : le seuil affiché n'est pas le seuil réel, la phrase ne l'annonce pas
     const isMalusHidden = isCheckRoll && targetInfo?.type === "opponent" && !displayOpponentMalus
+    // Ambitieux : un bonus au seuil tant que le jet est fait avec un Désavantage (niveaux 1 et 2)
+    const rollingActor = fromUuidSync(options.actorUuid ?? "") ?? game.actors.get(options.actorId)
+    const ambitious = isCheckRoll ? rollingActor?.getAbility(SYSTEM.ABILITY_AUTOMATED.AMBITIOUS) : undefined
+    const getAbilityBonus = (level) => (ambitious && level < 3 ? SYSTEM.AMBITIOUS_BONUS : 0)
+    const getShownThreshold = (level, adversity) => options.rollValue + adversity + getAbilityBonus(level)
     const describe = (level, adversity) => {
       const parts = [RollDialog.describeRoll(die, level, isCheckRoll)]
       if (isCheckRoll) {
-        if (!isMalusHidden) parts.push(game.i18n.format("CTHACK.Roll.hintThreshold", { threshold: options.rollValue + adversity }))
+        if (!isMalusHidden) parts.push(game.i18n.format("CTHACK.Roll.hintThreshold", { threshold: getShownThreshold(level, adversity) }))
       } else {
         const lower = CthackUtils.findLowerDice(die)
         parts.push(!lower || lower === "0" ? game.i18n.localize("CTHACK.Roll.hintExhausted") : game.i18n.format("CTHACK.Roll.hintLower", { dice: lower }))
@@ -365,14 +378,16 @@ export default class CtHackRoll extends Roll {
       advantageChoices: RollDialog.getAdvantageChoices(avantages),
       hint: isDamageRoll ? "" : describe(avantages, parseInt(malus, 10)),
       initialAvantages: avantages,
+      advantages: options.advantages,
       disadvantages: options.disadvantages,
+      abilityBonus: ambitious ? { label: `${ambitious.name} : ${SYSTEM.AMBITIOUS_BONUS.signedString()}`, isActive: getAbilityBonus(avantages) !== 0 } : null,
       // Sauvegarde et arme sans cible : pas de bloc Cible
       showTarget: (isCheckRoll && !!targetInfo) || isDamageRoll,
       target: targetInfo,
       targetStats,
       defense,
       multipleTargets: !options.isDefense && game.user.targets.size > 1,
-      threshold: isCheckRoll ? options.rollValue + parseInt(malus, 10) : undefined,
+      threshold: isCheckRoll ? getShownThreshold(avantages, parseInt(malus, 10)) : undefined,
       attackChoices,
     }
 
@@ -443,9 +458,10 @@ export default class CtHackRoll extends Roll {
         // Seuil, phrase d'explication et bouton suivent les choix
         const refresh = () => {
           const adversity = parseInt(modifierSelect?.value, 10) || 0
-          if (modifierSelect) dialog.element.querySelector("[data-preview-threshold]").textContent = options.rollValue + adversity
           if (!levels.length) return
           const level = parseInt(Array.from(levels).find((input) => input.checked).value, 10)
+          if (modifierSelect) dialog.element.querySelector("[data-preview-threshold]").textContent = getShownThreshold(level, adversity)
+          dialog.element.querySelector("[data-ability-bonus]")?.toggleAttribute("hidden", getAbilityBonus(level) === 0)
           dialog.element.querySelector("[data-roll-hint]").textContent = describe(level, adversity)
           button.querySelector("span").textContent = buttonLabel(level)
         }
@@ -499,10 +515,13 @@ export default class CtHackRoll extends Roll {
 
     // Treshold is used for a save or a weapon roll
     let treshold
+    const bonuses = []
     if (options.rollType === ROLL_TYPE.SAVE || options.rollType === ROLL_TYPE.WEAPON) {
       const modificateur = rollContext.modificateur === "" ? 0 : parseInt(rollContext.modificateur, 10)
       // The Opponent's malus hidden from the players (setting "displayOpponentMalus" off) still applies
-      treshold = options.rollValue + modificateur + (parseInt(targetMalus, 10) || 0)
+      const isDisadvantage = ["desavantage", "doubleDesavantage"].includes(rollContext.avantages)
+      if (ambitious && isDisadvantage) bonuses.push({ label: ambitious.name, value: SYSTEM.AMBITIOUS_BONUS })
+      treshold = options.rollValue + modificateur + (parseInt(targetMalus, 10) || 0) + bonuses.reduce((sum, { value }) => sum + value, 0)
     }
 
     // Formula for a save roll, a weapon roll
@@ -572,7 +591,9 @@ export default class CtHackRoll extends Roll {
       targetArmor,
       targetMalus,
       itemName: options.itemName ? options.itemName : undefined,
+      advantages: options.advantages,
       disadvantages: options.disadvantages,
+      bonuses,
       ...rollContext,
     }
 
@@ -833,7 +854,8 @@ export default class CtHackRoll extends Roll {
       target,
       targetsCount: this.options.targetsCount ?? 0,
       advantage: this.avantages ?? "",
-      // Les causes ne sont rappelées que si le jet est fait avec un Désavantage
+      // Les causes ne sont rappelées que si le jet est fait avec un Avantage ou un Désavantage
+      advantages: ["avantage", "doubleAvantage"].includes(this.avantages) ? (this.options.advantages ?? []) : [],
       disadvantages: ["desavantage", "doubleDesavantage"].includes(this.avantages) ? (this.options.disadvantages ?? []) : [],
       result: this.resultType ?? "",
     }
@@ -844,6 +866,7 @@ export default class CtHackRoll extends Roll {
         adversity: parseInt(this.modificateur, 10) || 0,
         threshold: this.treshold,
         hiddenMalus: hiddenMalus || null,
+        bonuses: this.options.bonuses ?? [],
         modifiers: this.selectedModifiers ? this.selectedModifiers.split(", ").filter(Boolean) : [],
       }
     }
@@ -889,6 +912,16 @@ export default class CtHackRoll extends Roll {
     else if (value === 2) return game.i18n.localize("CTHACK.Roll.desavantage")
     else if (value === 3) return game.i18n.localize("CTHACK.Roll.normal")
     else if (value === 4) return game.i18n.localize("CTHACK.Roll.avantage")
+  }
+
+  /**
+   * Adjusts the given advantage with a new advantage.
+   * @param {string} avantage The current advantage : =, +, ++, -, --
+   * @returns {string}
+   */
+  static addAdvantage(avantage) {
+    const advantageMap = { "--": "-", "-": "=", "=": "+", "+": "++", "++": "++" }
+    return advantageMap[avantage] || avantage
   }
 
   /**

@@ -252,6 +252,15 @@ export default class CtHackActor extends Actor {
   }
 
   /**
+   * The ability of the actor with this key, whatever its name.
+   * @param {string} key One of SYSTEM.ABILITY_AUTOMATED
+   * @returns {CtHackItem|undefined}
+   */
+  getAbility(key) {
+    return this.itemTypes.ability.find(({ system }) => system.key === key)
+  }
+
+  /**
    * Advantages given by the occupation and by the skills.
    * Offered for saves and for Flashlights, Smokes, Wealth and Miscellaneous resource rolls.
    * @returns {Array<{text: string, origin: string}>}

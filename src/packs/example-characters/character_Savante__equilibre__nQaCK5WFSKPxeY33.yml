@@ -28,9 +28,7 @@ items:
         - description
       description: >-
         <p>Une fois par session de jeu,&nbsp;cette capacit&eacute; peut
-        &ecirc;tre revendiqu&eacute;e afin que le</p>
-
-        <p>MJ vous donne un indice &agrave; propos de la prochaine &eacute;tape
+        &ecirc;tre revendiqu&eacute;e afin que le MJ vous donne un indice &agrave; propos de la prochaine &eacute;tape
         de l&rsquo;enqu&ecirc;te.</p>
       key: DED
       uses:

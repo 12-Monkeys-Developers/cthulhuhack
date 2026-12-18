@@ -50,8 +50,17 @@ export default class CtHackCardMessage extends foundry.abstract.TypeDataModel {
         threshold: new fields.NumberField({ required: true, nullable: true, integer: true, initial: null }),
         hiddenMalus: new fields.NumberField({ required: true, nullable: true, initial: null }),
         modifiers: new fields.ArrayField(new fields.StringField()),
+        // Bonus given by an ability (Ambitious)
+        bonuses: new fields.ArrayField(
+          new fields.SchemaField({
+            label: new fields.StringField({ required: true, blank: true, initial: "" }),
+            value: new fields.NumberField({ required: true, nullable: false, integer: true, initial: 0 }),
+          }),
+        ),
       }),
       advantage: new fields.StringField({ required: true, blank: true, initial: "" }),
+      // Advantage : the abilities which give it
+      advantages: new fields.ArrayField(new fields.StringField()),
       // Disadvantage : its reasons (heavy armor, condition, GM)
       disadvantages: new fields.ArrayField(new fields.StringField()),
       result: new fields.StringField({ required: true, blank: true, choices: ["", "success", "failure"], initial: "" }),

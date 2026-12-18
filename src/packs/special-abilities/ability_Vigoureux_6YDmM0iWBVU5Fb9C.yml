@@ -26,12 +26,7 @@ system:
   advantageGiven: true
   advantageText: 'éviter les effets des poisons, de drogues ou de l''alcool'
   advantageRolls:
-    - str
-    - dex
     - con
-    - wis
-    - int
-    - cha
   uses:
     value: 0
     max: 0

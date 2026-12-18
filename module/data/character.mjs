@@ -246,8 +246,19 @@ export default class CtHackCharacter extends foundry.abstract.TypeDataModel {
       rollAdvantage = CtHackRoll.addDisadvantage(rollAdvantage)
       addReason("CTHACK.Disadvantage", game.i18n.localize("CTHACK.Roll.reasonHeavyArmor"))
     }
+    // Soigneux et Profiteur amélioré : un Avantage chacun aux tests de Matériel
+    const advantages = []
+    if (rollType === ROLL_TYPE.MATERIAL) {
+      const item = this.parent.items.get(rollTarget)
+      const { CAREFUL, IMPROVED_SCROUNGER } = SYSTEM.ABILITY_AUTOMATED
+      const abilities = [item.system.dice === "d4" && this.parent.getAbility(CAREFUL), item.type === "weapon" && this.parent.getAbility(IMPROVED_SCROUNGER)]
+      for (const ability of abilities.filter(Boolean)) {
+        rollAdvantage = CtHackRoll.addAdvantage(rollAdvantage)
+        advantages.push(game.i18n.format("CTHACK.Roll.disadvantageReason", { label: game.i18n.localize("CTHACK.Advantage"), reason: ability.name }))
+      }
+    }
     let rollValue, opponentTarget
-    let rollOptions = { disadvantages }
+    let rollOptions = { advantages, disadvantages }
     switch (rollType) {
       case ROLL_TYPE.SAVE:
         rollValue = this.saves[rollTarget].value
@@ -309,6 +320,7 @@ export default class CtHackCharacter extends foundry.abstract.TypeDataModel {
       itemName: rollOptions.itemName ? rollOptions.itemName : undefined,
       isDefense: !!rollOptions.defenseAttack,
       defenseAttack: rollOptions.defenseAttack,
+      advantages: rollOptions.advantages,
       disadvantages: rollOptions.disadvantages,
     })
     if (!roll) return null

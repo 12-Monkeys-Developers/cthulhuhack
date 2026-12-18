@@ -32,9 +32,6 @@ system:
     - str
     - dex
     - con
-    - wis
-    - int
-    - cha
   uses:
     value: 0
     max: 0

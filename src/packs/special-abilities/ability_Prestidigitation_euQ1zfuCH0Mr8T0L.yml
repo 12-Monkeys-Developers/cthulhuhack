@@ -28,12 +28,7 @@ system:
   advantageGiven: true
   advantageText: 'bonne coordination entre la main et l''oeil, tours de passe-passe, vol à la tire et manipulation de petits objets fragiles'
   advantageRolls:
-    - str
     - dex
-    - con
-    - wis
-    - int
-    - cha
   name: ''
   uses:
     value: 0

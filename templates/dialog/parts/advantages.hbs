@@ -10,7 +10,13 @@
     {{/each}}
   </div>
   <p class="dialog-hint" data-roll-hint>{{hint}}</p>
+  {{#each advantages as |reason|}}
+    <p class="dialog-reason"><i class="fa-solid fa-circle-check" inert></i> {{reason}}</p>
+  {{/each}}
   {{#each disadvantages as |reason|}}
     <p class="dialog-reason"><i class="fa-solid fa-triangle-exclamation" inert></i> {{reason}}</p>
   {{/each}}
+  {{#if abilityBonus}}
+    <p class="dialog-reason" data-ability-bonus {{#unless abilityBonus.isActive}}hidden{{/unless}}><i class="fa-solid fa-circle-check" inert></i> {{abilityBonus.label}}</p>
+  {{/if}}
 </fieldset>

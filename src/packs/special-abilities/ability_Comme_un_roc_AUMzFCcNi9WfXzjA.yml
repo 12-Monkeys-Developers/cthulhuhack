@@ -25,7 +25,7 @@ system:
     <p>Tant que le personnage est debout, il b&eacute;n&eacute;ficie
     temporairement de 2 points d&rsquo;Armure et d&rsquo;un bonus de + 2 aux
     d&eacute;g&acirc;ts de m&ecirc;l&eacute;e. Les <strong>Sauvegardes de
-    Dext&eacute;rit&eacute; </strong>subissent en revanche d&rsquo;un malus de
+    Dext&eacute;rit&eacute; </strong>subissent en revanche un malus de
     -2.</p>
   key: LIKROC
   uses:

@@ -75,7 +75,7 @@
   <input type="hidden" name="initialAvantages" value="{{initialAvantages}}">
 
   {{#if hasAdvantages}}
-    {{> "cthack.dialog-advantages" choices=advantageChoices hint=hint disadvantages=disadvantages}}
+    {{> "cthack.dialog-advantages" choices=advantageChoices hint=hint advantages=advantages disadvantages=disadvantages abilityBonus=abilityBonus}}
   {{/if}}
 
   {{!-- Déplacé à côté du bouton de lancer à l'affichage de la fenêtre --}}
