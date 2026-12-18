@@ -87,7 +87,11 @@
                   <span class="compact-die is-none"></span>
                 {{/if}}
               </summary>
-              <div class="item-description">{{{item.enrichedDescription}}}</div>
+              <div class="item-description">
+                {{#if item.system.attackLabel}}<p><span class="sheet-label">{{localize "CTHACK.Card.attack"}}</span> {{item.system.attackLabel}}</p>{{/if}}
+                {{#if item.system.hasAdvantage}}<p><span class="sheet-label">{{localize "CTHACK.Advantage"}}</span> {{item.system.advantage.text}}</p>{{/if}}
+                {{{item.enrichedDescription}}}
+              </div>
             </details>
           </div>
         {{/each}}
