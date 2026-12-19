@@ -72,9 +72,16 @@
     </fieldset>
   {{/if}}
 
-  {{#if saveModifiers.length}}
+  {{!-- Masqué par le style tant qu'il n'y a ni bouton ni bonus actif --}}
+  {{#if (or saveModifiers.length abilityBonus hitModifier)}}
     <fieldset class="dialog-section dialog-modifiers">
       <legend>{{localize "CTHACK.Label.modificateurs"}}</legend>
+      {{#if abilityBonus}}
+        <p class="dialog-reason" data-ability-bonus {{#unless abilityBonus.isActive}}hidden{{/unless}}><i class="fa-solid fa-circle-check" inert></i> {{abilityBonus.label}}</p>
+      {{/if}}
+      {{#if hitModifier}}
+        <p class="dialog-reason" data-hit-modifier {{#unless hitModifier.isActive}}hidden{{/unless}}><i class="fa-solid fa-crosshairs" inert></i> {{hitModifier.label}}</p>
+      {{/if}}
       <div class="dialog-bonus">
         {{#each saveModifiers as |modifier|}}
           <button type="button" class="bonus" aria-pressed="false" data-modifier="{{modifier.text}}">
@@ -89,7 +96,7 @@
   <input type="hidden" name="initialAvantages" value="{{initialAvantages}}">
 
   {{#if hasAdvantages}}
-    {{> "cthack.dialog-advantages" choices=advantageChoices hint=hint advantages=advantages disadvantages=disadvantages reminders=reminders abilityBonus=abilityBonus hitModifier=hitModifier}}
+    {{> "cthack.dialog-advantages" choices=advantageChoices hint=hint advantages=advantages disadvantages=disadvantages reminders=reminders}}
   {{/if}}
 
   {{!-- Déplacé à côté du bouton de lancer à l'affichage de la fenêtre --}}

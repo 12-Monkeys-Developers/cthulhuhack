@@ -1,15 +1,7 @@
 {{!-- Les cinq niveaux, de 1 (double désavantage) à 5 (double avantage) --}}
 <fieldset class="dialog-section dialog-avantages">
   <legend>{{localize "CTHACK.Roll.avantagesDesavantages"}}</legend>
-  <div class="choices">
-    {{#each choices as |choice|}}
-      <label class="choice">
-        <input type="radio" name="avantages" value="{{choice.value}}" {{checked choice.checked}}>
-        <span>{{choice.label}}</span>
-      </label>
-    {{/each}}
-  </div>
-  <p class="dialog-hint" data-roll-hint>{{hint}}</p>
+  {{!-- Ce qui explique le niveau coché à l'ouverture, avant les boutons --}}
   {{#each advantages as |reason|}}
     <p class="dialog-reason"><i class="fa-solid fa-circle-check" inert></i> {{reason}}</p>
   {{/each}}
@@ -19,10 +11,13 @@
   {{#each reminders as |reminder|}}
     <p class="dialog-reason"><i class="fa-solid fa-circle-info" inert></i> {{reminder}}</p>
   {{/each}}
-  {{#if abilityBonus}}
-    <p class="dialog-reason" data-ability-bonus {{#unless abilityBonus.isActive}}hidden{{/unless}}><i class="fa-solid fa-circle-check" inert></i> {{abilityBonus.label}}</p>
-  {{/if}}
-  {{#if hitModifier}}
-    <p class="dialog-reason" data-hit-modifier {{#unless hitModifier.isActive}}hidden{{/unless}}><i class="fa-solid fa-crosshairs" inert></i> {{hitModifier.label}}</p>
-  {{/if}}
+  <div class="choices">
+    {{#each choices as |choice|}}
+      <label class="choice">
+        <input type="radio" name="avantages" value="{{choice.value}}" {{checked choice.checked}}>
+        <span>{{choice.label}}</span>
+      </label>
+    {{/each}}
+  </div>
+  <p class="dialog-hint" data-roll-hint>{{hint}}</p>
 </fieldset>

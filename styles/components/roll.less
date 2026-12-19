@@ -179,11 +179,42 @@
     }
   }
 
-  .target-warning,
-  .dialog-reason {
+  .target-warning {
     margin: 8px 0 0;
     font-size: var(--cthack-fs-sm);
     color: var(--cthack-sheet-star-color);
+  }
+
+  // Bonus automatique, cause d'un avantage ou d'un désavantage : avant les boutons, sur un fond qui attire l'œil
+  .dialog-reason {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 8px;
+    padding: 6px 10px;
+    font-size: var(--cthack-fs-base);
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--cthack-sheet-text-color);
+    background: color-mix(in srgb, var(--cthack-sheet-star-color) 16%, transparent);
+    border-left: 3px solid var(--cthack-sheet-star-color);
+    border-radius: 2px;
+    &[hidden] {
+      display: none;
+    }
+    i {
+      flex: none;
+      color: var(--cthack-sheet-star-color);
+    }
+  }
+
+  // Seulement des bonus inactifs : pas de rubrique vide
+  .dialog-modifiers {
+    display: none;
+    &:has(.bonus),
+    &:has(.dialog-reason:not([hidden])) {
+      display: block;
+    }
   }
 
   .no-target,

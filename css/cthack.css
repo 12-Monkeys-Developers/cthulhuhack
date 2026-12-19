@@ -2707,11 +2707,38 @@ a.inline-roll {
 .application.dialog.cthack .participant .attack-damage {
   gap: 0;
 }
-.application.dialog.cthack .target-warning,
-.application.dialog.cthack .dialog-reason {
+.application.dialog.cthack .target-warning {
   margin: 8px 0 0;
   font-size: var(--cthack-fs-sm);
   color: var(--cthack-sheet-star-color);
+}
+.application.dialog.cthack .dialog-reason {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  padding: 6px 10px;
+  font-size: var(--cthack-fs-base);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--cthack-sheet-text-color);
+  background: color-mix(in srgb, var(--cthack-sheet-star-color) 16%, transparent);
+  border-left: 3px solid var(--cthack-sheet-star-color);
+  border-radius: 2px;
+}
+.application.dialog.cthack .dialog-reason[hidden] {
+  display: none;
+}
+.application.dialog.cthack .dialog-reason i {
+  flex: none;
+  color: var(--cthack-sheet-star-color);
+}
+.application.dialog.cthack .dialog-modifiers {
+  display: none;
+}
+.application.dialog.cthack .dialog-modifiers:has(.bonus),
+.application.dialog.cthack .dialog-modifiers:has(.dialog-reason:not([hidden])) {
+  display: block;
 }
 .application.dialog.cthack .no-target,
 .application.dialog.cthack .dialog-hint {
