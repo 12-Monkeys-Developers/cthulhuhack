@@ -40,10 +40,11 @@ pages:
                 The system adds a tab to the sidebar, with the Cthulhu Hack icon. It shows the installed version and links to the communities where you can find help: the XII Singes
                 Discord and the Fonderie Discord (French-speaking).
               </p>
-              <p>It also holds two buttons for the GM only:</p>
+              <p>It also holds three buttons for the GM only:</p>
               <ul>
                 <li><strong>Players Manager</strong>: reopens the "Players status" window (see @UUID[Compendium.cthack.guide-en.JournalEntry.VxBiKbxjMlK7dyK7.JournalEntryPage.Syeh6uaZWPJzq16a]{GM tools});</li>
-                <li><strong>Search</strong>: looks for a text in the world's journals, actors and items.</li>
+                <li><strong>Search</strong>: looks for a text in the world's journals, actors and items;</li>
+                <li><strong>Release Notes</strong>: reopens the presentation of the system's news.</li>
               </ul>
             </div>
           </div>
@@ -58,7 +59,7 @@ pages:
               </p>
               <ul>
                 <li><strong>System guide</strong>: this guide.</li>
-                <li><strong>Example characters</strong>: one ready-to-play investigator per archetype.</li>
+                <li><strong>Example characters</strong>: seven ready-to-play investigators.</li>
                 <li><strong>Archetypes</strong>: drop one on a sheet to set it up.</li>
                 <li><strong>Special abilities</strong> and <strong>Special weapons</strong>: the game's standard abilities and weapons (the French version also has an Equipment compendium).</li>
                 <li><strong>Opponents</strong>: the creatures of the core book.</li>
@@ -278,7 +279,7 @@ pages:
             <div class="guide-image guide-image-card"><img src="systems/cthack/ui/guide/en/fiche-compacte.webp" alt="Compact character sheet" /></div>
             <div>
               <ul>
-                <li>The header keeps the portrait, the hit points (a bar, between the − and + buttons), the Armor and the Fortune tokens.</li>
+                <li>The header keeps the portrait, the occupation and the skills (in full in a tooltip), the hit points (a bar, between the − and + buttons), the Armor and the Fortune tokens.</li>
                 <li>
                   Four buttons choose the page: saves, resources and damage; equipment; abilities and magic; conditions (with their number, highlighted when one of them gives a disadvantage).
                 </li>
@@ -377,7 +378,7 @@ pages:
           </p>
 
           <h3>Creating a character: archetypes and example characters</h3>
-          <p>The <strong>Example characters</strong> compendium holds a ready-to-play investigator per archetype: drag one into the actors tab to import it.</p>
+          <p>The <strong>Example characters</strong> compendium holds seven ready-to-play investigators: drag one into the actors tab to import it.</p>
           <p>
             To start from a blank sheet, unlock it and drop an <strong>archetype</strong> on it. It fills in the archetype name, Flashlights, Smokes and Sanity (value and maximum), the
             Hit Dice, Wealth and the armed and unarmed damage dice, and chooses the Primary Save. If the archetype has abilities, a window then offers to add them: the primary ability, and the secondary ones to choose (one for a campaign, two for a one-shot). Hit points
@@ -725,8 +726,7 @@ pages:
 
           <h3>The compact display</h3>
           <p>
-            A button of the title bar switches the window to the <strong>compact display</strong>, which is smaller: icons replace the names of the resources and the
-            player's name is gone. The same button goes back to the normal display. The same
+            A button of the title bar switches the window to the <strong>compact display</strong>, which is smaller: icons replace the names of the resources and the player's name moves to the character's tooltip. The same button goes back to the normal display. The same
             actions are available in both, and Foundry remembers your choice.
           </p>
           <div class="guide-image"><img src="systems/cthack/ui/guide/en/gestionnaire-compact.webp" alt="Players status, compact display" /></div>

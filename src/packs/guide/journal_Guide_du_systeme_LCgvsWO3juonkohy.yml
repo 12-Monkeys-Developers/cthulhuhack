@@ -40,10 +40,11 @@ pages:
                 Le système ajoute un onglet à la barre latérale, reconnaissable à l'icône Cthulhu Hack. Il affiche la version installée et des liens vers les communautés où trouver de
                 l'aide : le Discord des XII Singes et le Discord de la Fonderie.
               </p>
-              <p>Vous y trouvez aussi, réservés au MJ, deux boutons :</p>
+              <p>Vous y trouvez aussi, réservés au MJ, trois boutons :</p>
               <ul>
                 <li><strong>Gestionnaire de joueurs</strong> : rouvre la fenêtre « Statut des joueurs » (voir @UUID[Compendium.cthack.guide.JournalEntry.LCgvsWO3juonkohy.JournalEntryPage.7BUnactZ8KvPfGhB]{Outils du MJ}) ;</li>
-                <li><strong>Recherche</strong> : cherche un texte dans les journaux, les acteurs et les objets du monde.</li>
+                <li><strong>Recherche</strong> : cherche un texte dans les journaux, les acteurs et les objets du monde ;</li>
+                <li><strong>Notes de version</strong> : rouvre la présentation des nouveautés du système.</li>
               </ul>
             </div>
           </div>
@@ -58,7 +59,7 @@ pages:
               </p>
               <ul>
                 <li><strong>Guide du système</strong> : ce guide.</li>
-                <li><strong>Prétirés</strong> : un investigateur prêt à jouer par archétype.</li>
+                <li><strong>Prétirés</strong> : sept investigateurs prêts à jouer.</li>
                 <li><strong>Archétypes</strong> : à déposer sur une fiche pour l'initialiser.</li>
                 <li><strong>Capacités spéciales</strong>, <strong>Armes</strong> et <strong>Matériel</strong> : les capacités, les armes et le matériel du livre, rangés par type.</li>
                 <li><strong>Adversaires</strong> : les créatures du Mythe et les ennemis communs du livre de base, dans deux dossiers.</li>
@@ -288,7 +289,7 @@ pages:
             <div class="guide-image guide-image-card"><img src="systems/cthack/ui/guide/fr/fiche-compacte.webp" alt="Fiche de personnage compacte" /></div>
             <div>
               <ul>
-                <li>L'en-tête garde le portrait, les points de vie (une barre, entre les boutons − et +), l'Armure et la Fortune.</li>
+                <li>L'en-tête garde le portrait, le métier et les compétences (en entier dans une infobulle), les points de vie (une barre, entre les boutons − et +), l'Armure et la Fortune.</li>
                 <li>
                   Quatre boutons choisissent la page : sauvegardes, ressources et dégâts ; équipement ; capacités et magie ; conditions (avec leur nombre, en évidence si l'une d'elles donne un
                   désavantage).
@@ -391,7 +392,7 @@ pages:
 
           <h3>Créer un personnage : archétypes et prétirés</h3>
           <p>
-            Le compendium <strong>Prétirés</strong> contient un investigateur prêt à jouer par archétype : faites-le glisser dans l'onglet des acteurs pour l'importer.
+            Le compendium <strong>Prétirés</strong> contient sept investigateurs prêts à jouer : faites-en glisser un dans l'onglet des acteurs pour l'importer.
           </p>
           <p>
             Pour partir d'une fiche vierge, déverrouillez-la et déposez-y un <strong>archétype</strong>. Il renseigne le nom de l'archétype, la Torche, le Bagou et la Santé mentale
@@ -759,8 +760,7 @@ pages:
 
           <h3>L'affichage compact</h3>
           <p>
-            Un bouton de la barre de titre passe la fenêtre en <strong>affichage compact</strong>, plus petit : des icônes remplacent le nom des ressources et le nom du
-            joueur disparaît. Le même bouton revient à l'affichage normal. Les mêmes
+            Un bouton de la barre de titre passe la fenêtre en <strong>affichage compact</strong>, plus petit : des icônes remplacent le nom des ressources et le nom du joueur passe dans l'infobulle du personnage. Le même bouton revient à l'affichage normal. Les mêmes
             actions sont disponibles dans les deux, et Foundry retient votre choix.
           </p>
           <div class="guide-image"><img src="systems/cthack/ui/guide/fr/gestionnaire-compact.webp" alt="Statut des joueurs, affichage compact" /></div>
