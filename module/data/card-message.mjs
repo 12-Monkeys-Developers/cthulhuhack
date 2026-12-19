@@ -66,7 +66,7 @@ export default class CtHackCardMessage extends foundry.abstract.TypeDataModel {
       // Disadvantage : its reasons (heavy armor, condition, GM)
       disadvantages: new fields.ArrayField(new fields.StringField()),
       result: new fields.StringField({ required: true, blank: true, choices: ["", "success", "failure"], initial: "" }),
-      // Attack or defense against an opponent : natural 1 (success) or natural 20 (failure)
+      // Attack, or defense against an opponent : natural 1 (success) or natural 20 (failure)
       critical: new fields.StringField({ required: true, blank: true, choices: ["", "success", "failure"], initial: "" }),
       // Resource, material or sanity roll : dice lost on a failure
       resource: new fields.SchemaField({

@@ -387,12 +387,12 @@ export default class CtHackCharacter extends foundry.abstract.TypeDataModel {
       system.jammed = { from, to: jammedDice ?? "" }
     }
 
-    // Attaque déclarée contre un Opposant : carte de combat, les dégâts (armés ou sans arme) sont lancés ensuite sur la même carte
+    // Attaque déclarée contre un Opposant, ou avec une arme sans cible : carte de combat, les dégâts (armés ou sans arme) sont lancés ensuite sur la même carte
     const attackDamage = roll.options.attack
-    if (attackDamage && opponentTarget?.actor?.type === "opponent") {
+    if (attackDamage) {
       system.attackDamage = attackDamage
       system.attackDetail = roll.options.attackDetail
-      system.combat = this._getCombatStatus(roll.resultType, opponentTarget.actor, roll.options.attackDetail.dice)
+      system.combat = this._getCombatStatus(roll.resultType, opponentTarget?.actor, roll.options.attackDetail.dice)
     }
 
     // Défense contre une attaque d'Opposant : l'échec inflige les dégâts de cette attaque
@@ -455,9 +455,9 @@ export default class CtHackCharacter extends foundry.abstract.TypeDataModel {
    * The status of the combat card after an attack (weapon roll or save declared as an attack) against an opponent.
    * On success the character deals its armed or unarmed damage (rolled from the card, or at once with simultaneous damage),
    * on failure the opponent deals damage (the GM chooses the attack from the card),
-   * or, when the health is managed with the Hit Dice, the character rolls its Hit Dice.
+   * or, when the health is managed with the Hit Dice, the character rolls its Hit Dice. Without a target, nothing follows a failure.
    * @param {"success"|"failure"} resultType The result of the weapon roll.
-   * @param {CtHackActor} opponent The targeted opponent.
+   * @param {CtHackActor} [opponent] The targeted opponent, if any.
    * @param {string} dice The damage die of the declared attack.
    * @returns {string} The combat status of the card.
    */
@@ -465,6 +465,7 @@ export default class CtHackCharacter extends foundry.abstract.TypeDataModel {
     if (resultType === "success") {
       return dice && dice !== "0" ? COMBAT_STATUS.AWAITING_PLAYER : COMBAT_STATUS.NO_DAMAGE
     }
+    if (!opponent) return COMBAT_STATUS.NONE
     if (!CthackUtils.getDamagingAttacks(opponent).length) return COMBAT_STATUS.NO_DAMAGE
     // Santé en Dés de vie : pas de choix d'attaque par le MJ, le personnage fait directement son jet de Dé de vie
     if (game.settings.get("cthack", "HealthDisplay") === "hd") return COMBAT_STATUS.AWAITING_HIT_DICE

@@ -181,7 +181,7 @@ export default class CtHackRoll extends Roll {
   }
 
   /**
-   * The attack choices of the roll dialog, against a targeted opponent :
+   * The attack choices of the roll dialog, against a targeted opponent, or without any target for a weapon roll :
    * a weapon roll is armed by default, a Strength or Dexterity save is not an attack by default.
    * With the Withering Words ability, a Charisma save can be an attack too, with the armed damage.
    * @param {Object} options The options of the prompt.
@@ -190,8 +190,10 @@ export default class CtHackRoll extends Roll {
    */
   static _getAttackChoices(options, targetInfo) {
     // Une défense contre une attaque d'Opposant n'est pas une attaque du personnage
-    if (targetInfo?.type !== "opponent" || options.isDefense) return null
+    if (options.isDefense) return null
     const isWeapon = options.rollType === ROLL_TYPE.WEAPON
+    // Sans cible, seul un jet d'arme est sûrement une attaque : ses dégâts sont lancés sur la carte, sans armure ni riposte
+    if (targetInfo ? targetInfo.type !== "opponent" : !isWeapon) return null
     const isAttackSave = options.rollType === ROLL_TYPE.SAVE && ["str", "dex", "cha"].includes(options.rollTarget)
     if (!isWeapon && !isAttackSave) return null
     const actor = fromUuidSync(options.actorUuid ?? "") ?? game.actors.get(options.actorId)
@@ -304,11 +306,11 @@ export default class CtHackRoll extends Roll {
       targetArmor = targetInfo.armor.toString()
     }
 
-    // Attaque contre un Opposant : le joueur déclare une attaque armée ou sans arme, une sauvegarde de FOR ou de DEX peut aussi en être une
+    // Attaque contre un Opposant, ou avec une arme sans cible : le joueur déclare une attaque armée ou sans arme, une sauvegarde de FOR ou de DEX peut aussi en être une
     const attackChoices = CtHackRoll._getAttackChoices(options, targetInfo)
 
     // Attaque ou défense d'un joueur contre un Opposant : le MJ doit voir la carte pour la riposte et les dégâts, pas de jet « soi-même »
-    if (!game.user.isGM && (attackChoices || options.isDefense)) {
+    if (!game.user.isGM && targetInfo && (attackChoices || options.isDefense)) {
       delete rollModes.self
       if (defaultRollMode === "self") defaultRollMode = "gm"
     }
@@ -686,12 +688,11 @@ export default class CtHackRoll extends Roll {
     await roll.evaluate()
 
     let resultType
-    // Attaque ou défense contre un Opposant : un 1 naturel est une réussite critique, un 20 naturel un échec critique, quel que soit le seuil
+    // Attaque, ou défense contre un Opposant : un 1 naturel est une réussite critique, un 20 naturel un échec critique, quel que soit le seuil
     let critical = ""
     if (options.rollType === ROLL_TYPE.SAVE || options.rollType === ROLL_TYPE.WEAPON) {
       resultType = roll.total <= treshold ? "success" : "failure"
-      const isAttack = !!rollContext.attack && targetInfo?.type === "opponent"
-      if (isAttack || options.isDefense) {
+      if (rollContext.attack || options.isDefense) {
         // La formule ne contient que le d20 : le total est le dé conservé
         if (roll.total === 1) critical = resultType = "success"
         else if (roll.total === 20) critical = resultType = "failure"
