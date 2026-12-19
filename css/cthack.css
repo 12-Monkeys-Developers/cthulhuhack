@@ -117,6 +117,21 @@ a.inline-roll {
 .chat-message {
   padding: 0;
 }
+.chat-message.cthack-private {
+  border: 2px dashed #e0b04c !important;
+}
+.chat-message.cthack-private .private-notice {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: #e0b04c;
+  color: #1b1916;
+  font-size: 12px;
+  font-weight: bold;
+}
 .chat-message .message-content .chat-save-roll,
 .chat-message .message-content .chat-resource-roll,
 .chat-message .message-content .chat-other-roll,

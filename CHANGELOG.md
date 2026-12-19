@@ -39,6 +39,7 @@
 - Fenêtre des joueurs : le résumé d'un personnage reprend la fiche compacte, sans les jets. Corrige https://github.com/12-Monkeys-Developers/cthulhuhack/issues/59
 - Fenêtre des joueurs, mode compact : plus petite, sans le nom du joueur ni marge autour du tableau. Corrige https://github.com/12-Monkeys-Developers/cthulhuhack/issues/60
 - Fiche compacte : un message propre à chaque onglet vide. Corrige https://github.com/12-Monkeys-Developers/cthulhuhack/issues/61
+- Chat : les messages privés se distinguent par une bordure en pointillés et, pour ceux qui peuvent les lire, une mention de leur visibilité. Corrige https://github.com/12-Monkeys-Developers/cthulhuhack/issues/28
 - Listes déroulantes : la liste ouverte et le choix survolé prennent les couleurs des fiches
 - Fenêtres de jet et d'attaque redessinées dans le style des fiches : seuil ou dé en grand, dé de dégâts affiché pour une attaque armée ou sans arme, modificateurs avec leur origine, cinq boutons d'avantage à la place de la glissière, et une phrase qui explique le jet. Mêmes fenêtres pour l'attaque d'un adversaire : la défense du personnage indique l'attaque subie et ses dégâts
 - Attaque d'un adversaire sans personnage ciblé : les dégâts se lancent, comme pour un personnage, au lieu d'être refusés. Dans un combat, l'attaque est décomptée du round

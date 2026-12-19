@@ -30,6 +30,7 @@ export default class CtHackChatMessage extends ChatMessage {
   async renderHTML({ canDelete, canClose = false, ...rest } = {}) {
     const html = await super.renderHTML({ canDelete, canClose, ...rest })
     this._enrichChatCard(html)
+    this._markPrivate(html)
     // Foundry has already rendered a safe placeholder for rolls hidden from this user.
     // Never replace it with the card, whose context contains private results and targets.
     if (this.type === "card" && this.isContentVisible) await this._renderCard(html)
@@ -215,6 +216,45 @@ export default class CtHackChatMessage extends ChatMessage {
       if (token) return token.actor
     }
     return game.actors.get(this.speaker.actor)
+  }
+
+  /**
+   * The visibility of a private message, deduced from its recipients : Foundry does not keep the chosen mode.
+   * @returns {{icon: string, label: string}|null} Null for a public message.
+   */
+  _getPrivacy() {
+    if (!this.whisper.length) return null
+    const { gm, blind, self } = CONFIG.ChatMessage.modes
+    const toMode = ({ icon, label }) => ({ icon, label: game.i18n.localize(label) })
+    if (this.blind) return toMode(blind)
+    // Un MJ seul à sa table : « MJ » et « soi-même » donnent le même destinataire, le message est marqué « MJ »
+    const gms = game.users.filter((user) => user.isGM)
+    if (gms.length && gms.every((user) => this.whisper.includes(user.id)) && this.whisper.every((id) => game.users.get(id)?.isGM)) return toMode(gm)
+    if (this.whisper.length === 1 && this.whisper[0] === this.author?.id) return toMode(self)
+    // Message adressé à des utilisateurs précis
+    const names = this.whisper.map((id) => game.users.get(id)?.name).filterJoin(", ")
+    return { icon: gm.icon, label: game.i18n.format("CTHACK.Card.privateTo", { names }) }
+  }
+
+  /**
+   * Mark a private message : a border, and a line with its visibility in place of the recipients shown by Foundry.
+   * A roll hidden from this user only has the border : Foundry already tells that a private roll was made, and its visibility is not for them.
+   * @param {HTMLElement} html The message element.
+   */
+  _markPrivate(html) {
+    const privacy = this._getPrivacy()
+    if (!privacy) return
+    html.classList.add("cthack-private")
+    if (!this.isContentVisible) return
+    const line = document.createElement("span")
+    line.classList.add("private-notice")
+    const icon = document.createElement("i")
+    icon.className = privacy.icon
+    icon.inert = true
+    line.append(icon, privacy.label)
+    const header = html.querySelector(".message-header")
+    header?.querySelector(".whisper-to")?.remove()
+    header?.querySelector(".message-metadata")?.after(line)
   }
 
   _enrichChatCard(html) {

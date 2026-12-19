@@ -586,6 +586,7 @@
       "noTable": "The Temporary Insanity table was not found in the system compendiums."
     },
     "Card": {
+      "privateTo": "Private, to {names}",
       "attack": "Attack",
       "attackNone": "No attack",
       "attackArmed": "Armed",

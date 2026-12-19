@@ -586,6 +586,7 @@
       "noTable": "La table des Folies passagères est introuvable dans les compendiums du système."
     },
     "Card": {
+      "privateTo": "Privé, pour {names}",
       "attack": "Attaque",
       "attackNone": "Pas d'attaque",
       "attackArmed": "Armée",

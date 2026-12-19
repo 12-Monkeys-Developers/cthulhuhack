@@ -1,5 +1,25 @@
 .chat-message {
   padding: 0;
+
+  // Message privé : l'image de fond couvre la couleur que Foundry donne à ces messages, d'où une bordure et une mention
+  &.cthack-private {
+    // Foundry pose la couleur de l'auteur dans l'attribut style de certains messages
+    border: 2px dashed #e0b04c !important;
+
+    .private-notice {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+      padding: 2px 6px;
+      border-radius: 3px;
+      background: #e0b04c;
+      color: #1b1916;
+      font-size: 12px;
+      font-weight: bold;
+    }
+  }
+
   .message-content .chat-save-roll,
   .message-content .chat-resource-roll,
   .message-content .chat-other-roll,
