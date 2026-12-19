@@ -319,12 +319,12 @@ pages:
           </p>
           <p>
             Pour attaquer avec une arme, cliquez sur l'icône de d20 de sa ligne, colonne <strong>Attaque</strong> : c'est un jet d'attaque en Force pour une arme sans portée, en Dextérité sinon, comme avec la
-            macro de l'arme (voir @UUID[Compendium.cthack.guide.JournalEntry.LCgvsWO3juonkohy.JournalEntryPage.7BUnactZ8KvPfGhB]{Outils du MJ}). Ciblez l'Adversaire avant : son malus s'applique et la carte de combat gère les dégâts (voir @UUID[Compendium.cthack.guide.JournalEntry.LCgvsWO3juonkohy.JournalEntryPage.myQHUZRgImQ9cmj5]{Jets et messages}).
+            macro de l'arme (voir @UUID[Compendium.cthack.guide.JournalEntry.LCgvsWO3juonkohy.JournalEntryPage.7BUnactZ8KvPfGhB]{Outils du MJ}). Ciblez l'Adversaire avant : son malus s'applique et la carte de combat gère les dégâts (voir @UUID[Compendium.cthack.guide.JournalEntry.LCgvsWO3juonkohy.JournalEntryPage.myQHUZRgImQ9cmj5]{Jets et messages}). Sans cible, les dégâts se lancent aussi sur la carte après une réussite, mais sans armure, ni riposte, ni bouton pour les appliquer.
           </p>
           <p>La fiche déverrouillée d'une arme règle son attaque :</p>
           <ul>
             <li>
-              <strong>Dégâts</strong> : le dé armé du personnage, éventuellement augmenté de quelques <strong>niveaux</strong>, ou un dé propre à l'arme (<strong>Aucun dégât</strong> compris), plus un
+              <strong>Dégâts</strong> : le dé armé du personnage, ou son dé sans arme (pour un objet « Mains nues »), éventuellement augmenté de quelques <strong>niveaux</strong>, ou un dé propre à l'arme (<strong>Aucun dégât</strong> compris), plus un
               <strong>bonus</strong>. <strong>Dégâts maximum</strong> prend la plus haute valeur du dé, sans le lancer ;
             </li>
             <li><strong>Toucher</strong> : un bonus ou un malus au seuil de l'attaque ;</li>
@@ -563,9 +563,9 @@ pages:
               MJ voit aussi son armure. Si plusieurs tokens sont ciblés, seul le premier est pris en compte et un avertissement le signale.
             </li>
             <li>
-              <strong>Attaque</strong> : quand un Adversaire est ciblé, le joueur déclare une attaque <strong>Armée</strong> ou <strong>Sans arme</strong> (avec le dé de dégâts
+              <strong>Attaque</strong> : quand un Adversaire est ciblé, ou pour un jet d'arme sans cible, le joueur déclare une attaque <strong>Armée</strong> ou <strong>Sans arme</strong> (avec le dé de dégâts
               correspondant). Pour une sauvegarde de Force ou de Dextérité, le choix <strong>Pas d'attaque</strong> est proposé, et sélectionné par défaut. Les dégâts de l'attaque (dé, bonus, maximum) sont
-              préremplis avec ceux du personnage et de l'arme, et peuvent être changés pour ce jet.
+              préremplis avec ceux du personnage et de l'arme, et peuvent être changés pour ce jet. <strong>Dégâts doublés</strong> sert à la capacité Attaque surprise.
             </li>
             <li><strong>Valeur</strong> et <strong>Modificateur</strong> : la valeur de la sauvegarde et un modificateur de +10 à −10, prérempli avec le malus de l'Adversaire ciblé.</li>
             <li><strong>Seuil</strong> : le seuil à atteindre, mis à jour à chaque changement.</li>
@@ -618,8 +618,8 @@ pages:
 
           <h3>Les critiques</h3>
           <p>
-            Dans une attaque ou une défense contre un Adversaire, un <strong>1 naturel</strong> est une réussite critique et un <strong>20 naturel</strong> un échec critique, quel que soit le seuil. Une attaque critique réussie
-            double les dégâts du personnage ; un échec critique double ceux qu'il subit. Les dégâts sont doublés avant de déduire l'armure.
+            Dans une attaque, ou une défense contre un Adversaire, un <strong>1 naturel</strong> est une réussite critique et un <strong>20 naturel</strong> un échec critique, quel que soit le seuil. Une attaque critique réussie
+            double les dégâts du personnage ; un échec critique double ceux qu'il subit. Les dégâts, bonus compris, sont doublés avant de déduire l'armure. Une attaque critique dont les dégâts sont déjà doublés (Attaque surprise) inflige quatre fois les dégâts.
           </p>
 
           <h3>L'attaque réussit</h3>

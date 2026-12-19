@@ -308,12 +308,12 @@ pages:
           </p>
           <p>
             To attack with a weapon, click the d20 icon of its line, in the <strong>Attack</strong> column: it is a Strength attack roll for a weapon without range, Dexterity otherwise, as with the weapon macro
-            (see @UUID[Compendium.cthack.guide-en.JournalEntry.VxBiKbxjMlK7dyK7.JournalEntryPage.Syeh6uaZWPJzq16a]{GM tools}). Target the Opponent first: its malus applies and the combat card handles the damage (see @UUID[Compendium.cthack.guide-en.JournalEntry.VxBiKbxjMlK7dyK7.JournalEntryPage.MkpSqd2pzzBsYpRB]{Rolls and messages}).
+            (see @UUID[Compendium.cthack.guide-en.JournalEntry.VxBiKbxjMlK7dyK7.JournalEntryPage.Syeh6uaZWPJzq16a]{GM tools}). Target the Opponent first: its malus applies and the combat card handles the damage (see @UUID[Compendium.cthack.guide-en.JournalEntry.VxBiKbxjMlK7dyK7.JournalEntryPage.MkpSqd2pzzBsYpRB]{Rolls and messages}). Without a target, the damage is also rolled on the card after a success, but without armor, riposte or button to apply it.
           </p>
           <p>The unlocked sheet of a weapon sets up its attack:</p>
           <ul>
             <li>
-              <strong>Damage</strong>: the character's armed die, possibly raised by a few <strong>levels</strong>, or a die of the weapon's own (<strong>No damage</strong> included), plus a <strong>bonus</strong>.
+              <strong>Damage</strong>: the character's armed die, or their unarmed die (for a “Bare hands” item), possibly raised by a few <strong>levels</strong>, or a die of the weapon's own (<strong>No damage</strong> included), plus a <strong>bonus</strong>.
               <strong>Maximum damage</strong> takes the highest value of the die, without rolling it;
             </li>
             <li><strong>To hit</strong>: a bonus or a penalty to the threshold of the attack;</li>
@@ -536,9 +536,9 @@ pages:
               sees its armour. If several tokens are targeted, only the first one counts and a warning says so.
             </li>
             <li>
-              <strong>Attack</strong>: when an Opponent is targeted, the player declares an <strong>Armed</strong> or <strong>Unarmed</strong> attack (with the matching damage die).
+              <strong>Attack</strong>: when an Opponent is targeted, or for a weapon roll without a target, the player declares an <strong>Armed</strong> or <strong>Unarmed</strong> attack (with the matching damage die).
               For a Strength or Dexterity save, a <strong>No attack</strong> choice is offered, and selected by default. The damage of the attack (die, bonus, maximum) is pre-filled
-              from the character and the weapon, and can be changed for this roll.
+              from the character and the weapon, and can be changed for this roll. <strong>Doubled damage</strong> is for the surprise attack ability.
             </li>
             <li><strong>Value</strong> and <strong>Modifier</strong>: the save value and a modifier from +10 to −10, pre-filled with the targeted Opponent's malus.</li>
             <li><strong>Threshold</strong>: the number to roll or less, updated on every change.</li>
@@ -589,8 +589,8 @@ pages:
 
           <h3>Criticals</h3>
           <p>
-            In an attack or a defense against an Opponent, a <strong>natural 1</strong> is a critical success and a <strong>natural 20</strong> a critical failure, whatever the threshold. A critical success on an attack
-            doubles the character's damage; a critical failure doubles the damage they take. The damage is doubled before the armor is deducted.
+            In an attack, or a defense against an Opponent, a <strong>natural 1</strong> is a critical success and a <strong>natural 20</strong> a critical failure, whatever the threshold. A critical success on an attack
+            doubles the character's damage; a critical failure doubles the damage they take. The damage, bonus included, is doubled before the armor is deducted. A critical attack whose damage is already doubled (surprise attack) deals four times the damage.
           </p>
 
           <h3>The attack succeeds</h3>
