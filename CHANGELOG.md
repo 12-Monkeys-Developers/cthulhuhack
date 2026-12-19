@@ -64,6 +64,7 @@
 - Dépôt sur la fiche de personnage en mode jeu : le MJ peut y déposer de l'équipement, des capacités, de la magie et des conditions ; un joueur est prévenu qu'il doit passer en mode édition
 - Notes de version : après une mise à jour, une fenêtre présente les nouveautés au MJ, jusqu'à ce qu'il coche « Ne plus afficher ». Un bouton de l'onglet Cthulhu Hack la rouvre
 - Option d'encombrement : la fiche de personnage affiche en rouge un encombrement supérieur au maximum. Sur la fiche compacte et dans le détail du statut des joueurs, l'infobulle du statut d'un objet donne aussi son encombrement
+- Macros Hors jeu, Folie passagère et Choc des compendiums : le tirage n'est visible que du MJ
 - Guide du système mis à jour
 - Icônes ajoutées aux 2 armes et 23 capacités spéciales françaises qui n'en avaient pas. Les icônes du système viennent de game-icons.net : leurs auteurs sont désormais crédités (licence CC BY 3.0) dans le README et le guide
 - Magie : lorsqu'un sort (sortilège ou rituel) d'un personnage s'épuise (passe à 0), le personnage perd automatiquement un niveau de Santé mentale s'il lui en reste, et cette perte s'affiche sur la carte du jet. Corrige https://github.com/12-Monkeys-Developers/cthulhuhack/issues/21
