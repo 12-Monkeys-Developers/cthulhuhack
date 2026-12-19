@@ -2405,11 +2405,6 @@ a.inline-roll {
   font-size: 0.8125rem;
   color: var(--cthack-sheet-label-color);
 }
-.cthack.sheet.item .sheet-props .sheet-key {
-  font-family: var(--font-monospace);
-  font-size: 0.875rem;
-  color: var(--cthack-sheet-label-color);
-}
 .cthack.sheet.item .item-sheet.is-locked .sheet-props input:disabled,
 .cthack.sheet.item .item-sheet.is-locked .sheet-props select:disabled {
   padding: 0;

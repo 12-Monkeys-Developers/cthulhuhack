@@ -5,7 +5,13 @@
   <div class="sheet-props">
     {{#if unlocked}}
       {{formGroup systemFields.definitionType name="system.definitionType" value=systemSource.definitionType choices=definitionTypes localize=true}}
-      {{formGroup systemFields.key name="system.key" value=systemSource.key localize=true}}
+      {{!-- Identifiant technique, affiché en édition seulement, donc au MJ : l'effacer retire les effets automatiques de la condition --}}
+      <div class="sheet-row">
+        <span class="sheet-label">{{systemFields.key.label}}</span>
+        <div class="sheet-value">
+          {{formInput systemFields.key name="system.key" value=systemSource.key classes="sheet-field" dataset=(object tooltip="CTHACK.DefinitionKeyHint") aria=(object label=systemFields.key.label)}}
+        </div>
+      </div>
       <div class="sheet-row">
         <span class="sheet-label">{{localize "CTHACK.Duration"}}</span>
         <div class="sheet-value">
@@ -29,10 +35,6 @@
       <div class="sheet-row">
         <span class="sheet-label">{{systemFields.definitionType.label}}</span>
         <div class="sheet-value">{{system.typeLabel}}</div>
-      </div>
-      <div class="sheet-row">
-        <span class="sheet-label">{{systemFields.key.label}}</span>
-        <div class="sheet-value sheet-key">{{system.key}}</div>
       </div>
       {{#if system.durationText}}
         <div class="sheet-row">

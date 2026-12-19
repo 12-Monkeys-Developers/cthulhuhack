@@ -353,6 +353,7 @@
 
     "DefinitionType": "Type",
     "DefinitionKey": "Clé",
+    "DefinitionKeyHint": "Identifiant qui relie la condition à ses effets automatiques. Son début choisit l'icône du token : OOA (hors jeu), TI (folie passagère) ou SK (choc)",
 
     "Formula": "Formule",
     "RollMode": "Type de jet",

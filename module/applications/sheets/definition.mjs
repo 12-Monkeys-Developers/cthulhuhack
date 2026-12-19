@@ -17,6 +17,14 @@ export default class CtHackDefinitionSheet extends CtHackItemSheet {
     },
   }
 
+  /**
+   * Only a GM changes a condition : its owner could otherwise remove its disadvantages or its duration. The player still reads and removes it.
+   * @override
+   */
+  get isEditable() {
+    return game.user.isGM && super.isEditable
+  }
+
   /** @override */
   async _prepareContext() {
     const context = await super._prepareContext()

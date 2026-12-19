@@ -353,6 +353,7 @@
 
     "DefinitionType": "Type",
     "DefinitionKey": "Key",
+    "DefinitionKeyHint": "Identifier linking the condition to its automatic effects. Its first letters choose the token icon: OOA (out of action), TI (temporary insanity) or SK (shock)",
 
     "Formula": "Formula",
     "RollMode": "Roll Mode",
