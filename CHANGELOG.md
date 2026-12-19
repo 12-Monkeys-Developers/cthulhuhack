@@ -38,6 +38,7 @@
 - Fiche compacte et résumé du personnage : le message général de Désavantage laisse la place à une mention sur la ligne de l'état responsable. Corrige https://github.com/12-Monkeys-Developers/cthulhuhack/issues/58
 - Fenêtre des joueurs : le résumé d'un personnage reprend la fiche compacte, sans les jets. Corrige https://github.com/12-Monkeys-Developers/cthulhuhack/issues/59
 - Fenêtre des joueurs, mode compact : plus petite, sans le nom du joueur ni marge autour du tableau. Corrige https://github.com/12-Monkeys-Developers/cthulhuhack/issues/60
+- Fiche compacte et résumé du personnage : le métier et les compétences, coupés s'ils sont trop longs, s'affichent en entier dans une infobulle
 - Fiche compacte : un message propre à chaque onglet vide. Corrige https://github.com/12-Monkeys-Developers/cthulhuhack/issues/61
 - Chat : les messages privés se distinguent par une bordure en pointillés et, pour ceux qui peuvent les lire, une mention de leur visibilité. Corrige https://github.com/12-Monkeys-Developers/cthulhuhack/issues/28
 - Fenêtre de jet : un joueur qui attaque un Opposant ou s'en défend ne peut plus choisir la visibilité « soi-même », qui cachait la carte au MJ et bloquait la riposte et les dégâts

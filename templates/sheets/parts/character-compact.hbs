@@ -5,7 +5,8 @@
     <div class="compact-identity">
       <h1 class="compact-name">{{actor.name}}</h1>
       {{#if (or system.hasOccupation system.hasSkills)}}
-        <p class="compact-occupation">{{system.occupation}}{{#if (and system.hasOccupation system.hasSkills)}} · {{/if}}{{system.skills}}</p>
+        {{!-- Coupé sur une ligne s'il est trop long : l'infobulle le donne en entier --}}
+        <p class="compact-occupation" data-tooltip-text="{{system.occupation}}{{#if (and system.hasOccupation system.hasSkills)}} · {{/if}}{{system.skills}}">{{system.occupation}}{{#if (and system.hasOccupation system.hasSkills)}} · {{/if}}{{system.skills}}</p>
       {{/if}}
       {{#if displayHP}}
         <div class="compact-hp">
