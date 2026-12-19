@@ -90,6 +90,7 @@ export default class CtHackItemSheet extends CtHackDocumentSheetMixin(sheets.Ite
         async: true,
       }),
       diceValues: SYSTEM.DICE_VALUES,
+      weaponDamageChoices: SYSTEM.WEAPON_DAMAGE_CHOICES,
       diceMaxValues: SYSTEM.DICE_MAX_VALUES,
       diceDamageValues: SYSTEM.DICE_DAMAGE_VALUES,
       typeLabel: game.i18n.localize(CONFIG.Item.typeLabels[this.document.type]),

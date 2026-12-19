@@ -78,6 +78,7 @@
       "noDamageShort": "None",
       "damage": "Damage",
       "characterDice": "Armed die of the character",
+      "characterUnarmedDice": "Unarmed die of the character",
       "levels": "Levels",
       "bonus": "Bonus",
       "maximum": "Maximum damage",

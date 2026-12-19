@@ -207,6 +207,9 @@ export default class CtHackRoll extends Roll {
       const witheringWords = actor.getAbility(SYSTEM.ABILITY_AUTOMATED.WITHERING_WORDS)
       if (!witheringWords) return null
       choices = [attack("armedDamage", witheringWords.name)]
+    } else if (options.weapon?.system.isUnarmed) {
+      // Mains nues : l'arme est elle-même l'attaque sans arme
+      choices = [attack("unarmedDamage", game.i18n.localize("CTHACK.Card.attackUnarmed"))]
     } else {
       choices = [attack("armedDamage", game.i18n.localize("CTHACK.Card.attackArmed")), attack("unarmedDamage", game.i18n.localize("CTHACK.Card.attackUnarmed"))]
     }
@@ -219,12 +222,12 @@ export default class CtHackRoll extends Roll {
    * The damage of an attack of a character, before the choices made in the roll dialog.
    * @param {CtHackActor} actor The character.
    * @param {"armedDamage"|"unarmedDamage"} attack The declared attack.
-   * @param {CtHackItem} [weapon] The weapon used : only for an armed attack.
+   * @param {CtHackItem} [weapon] The weapon used, unless the declared attack is made without it.
    * @returns {{dice: string, bonus: number, maximum: boolean, armorEffect: string}}
    */
   static _getAttackDetail(actor, attack, weapon) {
     const dice = actor.system.attributes[attack].value
-    if (weapon && attack === "armedDamage") return weapon.system.getAttackDetail(dice)
+    if (weapon?.system.isUsedBy(attack)) return weapon.system.getAttackDetail(dice)
     return { dice, bonus: 0, maximum: false, armorEffect: "normal" }
   }
 
@@ -358,7 +361,7 @@ export default class CtHackRoll extends Roll {
     const getAbilityBonus = (level) => (ambitious && level < 3 ? SYSTEM.AMBITIOUS_BONUS : 0)
     // Arme : son modificateur au toucher, sauf si le joueur déclare une attaque sans arme
     let declaredAttack = attackChoices?.find(({ checked }) => checked)
-    const getHitModifier = () => (options.weapon && (!attackChoices || declaredAttack?.value === "armedDamage") ? options.weapon.system.hitModifier : 0)
+    const getHitModifier = () => (options.weapon?.system.isUsedBy(declaredAttack?.value) ? options.weapon.system.hitModifier : 0)
     const getShownThreshold = (level, adversity) => options.rollValue + adversity + getAbilityBonus(level) + getHitModifier()
     const describe = (level, adversity) => {
       const parts = [RollDialog.describeRoll(die, level, isCheckRoll)]

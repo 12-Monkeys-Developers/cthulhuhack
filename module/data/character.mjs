@@ -381,7 +381,7 @@ export default class CtHackCharacter extends foundry.abstract.TypeDataModel {
     // Arme qui s'enraye : un 20 au d20 (échec critique) baisse son dé de Matériel d'un cran, que l'attaque ait une cible ou non
     const weapon = rollOptions.weapon
     let jammedDice
-    if (weapon?.system.jams && roll.total === 20 && roll.options.attack !== "unarmedDamage") {
+    if (weapon?.system.jams && roll.total === 20 && weapon.system.isUsedBy(roll.options.attack)) {
       const from = weapon.system.isDice ? weapon.system.dice : ""
       jammedDice = from ? CthackUtils.findLowerDice(from) : undefined
       system.jammed = { from, to: jammedDice ?? "" }

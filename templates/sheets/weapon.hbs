@@ -59,13 +59,15 @@
       <div class="sheet-row">
         <span class="sheet-label">{{localize "CTHACK.WeaponAttack.damage"}}</span>
         <div class="sheet-value">
-          {{formInput systemFields.damage.fields.dice name="system.damage.dice" value=systemSource.damage.dice blank="CTHACK.WeaponAttack.characterDice" localize=true classes="sheet-field" aria=(object label=(localize "CTHACK.WeaponAttack.damage"))}}
-          {{#unless systemSource.damage.dice}}
+          <select class="sheet-field" name="system.damage.dice" aria-label="{{localize 'CTHACK.WeaponAttack.damage'}}">
+            {{selectOptions weaponDamageChoices selected=systemSource.damage.dice localize=true}}
+          </select>
+          {{#if system.usesCharacterDice}}
             <label class="sheet-inline">
               {{localize "CTHACK.WeaponAttack.levels"}}
               {{formInput systemFields.damage.fields.levels name="system.damage.levels" value=systemSource.damage.levels classes="sheet-field"}}
             </label>
-          {{/unless}}
+          {{/if}}
           <label class="sheet-inline">
             {{localize "CTHACK.WeaponAttack.bonus"}}
             {{formInput systemFields.damage.fields.bonus name="system.damage.bonus" value=systemSource.damage.bonus classes="sheet-field"}}
