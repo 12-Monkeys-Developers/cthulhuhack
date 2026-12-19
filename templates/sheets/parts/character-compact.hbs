@@ -160,9 +160,8 @@
             <summary class="item-line">
               <span class="item-text">
                 <span class="item-name">{{item.name}}</span>
-                <span class="item-sub">{{item.system.typeLabel}}{{#if item.system.creationDate}}{{#if item.system.typeLabel}} · {{/if}}{{item.system.creationDate}}{{/if}}{{#if item.system.disadvantageLabel}} · <b>{{item.system.disadvantageLabel}}</b>{{/if}}</span>
+                <span class="item-sub">{{item.system.typeLabel}}{{#if item.system.creationDate}}{{#if item.system.typeLabel}} · {{/if}}{{item.system.creationDate}}{{/if}}{{#if item.system.durationLabel}} · {{item.system.durationLabel}}{{/if}}{{#if item.system.disadvantageLabel}} · <b>{{item.system.disadvantageLabel}}</b>{{/if}}</span>
               </span>
-              {{#if item.system.hasDuration}}<button type="button" class="use" data-action="decreaseDuration" {{disabled item.system.isOver}} data-tooltip="{{localize 'CTHACK.ContextMenuDecreaseDuration'}}" aria-label="{{localize 'CTHACK.ContextMenuDecreaseDuration'}} : {{item.name}} ({{item.system.durationLabel}})">{{#if item.system.isOver}}{{localize "CTHACK.DurationOver"}}{{else}}{{item.system.durationLabel}}{{/if}}</button>{{/if}}
               <button type="button" class="step" data-action="removeCondition" data-tooltip aria-label="{{localize 'CTHACK.Manager.RemoveCondition'}}"><i class="fa-solid fa-trash" inert></i></button>
             </summary>
             <div class="item-description">{{{item.enrichedDescription}}}</div>

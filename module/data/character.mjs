@@ -208,7 +208,7 @@ export default class CtHackCharacter extends foundry.abstract.TypeDataModel {
   }
 
   /**
-   * The conditions which give a disadvantage : Mild concussion, Staggered, Winded, until their duration is over.
+   * The conditions which give a disadvantage : Mild concussion, Staggered, Winded.
    * @type {CtHackItem[]}
    */
   get disadvantageConditions() {
@@ -224,7 +224,7 @@ export default class CtHackCharacter extends foundry.abstract.TypeDataModel {
   getDisadvantageConditions(rollType, rollTarget) {
     const isCheck = [ROLL_TYPE.SAVE, ROLL_TYPE.WEAPON].includes(rollType)
     if (!isCheck && ![ROLL_TYPE.RESOURCE, ROLL_TYPE.SANITY].includes(rollType)) return []
-    const isSaveCondition = ({ system }) => isCheck && system.disadvantageSaves.has(rollTarget) && !system.isOver
+    const isSaveCondition = ({ system }) => isCheck && system.disadvantageSaves.has(rollTarget)
     return [...new Set([...this.disadvantageConditions, ...this.parent.itemTypes.definition.filter(isSaveCondition)])]
   }
 
@@ -275,9 +275,7 @@ export default class CtHackCharacter extends foundry.abstract.TypeDataModel {
     let rollOptions = { advantages, disadvantages }
     // Rappels des états, par exemple l'Hystérie qui n'agit que sur le sens affecté
     if ([ROLL_TYPE.SAVE, ROLL_TYPE.WEAPON].includes(rollType)) {
-      rollOptions.reminders = this.parent.itemTypes.definition
-        .filter(({ system }) => system.saveReminder && !system.isOver)
-        .map(({ name, system }) => `${name} : ${system.saveReminder}`)
+      rollOptions.reminders = this.parent.itemTypes.definition.filter(({ system }) => system.saveReminder).map(({ name, system }) => `${name} : ${system.saveReminder}`)
     }
     switch (rollType) {
       case ROLL_TYPE.SAVE:

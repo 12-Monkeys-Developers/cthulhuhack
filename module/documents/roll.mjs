@@ -517,12 +517,19 @@ export default class CtHackRoll extends Roll {
           }),
         )
 
-        // Modificateur coupé : son texte complet en infobulle, à la souris comme au clavier
+        // Modificateur coupé : son texte complet en infobulle, à la souris comme au clavier. Mesuré au survol : la fenêtre n'a pas encore
+        // sa largeur à ce stade du rendu. L'événement pointerover précède le pointerenter sur lequel Foundry lit l'infobulle
         bonusElements.forEach((element) => {
-          const texts = Array.from(element.children)
-          if (!texts.some((text) => text.scrollWidth > text.clientWidth)) return
-          element.dataset.tooltipText = texts.map((text) => text.textContent).join(" · ")
-          element.addEventListener("focus", () => element.matches(":focus-visible") && game.tooltip.activate(element))
+          const updateTooltip = () => {
+            const texts = Array.from(element.children)
+            if (texts.some((text) => text.scrollWidth > text.clientWidth)) element.dataset.tooltipText = texts.map((text) => text.textContent).join(" · ")
+            else delete element.dataset.tooltipText
+          }
+          element.addEventListener("pointerover", updateTooltip)
+          element.addEventListener("focus", () => {
+            updateTooltip()
+            if (element.dataset.tooltipText && element.matches(":focus-visible")) game.tooltip.activate(element)
+          })
           element.addEventListener("blur", () => game.tooltip.deactivate())
         })
 

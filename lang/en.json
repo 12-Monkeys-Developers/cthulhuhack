@@ -169,14 +169,12 @@
       }
     },
     "Duration": "Duration",
-    "DurationDie": "Die",
     "DurationDieHint": "Rolled when the condition is applied to a character: the result becomes the duration",
     "DurationRoll": "{name}: duration in {unit}",
     "DisadvantageSaves": "Disadvantage to",
     "SaveReminder": "Reminder",
     "SaveReminderHint": "Shown in the save dialog",
     "DurationUnitName": "Duration unit",
-    "DurationOver": "Over",
     "DurationUnit": {
       "moment": "moment",
       "moments": "moments",
@@ -510,8 +508,6 @@
     "ContextMenuDelete": "Delete",
     "ContextMenuUse": "Spend one use",
     "ContextMenuResetUse": "Recover all uses",
-    "ContextMenuDecreaseDuration": "Spend one unit of duration",
-    "ContextMenuIncreaseDuration": "Give back one unit of duration",
     "ContextMenuIncreaseUse": "Recover one use",
     "ContextMenuSendToChatAll": "Send to chat",
     "ContextMenuSendToChatGM": "Send to the GM only",

@@ -10,7 +10,7 @@
   --nav-active-color: darkgrey;
   --nav-active-shadow-color: #782e22;
   --rollable-color: #d44d54;
-  --select-background-color: #37372d;
+  --select-background-color: #1b1916;
   --item-line-hover-color: #fff;
   --item-line-hover-background-color: #37372d;
   --context-menu-background-color: #37372d;
@@ -1508,15 +1508,9 @@ a.inline-roll {
   height: 16px;
   border: 0;
 }
-.cthack.sheet.actor.character .character-sheet-header .condition .use {
-  height: 18px;
-  margin-right: -5px;
-  padding: 0 8px;
+.cthack.sheet.actor.character .character-sheet-header .condition .condition-details {
   font-size: var(--cthack-fs-xs);
-}
-.cthack.sheet.actor.character .character-sheet-header .condition.is-over {
-  background: none;
-  border-style: dashed;
+  color: var(--cthack-sheet-label-color);
 }
 .cthack.sheet.actor.character .character-sheet-header .header-groups {
   display: flex;
@@ -2472,6 +2466,70 @@ a.inline-roll {
 .cthack.sheet.item .sheet-desc .description-content prose-mirror .editor-content {
   padding-right: 36px;
 }
+@supports (appearance: base-select) {
+  .cthack select:not([multiple], :disabled) {
+    appearance: base-select !important;
+    field-sizing: fixed;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+  }
+  .cthack select:not([multiple], :disabled)::picker-icon {
+    display: none;
+  }
+  .cthack select:not([multiple], :disabled)::picker(select) {
+    appearance: base-select;
+    padding: 4px 0;
+    font-size: 0.875rem;
+    color: var(--cthack-sheet-text-color);
+    background: var(--select-background-color);
+    border: 1px solid #782e22;
+    border-radius: 4px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.7);
+    scrollbar-width: thin;
+  }
+  .cthack select:not([multiple], :disabled) option {
+    min-height: 26px;
+    padding: 3px 12px;
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1.2;
+    background: none;
+  }
+  .cthack select:not([multiple], :disabled) option::checkmark {
+    display: none;
+  }
+  .cthack select:not([multiple], :disabled) option:checked {
+    font-weight: 600;
+    background: rgba(120, 46, 34, 0.35);
+  }
+  .cthack select:not([multiple], :disabled) option:hover,
+  .cthack select:not([multiple], :disabled) option:focus-visible {
+    color: #fff;
+    background: rgba(120, 46, 34, 0.85);
+    outline: none;
+  }
+  .cthack .sheet-head select:not(.sheet-stat-select, :disabled),
+  .cthack .sheet-props select:not(.sheet-stat-select, :disabled),
+  .cthack .cthack-roll-dialog select:not(:disabled) {
+    justify-content: space-between;
+  }
+  .cthack .sheet-head select:not(.sheet-stat-select, :disabled)::picker-icon,
+  .cthack .sheet-props select:not(.sheet-stat-select, :disabled)::picker-icon,
+  .cthack .cthack-roll-dialog select:not(:disabled)::picker-icon {
+    display: block;
+    font-size: 0.625rem;
+  }
+  .cthack .cthack-roll-dialog .dialog-modificateur select:not(:disabled) {
+    position: relative;
+    justify-content: center;
+  }
+  .cthack .cthack-roll-dialog .dialog-modificateur select:not(:disabled)::picker-icon {
+    position: absolute;
+    right: 5px;
+  }
+}
 .application.dialog.cthack {
   max-height: calc(100vh - 20px);
 }
@@ -2519,9 +2577,6 @@ a.inline-roll {
 .application.dialog.cthack select {
   appearance: auto;
   text-align: left;
-}
-.application.dialog.cthack select option {
-  background: var(--select-background-color);
 }
 .application.dialog.cthack .dialog-header {
   display: flex;
@@ -2583,6 +2638,8 @@ a.inline-roll {
   width: 62px;
   font-size: 1.0625rem;
   font-weight: 600;
+  text-align: center;
+  text-align-last: center;
 }
 .application.dialog.cthack .dialog-threshold {
   min-width: 66px;

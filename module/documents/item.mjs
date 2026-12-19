@@ -22,32 +22,18 @@ export default class CtHackItem extends Item {
     if (allowed === false) return false
 
     // Nom d'avant le renommage, pour retrouver l'effet d'une condition créé avant la 7.0.0
-    if (this.type === "definition") {
-      ;(options.conditionNames ??= {})[this.id] = this.name
-      // Nouvelle durée choisie sur la fiche : le décompte repart de cette durée
-      const duration = changed.system?.duration
-      if (duration?.max !== undefined && duration.max !== this.system.duration.max) duration.value = duration.max
-    }
+    if (this.type === "definition") (options.conditionNames ??= {})[this.id] = this.name
   }
 
   /**
-   * The effect of a condition follows its name, and is disabled when its duration is over. Done by the user who changed the condition.
+   * The effect of a condition follows its name. Done by the user who renamed the condition.
    * @inheritDoc
    */
   _onUpdate(changed, options, userId) {
     super._onUpdate(changed, options, userId)
-    if (this.type !== "definition" || !this.actor || userId !== game.user.id || !("name" in changed || changed.system?.duration)) return
+    if (this.type !== "definition" || !this.actor || userId !== game.user.id || !("name" in changed)) return
     const effect = this.actor.getConditionEffect(this, options.conditionNames?.[this.id])
-    if (!effect) return
-    const update = {}
-    if (effect.name !== this.name) update.name = this.name
-    if (changed.system?.duration) {
-      if (effect.disabled !== this.system.isOver) update.disabled = this.system.isOver
-      // Tremblements : le malus suit la durée restante
-      const changes = this.system.effectChanges
-      if (changes.length) update.system = { changes }
-    }
-    if (!foundry.utils.isEmpty(update)) effect.update(update)
+    if (effect && effect.name !== this.name) effect.update({ name: this.name })
   }
 
   /**

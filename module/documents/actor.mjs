@@ -305,7 +305,7 @@ export default class CtHackActor extends Actor {
     const { ability, definition, item, weapon } = this.itemTypes
     const toAdvantage = (document) => ({ text: document.system.advantage.text, origin: document.name })
     const abilities = new Map(ability.filter(({ system }) => system.hasAdvantageFor(rollId, attackWeapon)).map((document) => [document.name, toAdvantage(document)]))
-    const conditions = definition.filter(({ system }) => !system.isOver && system.hasAdvantageFor(rollId, attackWeapon))
+    const conditions = definition.filter(({ system }) => system.hasAdvantageFor(rollId, attackWeapon))
     const isWeaponWorn = ({ system }) => !useSize || system.size.status === SYSTEM.SIZE.equipped.id
     const objects = [...item.filter(({ system }) => system.isWorn), ...weapon.filter(isWeaponWorn)].filter(({ system }) => system.hasAdvantageFor(rollId, attackWeapon))
     return [...abilities.values(), ...objects.map(toAdvantage), ...conditions.map(toAdvantage)]
@@ -365,9 +365,8 @@ export default class CtHackActor extends Actor {
     const existingItem = this._findSameItem({ ...itemData, type: "definition" })
     if (existingItem) return [existingItem]
 
-    // Durée complète au moment où l'état est appliqué, d'après son dé s'il en a un
-    const max = (await this._rollConditionDuration(itemData)) ?? itemData.system?.duration?.max
-    if (max) itemData = foundry.utils.mergeObject(itemData, { "system.duration": { value: max, max } }, { inplace: false })
+    const duration = await this._rollConditionDuration(itemData)
+    if (duration !== undefined) itemData = foundry.utils.mergeObject(itemData, { "system.duration.value": duration }, { inplace: false })
 
     // Create the owned item, then its effect which keeps the id of the item
     const items = await this.createEmbeddedDocuments("Item", [itemData])

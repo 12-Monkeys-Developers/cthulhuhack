@@ -92,7 +92,7 @@
       <div class="conditions">
         <span class="sheet-label">{{localize "CTHACK.Conditions"}}</span>
         {{#each conditions as |condition|}}
-          <span class="condition item character-contextmenu{{#if condition.system.isOver}} is-over{{/if}}" data-item-id="{{condition.id}}" data-tooltip="{{condition.enrichedDescription}}"><img src="{{condition.displayImg}}" alt=""/>{{condition.name}}{{#if condition.system.hasDuration}}<button type="button" class="use" data-action="decreaseDuration" {{disabled condition.system.isOver}} data-tooltip="{{localize 'CTHACK.ContextMenuDecreaseDuration'}}" aria-label="{{localize 'CTHACK.ContextMenuDecreaseDuration'}} : {{condition.name}} ({{condition.system.durationLabel}})">{{#if condition.system.isOver}}{{localize "CTHACK.DurationOver"}}{{else}}{{condition.system.durationLabel}}{{/if}}</button>{{/if}}</span>
+          <span class="condition item character-contextmenu" data-item-id="{{condition.id}}" data-tooltip="{{condition.enrichedDescription}}"><img src="{{condition.displayImg}}" alt=""/>{{condition.name}}{{#if (or condition.system.creationDate condition.system.durationLabel)}}<span class="condition-details">{{condition.system.creationDate}}{{#if (and condition.system.creationDate condition.system.durationLabel)}} · {{/if}}{{condition.system.durationLabel}}</span>{{/if}}</span>
         {{/each}}
       </div>
     {{/if}}
