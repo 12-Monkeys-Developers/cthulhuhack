@@ -6,7 +6,7 @@
     <li><strong>Save</strong>: click a save name on the sheet. Success if the d20 is lower than or equal to the threshold.</li>
     <li><strong>Resource</strong>: click Flashlights, Smokes, Sanity, Wealth, the miscellaneous resource or the Hit Dice. On a failure the die goes down one step.</li>
     <li><strong>Material</strong>: click the material die of a weapon or item. On a failure it goes down one step.</li>
-    <li><strong>Sanity</strong>: d20 icon of a spell.</li>
+    <li><strong>Sanity</strong>: click the die of a spell.</li>
     <li><strong>Damage</strong>: click a character's armed or unarmed damage, or the damage of an Opponent's attack, without a targeted character.</li>
     <li><strong>Attack</strong>: the d20 icon or the macro of a weapon, or a Strength or Dexterity save declared as an attack against a targeted Opponent.</li>
   </ul>
@@ -21,23 +21,25 @@
     </li>
     <li>
       <strong>Attack</strong>: when an Opponent is targeted, the player declares an <strong>Armed</strong> or <strong>Unarmed</strong> attack (with the matching damage die).
-      For a Strength or Dexterity save, a <strong>No attack</strong> choice is offered, and selected by default.
+      For a Strength or Dexterity save, a <strong>No attack</strong> choice is offered, and selected by default. The damage of the attack (die, bonus, maximum) is pre-filled
+      from the character and the weapon, and can be changed for this roll.
     </li>
-    <li><strong>Value</strong> and <strong>Malus</strong>: the save value and a malus from 0 to −10, pre-filled with the targeted Opponent's malus.</li>
+    <li><strong>Value</strong> and <strong>Modifier</strong>: the save value and a modifier from +10 to −10, pre-filled with the targeted Opponent's malus.</li>
     <li><strong>Threshold</strong>: the number to roll or less, updated on every change.</li>
     <li>
       <strong>Modifiers</strong>: the occupation, the skills, then the abilities, items and weapons that give an advantage for this roll. Clicking a
-      modifier adds one step of advantage; clicking it again removes it. The origin of each one is shown. The occupation and the skills are also offered for Flashlights, Smokes, Wealth and Miscellaneous rolls.
+      modifier adds one step of advantage; clicking it again removes it. The origin of each one is shown, and a tooltip gives the full text when it is too long. The occupation and the skills are also offered for Flashlights, Smokes, Wealth and Miscellaneous rolls.
     </li>
     <li>
       <strong>Advantages and disadvantages</strong>: five buttons, from double disadvantage to double advantage. The sentence below explains the roll: the dice rolled, the one that is
       kept and the result needed.
     </li>
-    <li><strong>Visibility</strong>, next to the roll button: public, private to the GM, blind or self only.</li>
+    <li><strong>Visibility</strong>, next to the roll button: public, private to the GM, blind or self only. The dialog starts with the choice made in Foundry's chat;
+      changing it only counts for this roll. A player who attacks an Opponent or defends against one cannot choose "self only", because the GM must see the card to carry on the exchange.</li>
   </ul>
   <p>When a character defends against an Opponent, the dialog shows the incoming attack and its damage.</p>
   <p>
-    Conditions that impose a disadvantage (Mild Concussion, Staggered, Winded) and heavy armor worn with less than 15 in Strength are already taken into account when the dialog opens. With an advantage the system rolls extra dice
+    Conditions that impose a disadvantage (Mild Concussion, Staggered, Winded) and heavy armor worn with less than 15 in Strength are already taken into account when the dialog opens, which gives the reason; the chat card repeats it. With an advantage the system rolls extra dice
     and keeps the best one; with a disadvantage it keeps the worst one.
   </p>
 
@@ -51,7 +53,7 @@
         <li>the declared attack type (Armed or Unarmed);</li>
         <li>the dice rolled: with an advantage or a disadvantage, the discarded die is greyed out;</li>
         <li>the result against the threshold, the formula and the modifiers used;</li>
-        <li>the threshold breakdown, which can be unfolded (save, opponent malus, malus);</li>
+        <li>the threshold breakdown, which can be unfolded (save, opponent malus, modifier);</li>
         <li>the <strong>Success</strong> or <strong>Failure</strong> banner;</li>
         <li>for a lost resource, how the die changed (for example "d4 → 0").</li>
       </ul>
@@ -60,8 +62,20 @@
   </div>
   <div class="guide-image guide-image-card"><img src="@@img:carte-ressource@@" alt="Failed resource roll card" /></div>
 
+  <h3>Private messages</h3>
+  <p>
+    A message which is not public has a <strong>dashed border</strong>. Those who can read it also see a banner with its visibility: GM, blind, self, or the names of the recipients. The others only see that a private
+    roll was made, without its result.
+  </p>
+
   <h2>Combat from the chat</h2>
   <p>When a character attacks a targeted Opponent, the whole exchange fits on <strong>a single card</strong>, updated as the actions go.</p>
+
+  <h3>Criticals</h3>
+  <p>
+    In an attack or a defense against an Opponent, a <strong>natural 1</strong> is a critical success and a <strong>natural 20</strong> a critical failure, whatever the threshold. A critical success on an attack
+    doubles the character's damage; a critical failure doubles the damage they take. The damage is doubled before the armor is deducted.
+  </p>
 
   <h3>The attack succeeds</h3>
   <ol>
@@ -70,7 +84,7 @@
       <strong>Simultaneous damage</strong> setting, this roll is made automatically.
     </li>
     <li>The damage is added to the card. Only you see the armour deducted and the real damage.</li>
-    <li>The <strong>Apply … damage to …</strong> button, for the GM only, removes the real damage from the Opponent's HP. The card then shows how the HP changed. If the armor absorbs everything, there is no button.</li>
+    <li>The <strong>Apply … damage to …</strong> button, for the GM only, removes the real damage from the Opponent's HP. The card then shows you how the HP changed; the players do not see it. If the armor absorbs everything, the card tells you so and there is no button.</li>
   </ol>
   <div class="guide-row">
     <div class="guide-image guide-image-card"><img src="@@img:carte-degats@@" alt="Damage rolled on the card" /></div>
@@ -79,7 +93,10 @@
 
   <h3>The attack fails: the counter-attack</h3>
   <ol>
-    <li>The card says the Opponent strikes back and waits for the GM. Click <strong>Choose the attack</strong>.</li>
+    <li>
+      The card waits for the GM's answer. To strike back, click <strong>Choose the attack</strong>. Otherwise, end the exchange without damage: <strong>Other action</strong> if the Opponent moves or casts a spell
+      (its attack is used), <strong>No riposte</strong> if it waits (its attack is given back in the combat tracker).
+    </li>
     <li>A dialog lists the Opponent's attacks, with their dice or fixed damage. Pick one and click <strong>Use …</strong>.</li>
     <li>
       Fixed damage is added to the card at once. A damage die (Opponent of an older supplement) is rolled by the player, with the <strong>Roll the damage</strong> button of

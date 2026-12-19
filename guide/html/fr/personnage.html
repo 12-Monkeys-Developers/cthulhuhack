@@ -33,7 +33,7 @@
     <li>les jetons de <strong>Fortune</strong>, si l'option est active (voir @@page:options@@) ;</li>
     <li>les <strong>Conditions</strong> subies par le personnage (voir plus bas) ;</li>
     <li>
-      les six <strong>Sauvegardes</strong> : cliquez sur un nom pour faire le jet (voir @@page:jets@@). Une étoile marque la <strong>Sauvegarde primaire</strong> : elle donne un
+      les six <strong>Sauvegardes</strong>, physiques à gauche et mentales à droite : cliquez sur un nom pour faire le jet (voir @@page:jets@@). Une étoile marque la <strong>Sauvegarde primaire</strong> : elle donne un
       avantage au jet de progression entre deux scénarios, pas aux sauvegardes en jeu ;
     </li>
     <li>
@@ -82,6 +82,7 @@
           Quatre boutons choisissent la page : sauvegardes, ressources et dégâts ; équipement ; capacités et magie ; conditions (avec leur nombre, en évidence si l'une d'elles donne un
           désavantage).
         </li>
+        <li>Chaque condition indique sur sa ligne son type, sa date d'ajout, sa durée et le désavantage qu'elle donne.</li>
         <li>Les jets, les clics droits et les macros fonctionnent comme sur la fiche normale. Avec l'encombrement, une icône change le statut de chaque objet (équipé, non équipé, chez soi).</li>
         <li>La fiche compacte sert à jouer : la déverrouiller affiche la fiche normale.</li>
       </ul>
@@ -96,15 +97,31 @@
   <p>
     Chaque arme ou objet peut avoir un <strong>dé de matériel</strong>, qui baisse d'un cran en cas d'échec au jet de matériel : cliquez sur ce dé
     pour faire le jet. Un dé épuisé reste affiché, grisé. Les armes affichent aussi leur <strong>portée</strong>. Fiche déverrouillée, choisissez le <strong>type</strong> : Outil, Protection, Vêtement ou Accessoire pour un objet ; Arme à distance, de contact, à distance et de contact, diverse ou Explosifs pour une arme, avec la case <strong>Sert aussi d'outil</strong> pour une arme comme la machette (affichée « Arme de contact / Outil »). Une Protection a des <strong>Points d'Armure</strong> et peut être une <strong>armure lourde</strong>.
-    Une arme ou un objet peut <strong>donner un avantage</strong> (case à cocher, description et jets concernés, fiche déverrouillée) : il est alors proposé comme modificateur de ces jets, s'il est équipé quand l'encombrement est actif.
+    Une arme ou un objet peut <strong>donner un avantage</strong> (case à cocher, description et jets concernés, fiche déverrouillée) : il est alors proposé comme modificateur de ces jets, s'il est équipé quand l'encombrement est actif. Le choix <strong>Attaque à distance</strong> le réserve aux attaques avec une arme qui a une portée.
   </p>
   <p>
-    L'<strong>Armure</strong> du personnage s'affiche à côté de ses points de vie : c'est la meilleure Protection qu'il porte (les armures ne s'additionnent pas ; avec l'encombrement, seules les Protections équipées comptent), plus un <strong>bonus temporaire</strong> à saisir fiche déverrouillée (Comme un roc, Loup solitaire, sorts). L'infobulle en donne le détail. Quand un Adversaire blesse le personnage, l'Armure est déduite des dégâts sur la carte. Un jet de matériel raté sur une Protection, par exemple en fin de combat, fait aussi perdre 1 Point d'Armure. Une armure lourde portée avec moins de 15 en Force donne un Désavantage aux Sauvegardes de Dextérité, attaques à distance comprises ; une icône de poids le signale près de l'Armure.
+    L'<strong>Armure</strong> du personnage s'affiche à côté de ses points de vie : c'est la meilleure Protection qu'il porte (les armures ne s'additionnent pas, et seules les Protections équipées comptent), plus un <strong>bonus temporaire</strong> à saisir fiche déverrouillée (Comme un roc, Loup solitaire, sorts). L'infobulle en donne le détail. Quand un Adversaire blesse le personnage, l'Armure est déduite des dégâts sur la carte. Un jet de matériel raté sur une Protection, par exemple en fin de combat, fait aussi perdre 1 Point d'Armure. Une armure lourde portée avec moins de 15 en Force donne un Désavantage aux Sauvegardes de Dextérité, attaques à distance comprises ; une icône de poids le signale près de l'Armure.
+  </p>
+  <p>
+    Pour <strong>équiper ou déséquiper</strong> une Protection, cliquez sur l'icône de sa ligne, ou faites un clic droit. Non équipée, elle ne donne ni Points d'Armure, ni désavantage, ni avantage. Avec
+    l'encombrement, cette icône s'affiche pour toutes les armes et tous les objets.
   </p>
   <p>
     Pour attaquer avec une arme, cliquez sur l'icône de d20 de sa ligne, colonne <strong>Attaque</strong> : c'est un jet d'attaque en Force pour une arme sans portée, en Dextérité sinon, comme avec la
     macro de l'arme (voir @@page:outils@@). Ciblez l'Adversaire avant : son malus s'applique et la carte de combat gère les dégâts (voir @@page:jets@@).
   </p>
+  <p>La fiche déverrouillée d'une arme règle son attaque :</p>
+  <ul>
+    <li>
+      <strong>Dégâts</strong> : le dé armé du personnage, éventuellement augmenté de quelques <strong>niveaux</strong>, ou un dé propre à l'arme (<strong>Aucun dégât</strong> compris), plus un
+      <strong>bonus</strong>. <strong>Dégâts maximum</strong> prend la plus haute valeur du dé, sans le lancer ;
+    </li>
+    <li><strong>Toucher</strong> : un bonus ou un malus au seuil de l'attaque ;</li>
+    <li><strong>Armure de la cible</strong> : normale, doublée ou ignorée ;</li>
+    <li><strong>Pas de jet d'attaque</strong> : pour une arme qui ne se lance pas contre une cible. Son icône de d20 disparaît ;</li>
+    <li><strong>S'enraye sur 20</strong> : un 20 au d20 de l'attaque baisse d'un cran le dé de matériel de l'arme, comme pour le Pistolet.</li>
+  </ul>
+  <p>Ces réglages, et l'avantage donné par un équipement, sont rappelés quand on déplie sa ligne sur la fiche de personnage.</p>
   <div class="guide-astuce">
     <p>
       Fiche déverrouillée, les boutons <strong>+ Arme</strong> et <strong>+ Objet</strong> créent un nouvel élément. La fiche du nouvel élément s'ouvre verrouillée : basculez son interrupteur pour la remplir.
@@ -119,7 +136,8 @@
       <ul>
         <li><strong>Envoyer dans le tchat</strong> : publie la description pour toute la table (si l'élément en a une) ;</li>
         <li><strong>Envoyer au MJ seulement</strong> : proposé aux joueurs, pour vous transmettre discrètement une description ;</li>
-        <li><strong>Modifier</strong> : ouvre la fiche de l'élément ;</li>
+        <li><strong>Équiper</strong> ou <strong>Déséquiper</strong> : pour une Protection, et pour tout l'équipement avec l'encombrement ;</li>
+        <li><strong>Modifier</strong> : ouvre la fiche de l'élément (une condition n'est modifiable que par le MJ) ;</li>
         <li><strong>Supprimer</strong> : retire l'élément du personnage.</li>
       </ul>
     </div>
@@ -142,11 +160,22 @@
     <strong>jets concernés</strong>, sauvegardes ou ressources : il sera proposé dans la fenêtre de ces jets. Les capacités du compendium sont déjà réglées, et chacune peut être modifiée.
     Une capacité qui n'est pas « multiple » ne peut pas être ajoutée deux fois sous le même nom.
   </p>
+  <p>Quatre capacités sont appliquées par les jets eux-mêmes :</p>
+  <ul>
+    <li><strong>Ambitieux</strong> : +2 au seuil quand le jet est fait avec un désavantage ;</li>
+    <li><strong>Soigneux</strong> : un avantage aux jets de matériel d'un d4 ;</li>
+    <li><strong>Profiteur amélioré</strong> : un avantage aux jets de matériel d'une arme ;</li>
+    <li><strong>Verbe blessant</strong> : une sauvegarde de Charisme contre un Adversaire ciblé peut être déclarée comme une attaque, avec les dégâts armés.</li>
+  </ul>
 
   <h3>Sortilèges et rituels</h3>
   <p>
-    Chaque sort indique son type (sortilège ou rituel), son dé de sanité et son incantation. L'icône de d20 lance un jet de sanité ; en cas d'échec, le dé du sort baisse d'un
+    Chaque sort indique son type (sortilège ou rituel), son dé de sanité et son incantation. Cliquez sur le dé pour faire le jet de sanité ; en cas d'échec, le dé du sort baisse d'un
     cran. Quand le sort s'épuise, le personnage perd aussi un cran de <strong>Santé mentale</strong>, s'il lui en reste ; la carte du jet le signale.
+  </p>
+  <p>
+    Un sort <strong>épuisé</strong> peut encore être lancé, quand la survie du personnage est menacée : cliquez sur son dé et confirmez. Il n'y a pas de jet, mais le personnage subit aussitôt une Folie
+    passagère. Un message privé vous prévient : son bouton <strong>Tirer la Folie passagère</strong> en choisit une au hasard et l'ajoute aux conditions du personnage.
   </p>
 
   <h3>Créer un personnage : archétypes et prétirés</h3>
@@ -155,19 +184,36 @@
   </p>
   <p>
     Pour partir d'une fiche vierge, déverrouillez-la et déposez-y un <strong>archétype</strong>. Il renseigne le nom de l'archétype, la Torche, le Bagou et la Santé mentale
-    (valeur et maximum), le Dé de vie, la Richesse et les dés de dégâts armés et sans arme, et choisit la Sauvegarde primaire. Les points de vie, les sauvegardes et les capacités restent à saisir.
+    (valeur et maximum), le Dé de vie, la Richesse et les dés de dégâts armés et sans arme, et choisit la Sauvegarde primaire. Une fenêtre propose ensuite d'ajouter ses <strong>capacités</strong> : la capacité primaire, et les capacités secondaires à choisir (une pour une campagne, deux pour un
+    one-shot). Les points de vie et les sauvegardes restent à saisir.
+  </p>
+  <p>
+    Pour préparer votre propre archétype, déverrouillez sa fiche et déposez ses capacités dans les lignes <strong>Capacité primaire</strong> et <strong>Capacités secondaires</strong>. Un clic sur une capacité
+    ouvre sa fiche.
   </p>
 
   <h3>Les conditions : Hors jeu, Folie passagère et Choc</h3>
   <p>
     Quand un personnage subit une conséquence, déposez sur sa fiche (déverrouillée, sauf pour le MJ) la condition depuis le compendium <strong>Hors jeu</strong>, <strong>Folie passagère</strong>
-    ou <strong>Choc</strong>. Elle apparaît dans l'en-tête de la fiche (survolez-la pour lire sa description) et une icône s'affiche sur le token. Un personnage ne peut pas avoir
+    ou <strong>Choc</strong>. Elle apparaît dans l'en-tête de la fiche (survolez-la pour lire sa description), avec la date et l'heure de son ajout, et une icône s'affiche sur le token. Un personnage ne peut pas avoir
     deux fois la même condition. Vous pouvez aussi déposer la condition sur la ligne du personnage dans le gestionnaire de joueurs (voir @@page:outils@@), sans ouvrir sa fiche.
   </p>
   <p>Certaines conditions sont appliquées automatiquement :</p>
   <ul>
     <li><strong>Commotion</strong>, <strong>Titubant</strong> et <strong>Essoufflé</strong> : un désavantage sur les sauvegardes, les tests de ressource (dont le Dé de vie) et les tests de Santé mentale des sorts ;</li>
-    <li><strong>Os brisés</strong> : −4 aux sauvegardes de Force, de Dextérité et de Constitution.</li>
+    <li><strong>Os brisés</strong> : −4 aux sauvegardes de Force, de Dextérité et de Constitution ;</li>
+    <li><strong>Tremblements</strong> : un malus aux sauvegardes de Force et de Dextérité, égal à la durée lancée. Il ne diminue pas tout seul ;</li>
+    <li><strong>Confus</strong> : un désavantage aux sauvegardes de Sagesse, d'Intelligence et de Charisme ;</li>
+    <li><strong>Paranoïa</strong> : un avantage proposé comme modificateur des sauvegardes de Sagesse ;</li>
+    <li><strong>Hystérie</strong> : un rappel dans la fenêtre des sauvegardes, car le désavantage dépend du sens affecté.</li>
   </ul>
-  <p>Les autres servent de rappel : leurs effets restent à appliquer à la table. Pour retirer une condition, faites un clic droit dessus puis <strong>Supprimer</strong>.</p>
+  <p>
+    Les chocs et les folies passagères ont souvent une <strong>durée</strong> : son dé est lancé dans le tchat quand la condition est ajoutée, et le résultat reste affiché sur la fiche. Le système ne le décompte
+    pas : retirez la condition quand elle prend fin.
+  </p>
+  <p>
+    Seul le MJ peut modifier une condition. Sa fiche déverrouillée permet de créer les vôtres : dé de <strong>durée</strong>, sauvegardes avec <strong>désavantage</strong>, <strong>rappel</strong>, avantage donné. La
+    <strong>clé</strong> relie une condition à ses effets automatiques et à l'icône de son token : ne la changez pas sur celles des compendiums.
+  </p>
+  <p>Les autres conditions servent de rappel : leurs effets restent à appliquer à la table. Pour retirer une condition, faites un clic droit dessus puis <strong>Supprimer</strong>.</p>
 </div>
