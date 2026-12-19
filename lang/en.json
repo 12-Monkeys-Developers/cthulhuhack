@@ -75,6 +75,7 @@
       "jams": "Jams on 20",
       "jamsHint": "A 20 on the d20 of the attack lowers the material die by one level",
       "noDamage": "No damage",
+      "noDamageShort": "None",
       "damage": "Damage",
       "characterDice": "Armed die of the character",
       "levels": "Levels",

@@ -51,7 +51,7 @@
           <label class="choice attack-choice">
             <input type="radio" name="attack" value="{{choice.value}}" {{checked choice.checked}}>
             {{#if choice.img}}<img src="{{choice.img}}" alt="">{{/if}}
-            <span>{{choice.label}}{{#if choice.dice}}<small>{{localize "CTHACK.Label.degats"}} {{choice.dice}}</small>{{/if}}</span>
+            <span>{{choice.label}}{{#if choice.damage}}<small>{{choice.damage}}</small>{{/if}}</span>
           </label>
         {{/each}}
       </div>

@@ -186,7 +186,7 @@ export default class CtHackRoll extends Roll {
    * With the Withering Words ability, a Charisma save can be an attack too, with the armed damage.
    * @param {Object} options The options of the prompt.
    * @param {Object|null} targetInfo The target of the roll.
-   * @returns {Array<{value: string, label: string, dice: string, img: string|null, checked: boolean}>|null} The choices, or null when the dialog does not offer them.
+   * @returns {Array<{value: string, label: string, damage: string, img: string|null, checked: boolean}>|null} The choices, or null when the dialog does not offer them.
    */
   static _getAttackChoices(options, targetInfo) {
     // Une défense contre une attaque d'Opposant n'est pas une attaque du personnage
@@ -199,7 +199,8 @@ export default class CtHackRoll extends Roll {
     const attack = (value, label) => {
       const detail = CtHackRoll._getAttackDetail(actor, value, options.weapon)
       const dice = `${detail.maximum ? "max " : ""}${detail.dice}${detail.bonus ? ` ${detail.bonus.signedString()}` : ""}`
-      return { value, label, dice, detail, img: RollDialog.getDieImage(dice), checked: false }
+      const damage = ["", "0"].includes(detail.dice) ? game.i18n.localize("CTHACK.WeaponAttack.noDamage") : `${game.i18n.localize("CTHACK.Label.degats")} ${dice}`
+      return { value, label, damage, detail, img: RollDialog.getDieImage(dice), checked: false }
     }
     let choices
     if (isAttackSave && options.rollTarget === "cha") {
@@ -415,7 +416,7 @@ export default class CtHackRoll extends Roll {
       threshold: isCheckRoll ? getShownThreshold(avantages, parseInt(malus, 10)) : undefined,
       attackChoices,
       attackDetail: declaredAttack?.detail,
-      damageDice: attackChoices ? { ...SYSTEM.WEAPON_DAMAGE_DICE, 0: game.i18n.localize(SYSTEM.WEAPON_DAMAGE_DICE[0]) } : null,
+      damageDice: attackChoices ? { ...SYSTEM.WEAPON_DAMAGE_DICE, 0: game.i18n.localize("CTHACK.WeaponAttack.noDamageShort") } : null,
       hitModifier: options.weapon?.system.hitModifier
         ? { label: `${options.weapon.name} : ${options.weapon.system.hitModifier.signedString()}`, isActive: getHitModifier() !== 0 }
         : null,
