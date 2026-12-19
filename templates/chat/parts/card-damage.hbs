@@ -13,12 +13,14 @@
         {{> "cthack.card-dice" dice=damage.dice}}
       {{/if}}
       <div class="card-versus">
+        {{#if damage.hasParentheses}}<span class="card-multiplier">(</span>{{/if}}
         <span class="card-roll-total">{{damage.total}}</span>
-        {{#if damage.isDoubled}}
-          <span class="card-multiplier" data-tooltip="{{localize 'CTHACK.Card.criticalDamage'}}">×{{damage.multiplier}}</span>
-        {{/if}}
         {{#if damage.bonus}}
           <span class="card-multiplier" data-tooltip="{{localize 'CTHACK.WeaponAttack.bonus'}}">{{numberFormat damage.bonus sign=true}}</span>
+        {{/if}}
+        {{#if damage.hasParentheses}}<span class="card-multiplier">)</span>{{/if}}
+        {{#if damage.isMultiplied}}
+          <span class="card-multiplier" data-tooltip="{{localize damage.multiplierTooltip}}">×{{damage.multiplier}}</span>
         {{/if}}
         {{#if damage.showArmor}}
           <span class="card-armor" data-tooltip="{{localize damage.armorTooltip}}"><i class="fa-solid fa-shield-halved"></i> −{{damage.armor}}</span>

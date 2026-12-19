@@ -110,7 +110,7 @@ export default class CtHackChatMessage extends ChatMessage {
       rollPlayerDamageLabel:
         status === COMBAT_STATUS.AWAITING_PLAYER
           ? game.i18n.format(system.isUnarmed ? "CTHACK.Card.rollUnarmedDamage" : "CTHACK.Card.rollArmedDamage", {
-              dice: `${system.playerAttack.maximum ? "max " : ""}${system.playerAttack.dice}${system.playerAttack.bonus ? ` ${system.playerAttack.bonus.signedString()}` : ""}`,
+              dice: CtHackChatMessage._getAttackFormula(system.playerAttack),
             })
           : "",
       canRollOpponentDamage: isGM && status === COMBAT_STATUS.AWAITING_GM,
@@ -119,6 +119,17 @@ export default class CtHackChatMessage extends ChatMessage {
       // The damage block : a damage card, or a resolved combat card
       damage: system.damage && damageRoll ? CtHackChatMessage._getDamageContext(system, damageRoll, isGM) : null,
     }
+  }
+
+  /**
+   * The damage of the character on the button which rolls it, e.g. "(d6 +2) ×2".
+   * @param {{dice: string, bonus: number, maximum: boolean, doubled: boolean}} attack
+   * @returns {string}
+   */
+  static _getAttackFormula({ dice, bonus, maximum, doubled }) {
+    const formula = `${maximum ? "max " : ""}${dice}${bonus ? ` ${bonus.signedString()}` : ""}`
+    if (!doubled) return formula
+    return bonus ? `(${formula}) ×2` : `${formula} ×2`
   }
 
   /**
@@ -132,12 +143,18 @@ export default class CtHackChatMessage extends ChatMessage {
     const damage = system.damage
     const fromOpponent = damage.side === "opponent"
     const victim = system.victim
+    const isMultiplied = damage.multiplier > 1
+    // Critique, dégâts doublés par le joueur (Attaque surprise), ou les deux
+    const isDoubled = !fromOpponent && !!system.attackDetail?.doubled
     return {
       ...damage,
-      isDoubled: damage.multiplier > 1,
+      isMultiplied,
+      multiplierTooltip: isDoubled ? (system.isCritical ? "CTHACK.Card.criticalDoubledDamage" : "CTHACK.Card.doubledDamage") : "CTHACK.Card.criticalDamage",
+      // Le bonus est multiplié avec le dé
+      hasParentheses: isMultiplied && damage.bonus !== 0,
       // Le résultat du dé changé par un critique ou un bonus, avant l'armure
-      hasSubtotal: damage.multiplier > 1 || damage.bonus !== 0,
-      subtotal: Math.max(0, damage.total * damage.multiplier + damage.bonus),
+      hasSubtotal: isMultiplied || damage.bonus !== 0,
+      subtotal: Math.max(0, (damage.total + damage.bonus) * damage.multiplier),
       showArmorIgnored: isGM && damage.armorEffect === "ignore",
       armorTooltip: damage.armorEffect === "double" ? "CTHACK.WeaponAttack.armorDouble" : "CTHACK.Card.armor",
       dice: CtHackChatMessage._getDiceResults(roll),

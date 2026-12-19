@@ -101,7 +101,7 @@ export default class CtHackCardMessage extends foundry.abstract.TypeDataModel {
           source: new fields.StringField({ required: true, blank: true, initial: "" }),
           formula: new fields.StringField({ required: true, blank: true, initial: "" }),
           total: new fields.NumberField({ required: true, nullable: false, initial: 0 }),
-          // 2 for a critical : the damage is doubled before the armor
+          // 2 for a critical or a damage doubled by the player, 4 for both : the die and the bonus are multiplied, before the armor
           multiplier: new fields.NumberField({ required: true, nullable: false, integer: true, min: 1, initial: 1 }),
           bonus: new fields.NumberField({ required: true, nullable: false, integer: true, initial: 0 }),
           // The armor below is already doubled or ignored
@@ -124,6 +124,7 @@ export default class CtHackCardMessage extends foundry.abstract.TypeDataModel {
           dice: new fields.StringField({ required: true, blank: true, initial: "" }),
           bonus: new fields.NumberField({ required: true, nullable: false, integer: true, initial: 0 }),
           maximum: new fields.BooleanField({ required: true, initial: false }),
+          doubled: new fields.BooleanField({ required: true, initial: false }),
           armorEffect: new fields.StringField({ required: true, choices: Object.keys(SYSTEM.ARMOR_EFFECTS), initial: "normal" }),
         },
         { nullable: true, initial: null },
@@ -180,11 +181,11 @@ export default class CtHackCardMessage extends foundry.abstract.TypeDataModel {
     return this.attackDamage || "armedDamage"
   }
 
-  /** @type {{dice: string, bonus: number, maximum: boolean, armorEffect: string}} The damage of the character for a combat card */
+  /** @type {{dice: string, bonus: number, maximum: boolean, doubled: boolean, armorEffect: string}} The damage of the character for a combat card */
   get playerAttack() {
     if (this.attackDetail) return this.attackDetail
     const dice = fromUuidSync(this.actor.uuid)?.system.attributes?.[this.playerDamageId]?.value ?? ""
-    return { dice, bonus: 0, maximum: false, armorEffect: "normal" }
+    return { dice, bonus: 0, maximum: false, doubled: false, armorEffect: "normal" }
   }
 
   /** @type {boolean} Is it a save or a weapon roll */

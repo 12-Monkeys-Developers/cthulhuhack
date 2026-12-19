@@ -637,6 +637,7 @@ export default class CtHackRoll extends Roll {
         dice: rollContext.attackDice,
         bonus: parseInt(rollContext.attackBonus, 10) || 0,
         maximum: "attackMaximum" in rollContext,
+        doubled: "attackDoubled" in rollContext,
         armorEffect: declaredAttack.detail.armorEffect,
       }
     }
@@ -964,12 +965,13 @@ export default class CtHackRoll extends Roll {
    * @param {string} options.source The name of the damage or of the attack.
    * @param {Object|null} options.target The target data of the card.
    * @param {boolean} [options.isCritical] A natural 1 of the character who hits, or a natural 20 of the one who is hit : the damage is doubled, before the armor.
-   * @param {number} [options.bonus] Added to the result of the dice, not doubled by a critical.
+   * @param {boolean} [options.isDoubled] The player doubles the damage (Surprise Attack) : four times the damage with a critical.
+   * @param {number} [options.bonus] Added to the result of the dice, then multiplied with it.
    * @param {"normal"|"double"|"ignore"} [options.armorEffect] How the armor of the victim applies.
    * @returns {Object} The damage data of the card.
    */
-  static computeDamage(roll, { side, source, target, isCritical = false, bonus = 0, armorEffect = "normal" }) {
-    const multiplier = isCritical ? 2 : 1
+  static computeDamage(roll, { side, source, target, isCritical = false, isDoubled = false, bonus = 0, armorEffect = "normal" }) {
+    const multiplier = (isCritical ? 2 : 1) * (isDoubled ? 2 : 1)
     let armor = 0
     if (side === "character" && target?.type === "opponent") armor = target.armor ?? 0
     // Armure du personnage blessé : sa meilleure protection portée et son bonus temporaire, lus au moment des dégâts
@@ -986,7 +988,7 @@ export default class CtHackRoll extends Roll {
       bonus,
       armor,
       armorEffect: armor > 0 || isArmorIgnored ? armorEffect : "normal",
-      real: Math.max(0, roll.total * multiplier + bonus - armor),
+      real: Math.max(0, (roll.total + bonus) * multiplier - armor),
       applied: false,
       hpBefore: null,
       hpAfter: null,

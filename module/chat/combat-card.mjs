@@ -25,7 +25,7 @@ export class CombatCard {
     const system = message.system
     if (!system.canRollPlayerDamage()) return
     const damageId = system.playerDamageId
-    const { dice, bonus, maximum, armorEffect } = system.playerAttack
+    const { dice, bonus, maximum, doubled, armorEffect } = system.playerAttack
     if (!dice) return
     // Dégâts maximum : la plus haute valeur du dé, sans le lancer
     const roll = await new Roll(maximum ? dice.replace(/^1?d/, "") : dice).evaluate()
@@ -34,6 +34,7 @@ export class CombatCard {
       source: game.i18n.localize(`CTHACK.Character.damage.${damageId}`),
       target: system.target,
       isCritical: system.isCritical,
+      isDoubled: doubled,
       bonus,
       armorEffect,
     })

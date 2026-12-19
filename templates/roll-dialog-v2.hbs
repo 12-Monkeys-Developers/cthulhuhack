@@ -68,6 +68,10 @@
           <input type="checkbox" name="attackMaximum" {{checked attackDetail.maximum}}>
           <span>{{localize "CTHACK.WeaponAttack.maximum"}}</span>
         </label>
+        <label data-tooltip="{{localize 'CTHACK.WeaponAttack.doubledHint'}}">
+          <input type="checkbox" name="attackDoubled">
+          <span>{{localize "CTHACK.WeaponAttack.doubled"}}</span>
+        </label>
       </div>
     </fieldset>
   {{/if}}
