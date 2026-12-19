@@ -259,8 +259,8 @@ export default class CtHackRoll extends Roll {
       }
     }
 
-    const rollModes = CONFIG.ChatMessage.modes
-    const defaultRollMode = game.settings.get("core", "messageMode") ?? CONST.DICE_ROLL_MODES.PUBLIC
+    const rollModes = { ...CONFIG.ChatMessage.modes }
+    let defaultRollMode = game.settings.get("core", "messageMode") ?? CONST.DICE_ROLL_MODES.PUBLIC
 
     let damageDice
 
@@ -302,6 +302,12 @@ export default class CtHackRoll extends Roll {
 
     // Attaque contre un Opposant : le joueur déclare une attaque armée ou sans arme, une sauvegarde de FOR ou de DEX peut aussi en être une
     const attackChoices = CtHackRoll._getAttackChoices(options, targetInfo)
+
+    // Attaque ou défense d'un joueur contre un Opposant : le MJ doit voir la carte pour la riposte et les dégâts, pas de jet « soi-même »
+    if (!game.user.isGM && (attackChoices || options.isDefense)) {
+      delete rollModes.self
+      if (defaultRollMode === "self") defaultRollMode = "gm"
+    }
 
     if (options.rollType === ROLL_TYPE.SAVE || options.rollType === ROLL_TYPE.WEAPON) {
       saveModifiers = (fromUuidSync(options.actorUuid ?? "") ?? game.actors.get(options.actorId)).system.getSaveModifiers(options.rollTarget, options.weapon)

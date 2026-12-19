@@ -15,7 +15,7 @@ export const ExhaustedSpell = {
   },
 
   /**
-   * Ask for a confirmation, then tell in the chat that the character casts the spell.
+   * Ask for a confirmation, then tell the GMs in the chat that the character casts the spell.
    * @param {CtHackActor} actor The character.
    * @param {CtHackItem} item The exhausted spell.
    * @returns {Promise<ChatMessage|null>} The chat card, or null if the cast is not confirmed.
@@ -30,12 +30,16 @@ export const ExhaustedSpell = {
     })
     if (!confirmed) return null
     const spell = { actorUuid: actor.uuid, actorName: actor.token?.name ?? actor.name, name: item.name }
-    return ChatMessage.create({
-      user: game.user.id,
-      speaker: ChatMessage.getSpeaker({ actor }),
-      content: await foundry.applications.handlebars.renderTemplate(ExhaustedSpell.TEMPLATE, { spell }),
-      flags: { [SYSTEM.id]: { typeMessage: "exhaustedSpell", spell } },
-    })
+    // Réservé aux MJ, qui tirent la Folie passagère, et au joueur qui lance le sort
+    return ChatMessage.create(
+      {
+        user: game.user.id,
+        speaker: ChatMessage.getSpeaker({ actor }),
+        content: await foundry.applications.handlebars.renderTemplate(ExhaustedSpell.TEMPLATE, { spell }),
+        flags: { [SYSTEM.id]: { typeMessage: "exhaustedSpell", spell } },
+      },
+      { messageMode: "gm" },
+    )
   },
 
   /**
