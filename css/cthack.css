@@ -2522,12 +2522,14 @@ a.inline-roll {
   }
   .cthack .sheet-head select:not(.sheet-stat-select, :disabled),
   .cthack .sheet-props select:not(.sheet-stat-select, :disabled),
-  .cthack .cthack-roll-dialog select:not(:disabled) {
+  .cthack .cthack-roll-dialog select:not(:disabled),
+  .cthack .dialog-visibility select:not(:disabled) {
     justify-content: space-between;
   }
   .cthack .sheet-head select:not(.sheet-stat-select, :disabled)::picker-icon,
   .cthack .sheet-props select:not(.sheet-stat-select, :disabled)::picker-icon,
-  .cthack .cthack-roll-dialog select:not(:disabled)::picker-icon {
+  .cthack .cthack-roll-dialog select:not(:disabled)::picker-icon,
+  .cthack .dialog-visibility select:not(:disabled)::picker-icon {
     display: block;
     font-size: 0.625rem;
   }

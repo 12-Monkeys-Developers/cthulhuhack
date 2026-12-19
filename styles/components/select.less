@@ -51,7 +51,9 @@
   // Champs alignés à gauche, avec leur flèche
   .sheet-head select:not(.sheet-stat-select, :disabled),
   .sheet-props select:not(.sheet-stat-select, :disabled),
-  .cthack-roll-dialog select:not(:disabled) {
+  .cthack-roll-dialog select:not(:disabled),
+  // La visibilité est déplacée à côté du bouton, hors du contenu de la fenêtre
+  .dialog-visibility select:not(:disabled) {
     justify-content: space-between;
     &::picker-icon {
       display: block;
