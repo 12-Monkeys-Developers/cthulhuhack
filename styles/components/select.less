@@ -61,8 +61,9 @@
     }
   }
 
-  // Modificateur du jet : la valeur est centrée dans le champ, sans tenir compte de la flèche
-  .cthack-roll-dialog .dialog-modificateur select:not(:disabled) {
+  // Modificateur du jet et dé de dégâts : la valeur est centrée dans le champ, sans tenir compte de la flèche
+  .cthack-roll-dialog .dialog-modificateur select:not(:disabled),
+  .cthack-roll-dialog .attack-damage-fields select:not(:disabled) {
     position: relative;
     justify-content: center;
     &::picker-icon {

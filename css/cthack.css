@@ -2533,11 +2533,13 @@ a.inline-roll {
     display: block;
     font-size: 0.625rem;
   }
-  .cthack .cthack-roll-dialog .dialog-modificateur select:not(:disabled) {
+  .cthack .cthack-roll-dialog .dialog-modificateur select:not(:disabled),
+  .cthack .cthack-roll-dialog .attack-damage-fields select:not(:disabled) {
     position: relative;
     justify-content: center;
   }
-  .cthack .cthack-roll-dialog .dialog-modificateur select:not(:disabled)::picker-icon {
+  .cthack .cthack-roll-dialog .dialog-modificateur select:not(:disabled)::picker-icon,
+  .cthack .cthack-roll-dialog .attack-damage-fields select:not(:disabled)::picker-icon {
     position: absolute;
     right: 5px;
   }
@@ -2828,7 +2830,7 @@ a.inline-roll {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 20px;
+  gap: 8px 14px;
   margin-top: 10px;
 }
 .application.dialog.cthack .attack-damage-fields[hidden] {
@@ -2844,6 +2846,9 @@ a.inline-roll {
 .application.dialog.cthack .attack-damage-fields input[type="number"] {
   width: 72px;
   text-align: center;
+}
+.application.dialog.cthack .attack-damage-fields input[type="number"] {
+  width: 52px;
 }
 .application.dialog.cthack .attack-damage-fields input[type="checkbox"] {
   margin: 0;

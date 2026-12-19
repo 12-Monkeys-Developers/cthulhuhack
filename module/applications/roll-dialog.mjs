@@ -6,7 +6,7 @@ export const RollDialog = {
   /** The classes of every dialog of the system : same look whatever the theme of Foundry. */
   CLASSES: ["cthack", "themed", "theme-dark"],
 
-  WIDTH: 560,
+  WIDTH: 620,
 
   PARTIALS: {
     "cthack.dialog-advantages": "systems/cthack/templates/dialog/parts/advantages.hbs",
