@@ -72,7 +72,7 @@
       "noAttack": "Pas de jet d'attaque",
       "noAttackHint": "L'arme ne se lance pas contre une cible : son d20 est retiré de la fiche de personnage",
       "noAttackWarning": "« {name} » n'a pas de jet d'attaque.",
-      "jams": "S'enraye sur 1",
+      "jams": "S'enraye sur 20",
       "jamsHint": "Un 1 au d20 de l'attaque baisse le dé de Matériel d'un niveau",
       "noDamage": "Aucun dégât",
       "damage": "Dégâts",

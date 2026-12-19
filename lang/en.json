@@ -72,7 +72,7 @@
       "noAttack": "No attack roll",
       "noAttackHint": "The weapon is not used against a target: its d20 is removed from the character sheet",
       "noAttackWarning": "“{name}” has no attack roll.",
-      "jams": "Jams on 1",
+      "jams": "Jams on 20",
       "jamsHint": "A 1 on the d20 of the attack lowers the material die by one level",
       "noDamage": "No damage",
       "damage": "Damage",

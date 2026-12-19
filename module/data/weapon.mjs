@@ -57,7 +57,7 @@ export default class CtHackWeapon extends AdvantageItem(CommonItem, [...Object.k
     schema.hitModifier = new fields.NumberField({ required: true, nullable: false, integer: true, initial: 0 })
     // Arme qui ne se lance pas contre une cible (Dynamite) : pas de d20 sur la ligne
     schema.noAttack = new fields.BooleanField({ required: true, nullable: false, initial: false })
-    // Arme qui s'enraye quand le d20 de l'attaque donne 1 (Pistolet)
+    // Arme qui s'enraye quand le d20 de l'attaque donne 20 (Pistolet)
     schema.jams = new fields.BooleanField({ required: true, nullable: false, initial: false })
     schema.tool = new fields.BooleanField({ required: true, nullable: false, initial: false })
     return schema

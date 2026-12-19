@@ -86,7 +86,7 @@ export default class CtHackCardMessage extends foundry.abstract.TypeDataModel {
         },
         { nullable: true, initial: null },
       ),
-      // Weapon jammed by a natural 1 : its material die goes down, empty for a weapon without die
+      // Weapon jammed by a natural 20 : its material die goes down, empty for a weapon without die
       jammed: new fields.SchemaField(
         {
           from: new fields.StringField({ required: true, blank: true, initial: "" }),
