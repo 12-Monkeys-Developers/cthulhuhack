@@ -31,7 +31,7 @@ items:
       duplicateSource: null
     _key: '!actors.items!xAJD9M1QpzUXtmSo.Bdd0rLcERF6ZmYeC'
   - _id: TcGBgJoewHBs1Q7S
-    name: Griffe
+    name: Griffer
     type: attack
     sort: 200000
     flags: {}
@@ -70,8 +70,8 @@ items:
       htmlFields:
         - description
       description: >-
-        <p>3 dégâts par Moment à moins de passer  un compte à rebours de 3 à ne
-        rien faire pour nettoyer l'acide.</p>
+        <p>3 dégâts par Moment à moins de passer un compte à rebours de 3 à ne
+        rien faire pour nettoyer l’acide.</p>
       damage: 3
       damageDice: '0'
       locked: true

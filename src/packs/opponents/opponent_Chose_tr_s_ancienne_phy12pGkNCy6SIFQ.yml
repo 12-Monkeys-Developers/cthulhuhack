@@ -7,7 +7,7 @@ flags:
 img: icons/svg/mystery-man.svg
 items:
   - _id: IPeSBvo1v6lnUpal
-    name: Tentacules
+    name: Tentacule
     type: attack
     sort: 100000
     flags: {}
@@ -93,7 +93,7 @@ items:
     type: opponentAbility
     img: icons/sundries/books/book-eye-red.webp
     system:
-      description: <p>Peut jeter [[/r 1d6]] sortilèges choisis de manière aléatoire.</p>
+      description: <p>Peut jeter [[/r 1d6]] sortilèges choisis aléatoirement.</p>
       locked: true
       uses:
         value: 0
@@ -118,11 +118,11 @@ items:
       lastModifiedBy: null
     _key: '!actors.items!phy12pGkNCy6SIFQ.Twp5zuLnNoqvw6wK'
   - _id: yULnEtnS6a3xT0FR
-    name: Vol
+    name: Vole
     type: opponentAbility
     img: icons/creatures/abilities/wing-batlike-purple-blue.webp
     system:
-      description: <p>La créature peut voler.</p>
+      description: ''
       locked: true
       uses:
         value: 0
@@ -157,7 +157,7 @@ system:
     max: 24
   description: >-
     <p>Les Choses très anciennes ressemblent à des barils tronqués hérissés de
-    tentacules sur sa circonférence et possédant une multitude de noeuds
+    tentacules sur leurs circonférences et possédant une multitude de nœuds
     sensoriels sur leurs « têtes ». Les Choses très anciennes ont dominé de
     nombreuses planètes par le passé. Sur Terre, leurs scientifiques ont réalisé
     des prouesses en manipulations biologiques et technologiques, jusqu’à créer

@@ -137,7 +137,7 @@ items:
       compendiumSource: null
       duplicateSource: null
     _key: '!actors.items!exQuOApAPlETC2ck.5QSWhmzRrqZFUKej'
-  - name: Chuter
+  - name: Chute
     type: opponentAbility
     _id: zs71Ur804gZDFLJW
     img: icons/skills/movement/arrow-down-pink.webp
@@ -180,13 +180,11 @@ system:
     min: 0
     max: 16
   description: >-
-    <p>Le Byakhee ressemble à un croisement entre une taupe à nez étoilé, une
-    chauve-souris vampire, un grizzly, un vautour, un cheval et un primate
-    zombi. Il peut se déplacer facilement dans n’importe quel milieu (l’air, la
+    <p>Le Byakhee ressemble à une sorte de ptérodactyle, empruntant des traits aux chauve-souris (ses ailes membraneuses), au grizzly (sa puissance), au cheval (il est parfois utilisé comme monture), et aux dinosaures (sa mâchoire puissante est garnie de dents acérées). Il peut se déplacer facilement dans n’importe quel milieu (l’air, la
     mer et même le vide de l’espace) et y survivre. Lorsqu’il n’est pas invoqué
-    pour servir de monture, il voyage à travers l’espace pour atteindre ses
+    pour servir de monture, il voyage à travers le cosmos pour atteindre ses
     propres buts. La survie des chevaucheurs de Byakhee dépend de leur propre
-    préparation : les Byakhee ne se préoccupent pas du bien-être de ceux qui
+    préparation : les Byakhees ne se préoccupent pas du bien-être de ceux qui
     voyagent sur leur dos.</p>
   hitDice: '4'
   armor: '2'

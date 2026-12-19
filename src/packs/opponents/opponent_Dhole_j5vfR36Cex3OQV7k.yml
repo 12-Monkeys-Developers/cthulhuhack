@@ -59,7 +59,7 @@ items:
     type: opponentAbility
     img: icons/creatures/abilities/mouth-teeth-rows-red.webp
     system:
-      description: <p>Si la défense échoue de plus de 4 points, ajouter une attaque Engloutir (6 dégâts par Moment) contre laquelle l’adversaire subit un <strong>Désavantage</strong> pour s’échapper (<strong>Sauvegarde de Dextérité</strong>).</p>
+      description: <p>Si la défense échoue de plus de 4 points, ajouter une attaque Engloutir (6 dégâts / Moment) contre laquelle l’adversaire subit un <strong>Désavantage</strong> pour s’échapper.</p>
       locked: true
       uses:
         value: 0
@@ -88,7 +88,7 @@ items:
     type: opponentAbility
     img: icons/magic/earth/barrier-stone-explosion-debris.webp
     system:
-      description: <p>Réussir une <strong>Sauvegarde de Dextérité</strong> à chaque début de Moment est nécessaire pour éviter de chuter à cause des tremblements.</p>
+      description: <p>Demander une <strong>Sauvegarde de Dextérité</strong> à chaque début de Moment pour éviter de chuter à cause des tremblements.</p>
       locked: true
       uses:
         value: 0
@@ -117,7 +117,7 @@ items:
     type: opponentAbility
     img: icons/magic/defensive/shield-barrier-flaming-diamond-orange.webp
     system:
-      description: <p>La créature est immunisée au feu.</p>
+      description: ''
       locked: true
       uses:
         value: 0
@@ -151,8 +151,7 @@ system:
     min: 0
     max: 36
   description: >-
-    <p>Monstrueuses entités massives, moitié-sangsue moitié-taupe, le Dhole a un
-    don naturel pour creuser à travers n’importe quoi, même la réalité ou les
+    <p>Monstrueuses entités massives, moitié-sangsues moitié-taupes, les Dholes ont un don naturel pour creuser à travers n’importe quoi, même la réalité ou les
     rêves. Notre réalité est tellement absconse pour leurs sens surdéveloppés
     qu’ils semblent être des créatures stupides se débattant sans but lorsqu’ils
     sont invoqués dans notre monde.</p>

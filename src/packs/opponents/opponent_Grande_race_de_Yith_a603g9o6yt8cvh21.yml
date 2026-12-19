@@ -18,7 +18,7 @@ items:
         - description
       damage: '3'
       damageDice: '0'
-      description: <p>Le rayon cible tout ce qui est dans la ligne de vue.</p>
+      description: <p>Cible tout ce qui est dans la ligne de vue.</p>
       locked: true
     folder: null
     ownership:
@@ -38,7 +38,7 @@ items:
     type: opponentAbility
     img: icons/magic/defensive/illusion-evasion-echo-purple.webp
     system:
-      description: <p>Leur forme changeante octroie un <strong>Désavantage</strong> pour les <strong>Sauvegardes de Dextérité</strong>.</p>
+      description: <p>Leur forme changeante cause un <strong>Désavantage</strong> pour les <strong>Sauvegardes de Dextérité</strong>.</p>
       locked: true
       uses:
         value: 0

@@ -4,7 +4,7 @@ type: opponent
 img: icons/svg/mystery-man.svg
 items:
   - _id: y1dJkIWh246dRDk2
-    name: Griffes
+    name: Griffer
     type: attack
     sort: 100000
     flags: {}
@@ -36,7 +36,7 @@ items:
     type: opponentAbility
     img: icons/magic/control/debuff-chains-purple.webp
     system:
-      description: <p>En cas d’échec à un test de <strong>Santé mentale</strong>, les adversaires doivent réussir une <strong>Sauvegarde de Sagesse</strong> ou se retrouver agrippés (attaque avec un <strong>Désavantage</strong>, compte à rebours de 3 après quoi le personnage est emporté dans une autre dimension).</p>
+      description: <p>En cas d’échec à un test de <strong>Santé mentale</strong>, les adversaires doivent réussir un test de <strong>Sauvegarde de Sagesse</strong> ou se retrouver agrippés (attaque avec un <strong>Désavantage</strong>, compte à rebours de 3 après quoi le personnage est perdu dans une autre dimension).</p>
       locked: true
       uses:
         value: 0
@@ -105,8 +105,7 @@ system:
     min: 0
     max: 20
   description: >-
-    <p>Les vagabonds dimensionnels sont des hybrides dégoûtant de primate et
-    d’insecte. Ils sont gris, chauves, et ont des yeux enfoncés rougeoyant comme
+    <p>Les vagabonds dimensionnels sont des hybrides dégoûtants de primates et d’insectes. Ils sont gris, chauves, et ont des yeux enfoncés rougeoyant comme
     des braises. Leurs membres incroyablement longs sortent d’un tronc
     boursouflé cadavérique. Les vagabonds dimensionnels ont un lien ténu avec
     toutes les dimensions, leur apparence déchire le tissu de l’espace et du

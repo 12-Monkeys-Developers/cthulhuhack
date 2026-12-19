@@ -19,8 +19,8 @@ items:
       damage: '18'
       damageDice: '0'
       description: >-
-        <p>Ecraser 4 cibles Proches (une <strong>Sauvegarde de
-        Dextérité</strong> permet d'éviter la moitié des dégâts)</p>
+        <p>4 cibles Proches (une <strong>Sauvegarde de
+        Dextérité</strong> permet d’éviter la moitié des dégâts).</p>
       locked: true
     folder: null
     ownership:
@@ -69,7 +69,7 @@ items:
     type: opponentAbility
     img: icons/magic/defensive/shield-barrier-blue.webp
     system:
-      description: <p>Immunisé au feu, à l’eau, à l’électricité, au poison et au froid.</p>
+      description: <p>Immunisé au feu, à l’eau, à l’électricité, au poison, au froid.</p>
       locked: true
       uses:
         value: 0
@@ -98,7 +98,7 @@ items:
     type: opponentAbility
     img: icons/magic/water/bubbles-air-water-blue.webp
     system:
-      description: <p>La créature vit aussi bien sur terre que sous l’eau.</p>
+      description: ''
       locked: true
       uses:
         value: 0

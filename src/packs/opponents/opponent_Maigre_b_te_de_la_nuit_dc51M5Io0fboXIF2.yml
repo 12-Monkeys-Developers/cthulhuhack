@@ -84,11 +84,11 @@ items:
       lastModifiedBy: null
     _key: '!actors.items!dc51M5Io0fboXIF2.nfI6iCFz8tEnLlch'
   - _id: oB9e8O6vR0Gg0Cdc
-    name: Vol
+    name: Voler
     type: opponentAbility
     img: icons/creatures/abilities/wing-batlike-purple-blue.webp
     system:
-      description: <p>La créature peut voler.</p>
+      description: ''
       locked: true
       uses:
         value: 0

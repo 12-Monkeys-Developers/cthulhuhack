@@ -18,7 +18,7 @@ items:
         - description
       damage: '6'
       damageDice: '0'
-      description: <p>Dégâts de froid. Peut atteindre des cibles Distantes.</p>
+      description: <p>Dégâts de froid, peut atteindre des cibles Distantes.</p>
       locked: true
     folder: null
     ownership:
@@ -63,11 +63,11 @@ items:
       lastModifiedBy: null
     _key: '!actors.items!6P6VzAgTmK3A0BOe.4NhXGzJunj5k7efU'
   - _id: uq4DK2eewCBEFwnd
-    name: Vol
+    name: Voler
     type: opponentAbility
     img: icons/creatures/abilities/wing-batlike-purple-blue.webp
     system:
-      description: <p>La créature peut voler.</p>
+      description: ''
       locked: true
       uses:
         value: 0
@@ -103,8 +103,7 @@ system:
   description: >-
     <p>Accumulateurs d’artefacts en tout genre et de technologie, les Mi-Go ont
     une apparence foncièrement inhumaine. Ils vivent pour posséder. Ils
-    réduisent en esclavage les populations locales pour les aider à acquérir
-    toute technologie ou ressource qu’ils découvrent. Les Mi-Go se livrent à
+    réduisent en esclavage les populations locales pour obtenir leurs technologies et leurs ressources. Les Mi-Go se livrent à
     d’immondes expérimentations sur leurs prisonniers.</p>
   hitDice: '3'
   armor: '3'

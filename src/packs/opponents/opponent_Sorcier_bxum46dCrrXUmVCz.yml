@@ -112,7 +112,7 @@ items:
     type: opponentAbility
     img: icons/equipment/back/cloak-heavy-black-red.webp
     system:
-      description: <p>Le sorcier possède une cape enchantée qui lui procure (uniquement à lui) une protection importante (déjà prise en compte dans les <strong>Points d’Armure</strong>).</p>
+      description: <p>Le sorcier possède une cape enchantée qui lui procure (uniquement à lui) une protection importante (déjà prise en compte dans <strong>Points d’Armure</strong>).</p>
       locked: true
       uses:
         value: 0

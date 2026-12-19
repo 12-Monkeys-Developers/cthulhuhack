@@ -7,7 +7,7 @@ flags:
 img: icons/svg/mystery-man.svg
 items:
   - _id: ewV905Xi7Bax9j4f
-    name: Griffes
+    name: Griffer
     type: attack
     sort: 100000
     flags: {}
@@ -38,7 +38,7 @@ items:
     type: opponentAbility
     img: icons/magic/water/bubbles-air-water-blue.webp
     system:
-      description: <p>La créature vit aussi bien sur terre que sous l’eau.</p>
+      description: ''
       locked: true
       uses:
         value: 0
@@ -129,7 +129,7 @@ system:
     value: 8
     min: 0
     max: 8
-  description: '<ul><li><p><strong>Dés de Vie</strong> : 2 ou plus</p></li><li><p><strong>Points de Vie</strong> : 8 ou plus</p></li><li><p><strong>Points d’Armure</strong> : <strong>Dés de Vie</strong> + 2</p></li><li><p>Malus au toucher : <strong>Dés de Vie</strong> - 1</p></li><li><p>Griffes : <strong>Dés de Vie</strong> + 1 dégâts</p></li></ul><p>Les valeurs de la fiche sont celles d’un Profond à 2 <strong>Dés de Vie</strong>.</p><p>Prédécesseurs aquatiques de l’humanité, les Profonds sont des explorateurs et des conquérants plongés en torpeur sous les océans. Ils souhaitent répandre leur patrimoine génétique en subjuguant et en asservissant les autres espèces, car ils peuvent mélanger leur ADN avec les autres espèces. Ils sont peut-être à l’origine des mythes concernant les changelins. Les signes visibles de leur espèce deviennent en effet visibles à l’adolescence. Bien que doués de sentiments, ils sont violemment xénophobes.</p>'
+  description: '<ul><li><p><strong>Dés de Vie</strong> : 2 +</p></li><li><p><strong>Points de Vie</strong> : 8 +</p></li><li><p><strong>Points d’Armure</strong> : <strong>Dés de Vie</strong> + 2</p></li><li><p>Malus au toucher : <strong>Dés de Vie</strong> -1</p></li><li><p>Griffer : <strong>Dés de Vie</strong> + 1 dégâts</p></li></ul><p>Les valeurs de la fiche sont celles d’un Profond à 2 <strong>Dés de Vie</strong>.</p><p>Prédécesseurs aquatiques de l’humanité, les Profonds sont des explorateurs et des conquérants plongés en torpeur sous les océans. Ils souhaitent répandre leur patrimoine génétique en subjuguant et en asservissant les autres espèces, avec lesquelles ils peuvent mélanger leur ADN. Ils sont peut-être à l’origine des mythes concernant les changelins. Les signes visibles de leur espèce apparaissent en effet à l’adolescence. Bien que doués de sentiments, ils sont violemment xénophobes.</p>'
   hitDice: '2'
   armor: '4'
   abilities: []
