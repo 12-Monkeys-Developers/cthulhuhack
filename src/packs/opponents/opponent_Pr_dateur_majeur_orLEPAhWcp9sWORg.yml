@@ -49,7 +49,7 @@ items:
     type: attack
     img: icons/creatures/abilities/bear-roar-bite-brown.webp
     system:
-      description: <p>Seulement avec la capacité Acharnement.</p>
+      description: ''
       locked: true
       nb: 1
       damage: 8

@@ -51,7 +51,7 @@ items:
     type: attack
     img: icons/weapons/guns/machine-gun-sub-pistol.webp
     system:
-      description: <p>À la place du Fusil d’assaut.</p>
+      description: <p>Fusil d’assaut (8 dégâts) ou Pistolet-mitrailleur (5 dégâts) x 2 ou Couteau de combat (5 dégâts) x 2</p>
       locked: true
       nb: 2
       damage: 5
@@ -78,7 +78,7 @@ items:
     type: attack
     img: icons/weapons/daggers/knife-simple.webp
     system:
-      description: <p>À la place du Fusil d’assaut.</p>
+      description: <p>Fusil d’assaut (8 dégâts) ou Pistolet-mitrailleur (5 dégâts) x 2 ou Couteau de combat (5 dégâts) x 2</p>
       locked: true
       nb: 2
       damage: 5

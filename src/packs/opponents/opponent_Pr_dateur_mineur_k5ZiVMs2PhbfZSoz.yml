@@ -49,7 +49,7 @@ items:
     type: opponentAbility
     img: icons/skills/wounds/blood-drip-droplet-red.webp
     system:
-      description: <p>Si la Morsure blesse un personnage, lancez un [[/r 1d6]]{d6} et placez-le sur la table en tant que Compteur. Chaque fois que le personnage blessé agit, il perd 1 <strong>Point de Vie</strong> et baisse le Compteur d’un point. Lorsque le Compteur est à 0, l’effet cesse.</p>
+      description: '<p>Si la Morsure blesse un personnage, lancez un [[/r 1d6]]{d6} et placez le sur la table en tant que Compteur. Chaque fois que le personnage blessé agit, il perd 1 <strong>Point de Vie</strong> et baisse le Compteur d’un point. Lorsque le Compteur est à 0, l’effet cesse.</p>'
       locked: true
       uses:
         value: 0

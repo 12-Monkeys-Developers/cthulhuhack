@@ -1,9 +1,7 @@
 _id: CFaiCtVZui0V2gMB
 name: Accès de folie passagère
 img: systems/cthack/ui/icons/screaming.png
-description: >-
-  Lorsque le dé de Santé mentale baisse d’un niveau,le personnage est frappé
-  d’un accès de folie passagère.
+description: 'Lorsque le dé de Santé mentale baisse d’un niveau, le personnage est frappé d’un accès de folie passagère.'
 results:
   - _id: kLCaDsZyVLGtZrY8
     flags: {}

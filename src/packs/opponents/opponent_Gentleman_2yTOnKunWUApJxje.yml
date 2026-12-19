@@ -49,7 +49,7 @@ items:
     type: attack
     img: icons/weapons/fist/fist-knuckles-brass.webp
     system:
-      description: <p>À la place de la Canne-épée.</p>
+      description: <p>Canne-épée (4 dégâts) OU Poings (1 dégât) x 2</p>
       locked: true
       nb: 2
       damage: 1

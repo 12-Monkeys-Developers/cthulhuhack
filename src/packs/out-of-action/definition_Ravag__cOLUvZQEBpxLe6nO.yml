@@ -19,7 +19,7 @@ ownership:
 system:
   htmlFields:
     - description
-  description: <p>Enlevez définitivement 4 points parmi les valeurs de <strong>Sauvegarde</strong> de personnalité.</p>
+  description: '<p>Enlevez définitivement 4 points parmi les valeurs de <strong>Sauvegarde</strong> de Personnalité.</p>'
   definitionType: OutOfAction
   key: OOA-SAV
   creationDate: ''

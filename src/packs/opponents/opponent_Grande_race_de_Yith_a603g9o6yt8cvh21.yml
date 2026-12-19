@@ -18,7 +18,7 @@ items:
         - description
       damage: '3'
       damageDice: '0'
-      description: <p>Cible tout ce qui est dans la ligne de vue.</p>
+      description: '<p>Rayon laser (3 dégâts) qui cible tout ce qui est dans la ligne de vue.</p>'
       locked: true
     folder: null
     ownership:

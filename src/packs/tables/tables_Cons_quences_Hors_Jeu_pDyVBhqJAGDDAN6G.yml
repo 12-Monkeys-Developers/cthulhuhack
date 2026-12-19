@@ -4,11 +4,7 @@ flags:
   core:
     sourceId: RollTable.5OIbc46btiEnvLnk
 img: systems/cthack/ui/icons/first-aid-kit.png
-description: >-
-  Un personnage sans Point de Vie est Hors Jeu (HJ). Il titube, chancelle, tant
-  il souffre. Une fois hors de danger (généralement à la fin du combat), lancez
-  1d10 et appliquez le résultat du tableau Conséquences du Hors-Jeu ci-contre.
-  Si le personnage survit, il récupère 1d4 Points de Vie.
+description: 'Un personnage sans Point de Vie est Hors Jeu. Il titube, chancelle, tant il souffre. Une fois hors de danger (généralement à la fin du combat), lancez 1d10 et appliquez le résultat du tableau Conséquences du Hors Jeu ci-contre. Si le personnage survit, il récupère 1d4 Points de Vie.'
 results:
   - _id: NVCZamYeDAbzBBX2
     flags: {}

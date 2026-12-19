@@ -51,7 +51,7 @@ items:
     type: attack
     img: icons/weapons/daggers/knife-simple.webp
     system:
-      description: <p>À la place du Fusil d’assaut.</p>
+      description: <p>Fusil d’assaut (6 dégâts) x 2 OU Couteau de combat (3 dégâts) x 2</p>
       locked: true
       nb: 2
       damage: 3

@@ -51,7 +51,7 @@ items:
     type: attack
     img: icons/weapons/fist/fist-knuckles-brass.webp
     system:
-      description: <p>À la place du Couteau de combat.</p>
+      description: <p>Couteau de combat (3 dégâts) x 2 ou Coups de poings (2 dégâts) x 2</p>
       locked: true
       nb: 2
       damage: 2

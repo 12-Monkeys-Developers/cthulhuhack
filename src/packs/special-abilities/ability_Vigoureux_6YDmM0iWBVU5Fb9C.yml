@@ -21,7 +21,7 @@ ownership:
 system:
   htmlFields:
     - description
-  description: <p>Le personnage bénéficie d’un <strong>Avantage</strong> lors des <strong>Sauvegardes</strong> visant à éviter les effets de poisons, de drogues ou de l’alcool.</p>
+  description: '<p>Le personnage bénéficie d’un <strong>Avantage</strong> lors des <strong>Sauvegardes</strong> visant à éviter les effets de poisons, de drogues ou de l’alcools.</p>'
   key: HAR
   advantageGiven: true
   advantageText: 'éviter les effets des poisons, de drogues ou de l''alcool'

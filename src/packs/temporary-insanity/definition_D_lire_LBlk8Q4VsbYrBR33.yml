@@ -19,7 +19,7 @@ ownership:
 system:
   htmlFields:
     - description
-  description: "<p>L’investigateur ne parvient plus à appréhender la réalité et s’invente une réalité alternative (lancez [[/roll 1d6]]) : [1] Il est aimé par quelqu’un ; [2] Quelqu’un le jalouse ; [3] Il est persécuté ; [4] Il participe à quelque chose de grand ; [5] Il a des sensations bizarres ; [6] Tout ce qu’il voit autour de lui est surnaturel.</p><p>Il remet tout en question et croit à des choses que les autres ne peuvent pas voir, comprendre ou accepter, en lien avec sa réalité alternative. La durée est calculée de la même manière que pour Évanouissement.</p>"
+  description: '<p>L’investigateur ne parvient plus à appréhender la réalité et s’invente une réalité alternative (lancez [[/roll 1d6]]) : [1] Il est aimé par quelqu’un ; [2] Quelqu’un le jalouse ; [3] Il est persécuté ; [4] Il participe à quelque chose de grand ; [5] Il a des sensations bizarres ; [5] Tout ce qu’il voit autour de lui est surnaturel.</p><p>Il remet tout en question et croit à des choses que les autres ne peuvent pas voir, comprendre ou accepter, en lien avec sa réalité alternative. La durée est calculée de la même manière que pour Évanouissement.</p>'
   definitionType: TemporaryInsanity
   key: TI-DEL
   creationDate: ''

@@ -3,14 +3,8 @@ flags:
   core:
     sourceId: RollTable.BJlo63GaK2GoxqGo
 img: systems/cthack/ui/icons/dead-head.png
-description: >-
-  La règle de Santé mentale frappe les investigateurs de plein fouet et les
-  affecte durablement. L’existence cosmique du Mythe en elle-même devrait défier
-  la Santé mentale à chaque rebondissement.
-
-  Cependant, la folie peut sembler une punition extrême. Dans ce cas, utilisez
-  les règles de Choc. Lorsqu’un test de Santé mentale donne un « 1 » ou un « 2
-  », la table Chocs est consulté au lieu de celle de Folie passagère.
+description: 'La règle de Santé mentale frappe les investigateurs de plein fouet et les affecte durablement. L’existence cosmique du Mythe en elle-même devrait défier la Santé mentale à chaque rebondissement.
+Cependant, la folie peut sembler une punition extrême et dans certains cas les investigateurs expérimentent un Choc plutôt qu’une Folie passagère. Dans ce cas, lorsqu’un test de Santé mentale donne un « 1 » ou un « 2 », consultez la table Chocs au lieu de celle de Folie passagère.'
 results:
   - _id: xx4gZYpF3neK80iG
     flags: {}

@@ -13,7 +13,7 @@ system:
   isCustom: true
   advantageGiven: false
   advantageText: ''
-  description: <p>Chaque nouveau voyage dans les Contrées du rêve fait baisser le malus du test suivant de deux points au lieu d’un lorsque le personnage tente délibérément d’entreprendre un voyage onirique.</p>
+  description: '<p>Chaque nouveau voyage dans les Contrées du rêve (voir p. 92) fait baisser le malus du test suivant de deux points au lieu d’un lorsque le personnage tente délibérément d’entreprendre un voyage onirique.</p>'
 effects: []
 folder: null
 ownership:

@@ -21,7 +21,7 @@ ownership:
 system:
   htmlFields:
     - description
-  description: <p>Tant que le personnage est debout, il bénéficie temporairement de 2 <strong>points d’Armure</strong> et d’un bonus de + 2 aux dégâts de mêlée. Les <strong>Sauvegardes de Dextérité</strong> subissent en revanche un malus de -2.</p>
+  description: '<p>Tant que le personnage est debout, il bénéficie temporairement de 2 <strong>Points d’Armure</strong> et d’un bonus de + 2 aux dégâts de mêlée. Les <strong>Sauvegardes de Dextérité</strong> subissent en revanche un malus de -2.</p>'
   key: LIKROC
   uses:
     value: 0

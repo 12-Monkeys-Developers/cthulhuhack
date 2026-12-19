@@ -129,11 +129,7 @@ items:
     system:
       htmlFields:
         - description
-      description: >-
-        <p>Vous b&eacute;n&eacute;ficiez d&rsquo;un <strong>Avantage</strong>
-        pour les <strong>Sauvegardes</strong> contre la tromperie,le
-        contr&ocirc;le mental ou lorsque votre investigateur tente de tromper
-        son interlocuteur.</p>
+      description: '<p>Le personnage bénéficie d’un <strong>Avantage</strong> pour les <strong>Sauvegardes</strong> contre la tromperie, le contrôle mental ou lorsqu’il tente de tromper son interlocuteur.</p>'
       key: IND
       uses:
         value: 0

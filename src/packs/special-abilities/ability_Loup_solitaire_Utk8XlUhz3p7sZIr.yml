@@ -21,7 +21,7 @@ ownership:
 system:
   htmlFields:
     - description
-  description: <p>Lorsque le personnage combat sans allié (PJ ou PNJ), il gagne temporairement 2 <strong>points d’Armure</strong> et inflige + 2 Dégâts armé avec les armes de mêlée.</p>
+  description: '<p>Lorsque le personnage combat sans allié (PJ ou PNJ), il gagne temporairement 2 <strong>Points d’Armure</strong> et inflige + 2 dégâts armé avec les armes de mêlée.</p>'
   key: BETALO
   uses:
     value: 0
