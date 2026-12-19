@@ -12,7 +12,7 @@
       "archetype": "Archetype",
       "attack": "Attack",
       "opponentAbility": "Opponent Ability",
-      "definition": "Definition"
+      "definition": "Condition"
     }
   },
 
@@ -381,7 +381,7 @@
     "ItemTypeAttack": "Attack",
     "ItemTypeArchetype": "Archetype",
     "ItemTypeAbility": "Ability",
-    "ItemTypeDefinition": "Definition",
+    "ItemTypeDefinition": "Condition",
     "ItemTypeMagic": "Magic",
     "ItemTypeOpponentAbility": "Opponent Ability",
 

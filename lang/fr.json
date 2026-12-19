@@ -12,7 +12,7 @@
       "archetype": "Archétype",
       "attack": "Attaque",
       "opponentAbility": "Capacité adversaire",
-      "definition": "Définition"
+      "definition": "Condition"
     }
   },
 
@@ -169,7 +169,7 @@
       }
     },
     "Duration": "Durée",
-    "DurationDieHint": "Lancé quand l'état est appliqué à un personnage : le résultat devient la durée",
+    "DurationDieHint": "Lancé quand la condition est appliquée à un personnage : le résultat devient la durée",
     "DurationRoll": "{name} : durée en {unit}",
     "DisadvantageSaves": "Désavantage à",
     "SaveReminder": "Rappel",
@@ -381,7 +381,7 @@
     "ItemTypeAttack": "Attaque",
     "ItemTypeArchetype": "Archetype",
     "ItemTypeAbility": "Capacité",
-    "ItemTypeDefinition": "Définition",
+    "ItemTypeDefinition": "Condition",
     "ItemTypeMagic": "Magie",
     "ItemTypeOpponentAbility": "Capacité d'adversaire",
 
