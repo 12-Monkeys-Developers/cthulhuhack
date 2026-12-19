@@ -3400,6 +3400,38 @@ a.inline-roll {
     animation: none;
   }
 }
+.chat-message .cthack-card.news {
+  gap: 10px;
+}
+.chat-message .cthack-card.news .news-item + .news-item {
+  padding-top: 10px;
+  border-top: 1px solid var(--card-line);
+}
+.chat-message .cthack-card.news .card-kind {
+  font-size: var(--cthack-fs-xs);
+  letter-spacing: 1px;
+  color: var(--card-muted);
+}
+.chat-message .cthack-card.news .news-title {
+  margin: 0 0 4px;
+  font-family: inherit;
+  font-size: var(--cthack-fs-md);
+  font-weight: bold;
+  line-height: 1.2;
+  color: var(--card-ink);
+  border: 0;
+}
+.chat-message .cthack-card.news .news-text {
+  font-size: var(--cthack-fs-base);
+  line-height: 1.4;
+}
+.chat-message .cthack-card.news .news-text p,
+.chat-message .cthack-card.news .news-text ul {
+  margin: 4px 0;
+}
+.chat-message .cthack-card.news .news-text ul {
+  padding-left: 18px;
+}
 cthack-toggle-switch {
   --toggle-switch-height: 20px;
   --toggle-switch-width: 36px;

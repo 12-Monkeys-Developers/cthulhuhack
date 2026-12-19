@@ -63,6 +63,7 @@
 - Capacités, objets et armes : l'avantage donné indique maintenant les jets concernés, sauvegardes ou ressources, à cocher sur la fiche ; la fenêtre de jet ne le propose que pour ceux-là. Les dix capacités standard (Musclé, Agile…) affichent enfin leur avantage, modifiable, et sont réglées dans les compendiums français et anglais, ainsi que Crochetage amélioré (Torche) et Dites-moi tout (Charisme et Bagou) ; celles des personnages et des modules existants le gardent sans rien faire. La clé et la case « Personnalisée » disparaissent de la fiche de capacité : un doublon se reconnaît à son nom
 - Dépôt sur la fiche de personnage en mode jeu : le MJ peut y déposer de l'équipement, des capacités, de la magie et des conditions ; un joueur est prévenu qu'il doit passer en mode édition
 - Notes de version : après une mise à jour, une fenêtre présente les nouveautés au MJ, jusqu'à ce qu'il coche « Ne plus afficher ». Un bouton de l'onglet Cthulhu Hack la rouvre
+- Nouvelles des XII Singes : le système les affiche au MJ dans le tchat, une seule fois et dans un seul message, à la place de ses modules
 - Option d'encombrement : la fiche de personnage affiche en rouge un encombrement supérieur au maximum. Sur la fiche compacte et dans le détail du statut des joueurs, l'infobulle du statut d'un objet donne aussi son encombrement
 - Macros Hors jeu, Folie passagère et Choc des compendiums : le tirage n'est visible que du MJ
 - Guide du système mis à jour

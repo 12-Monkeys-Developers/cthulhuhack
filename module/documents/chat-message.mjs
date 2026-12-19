@@ -261,6 +261,11 @@ export default class CtHackChatMessage extends ChatMessage {
   _markPrivate(html) {
     const privacy = this._getPrivacy()
     if (!privacy) return
+    // News of the publisher : nothing secret, the mark would only be in the way
+    if (this.getFlag("cthack", "news")) {
+      html.querySelector(".whisper-to")?.remove()
+      return
+    }
     html.classList.add("cthack-private")
     if (!this.isContentVisible) return
     const line = document.createElement("span")
@@ -280,7 +285,7 @@ export default class CtHackChatMessage extends ChatMessage {
     let img
     let nameText
     if (this.isContentVisible) {
-      img = actor?.img ?? this.author.avatar
+      img = this.getFlag("cthack", "news") ? "systems/cthack/ui/cthack-logo.webp" : (actor?.img ?? this.author.avatar)
       nameText = this.alias
     } else {
       img = this.author.avatar

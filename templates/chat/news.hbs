@@ -1,0 +1,9 @@
+<article class="cthack-card news">
+  {{#each news as |item|}}
+    <section class="news-item">
+      {{#if item.date}}<span class="card-kind">{{item.date}}</span>{{/if}}
+      {{#if item.title}}<h3 class="news-title">{{item.title}}</h3>{{/if}}
+      <div class="news-text">{{{item.html}}}</div>
+    </section>
+  {{/each}}
+</article>

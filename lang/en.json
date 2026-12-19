@@ -767,6 +767,9 @@
       "searchTooltip": "Open search window",
       "releaseNotesTooltip": "Open the news of the versions of the system"
     },
+    "News": {
+      "Alias": "News from Les XII Singes"
+    },
     "ReleaseNotes": {
       "Title": "Release Notes",
       "Heading": "What's new?",

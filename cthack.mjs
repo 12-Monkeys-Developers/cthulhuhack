@@ -5,6 +5,7 @@ import { registerSystemKeybindings, registerSystemSettings } from "./module/sett
 import { CthackUtils } from "./module/utils.mjs"
 import { Macros } from "./module/macros.mjs"
 import { registerHooks } from "./module/hooks.mjs"
+import News from "./module/news.mjs"
 import { setupTextEnrichers } from "./module/enrichers.mjs"
 import { CombatCard } from "./module/chat/combat-card.mjs"
 
@@ -146,6 +147,7 @@ Hooks.once("init", function () {
 
   // Register Hooks
   registerHooks()
+  News.registerHooks()
 
   // Add a custom sidebar tab
   CONFIG.ui.sidebar.TABS.cthack = {
@@ -219,6 +221,9 @@ Hooks.once("ready", function () {
 
   // Release notes, for the GM after an update of the system
   applications.ReleaseNotes.displayUnseen()
+
+  // News of the publisher, read online, for the GM
+  News.displayUnseen()
 
   // Compact sheet left open by the user
   const sheet = game.user.character?.sheet

@@ -174,6 +174,17 @@ export const registerSystemSettings = function () {
   })
 
   /**
+   * Number of the last news of the publisher shown to the user.
+   */
+  game.settings.register("cthack", "lastNewsSeen", {
+    name: "Last news seen",
+    scope: "user",
+    config: false,
+    type: Number,
+    default: 0,
+  })
+
+  /**
    * Display of the players window, normal or compact. Changed by the button of its title bar.
    */
   game.settings.register("cthack", "gmManagerCompact", {

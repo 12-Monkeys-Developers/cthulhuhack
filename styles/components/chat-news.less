@@ -1,0 +1,38 @@
+// Nouvelles de l'éditeur, envoyées au MJ
+.chat-message .cthack-card.news {
+  gap: 10px;
+
+  .news-item + .news-item {
+    padding-top: 10px;
+    border-top: 1px solid var(--card-line);
+  }
+
+  .card-kind {
+    font-size: var(--cthack-fs-xs);
+    letter-spacing: 1px;
+    color: var(--card-muted);
+  }
+
+  .news-title {
+    margin: 0 0 4px;
+    font-family: inherit;
+    font-size: var(--cthack-fs-md);
+    font-weight: bold;
+    line-height: 1.2;
+    color: var(--card-ink);
+    border: 0;
+  }
+
+  .news-text {
+    font-size: var(--cthack-fs-base);
+    line-height: 1.4;
+
+    p,
+    ul {
+      margin: 4px 0;
+    }
+    ul {
+      padding-left: 18px;
+    }
+  }
+}

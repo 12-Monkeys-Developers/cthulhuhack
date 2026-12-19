@@ -767,6 +767,9 @@
       "searchTooltip": "Ouvre la fenêtre de recherche",
       "releaseNotesTooltip": "Ouvre les nouveautés des versions du système"
     },
+    "News": {
+      "Alias": "Nouvelles des XII Singes"
+    },
     "ReleaseNotes": {
       "Title": "Notes de version",
       "Heading": "Quoi de neuf ?",
