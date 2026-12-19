@@ -81,7 +81,7 @@ items:
     type: opponentAbility
     img: icons/magic/time/clock-stopwatch-white-blue.webp
     system:
-      description: '<p>Peut gratuitement au début du premier round de combat un Sortilège de son choix.</p>'
+      description: '<p>Peut lancer gratuitement au début du premier round de combat un Sortilège de son choix.</p>'
       locked: true
       uses:
         value: 1
