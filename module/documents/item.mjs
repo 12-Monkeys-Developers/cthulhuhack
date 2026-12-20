@@ -17,6 +17,23 @@ export default class CtHackItem extends Item {
     archetype: "systems/cthack/ui/icons/drama-masks.png",
   })
 
+  /**
+   * Name of a new item : « Nouvelle arme », « Nouvel adversaire »… instead of the « Nouveau {type} » of Foundry, which does not
+   * agree with the gender of the type. A number is added when the name is already taken, as Foundry does.
+   * @inheritDoc
+   */
+  static defaultName({ type, parent, pack } = {}) {
+    const key = `CTHACK.NewDocument.${type}`
+    if (!type || !game.i18n.has(key)) return super.defaultName({ type, parent, pack })
+    const name = game.i18n.localize(key)
+    const collection = parent ? parent.getEmbeddedCollection(this.documentName) : pack ? game.packs.get(pack)?.index : game.collections.get(this.documentName)
+    const taken = new Set(collection?.map((document) => document.name))
+    if (!taken.has(name)) return name
+    let count = 2
+    while (taken.has(`${name} (${count})`)) count++
+    return `${name} (${count})`
+  }
+
   async _preUpdate(changed, options, user) {
     const allowed = await super._preUpdate(changed, options, user)
     if (allowed === false) return false

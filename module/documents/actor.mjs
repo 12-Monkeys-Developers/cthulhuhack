@@ -7,6 +7,23 @@ import { ExhaustedSpell } from "../chat/exhausted-spell.mjs"
  * @extends {Actor}
  */
 export default class CtHackActor extends Actor {
+  /**
+   * Name of a new actor : « Nouvelle arme », « Nouvel adversaire »… instead of the « Nouveau {type} » of Foundry, which does not
+   * agree with the gender of the type. A number is added when the name is already taken, as Foundry does.
+   * @inheritDoc
+   */
+  static defaultName({ type, parent, pack } = {}) {
+    const key = `CTHACK.NewDocument.${type}`
+    if (!type || !game.i18n.has(key)) return super.defaultName({ type, parent, pack })
+    const name = game.i18n.localize(key)
+    const collection = parent ? parent.getEmbeddedCollection(this.documentName) : pack ? game.packs.get(pack)?.index : game.collections.get(this.documentName)
+    const taken = new Set(collection?.map((document) => document.name))
+    if (!taken.has(name)) return name
+    let count = 2
+    while (taken.has(`${name} (${count})`)) count++
+    return `${name} (${count})`
+  }
+
   async _preCreate(data, options, user) {
     await super._preCreate(data, options, user)
 

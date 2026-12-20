@@ -489,7 +489,7 @@ export default class CtHackCharacterSheet extends CtHackActorSheet {
   static async #onCreateItem(event, target) {
     event.stopPropagation()
     const type = target.dataset.type
-    const name = game.i18n.format("CTHACK.ItemNew", { type: game.i18n.localize(`CTHACK.ItemType${type.capitalize()}`) })
+    const name = Item.implementation.defaultName({ type, parent: this.document })
     const itemData = { name, type }
     return await this.document.createEmbeddedDocuments("Item", [itemData], { renderSheet: true })
   }

@@ -1,3 +1,6 @@
+7.0.1
+- Nom d'un nouveau document accordé avec son type : « Nouvelle arme », « Nouvel objet », « Nouvel adversaire »… au lieu de « Nouveau arme », depuis la fiche comme depuis l'onglet Acteurs ou Objets
+
 7.0.0
 - Le système applique désormais uniquement les règles de la réédition. Le réglage « Cthulhu Hack Réédition » disparaît des réglages : les compétences du personnage sont toujours proposées comme modificateur des jets, comme son métier
 - L'option Adrénaline devient l'option Fortune : les deux jetons de chaque personnage s'appellent Fortune, sur la fiche comme dans le gestionnaire de joueurs. Un monde qui avait activé l'option la garde activée, et les jetons des personnages sont conservés
