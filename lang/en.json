@@ -302,6 +302,7 @@
     "ArmedDamage": "Armed damage",
     "UnarmedDamage": "Unarmed damage",
     "Description": "Description",
+    "DescriptionEmpty": "Description (none)",
     "ShortDescription": "ShortDescription",
     "Biography": "Biography",
     "Notes": "Notes",

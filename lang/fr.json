@@ -302,6 +302,7 @@
     "ArmedDamage": "Dégât(s) armé",
     "UnarmedDamage": "Dégât(s) sans arme",
     "Description": "Description",
+    "DescriptionEmpty": "Description (aucune)",
     "ShortDescription": "Description courte",
     "Biography": "Biographie",
     "Notes": "Notes",

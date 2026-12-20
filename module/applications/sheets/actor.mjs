@@ -37,6 +37,31 @@ export default class CtHackActorSheet extends CtHackDocumentSheetMixin(sheets.Ac
     return this._sheetMode === CtHackActorSheet.SHEET_MODES.EDIT
   }
 
+  /**
+   * Is the text shown by the Description page empty : the biography of a character, the description of an opponent.
+   * A text made only of empty paragraphs counts as empty, a text with only an image does not.
+   * @type {boolean}
+   */
+  get hasEmptyDescription() {
+    const text = this.document.type === "character" ? this.document.system.biography : this.document.system.description
+    if (!text) return true
+    if (/<(img|video|iframe)\b/i.test(text)) return false
+    return text.replace(/<[^>]*>/g, "").replace(/&nbsp;|\s/g, "") === ""
+  }
+
+  /**
+   * The button of the Description page is dashed, with the tooltip « Description (aucune) », when there is no description.
+   * @inheritDoc
+   */
+  _prepareTabs(group) {
+    const tabs = super._prepareTabs(group)
+    if (tabs.description && this.hasEmptyDescription) {
+      tabs.description.cssClass = [tabs.description.cssClass, "is-empty"].filter(Boolean).join(" ")
+      tabs.description.label = "CTHACK.DescriptionEmpty"
+    }
+    return tabs
+  }
+
   /** @inheritdoc */
   static DEFAULT_OPTIONS = {
     classes: ["actor"],
