@@ -63,10 +63,11 @@ export default class News {
   static #getLastSeen() {
     const seen = game.settings.get(SYSTEM_NAME, this.SETTING)
     if (seen) return seen
-    const suffix = `.${this.MODULE_SETTING}`
-    const counters = [...game.settings.settings.keys()]
-      .filter((key) => key.endsWith(suffix))
-      .map((key) => Number(game.settings.get(key.slice(0, -suffix.length), this.MODULE_SETTING)))
+    // Lu dans les réglages enregistrés : un module peut ne plus déclarer son compteur, ou l'avoir enregistré en double
+    const counters = game.settings.storage
+      .get("world")
+      .filter(({ key }) => key.endsWith(`.${this.MODULE_SETTING}`))
+      .map(({ value }) => Number(value))
     return Math.max(0, ...counters.filter(Number.isFinite))
   }
 
