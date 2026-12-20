@@ -306,6 +306,7 @@
     "ShortDescription": "Description courte",
     "Biography": "Biographie",
     "Notes": "Notes",
+    "NotesEmpty": "Notes (aucune)",
     "Condition": "Condition(s)",
     "Conditions": "Conditions",
     "Items": "Équipement",

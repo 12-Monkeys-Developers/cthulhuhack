@@ -38,26 +38,40 @@ export default class CtHackActorSheet extends CtHackDocumentSheetMixin(sheets.Ac
   }
 
   /**
-   * Is the text shown by the Description page empty : the biography of a character, the description of an opponent.
-   * A text made only of empty paragraphs counts as empty, a text with only an image does not.
-   * @type {boolean}
+   * Pages showing a text of the actor : id of the page, field of the text, label of the button when the text is empty.
+   * The Description page shows the biography of a character and the description of an opponent.
+   * @type {Record<string, {field: string, emptyLabel: string}>}
    */
-  get hasEmptyDescription() {
-    const text = this.document.type === "character" ? this.document.system.biography : this.document.system.description
+  get textPages() {
+    return {
+      description: { field: this.document.type === "character" ? "biography" : "description", emptyLabel: "CTHACK.DescriptionEmpty" },
+      notes: { field: "notes", emptyLabel: "CTHACK.NotesEmpty" },
+    }
+  }
+
+  /**
+   * Is a text empty : a text made only of empty paragraphs counts as empty, a text with only an image does not.
+   * @param {string} text
+   * @returns {boolean}
+   */
+  static isEmptyText(text) {
     if (!text) return true
     if (/<(img|video|iframe)\b/i.test(text)) return false
     return text.replace(/<[^>]*>/g, "").replace(/&nbsp;|\s/g, "") === ""
   }
 
   /**
-   * The button of the Description page is dashed, with the tooltip « Description (aucune) », when there is no description.
+   * The button of the Description or Notes page is dashed, with the tooltip « Description (aucune) » or « Notes (aucune) », when its
+   * text is empty.
    * @inheritDoc
    */
   _prepareTabs(group) {
     const tabs = super._prepareTabs(group)
-    if (tabs.description && this.hasEmptyDescription) {
-      tabs.description.cssClass = [tabs.description.cssClass, "is-empty"].filter(Boolean).join(" ")
-      tabs.description.label = "CTHACK.DescriptionEmpty"
+    for (const [id, { field, emptyLabel }] of Object.entries(this.textPages)) {
+      const tab = tabs[id]
+      if (!tab || !CtHackActorSheet.isEmptyText(this.document.system[field])) continue
+      tab.cssClass = [tab.cssClass, "is-empty"].filter(Boolean).join(" ")
+      tab.label = emptyLabel
     }
     return tabs
   }
