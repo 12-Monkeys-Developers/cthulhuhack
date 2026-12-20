@@ -7,7 +7,8 @@ scope: global
 command: |-
   (async ()=>{
     const table = game.tables.getName("Accès de folie passagère");
-    await table.draw({ rollMode : `gmroll` });
+    const { roll, results } = await table.draw({ displayChat: false });
+    await table.toMessage(results, { roll, messageOptions: { messageMode: "gm" } });
     await table.reset();
   })();
 author: DGRLkzFEhbVzrCXX

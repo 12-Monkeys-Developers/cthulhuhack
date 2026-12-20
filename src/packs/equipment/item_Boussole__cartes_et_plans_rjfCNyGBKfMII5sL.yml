@@ -1,0 +1,37 @@
+_id: rjfCNyGBKfMII5sL
+name: Boussole, cartes et plans
+type: item
+img: systems/cthack/ui/gear/compass.webp
+system:
+  description: <p>Donne un <strong>Avantage</strong> aux tests visant à s’orienter ou à retrouver un endroit précis.</p>
+  locked: true
+  dice: d10
+  size:
+    equipped: 0
+    unequipped: 0
+    status: equipped
+  advantageGiven: true
+  advantageText: Tests visant à s’orienter ou à retrouver un endroit précis
+  advantageRolls:
+    - int
+    - wis
+  category: accessory
+  armor: 0
+  heavy: false
+effects: []
+folder: SqddYRG0P4PxJIFc
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '14.371'
+  systemId: cthack
+  systemVersion: 7.0.0
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!items!rjfCNyGBKfMII5sL'

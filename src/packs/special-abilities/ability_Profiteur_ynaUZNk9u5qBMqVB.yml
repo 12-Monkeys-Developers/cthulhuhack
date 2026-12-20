@@ -21,10 +21,7 @@ ownership:
 system:
   htmlFields:
     - description
-  description: >-
-    <p>Vous pouvez annuler la perte d&rsquo;un &eacute;quipement suite &agrave;
-    un test de Mat&eacute;riel rat&eacute; en perdant &agrave; la place un
-    niveau dans une Ressource d&rsquo;Investigation.</p>
+  description: <p>Vous pouvez annuler la perte d’un équipement suite à un test de <strong>Matériel</strong> raté en perdant à la place un niveau dans une Ressource d’Investigation.</p>
   key: SCR
   uses:
     value: 0

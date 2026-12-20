@@ -21,11 +21,7 @@ ownership:
 system:
   htmlFields:
     - description
-  description: >-
-    <p><em>N&eacute;cessite d&rsquo;avoir la capacit&eacute; sp&eacute;ciale
-    &laquo; Pugiliste &raquo;</em>. Si le personnage prend le dessus (voir p.
-    32) un membre de votre adversaire est paralys&eacute; (bris&eacute; ou
-    bloqu&eacute; par exemple).</p>
+  description: <p><em>Nécessite d’avoir la capacité spéciale « Pugiliste »</em>. Si le personnage obtient un score inférieur au score <strong>Dé de Vie</strong> de l’adversaire, un membre de l’adversaire est paralysé (brisé ou bloqué par exemple).</p>
   key: IMPPUG
   uses:
     value: 0

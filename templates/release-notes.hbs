@@ -1,0 +1,23 @@
+<header class="release-notes-header">
+  <h1>{{localize "CTHACK.ReleaseNotes.Heading"}}</h1>
+</header>
+
+<section class="release-notes-body">
+  {{#each notes as |note|}}
+    <article class="release-note">
+      <h2>{{localize "CTHACK.ReleaseNotes.Version" version=note.version}}</h2>
+      {{{note.html}}}
+    </article>
+  {{else}}
+    <p>{{localize "CTHACK.ReleaseNotes.Empty"}}</p>
+  {{/each}}
+</section>
+
+{{#if notes.length}}
+  <footer class="release-notes-footer">
+    <label data-tooltip="{{localize 'CTHACK.ReleaseNotes.HideHint'}}">
+      <input type="checkbox" name="hide" {{checked isHidden}} />
+      {{localize "CTHACK.ReleaseNotes.Hide"}}
+    </label>
+  </footer>
+{{/if}}

@@ -4,11 +4,11 @@ type: opponent
 img: icons/svg/mystery-man.svg
 items:
   - _id: y1dJkIWh246dRDk2
-    name: Griffes
+    name: Griffer
     type: attack
     sort: 100000
     flags: {}
-    img: icons/svg/mystery-man.svg
+    img: icons/creatures/claws/claw-hooked-purple.webp
     effects: []
     folder: null
     system:
@@ -16,14 +16,14 @@ items:
         - description
       description: ''
       damage: '4'
-      damageDice: d4
+      damageDice: '0'
       nb: 2
       locked: true
     ownership:
       default: 0
     _stats:
       systemId: cthack
-      systemVersion: '4.3.1#'
+      systemVersion: 4.3.1#
       coreVersion: '12.327'
       createdTime: null
       modifiedTime: 1711903520535
@@ -31,8 +31,68 @@ items:
       compendiumSource: null
       duplicateSource: null
     _key: '!actors.items!VqCG2YYTJE9ekE8H.y1dJkIWh246dRDk2'
+  - _id: bAZBzEHwplG0rwd2
+    name: Agripper
+    type: opponentAbility
+    img: icons/magic/control/debuff-chains-purple.webp
+    system:
+      description: <p>En cas d’échec à un test de <strong>Santé mentale</strong>, les adversaires doivent réussir un test de <strong>Sauvegarde de Sagesse</strong> ou se retrouver agrippés (attaque avec un <strong>Désavantage</strong>, compte à rebours de 3 après quoi le personnage est perdu dans une autre dimension).</p>
+      locked: true
+      uses:
+        value: 0
+        max: 0
+        per: Permanent
+        last: ''
+    effects: []
+    folder: null
+    sort: 100000
+    ownership:
+      default: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '14.371'
+      systemId: cthack
+      systemVersion: 7.0.0
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!actors.items!VqCG2YYTJE9ekE8H.bAZBzEHwplG0rwd2'
+  - _id: 3fRSid1Ya6Q678nA
+    name: Hors des dimensions
+    type: opponentAbility
+    img: icons/magic/defensive/shield-barrier-glowing-triangle-magenta.webp
+    system:
+      description: >-
+        <p>Vulnérable seulement à la magie ou à la science capable de rompre les
+        dimensions.</p>
+      locked: true
+      uses:
+        value: 0
+        max: 0
+        per: Permanent
+        last: ''
+    effects: []
+    folder: null
+    sort: 200000
+    ownership:
+      default: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '14.371'
+      systemId: cthack
+      systemVersion: 7.0.0
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!actors.items!VqCG2YYTJE9ekE8H.3fRSid1Ya6Q678nA'
 effects: []
-folder: null
+folder: sD6pdnVxCJnpYm1G
 sort: 100001
 flags:
   cthack: {}
@@ -45,20 +105,13 @@ system:
     min: 0
     max: 20
   description: >-
-    <p>Les vagabonds dimensionnels sont des hybrides dégoûtant de primate et
-    d’insecte. Ils sont gris, chauves, et ont des yeux enfoncés rougeoyant comme
+    <p>Les vagabonds dimensionnels sont des hybrides dégoûtants de primates et d’insectes. Ils sont gris, chauves, et ont des yeux enfoncés rougeoyant comme
     des braises. Leurs membres incroyablement longs sortent d’un tronc
     boursouflé cadavérique. Les vagabonds dimensionnels ont un lien ténu avec
     toutes les dimensions, leur apparence déchire le tissu de l’espace et du
     temps, leur permettant de voir tout lieu à toute époque. Ils se nourrissent
     de la pensée. En effet, ceux qui non seulement les voient mais ne
-    parviennent pas à appréhender leur existence nourrissent leur
-    faim.</p><h2>Capacités spéciales</h2><ul><li><p>En cas d’échec à un test de
-    Santé mentale, les adversaires doivent réussir une Sauvegarde de Sagesse ou
-    se retrouver agrippés (attaque avec un Désavantage, compte à rebours de 3
-    après quoi le personnage est emporté dans une autre
-    dimension).</p></li><li><p>Vulnérable seulement à la magie ou à la science
-    capable de rompre les dimensions.</p></li></ul>
+    parviennent pas à appréhender leur existence nourrissent leur faim.</p>
   hitDice: '5'
   armor: '4'
   abilities: []
@@ -145,7 +198,7 @@ prototypeToken:
       texture: null
 _stats:
   systemId: cthack
-  systemVersion: '4.3.1#'
+  systemVersion: 4.3.1#
   coreVersion: '12.327'
   createdTime: 1711903519958
   modifiedTime: 1711903647905
@@ -153,4 +206,3 @@ _stats:
   compendiumSource: null
   duplicateSource: null
 _key: '!actors!VqCG2YYTJE9ekE8H'
-

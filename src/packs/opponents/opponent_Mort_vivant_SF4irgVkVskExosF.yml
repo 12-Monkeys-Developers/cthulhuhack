@@ -11,7 +11,7 @@ items:
     type: attack
     sort: 100000
     flags: {}
-    img: icons/svg/mystery-man.svg
+    img: icons/skills/wounds/injury-hand-blood-red.webp
     effects: []
     _stats:
       coreVersion: '12.327'
@@ -30,6 +30,64 @@ items:
     ownership:
       default: 0
     _key: '!actors.items!SF4irgVkVskExosF.dGtQRcT2Ya5kYyqr'
+  - _id: 15dOg02gQo9I1smh
+    name: Mouvements lents
+    type: opponentAbility
+    img: icons/magic/time/hourglass-tilted-gray.webp
+    system:
+      description: <p>Se battre contre un mort-vivant octroie un <strong>Avantage</strong>, à cause de la lenteur de ses mouvements.</p>
+      locked: true
+      uses:
+        value: 0
+        max: 0
+        per: Permanent
+        last: ''
+    effects: []
+    folder: null
+    sort: 100000
+    ownership:
+      default: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '14.371'
+      systemId: cthack
+      systemVersion: 7.0.0
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!actors.items!SF4irgVkVskExosF.15dOg02gQo9I1smh'
+  - _id: CUhHzqnhsEnasKFi
+    name: Immunités
+    type: opponentAbility
+    img: icons/magic/defensive/shield-barrier-blue.webp
+    system:
+      description: <p>Immunisé à la douleur, à la séduction et à l’hypnose.</p>
+      locked: true
+      uses:
+        value: 0
+        max: 0
+        per: Permanent
+        last: ''
+    effects: []
+    folder: null
+    sort: 200000
+    ownership:
+      default: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '14.371'
+      systemId: cthack
+      systemVersion: 7.0.0
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!actors.items!SF4irgVkVskExosF.CUhHzqnhsEnasKFi'
 effects: []
 system:
   htmlFields:
@@ -39,7 +97,7 @@ system:
     value: 4
     min: 0
     max: 4
-  description: "<p>Les morts-vivants sont souvent des serviteurs de ceux qui pratiquent les arts sombres, mais ils peuvent également provenir de l’abus de drogues ou de technologie. Certaines cérémonies ou rituels relèvent les morts à partir des sels essentiels qui constituaient leur corps vivant. D’autres peuvent animer les carcasses et leur donner un semblant de vie à l’aide de produits chimiques, tandis que les mémoires résiduelles guident le corps à la recherche de chair fraîche.</p><h2>Capacités spéciales</h2><ul><li><p>Dés de Vie : 1 à 3\_</p></li><li><p>Points d’Armure : Dés de Vie + 2</p></li><li><p>Quiconque se défend contre un mort-vivant a un Avantage, à cause de la lenteur de ses mouvements</p></li><li><p>Immunisé à la douleur, à la séduction et à l’hypnose.</p></li></ul>"
+  description: '<ul><li><p><strong>Dés de Vie</strong> : 1 à 3</p></li><li><p><strong>Points de Vie</strong> : 4 à 12</p></li><li><p><strong>Points d’Armure</strong> : <strong>Dés de Vie</strong> + 2</p></li><li><p>Malus au toucher : 0 à -2</p></li></ul><p>Les morts-vivants sont souvent des serviteurs de ceux qui pratiquent les arts sombres, mais ils peuvent également provenir de l’abus de drogues ou de technologie. Certaines cérémonies ou rituels relèvent les morts à partir des sels essentiels qui constituaient leur corps vivant. D’autres peuvent animer les carcasses et leur donner un semblant de vie à l’aide de produits chimiques, tandis que les mémoires résiduelles guident le corps à la recherche de la chair fraîche.</p>'
   hitDice: '1'
   armor: '3'
   abilities: []
@@ -124,10 +182,10 @@ prototypeToken:
     subject:
       scale: 1
       texture: null
-folder: null
+folder: sD6pdnVxCJnpYm1G
 _stats:
   systemId: cthack
-  systemVersion: '4.3.1#'
+  systemVersion: 4.3.1#
   coreVersion: '12.327'
   createdTime: null
   modifiedTime: 1711903288811
@@ -135,4 +193,3 @@ _stats:
   compendiumSource: null
   duplicateSource: null
 _key: '!actors!SF4irgVkVskExosF'
-

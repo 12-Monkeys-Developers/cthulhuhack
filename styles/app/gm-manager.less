@@ -1,32 +1,290 @@
+// Gestion des joueurs : même fond, mêmes libellés et mêmes lignes que les fiches
 .cthack.gm-manager {
-  font-size: var(--cthack-fs-sm);
-  display: flex;
-  flex-direction: column;
-  label {
-    margin-left: 30px;
-  }
+  padding: 18px 20px 20px;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  color: var(--cthack-sheet-text-color);
+  background:
+    linear-gradient(var(--cthack-sheet-veil), var(--cthack-sheet-veil)),
+    var(--background-image-standard) center / 100% 100% no-repeat;
+
   table {
-    width: auto;
-    margin: 0 20px 0 20px;
-    thead {
-      background: var(--gm-manager-header-background-color);
+    width: 100%;
+    margin: 0;
+    border: 0;
+    border-collapse: collapse;
+    background: none;
+  }
+
+  thead {
+    background: none;
+    border: 0;
+  }
+
+  thead tr,
+  tbody tr,
+  tbody tr:nth-child(even) {
+    background: none;
+  }
+
+  th {
+    padding: 6px 8px;
+    font-size: var(--cthack-fs-xs);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-align: center;
+    text-shadow: none;
+    color: var(--cthack-sheet-label-color);
+    border: 0;
+    border-bottom: var(--border-standard);
+  }
+
+  td {
+    height: 46px;
+    padding: 4px 8px;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    text-align: center;
+    border: 0;
+    border-bottom: var(--cthack-sheet-divider);
+  }
+
+  // Joueur et personnage
+  th:first-child,
+  > :not(.is-compact) th:nth-child(2),
+  .player,
+  .character {
+    text-align: left;
+  }
+  .player {
+    font-size: 0.9375rem;
+    font-weight: 400;
+    color: var(--cthack-sheet-label-color);
+  }
+
+  // Un clic demande le jet, au joueur ou à tous ; sur le nom, il ouvre la fiche
+  [data-action] {
+    cursor: pointer;
+    &:hover {
+      color: #fff;
+      background: rgba(120, 46, 34, 0.5);
     }
   }
-  .character-resume {
-    background-image: var(--background-image-standard);
-    background-repeat: no-repeat;
-    background-size: 100% 100%;
-    color: var(--font-color-primary);
-    font-size: var(--cthack-fs-lg);
-    scrollbar-width: thin;
-    text-align: center;
-    .adrenaline {
-      display: flex;
-      .adrenaline-img {
-        height: 25px;
-        width: 25px;
-        border: none;
-      }
+
+  [data-die] {
+    cursor: context-menu;
+  }
+  [data-die][data-action] {
+    cursor: pointer;
+  }
+
+  // Un double-clic sur le nom ouvre la fiche
+  .character {
+    cursor: pointer;
+    user-select: none;
+    &:hover {
+      color: var(--cthack-sheet-accent);
     }
+    i {
+      font-size: var(--cthack-fs-sm);
+      color: var(--cthack-sheet-lost-color);
+    }
+  }
+
+  // Ressource sous son maximum, comme sur la fiche ; maximum des points de vie
+  .die-max {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.6875rem;
+    line-height: 1;
+    white-space: nowrap;
+    color: var(--cthack-sheet-lost-color);
+  }
+  .of-max {
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: var(--cthack-sheet-label-color);
+  }
+
+  .no-character {
+    font-size: 0.9375rem;
+    font-weight: 400;
+    text-align: left;
+    color: var(--cthack-sheet-label-color);
+  }
+
+  button {
+    position: relative;
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    min-height: 0;
+    padding: 0;
+    font-size: var(--cthack-fs-xs);
+    color: var(--cthack-sheet-text-color);
+    background: var(--cthack-field-background);
+    border: var(--border-standard);
+    border-radius: 4px;
+    box-shadow: none;
+    &:hover:enabled {
+      border-color: var(--cthack-sheet-accent);
+    }
+    &:disabled {
+      opacity: 0.4;
+    }
+  }
+
+  // Nombre de conditions du personnage
+  .badge {
+    position: absolute;
+    top: -7px;
+    right: -7px;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 3px;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    line-height: 16px;
+    color: #fff;
+    background: #6b6455;
+    border-radius: 8px;
+    &.is-disadvantage {
+      background: #a8412c;
+    }
+  }
+
+  // Objet glissé sur un personnage
+  &.is-drop-target,
+  .is-drop-target {
+    outline: 2px dashed var(--cthack-sheet-accent);
+    outline-offset: -3px;
+  }
+
+  .adrenaline {
+    white-space: nowrap;
+    .adrenaline-img:hover {
+      background: none;
+      filter: drop-shadow(0 0 4px var(--cthack-sheet-accent));
+    }
+  }
+
+  // Points de vie, avec les boutons − et + de part et d'autre
+  .hp-content {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    button {
+      width: 22px;
+      height: 22px;
+      font-size: var(--cthack-fs-sm);
+    }
+  }
+  .adrenaline .adrenaline-img {
+    display: inline-block;
+    width: 25px;
+    height: 25px;
+    margin: 0 2px;
+    vertical-align: middle;
+    border: none;
+  }
+}
+
+// Affichage compact : des icônes pour libellés, la largeur du contenu, et le tableau contre les bords de la fenêtre
+.cthack.gm-manager:has(> .is-compact) {
+  padding: 0;
+
+  th {
+    padding: 4px;
+    i {
+      font-size: var(--cthack-fs-sm);
+    }
+  }
+
+  td {
+    height: 34px;
+    padding: 1px 4px;
+    font-size: 0.875rem;
+    white-space: nowrap;
+  }
+
+  // Retrait des lignes, pour que le texte ne touche pas le bord
+  th:first-child,
+  td:first-child {
+    padding-left: 8px;
+  }
+  th:last-child,
+  td:last-child {
+    padding-right: 8px;
+  }
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .player,
+  .no-character {
+    font-size: var(--cthack-fs-sm);
+  }
+
+  .player,
+  .character {
+    max-width: 180px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .character {
+    line-height: 1.15;
+  }
+  .character-name,
+  .character-occupation {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .character-occupation {
+    font-size: 0.6875rem;
+    font-weight: 400;
+    color: var(--cthack-sheet-label-color);
+  }
+
+  .die-max {
+    margin-top: 1px;
+    font-size: 0.625rem;
+  }
+  .of-max {
+    font-size: var(--cthack-fs-xs);
+  }
+
+  .details button {
+    width: 24px;
+    height: 24px;
+  }
+  .badge {
+    top: -5px;
+    right: -5px;
+    min-width: 14px;
+    height: 14px;
+    font-size: 0.625rem;
+    line-height: 14px;
+  }
+
+  .hp-content {
+    gap: 4px;
+    button {
+      width: 18px;
+      height: 18px;
+      font-size: var(--cthack-fs-xs);
+    }
+  }
+
+  .adrenaline .adrenaline-img {
+    width: 18px;
+    height: 18px;
+    margin: 0 1px;
   }
 }

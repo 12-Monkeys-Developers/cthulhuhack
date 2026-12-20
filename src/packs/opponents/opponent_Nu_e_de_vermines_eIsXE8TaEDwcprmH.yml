@@ -1,0 +1,173 @@
+_id: eIsXE8TaEDwcprmH
+name: Nuée de vermines
+type: opponent
+img: icons/svg/mystery-man.svg
+system:
+  description: >-
+    <p>La nuée de vermines peut être constituée d’une multitude d’araignées, ou
+    bien de nombreux scorpions, ou encore d’un essaim de moustiques ou de
+    chauves-souris. Lorsque vous mettez en scène ce genre d’adversaire, pensez à
+    les décrire en utilisant plusieurs sens (sensation de fourmillement alors
+    que les créatures se faufilent sous les vêtements, bourdonnement croissant
+    alors que la nuée augmente, etc.).</p>
+  shortDescription: ''
+  locked: false
+  hitDice: 1
+  armor: 0
+  malus: 0
+  hp:
+    value: 4
+    min: 0
+    max: 4
+items:
+  - _id: oWqfontTtbccMuy4
+    name: Piqûres
+    type: attack
+    img: icons/creatures/invertebrates/wasp-swarm-attack.webp
+    system:
+      description: ''
+      locked: true
+      nb: 1
+      damage: 1
+      damageDice: '0'
+    effects: []
+    folder: null
+    sort: 100000
+    ownership:
+      default: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '14.371'
+      systemId: cthack
+      systemVersion: 7.0.0
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!actors.items!eIsXE8TaEDwcprmH.oWqfontTtbccMuy4'
+  - _id: nmKnCBVDMGO93Qxr
+    name: Innombrable
+    type: opponentAbility
+    img: icons/creatures/invertebrates/wasp-swarm-movement.webp
+    system:
+      description: >-
+        <p>Il en arrive de plus en plus, les dégâts augmentent de 1 chaque
+        round.</p>
+      locked: true
+      uses:
+        value: 0
+        max: 0
+        per: Permanent
+        last: ''
+    effects: []
+    folder: null
+    sort: 200000
+    ownership:
+      default: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '14.371'
+      systemId: cthack
+      systemVersion: 7.0.0
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!actors.items!eIsXE8TaEDwcprmH.nmKnCBVDMGO93Qxr'
+effects: []
+prototypeToken:
+  flags: {}
+  name: Nuée de vermines
+  displayName: 0
+  width: 1
+  height: 1
+  lockRotation: false
+  rotation: 0
+  actorLink: false
+  disposition: -1
+  displayBars: 0
+  bar1:
+    attribute: hp
+  bar2:
+    attribute: null
+  randomImg: false
+  light:
+    dim: 0
+    bright: 0
+    angle: 360
+    alpha: 1
+    animation:
+      speed: 5
+      intensity: 5
+      type: null
+      reverse: false
+    coloration: 1
+    attenuation: 0.5
+    luminosity: 0.5
+    saturation: 0
+    contrast: 0
+    shadows: 0
+    darkness:
+      min: 0
+      max: 1
+    negative: false
+    priority: 0
+    color: null
+  texture:
+    src: icons/svg/mystery-man.svg
+    tint: '#ffffff'
+    scaleX: 1
+    scaleY: 1
+    offsetX: 0
+    offsetY: 0
+    rotation: 0
+    anchorX: 0.5
+    anchorY: 0.5
+    fit: contain
+    alphaThreshold: 0.75
+  sight:
+    angle: 360
+    enabled: false
+    range: 0
+    brightness: 1
+    visionMode: basic
+    attenuation: 0.1
+    saturation: 0
+    contrast: 0
+    color: null
+  appendNumber: false
+  prependAdjective: false
+  alpha: 1
+  detectionModes: []
+  hexagonalShape: 0
+  occludable:
+    radius: 0
+  ring:
+    enabled: false
+    colors:
+      ring: null
+      background: null
+    effects: 1
+    subject:
+      scale: 1
+      texture: null
+folder: hnvm3AAEXYdO6gCj
+sort: 100001
+ownership:
+  default: 0
+flags: {}
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '14.371'
+  systemId: cthack
+  systemVersion: 7.0.0
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!actors!eIsXE8TaEDwcprmH'

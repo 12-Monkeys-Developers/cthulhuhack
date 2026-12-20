@@ -19,11 +19,14 @@ ownership:
 system:
   htmlFields:
     - description
-  description: >-
-    <p>Le personnage b&eacute;n&eacute;ficie d'un <strong>Avantage </strong>pour
-    les <strong>Sauvegardes </strong>n&eacute;cessitant des capacti&eacute;s
-    athl&eacute;tiques, comme grimper, sauter ou se balancer.</p>
+  description: <p>Le personnage bénéficie d'un <strong>Avantage</strong> pour les <strong>Sauvegardes</strong> nécessitant des capacités athlétiques, comme grimper, sauter ou se balancer.</p>
   key: SWILEA
+  advantageGiven: true
+  advantageText: 'grimper, sauter ou se balancer'
+  advantageRolls:
+    - str
+    - dex
+    - con
   name: ''
   uses:
     value: 0

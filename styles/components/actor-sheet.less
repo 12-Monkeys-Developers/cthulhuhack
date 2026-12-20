@@ -1,0 +1,384 @@
+// Commun aux fiches de personnage et d'adversaire
+&.sheet.actor {
+  .window-content {
+    min-height: 0;
+    overflow: hidden;
+    padding: 18px 20px;
+    background:
+      linear-gradient(var(--cthack-sheet-veil), var(--cthack-sheet-veil)),
+      var(--background-image-standard) center / 100% 100% no-repeat;
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    color: var(--cthack-sheet-text-color);
+  }
+
+  .sheet-label,
+  .sheet-section {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: var(--cthack-fs-xs);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cthack-sheet-label-color);
+  }
+
+  .sheet-section {
+    display: flex;
+    align-items: center;
+    min-height: 30px;
+    color: var(--cthack-sheet-text-color);
+    border: 0;
+    border-bottom: var(--border-standard);
+  }
+
+  .rollable {
+    cursor: pointer;
+    &:hover,
+    &:focus-visible {
+      color: var(--rollable-color);
+      text-shadow: 0 0 10px rgb(238, 163, 163);
+    }
+  }
+
+  img.rollable:hover {
+    filter: drop-shadow(0 0 5px var(--rollable-color));
+  }
+
+  // Champs de saisie, hors éditeurs de texte
+  input[type="text"],
+  input[type="number"],
+  select {
+    height: 28px;
+    padding: 0 6px;
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    color: var(--cthack-sheet-text-color);
+    background: var(--cthack-field-background);
+    border: 1px solid var(--cthack-field-border);
+    border-radius: 3px;
+  }
+
+  input[type="number"] {
+    padding: 0;
+    text-align: center;
+  }
+
+  // Boutons de la fiche : points de vie, ajout d'objet, utilisation d'une capacité
+  .step,
+  .add-item,
+  .use {
+    flex: none;
+    width: auto;
+    min-height: 0;
+    font-family: var(--font-sans);
+    color: var(--cthack-sheet-text-color);
+    background: var(--cthack-field-background);
+    border: var(--border-standard);
+    border-radius: 4px;
+    box-shadow: none;
+    &:hover:enabled {
+      border-color: var(--cthack-sheet-accent);
+      background: rgba(120, 46, 34, 0.5);
+    }
+  }
+
+  .add-item {
+    height: 24px;
+    padding: 0 8px;
+    gap: 5px;
+    font-size: var(--cthack-fs-sm);
+  }
+
+  .identity {
+    min-width: 0;
+    .name {
+      margin: 2px 0;
+      font-family: var(--font-primary);
+      font-size: 1.875rem;
+      font-weight: 500;
+      line-height: 1.1;
+      color: var(--cthack-sheet-text-color);
+      border: 0;
+      overflow-wrap: anywhere;
+    }
+    input.name {
+      height: auto;
+      padding: 0 0 2px;
+      background: transparent;
+      border-bottom: var(--cthack-field-border-dashed);
+      border-radius: 0;
+    }
+  }
+
+  .image-container {
+    position: relative;
+    img {
+      display: block;
+      width: 100%;
+      max-height: 150px;
+      object-fit: contain;
+      object-position: top;
+      border: 0;
+      border-radius: 4px;
+    }
+    img.editable-image {
+      border: var(--cthack-field-border-dashed);
+    }
+    .hover-icon {
+      visibility: hidden;
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      padding: 3px;
+      color: #fff;
+      background: rgba(0, 0, 0, 0.6);
+      border-radius: 3px;
+    }
+    &:hover .hover-icon {
+      visibility: visible;
+    }
+  }
+
+  .stat {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .stat-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 40px;
+    font-size: 1.875rem;
+    font-weight: 600;
+    line-height: 1;
+    input[type="number"] {
+      width: 52px;
+      height: 36px;
+      font-size: 1.375rem;
+      font-weight: 600;
+    }
+  }
+
+  .stat-of {
+    font-size: 1.0625rem;
+    font-weight: 400;
+    color: var(--cthack-sheet-label-color);
+  }
+
+  .step {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    font-size: var(--cthack-fs-lg);
+  }
+
+  // Boutons des pages : c'est la navigation par onglets de Foundry, sans sa barre
+  .sheet-views {
+    flex: none;
+    display: flex;
+    gap: 8px;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0 0 0 20px;
+    border: 0;
+    border-left: var(--cthack-sheet-divider);
+    [data-tab] {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      font-size: var(--cthack-fs-md);
+      color: var(--cthack-sheet-text-color);
+      background: var(--cthack-field-background);
+      border: var(--border-standard);
+      border-radius: 4px;
+      &:hover {
+        border-color: var(--cthack-sheet-accent);
+        text-shadow: none;
+      }
+      &.active {
+        background: #782e22;
+        border-color: var(--cthack-sheet-accent);
+      }
+    }
+  }
+
+  // Pages de texte : description, notes
+  .tab.text-page.active {
+    display: flex;
+    flex-direction: column;
+    > prose-mirror {
+      flex: 1;
+      min-height: 0;
+    }
+    .text-content {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 10px 6px 0 0;
+      line-height: 1.5;
+    }
+  }
+
+  .sheet-column {
+    min-height: 0;
+    padding-right: 6px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 32px;
+    border-bottom: var(--border-standard);
+    .sheet-section {
+      flex: 1 1 auto;
+      border: 0;
+    }
+    .slot {
+      font-size: 0.6875rem;
+    }
+  }
+
+  .slot {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 72px;
+    text-align: center;
+    img {
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+      border: 0;
+    }
+    img.dice-d20 {
+      width: 30px;
+      height: 30px;
+    }
+  }
+
+  .item-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 46px;
+    cursor: pointer;
+    list-style: none;
+    border-bottom: var(--cthack-sheet-divider);
+    .item-img {
+      flex: none;
+      width: 32px;
+      height: 32px;
+      img {
+        width: 32px;
+        height: 32px;
+        object-fit: contain;
+        border: 0;
+      }
+    }
+    .item-text {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .item-name,
+    .item-name-img {
+      font-weight: 600;
+      line-height: 1.25;
+    }
+    .item-sub {
+      font-size: var(--cthack-fs-sm);
+      line-height: 1.25;
+      color: var(--cthack-sheet-label-color);
+    }
+  }
+
+  // Protection non équipée : elle ne compte pas
+  .item.is-unworn .item-line > :not(.item-size, .step) {
+    opacity: 0.5;
+  }
+
+  .item-line .item-size {
+    width: 28px;
+    height: 28px;
+    font-size: var(--cthack-fs-sm);
+  }
+
+  // Dé épuisé
+  .item-dice.is-empty {
+    opacity: 0.5;
+  }
+
+  // Ligne dont le menu du clic droit est ouvert
+  .item.context .item-line {
+    background: rgba(120, 46, 34, 0.35);
+  }
+
+  .use {
+    height: 26px;
+    padding: 0 12px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    border: 1px solid var(--cthack-sheet-pip-color);
+    border-radius: 13px;
+    &:disabled {
+      color: var(--cthack-field-disabled-color);
+      border-style: dashed;
+      opacity: 1;
+    }
+  }
+
+  .item-description {
+    padding: 6px 8px 8px 40px;
+    font-size: 0.875rem;
+    line-height: 1.45;
+    p {
+      margin: 0 0 6px;
+    }
+  }
+
+  // Éditeurs de texte : menu en clair quel que soit le thème de Foundry, bouton d'édition visible, au seul survol pour les pages de texte en mode jeu
+  .text-page.is-locked prose-mirror:not(:hover) button.toggle:not(:focus-visible) {
+    opacity: 0;
+  }
+  prose-mirror {
+    button,
+    button i,
+    button span {
+      --button-text-color: var(--cthack-sheet-text-color);
+      --button-hover-text-color: var(--cthack-sheet-text-color);
+      --color-form-label-hover: var(--cthack-sheet-text-color);
+      color: var(--cthack-sheet-text-color);
+    }
+    menu {
+      --color-control-hover: rgba(255, 255, 255, 0.15);
+    }
+    button.toggle:enabled {
+      display: block;
+      width: 30px;
+      height: 30px;
+      background: var(--cthack-field-background);
+      border: var(--border-standard);
+      border-radius: 3px;
+    }
+    .editor-content {
+      padding: 6px 36px 0 0;
+      line-height: 1.5;
+    }
+  }
+}

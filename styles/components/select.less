@@ -1,0 +1,74 @@
+// Listes déroulantes : la liste ouverte reprend les couleurs du menu du clic droit, au lieu de celles du système d'exploitation.
+// Seul appearance: base-select permet de colorer le choix survolé ; un navigateur qui ne le connaît pas garde sa liste d'origine.
+@supports (appearance: base-select) {
+  select:not([multiple], :disabled) {
+    // Passe devant les appearance des fiches et des fenêtres de jet : le champ fermé garde leurs dimensions et leurs couleurs
+    appearance: base-select !important;
+    field-sizing: fixed;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+
+    &::picker-icon {
+      display: none;
+    }
+    &::picker(select) {
+      appearance: base-select;
+      padding: 4px 0;
+      font-size: 0.875rem;
+      color: var(--cthack-sheet-text-color);
+      background: var(--select-background-color);
+      border: 1px solid #782e22;
+      border-radius: 4px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.7);
+      scrollbar-width: thin;
+    }
+
+    option {
+      min-height: 26px;
+      padding: 3px 12px;
+      font-size: 0.875rem;
+      font-weight: 400;
+      line-height: 1.2;
+      background: none;
+      &::checkmark {
+        display: none;
+      }
+      &:checked {
+        font-weight: 600;
+        background: rgba(120, 46, 34, 0.35);
+      }
+      &:hover,
+      &:focus-visible {
+        color: #fff;
+        background: rgba(120, 46, 34, 0.85);
+        outline: none;
+      }
+    }
+  }
+
+  // Champs alignés à gauche, avec leur flèche
+  .sheet-head select:not(.sheet-stat-select, :disabled),
+  .sheet-props select:not(.sheet-stat-select, :disabled),
+  .cthack-roll-dialog select:not(:disabled),
+  // La visibilité est déplacée à côté du bouton, hors du contenu de la fenêtre
+  .dialog-visibility select:not(:disabled) {
+    justify-content: space-between;
+    &::picker-icon {
+      display: block;
+      font-size: 0.625rem;
+    }
+  }
+
+  // Modificateur du jet et dé de dégâts : la valeur est centrée dans le champ, sans tenir compte de la flèche
+  .cthack-roll-dialog .dialog-modificateur select:not(:disabled),
+  .cthack-roll-dialog .attack-damage-fields select:not(:disabled) {
+    position: relative;
+    justify-content: center;
+    &::picker-icon {
+      position: absolute;
+      right: 5px;
+    }
+  }
+}

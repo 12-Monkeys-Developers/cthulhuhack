@@ -21,7 +21,7 @@ ownership:
 system:
   htmlFields:
     - description
-  description: "<p><em>Aliéniste, docteur, dilettante, pasteur, chanteur</em></p><p>\_</p><p><strong>Métiers (équipement)</strong></p><p>Barman (spray au poivre, vêtements chics), docteur (matériel de premiers secours, papiers officiels), entrepreneur (canne-épée, vêtements chics), pasteur (symbole sacré (Bible), uniforme), occultiste (ouvrage (mythes et légendes), dictaphone), scientifique (ouvrage scientifique, dictaphone).</p><p></p><p><strong>Capacités spéciales</strong></p><p><strong>Primaire</strong> : Indomptable</p><p><strong>Secondaires</strong> : Force de caractère, Verbe blessant, Médecin de terrain</p>"
+  description: "<p><em>Aliéniste, docteur, dilettante, pasteur, chanteur</em></p><p>\_</p><p><strong>Métiers (équipement)</strong></p><p>Barman (spray au poivre, vêtements chics), docteur (matériel de premiers secours, papiers officiels), entrepreneur (canne-épée, vêtements chics), pasteur (symbole sacré (Bible), uniforme), occultiste (ouvrage (mythes et légendes), dictaphone), scientifique (ouvrage scientifique, dictaphone).</p><p></p>"
   flashlights: d6
   smokes: d12
   hitdice: d6
@@ -34,7 +34,12 @@ system:
   primarysave: wis
   secondarysave1: cha
   secondarysave2: con
-  capacities: []
+  abilities:
+    primary: Compendium.cthack.abilities.Item.zMFVA2MSGJEH64A7
+    secondary:
+      - Compendium.cthack.abilities.Item.YFtYn4DDZbMYAAND
+      - Compendium.cthack.abilities.Item.oe7xEp4xOtGmVpXu
+      - Compendium.cthack.abilities.Item.pr90ChM2w5FA0Jnt
   locked: true
 _key: '!items!FuHEDpMebo2YxNf6'
 

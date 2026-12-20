@@ -19,11 +19,7 @@ ownership:
 system:
   htmlFields:
     - description
-  description: >-
-    <p>Toutes les valeurs de Sauvegardes de Physique sont r&eacute;duites de 4
-    points jusqu&rsquo;&agrave; la fin de la prochaine journ&eacute;e, ou
-    jusqu&rsquo;&agrave; la fin de cette session de jeu (le plus t&ocirc;t des
-    deux).</p>
+  description: <p>Toutes les valeurs de <strong>Sauvegardes</strong> de Physique sont réduites de 4 points jusqu’à la fin de la prochaine journée, ou jusqu’à la fin de cette session de jeu (le plus tôt des deux).</p>
   definitionType: OutOfAction
   key: OOA-CRB
   creationDate: ''

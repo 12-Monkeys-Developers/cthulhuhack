@@ -21,14 +21,14 @@ ownership:
 system:
   htmlFields:
     - description
-  description: >-
-    <p>Modificateur de -[[/roll 1d6 ]] pour les Sauvegardes de
-    Dext&eacute;rit&eacute; durant autant de Moments que la valeur du
-    modificateur. <br />La p&eacute;nalit&eacute; r&eacute;duit d&rsquo;un point
-    chaque Moment &eacute;coul&eacute;.</p>
+  description: <p>Modificateur de -[[/roll 1d6]] pour les <strong>Sauvegardes de Force</strong> et de <strong>Dextérité</strong> durant autant de Moments que la valeur du modificateur. La pénalité réduit d’un point chaque Moment écoulé.</p>
   definitionType: Shock
   key: SK-SHA
   creationDate: ''
+  duration:
+    value: 0
+    unit: moment
+    formula: 1d6
   locked: true
 _key: '!items!hETYbMjsQTSNb7rf'
 

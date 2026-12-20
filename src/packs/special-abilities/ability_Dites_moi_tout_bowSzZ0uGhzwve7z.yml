@@ -1,9 +1,14 @@
 name: Dites-moi tout
 type: ability
-img: icons/svg/item-bag.svg
+img: systems/cthack/ui/icons/convince.png
 system:
   locked: true
   key: dites-moi-tout
+  advantageGiven: true
+  advantageText: Obtenir des aveux ou des confidences
+  advantageRolls:
+    - cha
+    - smokes
   uses:
     value: 0
     max: 0
@@ -11,11 +16,7 @@ system:
     last: ''
   multiple: false
   isCustom: true
-  advantageGiven: true
-  advantageText: Obtenir des aveux ou des confidences
-  description: >-
-    <p>Le personnage bénéficie d’un Avantage aux tests visant à obtenir des
-    aveux ou des confidences.</p>
+  description: <p>Le personnage bénéficie d’un <strong>Avantage</strong> aux tests visant à obtenir des aveux ou des confidences.</p>
 effects: []
 folder: null
 ownership:

@@ -1,6 +1,6 @@
 name: Planification
 type: ability
-img: icons/svg/item-bag.svg
+img: systems/cthack/ui/icons/checklist.png
 system:
   locked: true
   key: planification
@@ -13,14 +13,7 @@ system:
   isCustom: true
   advantageGiven: false
   advantageText: ''
-  description: >-
-    <p>Une fois par session, lorsque vous établissez un plan avec d’autres
-    personnages, lancez 1d6. Le résultat est un nombre  de points à distribuer
-    aux autres personnages, en bonus à des tests de Sauvegardes. Vous devez
-    indiquer que vous donnez un bonus à un autre personnage avant que son joueur
-    lance les dés. Si le plan dévie sensiblement de ce qui était prévu, le MJ
-    peut décider que les points à distribuer ne sont plus utilisables, ils sont
-    perdus.</p>
+  description: <p>Une fois par session, lorsque vous établissez un plan avec d’autres personnages, lancez 1d6. Le résultat est un nombre  de points à distribuer aux autres personnages, en bonus à des tests de <strong>Sauvegardes</strong>. Vous devez indiquer que vous donnez un bonus à un autre personnage avant que son joueur lance les dés. Si le plan dévie sensiblement de ce qui était prévu, le MJ peut décider que les points à distribuer ne sont plus utilisables, ils sont perdus.</p>
 effects: []
 folder: null
 ownership:

@@ -19,9 +19,7 @@ ownership:
 system:
   htmlFields:
     - description
-  description: >-
-    <p>Le personnage est inconscient jusqu&rsquo;&agrave; la fin de la
-    Sc&egrave;ne actuelle.</p>
+  description: <p>Vous avez un <strong>Désavantage</strong> pour tous les tests que vous effectuez durant les 20 prochaines minutes de jeu.</p>
   definitionType: OutOfAction
   key: OOA-MIC
   creationDate: ''

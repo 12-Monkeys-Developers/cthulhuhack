@@ -64,6 +64,22 @@ export const RESOURCES = Object.freeze({
   },
 })
 
+/** The attack with a ranged weapon : an advantage can concern it without concerning every Dexterity save */
+export const ATTACK_ROLLS = Object.freeze({
+  rangedAttack: {
+    id: "rangedAttack",
+    label: "CTHACK.RangedAttack",
+  },
+})
+
+/**
+ * Rolls which can be concerned by the advantage of an item : label of each save, resource and attack
+ * @type {Record<string, string>}
+ */
+export const ADVANTAGE_ROLLS = Object.freeze(
+  Object.fromEntries([...Object.values(SAVES), ...Object.values(RESOURCES), ...Object.values(ATTACK_ROLLS)].map(({ id, label }) => [id, label])),
+)
+
 export const DAMAGES = Object.freeze({
   armedDamage: {
     id: "armedDamage",

@@ -1,6 +1,10 @@
 import { SYSTEM } from "../config/system.mjs"
+import { RollDialog } from "./roll-dialog.mjs"
 
 export class SearchChat {
+  /** The highlight button of a result message (#highlight: messages created before 7.0.0) */
+  static HIGHLIGHT_BUTTON = ".search-chat .search-highlight, .search-chat #highlight"
+
   /**
    * Constructor.
    */
@@ -9,11 +13,11 @@ export class SearchChat {
     this.searchPattern = null
     this.content = null
     this.template = null
-    this.highlighted = false
     this.data = {
       pageResultCollection: [],
       itemResultCollection: [],
       actorResultCollection: [],
+      ownedItemResultCollection: [],
     }
     this.template = `systems/${SYSTEM.id}/templates/chat/search-result.hbs`
   }
@@ -41,7 +45,6 @@ export class SearchChat {
     const data = foundry.utils.duplicate(this.data)
 
     data.searchPattern = this.searchPattern
-    data.highlighted = this.highlighted // Call the template renderer.
     return await foundry.applications.handlebars.renderTemplate(this.template, data)
   }
 
@@ -61,8 +64,6 @@ export class SearchChat {
       world: {
         type: "searchPage",
         searchPattern: this.searchPattern,
-        searchData: this.data,
-        highlighted: this.highlighted,
       },
     }
 
@@ -107,18 +108,51 @@ export class SearchChat {
     this.data.actorResultCollection = actorResults.map((actor) => actor._id)
     this.data.actorresults = this.data.actorResultCollection.length
 
-    this.data.hasresults = this.data.pageresults + this.data.itemresults + this.data.actorresults
+    // Items owned by the actors, under the name of their owner
+    this.data.ownedItemResultCollection = game.actors
+      .map((actor) => ({ name: actor.name, items: actor.items.search({ query: this.searchPattern }).map((item) => item.uuid) }))
+      .filter(({ items }) => items.length)
+    this.data.owneditemresults = this.data.ownedItemResultCollection.reduce((total, { items }) => total + items.length, 0)
+
+    this.data.hasresults = this.data.pageresults + this.data.itemresults + this.data.actorresults + this.data.owneditemresults
     this.data.tooMuchResults = this.data.hasresults > SYSTEM.SEARCH_MAX_RESULTS
     return
   }
 
   /**
-   * @description Toggle highlighting of pattern in documents
+   * Is the text highlighted in the journals? The enrichers last until the page is reloaded, and only exist for this user.
+   * @param {string} searchPattern
+   * @returns {boolean}
    */
-  static async toggleEnricher(event, searchPattern, messageId) {
-    event.preventDefault()
-    const element = event.currentTarget
+  static isHighlighted(searchPattern) {
+    return CONFIG.TextEditor.enrichers.some((enricher) => enricher.namePattern === searchPattern)
+  }
 
+  /**
+   * Prepare the highlight button of a result message. Its label follows the real state, not the one saved in the message.
+   * @param {HTMLButtonElement} button
+   * @param {string} searchPattern
+   */
+  static activateHighlightButton(button, searchPattern) {
+    button.dataset.pattern = searchPattern
+    SearchChat.#updateHighlightButton(button)
+    button.addEventListener("click", () => SearchChat.toggleEnricher(searchPattern))
+  }
+
+  /** @param {HTMLButtonElement} button */
+  static #updateHighlightButton(button) {
+    const state = SearchChat.isHighlighted(button.dataset.pattern) ? "Highlighted" : "Unhighlighted"
+    const icon = document.createElement("i")
+    icon.className = "fa-solid fa-highlighter"
+    button.replaceChildren(icon, game.i18n.localize(`SEARCHTOOL.${state}Button`))
+    button.dataset.tooltip = `SEARCHTOOL.${state}Tooltip`
+  }
+
+  /**
+   * Toggle the highlighting of a text in the journals
+   * @param {string} searchPattern
+   */
+  static async toggleEnricher(searchPattern) {
     // g for global, multiple replacements, i for case insensitive; the rest is for not replacing the html markup's content when the pattern appears in it
     const regexPattern = await new RegExp("(" + searchPattern + ")(?![^<]*>)", "gim")
     let isAlreadyHighlighted = CONFIG.TextEditor.enrichers.findIndex((element) => element.namePattern === searchPattern)
@@ -146,65 +180,41 @@ export class SearchChat {
       foundry.applications.instances.get(journal.id).render(true)
     }
 
-    // Update the chat message
-    await SearchChat.updateMessage(messageId)
-  }
-
-  // Reset the chat message with no highlighting
-  static async updateMessage(messageId, reset = false) {
-    const message = game.messages.get(messageId)
-    const searchPattern = message.getFlag("world", "searchPattern")
-    const searchData = message.getFlag("world", "searchData")
-    const highlighted = message.getFlag("world", "highlighted")
-
-    let newChatMessage = await new SearchChat()
-    newChatMessage.data = searchData
-    newChatMessage.data.searchPattern = searchPattern
-    newChatMessage.data.highlighted = reset ? false : !highlighted
-
-    const newContent = await foundry.applications.handlebars.renderTemplate(newChatMessage.template, newChatMessage.data)
-    message.update({ content: newContent, "flags.world.highlighted": reset ? false : !highlighted })
+    for (const button of document.querySelectorAll(SearchChat.HIGHLIGHT_BUTTON)) {
+      if (button.dataset.pattern === searchPattern) SearchChat.#updateHighlightButton(button)
+    }
   }
 }
 
 /**
  * Prompt the user to perform a search.
- * @extends {Dialog}
  */
-export class SearchDialog extends Dialog {
-  static _warnedAppV1 = true
-
-  /** @override */
-  static get defaultOptions() {
-    return foundry.utils.mergeObject(super.defaultOptions, {
-      width: 400,
-      height: 270,
-      classes: ["cthack", "dialog", "search"],
-      template: `systems/${SYSTEM.id}/templates/search/search-dialog.hbs`,
-    })
-  }
-  data = {
-    title: game.i18n.localize("SEARCHTOOL.WindowTitle"),
-    buttons: {
-      research: {
-        label: game.i18n.localize("SEARCHTOOL.ButtonSearch"),
-        callback: async (html) => {
-          let searchPattern = html.find("[name=searchtext]")[0].value
-          if (searchPattern) {
-            let search = await new SearchChat().create(searchPattern)
-            await search.searchWorld()
-            await search.display()
-          }
+export class SearchDialog {
+  /**
+   * Ask for the text to search, then display the results in the chat.
+   * @returns {Promise<void>}
+   */
+  static async open() {
+    const content = await foundry.applications.handlebars.renderTemplate(`systems/${SYSTEM.id}/templates/search/search-dialog.hbs`)
+    const searchPattern = await foundry.applications.api.DialogV2.wait({
+      window: { title: "SEARCHTOOL.WindowTitle", icon: "fa-solid fa-magnifying-glass" },
+      classes: RollDialog.CLASSES,
+      position: { width: 460 },
+      content,
+      buttons: [
+        {
+          action: "research",
+          label: "SEARCHTOOL.ButtonSearch",
+          icon: "fa-solid fa-magnifying-glass",
+          default: true,
+          callback: (event, button) => button.form.elements.searchtext.value.trim(),
         },
-        icon: `<i class="fas fa-magnifying-glass"></i>`,
-      },
-      cancel: {
-        icon: '<i class="fas fa-times"></i>',
-        label: game.i18n.localize("SEARCHTOOL.ButtonCancel"),
-        callback: () => {},
-      },
-    },
-    default: "research",
-    close: () => {},
+      ],
+      rejectClose: false,
+    })
+    if (!searchPattern) return
+    const search = await new SearchChat().create(searchPattern)
+    await search.searchWorld()
+    await search.display()
   }
 }

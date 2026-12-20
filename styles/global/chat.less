@@ -1,5 +1,25 @@
 .chat-message {
   padding: 0;
+
+  // Message privé : l'image de fond couvre la couleur que Foundry donne à ces messages, d'où une bordure et une mention
+  &.cthack-private {
+    // Foundry pose la couleur de l'auteur dans l'attribut style de certains messages
+    border: 2px dashed #e0b04c !important;
+
+    .private-notice {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+      padding: 2px 6px;
+      border-radius: 3px;
+      background: #e0b04c;
+      color: #1b1916;
+      font-size: 12px;
+      font-weight: bold;
+    }
+  }
+
   .message-content .chat-save-roll,
   .message-content .chat-resource-roll,
   .message-content .chat-other-roll,
@@ -34,6 +54,11 @@
       flex-direction: row;
       align-items: center;
       font-weight: bold;
+    }
+
+    // Portrait cliquable d'une carte de jet : centre la vue sur le token
+    .avatar.pan-to-token:hover img {
+      box-shadow: 0 0 6px var(--font-color-primary);
     }
   }
   .message,
@@ -85,6 +110,20 @@
 
   .table-result a.content-link {
     color: var(--content-link-color);
+  }
+
+  // Jet en ligne dans un message : à la couleur du texte, qui suit le fond du chat (clair dans certains modules)
+  a.inline-roll {
+    color: var(--font-color-primary);
+    background: color-mix(in srgb, var(--font-color-primary) 15%, transparent);
+    > i {
+      color: inherit;
+    }
+    &:hover {
+      color: #f3ece0;
+      background: #782e22;
+      text-shadow: none;
+    }
   }
 
   .roll.die {

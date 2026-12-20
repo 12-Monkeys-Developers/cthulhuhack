@@ -1,4 +1,4 @@
-import { ROLL_TYPE } from "../config/system.mjs"
+import { ROLL_TYPE, SYSTEM } from "../config/system.mjs"
 
 /**
  * Card status of a combat card (weapon roll with simultaneous damage).
@@ -12,6 +12,8 @@ export const COMBAT_STATUS = Object.freeze({
   AWAITING_OPPONENT_DICE: "awaitingOpponentDice",
   RESOLVED: "resolved",
   NO_DAMAGE: "noDamage",
+  OTHER_ACTION: "otherAction",
+  NO_RIPOSTE: "noRiposte",
 })
 
 /**
@@ -50,14 +52,48 @@ export default class CtHackCardMessage extends foundry.abstract.TypeDataModel {
         threshold: new fields.NumberField({ required: true, nullable: true, integer: true, initial: null }),
         hiddenMalus: new fields.NumberField({ required: true, nullable: true, initial: null }),
         modifiers: new fields.ArrayField(new fields.StringField()),
+        // Bonus given by an ability (Ambitious)
+        bonuses: new fields.ArrayField(
+          new fields.SchemaField({
+            label: new fields.StringField({ required: true, blank: true, initial: "" }),
+            value: new fields.NumberField({ required: true, nullable: false, integer: true, initial: 0 }),
+          }),
+        ),
       }),
       advantage: new fields.StringField({ required: true, blank: true, initial: "" }),
+      // Advantage : the abilities which give it
+      advantages: new fields.ArrayField(new fields.StringField()),
+      // Disadvantage : its reasons (heavy armor, condition, GM)
+      disadvantages: new fields.ArrayField(new fields.StringField()),
       result: new fields.StringField({ required: true, blank: true, choices: ["", "success", "failure"], initial: "" }),
+      // Attack, or defense against an opponent : natural 1 (success) or natural 20 (failure)
+      critical: new fields.StringField({ required: true, blank: true, choices: ["", "success", "failure"], initial: "" }),
       // Resource, material or sanity roll : dice lost on a failure
       resource: new fields.SchemaField({
         from: new fields.StringField({ required: true, blank: true, initial: "" }),
         to: new fields.StringField({ required: true, blank: true, initial: "" }),
       }),
+      // Sanity roll (magic) : character's Sanity dice lost when the spell or ritual reaches 0
+      sanityLost: new fields.SchemaField({
+        from: new fields.StringField({ required: true, blank: true, initial: "" }),
+        to: new fields.StringField({ required: true, blank: true, initial: "" }),
+      }),
+      // Material roll of a protection (failure) : armor points lost
+      armorLost: new fields.SchemaField(
+        {
+          from: new fields.NumberField({ required: true, nullable: false, integer: true, min: 0, initial: 0 }),
+          to: new fields.NumberField({ required: true, nullable: false, integer: true, min: 0, initial: 0 }),
+        },
+        { nullable: true, initial: null },
+      ),
+      // Weapon jammed by a natural 20 : its material die goes down, empty for a weapon without die
+      jammed: new fields.SchemaField(
+        {
+          from: new fields.StringField({ required: true, blank: true, initial: "" }),
+          to: new fields.StringField({ required: true, blank: true, initial: "" }),
+        },
+        { nullable: true, initial: null },
+      ),
       // Damage dealt : by the damage roll itself, or by the damage roll of a combat card
       damage: new fields.SchemaField(
         {
@@ -65,6 +101,11 @@ export default class CtHackCardMessage extends foundry.abstract.TypeDataModel {
           source: new fields.StringField({ required: true, blank: true, initial: "" }),
           formula: new fields.StringField({ required: true, blank: true, initial: "" }),
           total: new fields.NumberField({ required: true, nullable: false, initial: 0 }),
+          // 2 for a critical or a damage doubled by the player, 4 for both : the die and the bonus are multiplied, before the armor
+          multiplier: new fields.NumberField({ required: true, nullable: false, integer: true, min: 1, initial: 1 }),
+          bonus: new fields.NumberField({ required: true, nullable: false, integer: true, initial: 0 }),
+          // The armor below is already doubled or ignored
+          armorEffect: new fields.StringField({ required: true, choices: Object.keys(SYSTEM.ARMOR_EFFECTS), initial: "normal" }),
           armor: new fields.NumberField({ required: true, nullable: false, min: 0, initial: 0 }),
           real: new fields.NumberField({ required: true, nullable: false, min: 0, initial: 0 }),
           applied: new fields.BooleanField({ required: true, initial: false }),
@@ -77,7 +118,26 @@ export default class CtHackCardMessage extends foundry.abstract.TypeDataModel {
       hitDiceRolled: new fields.BooleanField({ required: true, initial: false }),
       // Attaque déclarée dans la fenêtre de jet : clé de l'attribut de dégâts du personnage (armé ou sans arme)
       attackDamage: new fields.StringField({ required: true, blank: true, choices: ["", "armedDamage", "unarmedDamage"], initial: "" }),
+      // Dégâts de l'attaque déclarée, d'après l'arme et les choix du joueur. Absent des cartes d'avant la 7.0.0 : dé du personnage
+      attackDetail: new fields.SchemaField(
+        {
+          dice: new fields.StringField({ required: true, blank: true, initial: "" }),
+          bonus: new fields.NumberField({ required: true, nullable: false, integer: true, initial: 0 }),
+          maximum: new fields.BooleanField({ required: true, initial: false }),
+          doubled: new fields.BooleanField({ required: true, initial: false }),
+          armorEffect: new fields.StringField({ required: true, choices: Object.keys(SYSTEM.ARMOR_EFFECTS), initial: "normal" }),
+        },
+        { nullable: true, initial: null },
+      ),
       combat: new fields.StringField({ required: true, blank: true, choices: Object.values(COMBAT_STATUS), initial: COMBAT_STATUS.NONE }),
+      // Attaque de l'Opposant décomptée par ce jet dans le suivi de combat, rendue s'il ne riposte pas
+      usedAction: new fields.SchemaField(
+        {
+          combatantUuid: new fields.StringField({ required: true, blank: true, initial: "" }),
+          round: new fields.NumberField({ required: true, nullable: false, integer: true, min: 0, initial: 0 }),
+        },
+        { nullable: true, initial: null },
+      ),
       // Sauvegarde demandée par le MJ pour se défendre d'une attaque d'Opposant (déjà décomptée à la demande)
       defense: new fields.BooleanField({ required: true, initial: false }),
       // Attaque de l'Opposant dont le dé de dégâts reste à lancer par le joueur : celle de la défense, ou celle choisie par le MJ pour la riposte
@@ -97,6 +157,20 @@ export default class CtHackCardMessage extends foundry.abstract.TypeDataModel {
     return this.combat !== COMBAT_STATUS.NONE
   }
 
+  /** @type {boolean} Is it a critical success or failure : the damage of the card is doubled */
+  get isCritical() {
+    return this.critical !== ""
+  }
+
+  /**
+   * Can the GM declare that the opponent answers the failed attack of the character without attacking.
+   * Not for a defense : the GM has already chosen the attack.
+   * @type {boolean}
+   */
+  get canDeclineRiposte() {
+    return !this.defense && [COMBAT_STATUS.AWAITING_GM, COMBAT_STATUS.AWAITING_HIT_DICE].includes(this.combat)
+  }
+
   /** @type {boolean} Is the declared attack unarmed */
   get isUnarmed() {
     return this.attackDamage === "unarmedDamage"
@@ -105,6 +179,13 @@ export default class CtHackCardMessage extends foundry.abstract.TypeDataModel {
   /** @type {string} The damage attribute of the character for a combat card : armed by default (cards created before the attack choice) */
   get playerDamageId() {
     return this.attackDamage || "armedDamage"
+  }
+
+  /** @type {{dice: string, bonus: number, maximum: boolean, doubled: boolean, armorEffect: string}} The damage of the character for a combat card */
+  get playerAttack() {
+    if (this.attackDetail) return this.attackDetail
+    const dice = fromUuidSync(this.actor.uuid)?.system.attributes?.[this.playerDamageId]?.value ?? ""
+    return { dice, bonus: 0, maximum: false, doubled: false, armorEffect: "normal" }
   }
 
   /** @type {boolean} Is it a save or a weapon roll */
@@ -137,15 +218,21 @@ export default class CtHackCardMessage extends foundry.abstract.TypeDataModel {
 
   /**
    * Is the health of the victim managed with its Hit Dice instead of its hit points :
-   * a character, when the "HealthDisplay" setting only displays the Hit Dice.
+   * a character, when the "HealthDisplay" setting only displays the Hit Dice, unless the armor absorbs all the damage.
    * @type {boolean}
    */
   get victimUsesHitDice() {
-    return this.victim?.type === "character" && game.settings.get("cthack", "HealthDisplay") === "hd"
+    return this.victim?.type === "character" && !this.isDamageAbsorbed && game.settings.get("cthack", "HealthDisplay") === "hd"
+  }
+
+  /** @type {boolean} The armor absorbs all the damage : nothing to apply */
+  get isDamageAbsorbed() {
+    return !!this.damage && this.damage.real <= 0
   }
 
   /** @type {boolean} The victim is a character or an opponent whose hit points can be reduced */
   get canApplyDamage() {
+    if (this.isDamageAbsorbed) return false
     const victim = this.victim
     return !!victim?.uuid && ["character", "opponent"].includes(victim.type) && !this.victimUsesHitDice
   }

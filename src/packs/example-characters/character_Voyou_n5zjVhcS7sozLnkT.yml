@@ -26,10 +26,7 @@ items:
     system:
       htmlFields:
         - description
-      description: >-
-        <p>Le personnage b&eacute;n&eacute;ficie d&rsquo;un Avantage lors des
-        Sauvegardes visant &agrave; &eacute;viter les pi&egrave;ges ou les
-        machines pouvant le blesser ou l&rsquo;entraver.</p>
+      description: <p>Le personnage bénéficie d’un <strong>Avantage</strong> lors des <strong>Sauvegardes</strong> visant à éviter les pièges ou les machines pouvant le blesser ou l’entraver.</p>
       key: SELPRE
       uses:
         value: 0
@@ -100,11 +97,7 @@ items:
     system:
       htmlFields:
         - description
-      description: >-
-        <p>Le personnage a l&rsquo;oeil pour rep&eacute;rer les faiblesses. Il a
-        un bonus de + 1 pour toucher et pour calculer ses d&eacute;g&acirc;ts
-        contre un adversaire &agrave; condition d&rsquo;effectuer un test de
-        Torche apr&egrave;s l&rsquo;attaque.</p>
+      description: '<p>Le personnage sait repérer les faiblesses. Il a un bonus de + 1 pour toucher et pour calculer ses dégâts contre un adversaire à condition d’effectuer un test de <strong>Torche</strong> après l’attaque.</p>'
       key: SIZIUP
       uses:
         value: 0
@@ -137,11 +130,7 @@ items:
     system:
       htmlFields:
         - description
-      description: >-
-        <p>Lorsque le personnage combat sans alli&eacute; (PJ ou PNJ), il gagne
-        temporairement 2 points d&rsquo;Armure et inflige + 2
-        D&eacute;g&acirc;ts arm&eacute; avec les armes de
-        m&ecirc;l&eacute;e.</p>
+      description: '<p>Lorsque le personnage combat sans allié (PJ ou PNJ), il gagne temporairement 2 <strong>Points d’Armure</strong> et inflige + 2 dégâts armé avec les armes de mêlée.</p>'
       key: BETALO
       uses:
         value: 0

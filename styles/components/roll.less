@@ -1,312 +1,515 @@
+// Fenêtres du système : jets de dés, attaque d'un adversaire. Même apparence que les fiches
 .application.dialog.cthack {
-  color: var(--color-light-1);
+  max-height: calc(100vh - 20px);
 
-  input,
-  select {
-    background-color: rgba(0, 0, 0, 0.1);
-    border-color: var(--color-light-1);
-    color: var(--color-light-1);
-    font-size: var(--cthack-fs-md);
+  .window-content {
+    padding: 18px 20px 20px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    background:
+      linear-gradient(var(--cthack-sheet-veil), var(--cthack-sheet-veil)),
+      var(--background-image-standard) center / 100% 100% no-repeat;
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    color: var(--cthack-sheet-text-color);
   }
 
-  legend {
-    letter-spacing: 1px;
-  }
-
+  .dialog-form,
+  .dialog-content,
   .cthack-roll-dialog {
-    &.two-columns {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0 12px;
-      // Les deux colonnes ont toujours la même hauteur, quel que soit le contenu de l'une ou l'autre
-      align-items: stretch;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+  }
 
-      .dialog-column {
-        display: flex;
-        flex-direction: column;
-        min-width: 0;
-      }
+  .sheet-label,
+  legend {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: var(--cthack-fs-xs);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cthack-sheet-label-color);
+  }
 
-      // Le bloc qui absorbe l'écart de hauteur dans chaque colonne, désigné par le gabarit selon la mise en page.
-      // Le bloc Attaque reste en colonne, l'un sous l'autre
-      .dialog-fill {
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-      }
+  select,
+  input[type="text"],
+  input[type="number"] {
+    height: 34px;
+    padding: 0 6px;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    color: var(--cthack-sheet-text-color);
+    background: var(--cthack-field-background);
+    border: 1px solid var(--cthack-field-border);
+    border-radius: 3px;
+  }
 
-      // Attaque : les choix forment un groupe centré dans le bloc, alignés à gauche entre eux
-      .dialog-attack {
-        display: grid;
-        align-content: center;
-        justify-content: center;
-        justify-items: start;
-      }
+  select {
+    appearance: auto;
+    text-align: left;
+  }
 
-      // La glissière garde sa largeur fixe dans une colonne étroite
-      .dialog-avantages input[type="range"] {
-        width: 100%;
-      }
+  // En-tête : ce qui est lancé, et la valeur clé
+  .dialog-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 14px;
+    border-bottom: var(--border-standard);
+    .identity {
+      flex: 1;
+      min-width: 0;
     }
-
-    // Sauvegarde sans cible : une seule colonne étroite, la glissière occupe toute la largeur
-    &.single-column .dialog-avantages input[type="range"] {
-      width: 100%;
+    .name {
+      margin: 3px 0 0;
+      font-family: var(--font-primary);
+      font-size: 1.875rem;
+      font-weight: 500;
+      line-height: 1.05;
+      color: var(--cthack-sheet-text-color);
+      border: 0;
+      overflow-wrap: anywhere;
     }
+  }
 
-    fieldset {
-      //padding: 20px 10px 10px 10px;
-      margin: 10px 0 0 0;
-      padding: 5px;
-    }
-    .select {
-      width: 100px;
+  .dialog-die {
+    flex: none;
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    border: 0;
+  }
+
+  .dialog-stat {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    .stat-value {
       display: flex;
-      justify-content: center;
       align-items: center;
-    }
-    .dialog-aide-gene {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      select {
-        border: none;
-        background-color: rgba(0, 0, 0, 0.1);
-        color: var(--color-light-1);
-        width: 60px;
-        text-align: center;
+      gap: 6px;
+      min-height: 34px;
+      font-size: 1.5rem;
+      font-weight: 600;
+      line-height: 1;
+      img {
+        width: 30px;
+        height: 30px;
+        object-fit: contain;
+        border: 0;
       }
     }
+    .stat-big {
+      min-height: 34px;
+      font-size: 2.75rem;
+      font-weight: 600;
+      line-height: 34px;
+    }
+    select {
+      width: 62px;
+      font-size: 1.0625rem;
+      font-weight: 600;
+      text-align: center;
+      text-align-last: center;
+    }
+  }
 
-    .dialog-avantages {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      #selectAvantages {
-        background-color: inherit;
-        //text-align: center;
-        font-family: var(--font-secondary);
-        font-size: var(--cthack-fs-md);
-      }
-      input[type="range"] {
-        width: 300px;
-        margin-top: 5px;
-        border: 2px solid var(--color-light-1);
-        --range-track-color: var(--color-light-1);
-        --range-thumb-background-color: rgba(11, 10, 19, 0.9);
-        --range-thumb-border-color: var(--color-light-1);
-      }
-      input[name="selectAvantages"] {
-        border: none;
-        text-align: center;
-      }
-    }
-
-    .dialog-bonus {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      .bonus.checked {
-        background: var(--color-dark-4);
-      }
-    }
-
-    .dialog-modificateur {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      // Même police que la valeur de Sauvegarde
-      select {
-        border: none;
-        background-color: rgba(0, 0, 0, 0.1);
-        color: var(--color-light-1);
-        width: 60px;
-        height: auto;
-        font-family: var(--font-secondary);
-        font-size: var(--cthack-fs-xl);
-        text-align: center;
-      }
-    }
-
-    .dialog-visibility {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      select {
-        border: none;
-        background-color: rgba(0, 0, 0, 0.1);
-        color: var(--color-light-1);
-        width: 100%;
-        text-align: center;
-      }
-    }
-
-    .dialog-row {
-      display: flex;
-      gap: 10px;
-      > fieldset {
-        flex: 1;
-      }
-    }
-
-    .dialog-target {
-      .target-row {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 10px;
-      }
-      .target-img {
-        width: 48px;
-        height: 48px;
-        object-fit: cover;
-        border: 2px solid var(--color-light-1);
-        border-radius: 50%;
-      }
-      .target-info {
-        display: flex;
-        flex-direction: column;
-      }
-      .target-name {
-        font-family: var(--font-secondary);
-        font-size: var(--cthack-fs-md);
-      }
-      .target-stat {
-        font-size: var(--cthack-fs-sm);
-        opacity: 0.8;
-      }
-      .target-warning {
-        margin: 6px 0 0;
-        font-size: var(--cthack-fs-sm);
-        color: #e8c26a;
-      }
-      .no-target {
-        margin: 0;
-        font-style: italic;
-        opacity: 0.7;
-        text-align: center;
-      }
-    }
-
-    // Attaque déclarée contre un Opposant : armée, sans arme, ou pas d'attaque pour une sauvegarde
-    .dialog-attack {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 4px 12px;
-      .attack-choice {
-        display: flex;
-        align-items: center;
-        gap: 4px;
-        cursor: pointer;
-      }
-    }
-
-    .dialog-threshold {
-      .threshold-formula {
-        display: flex;
-        justify-content: center;
-        align-items: baseline;
-        gap: 8px;
-        font-family: var(--font-secondary);
-        font-size: var(--cthack-fs-lg);
-        strong {
-          cursor: help;
-          font-size: var(--cthack-fs-xl);
-        }
-      }
-    }
-
-    .dialog-damage,
-    .dialog-resource,
-    .dialog-save {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      font-family: var(--font-secondary);
-      font-size: var(--cthack-fs-xl);
-      color: var(--color-light-1);
-    }
-    // Comme le seuil final : la valeur porte une infobulle (le nom de la caractéristique ou de la ressource)
-    .dialog-save[data-tooltip],
-    .dialog-resource[data-tooltip] {
+  .dialog-threshold {
+    min-width: 66px;
+    padding-left: 18px;
+    border-left: var(--border-standard);
+    .stat-big {
       cursor: help;
     }
   }
 
-  .cthack-choose-attack-dialog {
-    .duel {
+  // Rubriques : un titre souligné, puis le contenu
+  .dialog-section {
+    display: block;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: 0;
+    legend {
+      width: 100%;
+      margin-bottom: 9px;
+      padding: 0 0 7px;
+      color: var(--cthack-sheet-text-color);
+      border-bottom: var(--border-standard);
+    }
+  }
+
+  .participant {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    .target-img {
+      flex: none;
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      border: 0;
+      border-radius: 4px;
+    }
+    .target-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .target-title {
+      font-size: var(--cthack-fs-base);
+      font-weight: 600;
+    }
+    .target-stat {
+      font-size: var(--cthack-fs-sm);
+      color: var(--cthack-sheet-label-color);
+    }
+    .attack-damage {
+      gap: 0;
+    }
+  }
+
+  .target-warning {
+    margin: 8px 0 0;
+    font-size: var(--cthack-fs-sm);
+    color: var(--cthack-sheet-star-color);
+  }
+
+  // Bonus automatique, cause d'un avantage ou d'un désavantage : avant les boutons, sur un fond qui attire l'œil
+  .dialog-reason {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 8px;
+    padding: 6px 10px;
+    font-size: var(--cthack-fs-base);
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--cthack-sheet-text-color);
+    background: color-mix(in srgb, var(--cthack-sheet-star-color) 16%, transparent);
+    border-left: 3px solid var(--cthack-sheet-star-color);
+    border-radius: 2px;
+    &[hidden] {
+      display: none;
+    }
+    i {
+      flex: none;
+      color: var(--cthack-sheet-star-color);
+    }
+  }
+
+  // Seulement des bonus inactifs : pas de rubrique vide
+  .dialog-modifiers {
+    display: none;
+    &:has(.bonus),
+    &:has(.dialog-reason:not([hidden])) {
+      display: block;
+    }
+  }
+
+  .no-target,
+  .dialog-hint {
+    margin: 0;
+    font-size: var(--cthack-fs-sm);
+    line-height: 1.4;
+    color: var(--cthack-sheet-label-color);
+  }
+
+  .dialog-hint {
+    margin-top: 8px;
+  }
+
+  // Choix unique : des boutons radio dessinés en boutons
+  .choices {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .choice,
+  .attack-choice {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 44px;
+    margin: 0;
+    padding: 4px;
+    font-size: var(--cthack-fs-sm);
+    font-weight: 600;
+    line-height: 1.15;
+    text-align: center;
+    color: var(--cthack-sheet-text-color);
+    background: var(--cthack-field-background);
+    border: var(--border-standard);
+    border-radius: 4px;
+    cursor: pointer;
+    input[type="radio"] {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+    img {
+      flex: none;
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+      border: 0;
+    }
+    small {
+      font-size: var(--cthack-fs-sm);
+      font-weight: 400;
+    }
+    &:hover {
+      border-color: var(--cthack-sheet-accent);
+    }
+    &:has(input:checked) {
+      background: #782e22;
+      border-color: var(--cthack-sheet-accent);
+    }
+    &:has(input:focus-visible) {
+      outline: 2px solid var(--cthack-sheet-text-color);
+      outline-offset: 1px;
+    }
+  }
+
+  // Attaque déclarée contre un Opposant, avec le dé de dégâts
+  .dialog-attack .choice {
+    min-height: 54px;
+    font-size: 0.875rem;
+    small {
+      display: block;
+      margin-top: 2px;
+    }
+    &:has(img) {
+      text-align: left;
+    }
+  }
+
+  // Dégâts de l'attaque déclarée : dé, bonus, maximum
+  .attack-damage-fields {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+    margin-top: 10px;
+    &[hidden] {
+      display: none;
+    }
+    label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+    }
+    select,
+    input[type="number"] {
+      width: 72px;
+      text-align: center;
+    }
+    // Deux chiffres et un signe : les deux cases tiennent sur la même ligne
+    input[type="number"] {
+      width: 52px;
+    }
+    input[type="checkbox"] {
+      margin: 0;
+    }
+  }
+
+  // Capacités d'un archétype, à cocher
+  .ability-choice {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    margin-top: 8px;
+    padding: 4px 14px;
+    font-weight: 600;
+    background: var(--cthack-field-background);
+    border: var(--border-standard);
+    border-radius: 4px;
+    cursor: pointer;
+    input[type="checkbox"] {
+      flex: none;
+      margin: 0;
+    }
+    img {
+      width: 32px;
+      height: 32px;
+      border: 0;
+    }
+    span {
+      flex: 1;
+    }
+    small {
+      font-weight: 400;
+      color: var(--cthack-sheet-label-color);
+    }
+    &:hover {
+      border-color: var(--cthack-sheet-accent);
+    }
+    &.is-owned {
+      opacity: 0.6;
+      cursor: default;
+    }
+  }
+
+  // Attaques de l'Opposant, l'une sous l'autre
+  .attack-list .attack-choice {
+    justify-content: flex-start;
+    min-height: 52px;
+    margin-top: 8px;
+    padding: 6px 14px;
+    font-size: var(--cthack-fs-base);
+    .attack-name {
+      flex: 1;
+      text-align: left;
+    }
+    .attack-formula {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 1.375rem;
+      white-space: nowrap;
+    }
+  }
+
+  // Modificateurs : chacun s'active ou non
+  .dialog-bonus {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .bonus {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 2px;
+    width: auto;
+    max-width: calc(50% - 4px); // Deux par ligne, même longs
+    height: auto;
+    min-height: 44px;
+    padding: 4px 14px;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: left;
+    color: var(--cthack-sheet-text-color);
+    background: var(--cthack-field-background);
+    border: 1px solid var(--cthack-field-border);
+    border-radius: 4px;
+    box-shadow: none;
+    // Texte coupé s'il est trop long : l'infobulle le donne en entier
+    span,
+    small {
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    small {
+      font-size: var(--cthack-fs-xs);
+      font-weight: 400;
+      color: var(--cthack-sheet-label-color);
+    }
+    &:hover {
+      border-color: var(--cthack-sheet-accent);
+      background: rgba(120, 46, 34, 0.3);
+    }
+    &[aria-pressed="true"] {
+      border-color: var(--cthack-sheet-accent);
+      background: rgba(120, 46, 34, 0.55);
+      small {
+        color: var(--cthack-sheet-text-color);
+      }
+    }
+  }
+
+  // Pied : la visibilité et le bouton principal
+  .form-footer {
+    display: flex;
+    align-items: flex-end;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    button {
+      flex: 1;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
-      margin-bottom: 6px;
-    }
-    .participant {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      font-family: var(--font-secondary);
-      img {
-        width: 48px;
-        height: 48px;
-        object-fit: cover;
-        border: 2px solid var(--color-light-1);
-        border-radius: 50%;
-      }
-    }
-    .duel-arrow {
-      opacity: 0.7;
-    }
-    .attack-list {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .attack-choice {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 4px 6px;
-      border: 1px solid transparent;
+      gap: 10px;
+      height: 50px;
+      font-family: var(--font-sans);
+      font-size: 1.0625rem;
+      font-weight: 600;
+      color: #fff;
+      background: #782e22;
+      border: 1px solid var(--cthack-sheet-accent);
       border-radius: 4px;
-      cursor: pointer;
-      &:has(input:checked) {
-        border-color: var(--color-light-1);
-        background: var(--color-dark-4);
+      box-shadow: none;
+      &:hover {
+        background: #933a2b;
       }
       img {
-        width: 32px;
-        height: 32px;
-        border: none;
-      }
-      .attack-name {
-        flex: 1;
-        font-family: var(--font-secondary);
-        font-size: var(--cthack-fs-md);
-      }
-      .attack-nb {
-        opacity: 0.7;
-      }
-      .attack-formula {
-        font-weight: bold;
-        white-space: nowrap;
+        width: 30px;
+        height: 30px;
+        object-fit: contain;
+        border: 0;
       }
     }
   }
 
-  button {
-    border-color: var(--color-light-1);
-    color: var(--color-light-1);
-    font-size: var(--cthack-fs-md);
+  .dialog-visibility {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    // Largeur du libellé le plus long (« Aveugle pour les maîtres de jeu »)
+    min-width: 170px;
+    select {
+      width: 100%;
+      height: 50px;
+    }
   }
 
-  button:hover {
-    background: var(--color-dark-3);
+  // Champ simple avec son libellé et son explication
+  .form-group {
+    margin: 0;
+    > label {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--cthack-sheet-text-color);
+    }
+    .hint {
+      font-size: var(--cthack-fs-sm);
+      color: var(--cthack-sheet-label-color);
+    }
+  }
+
+  input:focus-visible,
+  button:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--cthack-sheet-text-color);
+    outline-offset: 1px;
   }
 }
 

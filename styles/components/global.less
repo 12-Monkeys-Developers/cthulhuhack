@@ -8,6 +8,10 @@
 .item-line:hover {
   background-color: var(--item-line-hover-background-color);
   color: var(--item-line-hover-color);
+  // Le fond survolé est sombre dans tous les thèmes : sous-titres, boutons et dés de la ligne s'éclaircissent avec le nom
+  --cthack-sheet-text-color: var(--item-line-hover-color);
+  --cthack-sheet-label-color: var(--item-line-hover-color);
+  --cthack-field-background: rgba(0, 0, 0, 0.35);
   border-radius: 5px 5px 5px 5px;
 }
 
@@ -24,11 +28,6 @@
 .input-extralarge,
 .select-extralarge {
   width: 150px;
-}
-
-#context-menu {
-  background: var(--context-menu-background-color);
-  color: var(--context-menu-color);
 }
 
 nav.tabs.vertical [data-tab].active {

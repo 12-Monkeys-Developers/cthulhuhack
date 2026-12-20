@@ -21,11 +21,17 @@ ownership:
 system:
   htmlFields:
     - description
-  description: >-
-    <p>Le personnage bénéficie d’un <strong>Avantage </strong>lorsqu’il divertit
-    un auditoire ou joue un rôle afin d’éviter des dégâts ou des répercussions
-    de ses actes.</p>
+  description: <p>Le personnage bénéficie d’un <strong>Avantage</strong> lorsqu’il divertit un auditoire ou joue un rôle afin d’éviter des dégâts ou des répercussions de ses actes.</p>
   key: STA
+  advantageGiven: true
+  advantageText: 'divertir un auditoire ou jouer un rôle afin d''éviter des dégâts ou des répercussions de ses actes'
+  advantageRolls:
+    - str
+    - dex
+    - con
+    - wis
+    - int
+    - cha
   uses:
     value: 0
     max: 0

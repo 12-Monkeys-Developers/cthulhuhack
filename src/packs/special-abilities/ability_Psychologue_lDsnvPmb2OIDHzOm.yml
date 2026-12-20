@@ -1,6 +1,6 @@
 name: Psychologue
 type: ability
-img: icons/svg/item-bag.svg
+img: systems/cthack/ui/icons/brain.png
 system:
   locked: true
   key: psychologue
@@ -13,11 +13,7 @@ system:
   isCustom: true
   advantageGiven: false
   advantageText: ''
-  description: >-
-    <p>Une fois par session de jeu, vous pouvez passer une demi-journée à
-    apaiser les craintes d’un autre personnage qui a perdu en Santé mentale.<br
-    />Il jette son dé de Santé mentale : en cas de 1 ou de 2, il regagne un
-    niveau.</p>
+  description: '<p>Une fois par session de jeu, vous pouvez passer une demi-journée à apaiser les craintes d’un autre personnage qui a perdu en <strong>Santé mentale</strong>.<br />Il jette son dé de <strong>Santé mentale</strong> : en cas de 1 ou de 2, il regagne un niveau.</p>'
 effects: []
 folder: null
 ownership:

@@ -28,10 +28,7 @@ system:
     uniforme), athlète (matériel de premiers secours, porte-bonheur), garde
     forestier (fusil à pompe, piège à ours), ouvrier (outils de réparation,
     lanterne), pompier (uniforme, pied de biche), soldat (drogue de combat,
-    mitraillette).</p><p></p><p><strong>Capacités
-    spéciales</strong></p><p><strong>Primaire</strong> :
-    Musclé</p><p><strong>Secondaires</strong> : Échappée belle, Poussée
-    d’adrénaline, Tactique</p>
+    mitraillette).</p><p></p>
   flashlights: d4
   smokes: d4
   hitdice: d10
@@ -44,7 +41,12 @@ system:
   primarysave: str
   secondarysave1: dex
   secondarysave2: con
-  capacities: []
+  abilities:
+    primary: Compendium.cthack.abilities.Item.ZJvm1resELxeLApu
+    secondary:
+      - Compendium.cthack.abilities.Item.PtHONiERYtJXwAMI
+      - Compendium.cthack.abilities.Item.bjnkoosl3C3jqHEl
+      - Compendium.cthack.abilities.Item.8EuiohhKulwXeqdy
   locked: true
 _key: '!items!mLWnfAYVtXq0sEMK'
 

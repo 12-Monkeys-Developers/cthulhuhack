@@ -7,9 +7,6 @@ export default class CtHackMagieSheet extends CtHackItemSheet {
     window: {
       contentClasses: ["magic-content"],
     },
-    position: {
-      height: 500,
-    },
   }
 
   /** @override */
@@ -23,7 +20,6 @@ export default class CtHackMagieSheet extends CtHackItemSheet {
   async _prepareContext() {
     const context = await super._prepareContext()
     context.magicTypes = SYSTEM.MAGIC_TYPE
-    context.hasDefaultImage = this.document.system.hasDefaultImage()
     return context
   }
 }

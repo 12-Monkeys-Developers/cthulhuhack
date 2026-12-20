@@ -3,14 +3,8 @@ flags:
   core:
     sourceId: RollTable.BJlo63GaK2GoxqGo
 img: systems/cthack/ui/icons/dead-head.png
-description: >-
-  La règle de Santé mentale frappe les investigateurs de plein fouet et les
-  affecte durablement. L’existence cosmique du Mythe en elle-même devrait défier
-  la Santé mentale à chaque rebondissement.
-
-  Cependant, la folie peut sembler une punition extrême. Dans ce cas, utilisez
-  les règles de Choc. Lorsqu’un test de Santé mentale donne un « 1 » ou un « 2
-  », la table Chocs est consulté au lieu de celle de Folie passagère.
+description: 'La règle de Santé mentale frappe les investigateurs de plein fouet et les affecte durablement. L’existence cosmique du Mythe en elle-même devrait défier la Santé mentale à chaque rebondissement.
+Cependant, la folie peut sembler une punition extrême et dans certains cas les investigateurs expérimentent un Choc plutôt qu’une Folie passagère. Dans ce cas, lorsqu’un test de Santé mentale donne un « 1 » ou un « 2 », consultez la table Chocs au lieu de celle de Folie passagère.'
 results:
   - _id: xx4gZYpF3neK80iG
     flags: {}
@@ -19,8 +13,8 @@ results:
     img: icons/svg/book.svg
     weight: 1
     range:
-      - 1
-      - 1
+      - 2
+      - 2
     drawn: false
     documentCollection: cthack.shock
     documentId: XAh2b3Hxn9lOsMDf
@@ -32,8 +26,8 @@ results:
     img: icons/svg/book.svg
     weight: 1
     range:
-      - 2
-      - 2
+      - 5
+      - 5
     drawn: false
     documentCollection: cthack.shock
     documentId: I2p2PtGzmCWJuLxx
@@ -45,8 +39,8 @@ results:
     img: icons/svg/book.svg
     weight: 1
     range:
-      - 3
-      - 3
+      - 6
+      - 6
     drawn: false
     documentCollection: cthack.shock
     documentId: 23IXCbEI5pPIBoBP
@@ -58,8 +52,8 @@ results:
     img: icons/svg/book.svg
     weight: 1
     range:
-      - 4
-      - 4
+      - 3
+      - 3
     drawn: false
     documentCollection: cthack.shock
     documentId: E6WnmZ1GnYbtYLsA
@@ -71,8 +65,8 @@ results:
     img: icons/svg/book.svg
     weight: 1
     range:
-      - 5
-      - 5
+      - 4
+      - 4
     drawn: false
     documentCollection: cthack.shock
     documentId: bE6J5phXRLBiQMr7
@@ -84,8 +78,8 @@ results:
     img: icons/svg/book.svg
     weight: 1
     range:
-      - 6
-      - 6
+      - 1
+      - 1
     drawn: false
     documentCollection: cthack.shock
     documentId: hETYbMjsQTSNb7rf

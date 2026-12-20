@@ -1,0 +1,14 @@
+{{!-- Un acteur de la scène : image, nom et précision --}}
+<div class="participant">
+  <img class="target-img" src="{{img}}" alt="">
+  <div class="target-info">
+    <span class="target-title"><span class="target-name">{{name}}</span>{{#if attackName}} : {{attackName}}{{/if}}</span>
+    {{#each stats as |stat|}}<span class="target-stat">{{stat}}</span>{{/each}}
+  </div>
+  {{#if damage}}
+    <div class="dialog-stat attack-damage">
+      <span class="sheet-label">{{localize "CTHACK.Label.degats"}}</span>
+      <span class="stat-value">{{#if damage.img}}<img src="{{damage.img}}" alt="">{{/if}}{{damage.formula}}</span>
+    </div>
+  {{/if}}
+</div>

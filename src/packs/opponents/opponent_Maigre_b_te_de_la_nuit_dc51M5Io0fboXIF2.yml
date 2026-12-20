@@ -11,7 +11,7 @@ items:
     type: attack
     sort: 100000
     flags: {}
-    img: icons/svg/mystery-man.svg
+    img: icons/creatures/abilities/stinger-spine-horn-blood.webp
     effects: []
     _stats:
       coreVersion: '12.327'
@@ -35,7 +35,7 @@ items:
     type: attack
     sort: 200000
     flags: {}
-    img: icons/svg/mystery-man.svg
+    img: icons/creatures/abilities/bull-head-horns-glowing.webp
     effects: []
     _stats:
       coreVersion: '12.327'
@@ -54,6 +54,64 @@ items:
     ownership:
       default: 0
     _key: '!actors.items!dc51M5Io0fboXIF2.g5IPlmQSezN5j7lD'
+  - _id: nfI6iCFz8tEnLlch
+    name: Emporter dans les airs
+    type: opponentAbility
+    img: icons/magic/control/debuff-energy-hold-levitate-teal-blue.webp
+    system:
+      description: <p>Chaque adversaire qui échoue son attaque contre la Maigre bête de la nuit doit réussir une <strong>Sauvegarde de Force</strong>, ou être emporté dans les airs par la créature, ce qui occasionne un <strong>Désavantage</strong> pour agir. La bête lâche sa proie si elle continue à lutter dans les airs, causant autant de points de dégâts de chute que 2 fois le nombre de Moments depuis que la proie a été soulevée par la créature.</p>
+      locked: true
+      uses:
+        value: 0
+        max: 0
+        per: Permanent
+        last: ''
+    effects: []
+    folder: null
+    sort: 100000
+    ownership:
+      default: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '14.371'
+      systemId: cthack
+      systemVersion: 7.0.0
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!actors.items!dc51M5Io0fboXIF2.nfI6iCFz8tEnLlch'
+  - _id: oB9e8O6vR0Gg0Cdc
+    name: Voler
+    type: opponentAbility
+    img: icons/creatures/abilities/wing-batlike-purple-blue.webp
+    system:
+      description: ''
+      locked: true
+      uses:
+        value: 0
+        max: 0
+        per: Permanent
+        last: ''
+    effects: []
+    folder: null
+    sort: 200000
+    ownership:
+      default: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '14.371'
+      systemId: cthack
+      systemVersion: 7.0.0
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!actors.items!dc51M5Io0fboXIF2.oB9e8O6vR0Gg0Cdc'
 effects: []
 system:
   htmlFields:
@@ -66,14 +124,7 @@ system:
   description: >-
     <p>Les Maigres bêtes de la nuit sont recouvertes d’une membrane et de
     tendons luisants. Leur tête sans visage est ornée de cornes. Asservies par
-    magie, elles deviennent des gardiennes inconditionnelles.</p><h2>Capacités
-    spéciales</h2><ul><li><p>Chaque adversaire qui échoue son attaque contre la
-    Maigre bête de la nuit doit réussir une Sauvegarde de Force, ou être emporté
-    dans les airs par la créature, ce qui occasionne un Désavantage pour agir.
-    La bête lâche son adversaire si sa proie continuer à lutter dans les airs,
-    causant autant de points de dégâts de chute que 2 fois le nombre de Moments
-    depuis que la proie a été soulevée par la
-    créature.</p></li><li><p>Vol.</p></li></ul>
+    magie, elles deviennent des gardiennes inconditionnelles.</p>
   hitDice: '5'
   armor: '4'
   abilities: []
@@ -158,10 +209,10 @@ prototypeToken:
     subject:
       scale: 1
       texture: null
-folder: null
+folder: sD6pdnVxCJnpYm1G
 _stats:
   systemId: cthack
-  systemVersion: '4.3.1#'
+  systemVersion: 4.3.1#
   coreVersion: '12.327'
   createdTime: null
   modifiedTime: 1711903197735
@@ -169,4 +220,3 @@ _stats:
   compendiumSource: null
   duplicateSource: null
 _key: '!actors!dc51M5Io0fboXIF2'
-

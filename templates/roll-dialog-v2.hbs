@@ -1,157 +1,113 @@
 {{!log "roll-dialog" this}}
-{{#*inline "cthack-roll-target"}}
+<div class="cthack-roll-dialog">
+  <header class="dialog-header">
+    {{#if die.img}}<img class="dialog-die" src="{{die.img}}" alt="">{{/if}}
+    <div class="identity">
+      <p class="sheet-label">{{header.kind}}</p>
+      <h1 class="name">{{header.name}}</h1>
+    </div>
+    {{#if isCheck}}
+      <div class="dialog-stat">
+        <span class="sheet-label">{{localize "CTHACK.Roll.value"}}</span>
+        <span class="stat-value dialog-save">{{formula}}</span>
+      </div>
+      <label class="dialog-stat dialog-modificateur">
+        <span class="sheet-label">{{localize "CTHACK.Label.modificateur"}}</span>
+        <select name="modificateur">
+          {{selectOptions choiceModificateur selected=malus}}
+        </select>
+      </label>
+      <div class="dialog-stat dialog-threshold">
+        <span class="sheet-label">{{localize "CTHACK.Card.threshold"}}</span>
+        <strong class="stat-big" data-preview-threshold data-tooltip="{{localize 'CTHACK.Card.thresholdHint'}}" data-tooltip-direction="UP">{{threshold}}</strong>
+      </div>
+    {{else}}
+      <div class="dialog-stat">
+        <span class="sheet-label">{{localize die.label}}</span>
+        <strong class="stat-big">{{die.formula}}</strong>
+      </div>
+    {{/if}}
+  </header>
+
   {{#if showTarget}}
-    <fieldSet class="dialog-target{{#if fill}} dialog-fill{{/if}}">
-      <legend>{{localize "CTHACK.Card.target"}}</legend>
+    <fieldset class="dialog-section dialog-target">
+      <legend>{{#if defense}}{{localize "CTHACK.Defense.attackReceived"}}{{else}}{{localize "CTHACK.Card.target"}}{{/if}}</legend>
       {{#if target}}
-        <div class="target-row">
-          <img class="target-img" src="{{target.img}}" alt="{{target.name}}">
-          <div class="target-info">
-            <span class="target-name">{{target.name}}</span>
-            {{#if (and showTargetMalus target.malus)}}
-              <span class="target-stat">{{localize "CTHACK.Roll.adversite"}} : {{numberFormat target.malus sign=true}}</span>
-            {{/if}}
-            {{#if showTargetArmor}}
-              <span class="target-stat">{{localize "CTHACK.Card.armor"}} : {{target.armor}}</span>
-            {{/if}}
-          </div>
-        </div>
+        {{> "cthack.dialog-participant" img=target.img name=target.name attackName=defense.name stats=targetStats damage=defense.damage}}
         {{#if multipleTargets}}
-          <p class="target-warning"><i class="fa-solid fa-triangle-exclamation"></i> {{localize "CTHACK.Card.multipleTargets"}}</p>
+          <p class="target-warning"><i class="fa-solid fa-triangle-exclamation" inert></i> {{localize "CTHACK.Card.multipleTargets"}}</p>
         {{/if}}
       {{else}}
         <p class="no-target">{{localize "CTHACK.Card.noTarget"}}</p>
       {{/if}}
-    </fieldSet>
+    </fieldset>
   {{/if}}
-{{/inline}}
-{{#*inline "cthack-roll-avantages"}}
-      <fieldSet class="dialog-avantages{{#if fill}} dialog-fill{{/if}}">
-      <legend>{{localize "CTHACK.Roll.avantagesDesavantages"}}</legend>
-      <input
-        type="range"
-        name="avantages"
-        min="1"
-        max="5"
-        data-tooltip="Double désavantage - Désavantage - Normal - Avantage - Double avantage"
-        data-tooltip-direction="UP"
-        data-tooltip-class="tooltip-avantages"
-        value = {{avantages}}
-      />      
-      <input id="selectAvantages" name="selectAvantages" readonly value="{{selectAvantages}}">
-    </fieldSet>
-{{/inline}}
-{{#*inline "cthack-roll-visibility"}}
-  <fieldSet class="dialog-visibility{{#if fill}} dialog-fill{{/if}}">
-    <legend>{{localize "CTHACK.Roll.visibilite"}}</legend>
-    <select name="visibility">
-      {{selectOptions rollModes selected=defaultRollMode localize=true}}
-    </select>
-  </fieldSet>
-{{/inline}}
-{{#*inline "cthack-roll-attack"}}
+
   {{#if attackChoices}}
-    <fieldSet class="dialog-attack{{#if fill}} dialog-fill{{/if}}">
+    <fieldset class="dialog-section dialog-attack">
       <legend>{{localize "CTHACK.Card.attack"}}</legend>
-      {{#each attackChoices as |choice|}}
-        <label class="attack-choice">
-          <input type="radio" name="attack" value="{{choice.value}}" {{checked choice.checked}}>
-          {{choice.label}}
-        </label>
-      {{/each}}
-    </fieldSet>
-  {{/if}}
-{{/inline}}
-{{#*inline "cthack-roll-save"}}
-  <div class="dialog-row">
-    <fieldSet>
-      <legend>{{localize "CTHACK.Label.sauvegarde"}}</legend>
-      <div class="dialog-save" data-tooltip="{{saveLabel}}" data-tooltip-direction="UP">{{formula}}</div>
-    </fieldSet>
-    <fieldSet class="dialog-modificateur">
-      <legend>{{localize "CTHACK.Roll.malus"}}</legend>
-      <select name="modificateur">
-        {{selectOptions choiceModificateur selected=malus}}
-      </select>
-    </fieldSet>
-  </div>
-  <fieldSet class="dialog-threshold{{#if fill}} dialog-fill{{/if}}">
-    <legend>{{localize "CTHACK.Card.finalThreshold"}}</legend>
-    <div class="threshold-formula">
-      <strong data-preview-threshold data-tooltip="{{localize 'CTHACK.Card.thresholdHint'}}" data-tooltip-direction="UP">{{threshold}}</strong>
-    </div>
-  </fieldSet>
-{{/inline}}
-{{#*inline "cthack-roll-modifiers"}}
-  {{#if saveModifiers.length}}
-    <fieldSet class="dialog-modifiers{{#if fill}} dialog-fill{{/if}}">
-      <legend>{{localize "CTHACK.Label.modificateurs"}}</legend>
-      <div class="dialog-bonus">
-        {{#each saveModifiers as |modifier|}}
-          <div class="bonus" data-tooltip="{{modifier.origin}}">
-            {{modifier.text}}
-          </div>
+      <div class="choices">
+        {{#each attackChoices as |choice|}}
+          <label class="choice attack-choice">
+            <input type="radio" name="attack" value="{{choice.value}}" {{checked choice.checked}}>
+            {{#if choice.img}}<img src="{{choice.img}}" alt="">{{/if}}
+            <span>{{choice.label}}{{#if choice.damage}}<small>{{choice.damage}}</small>{{/if}}</span>
+          </label>
         {{/each}}
       </div>
-    </fieldSet>
+      <div class="attack-damage-fields" data-attack-damage {{#unless attackDetail}}hidden{{/unless}}>
+        <label>
+          <span class="sheet-label">{{localize "CTHACK.WeaponAttack.damage"}}</span>
+          <select name="attackDice">{{selectOptions damageDice selected=attackDetail.dice}}</select>
+        </label>
+        <label>
+          <span class="sheet-label">{{localize "CTHACK.WeaponAttack.bonus"}}</span>
+          <input type="number" name="attackBonus" step="1" value="{{attackDetail.bonus}}">
+        </label>
+        <label data-tooltip="{{localize 'CTHACK.WeaponAttack.maximumHint'}}">
+          <input type="checkbox" name="attackMaximum" {{checked attackDetail.maximum}}>
+          <span>{{localize "CTHACK.WeaponAttack.maximum"}}</span>
+        </label>
+        <label data-tooltip="{{localize 'CTHACK.WeaponAttack.doubledHint'}}">
+          <input type="checkbox" name="attackDoubled">
+          <span>{{localize "CTHACK.WeaponAttack.doubled"}}</span>
+        </label>
+      </div>
+    </fieldset>
+  {{/if}}
+
+  {{!-- Masqué par le style tant qu'il n'y a ni bouton ni bonus actif --}}
+  {{#if (or saveModifiers.length abilityBonus hitModifier)}}
+    <fieldset class="dialog-section dialog-modifiers">
+      <legend>{{localize "CTHACK.Label.modificateurs"}}</legend>
+      {{#if abilityBonus}}
+        <p class="dialog-reason" data-ability-bonus {{#unless abilityBonus.isActive}}hidden{{/unless}}><i class="fa-solid fa-circle-check" inert></i> {{abilityBonus.label}}</p>
+      {{/if}}
+      {{#if hitModifier}}
+        <p class="dialog-reason" data-hit-modifier {{#unless hitModifier.isActive}}hidden{{/unless}}><i class="fa-solid fa-crosshairs" inert></i> {{hitModifier.label}}</p>
+      {{/if}}
+      <div class="dialog-bonus">
+        {{#each saveModifiers as |modifier|}}
+          <button type="button" class="bonus" aria-pressed="false" data-modifier="{{modifier.text}}">
+            <span>{{modifier.text}}</span>
+            <small>{{modifier.origin}}</small>
+          </button>
+        {{/each}}
+      </div>
+    </fieldset>
   {{/if}}
   <input type="hidden" name="selectedModifiers">
   <input type="hidden" name="initialAvantages" value="{{initialAvantages}}">
-{{/inline}}
-{{#if isTargetLayout}}
-  {{!-- Avec cible : cible, attaque (FOR ou DEX contre un Opposant) et visibilité à gauche ; sauvegarde, seuil, modificateurs et avantages à droite --}}
-  <div class="cthack-roll-dialog two-columns">
-    <div class="dialog-column">
-      {{> cthack-roll-target}}
-      {{> cthack-roll-attack fill=true}}
-      {{> cthack-roll-visibility fill=(not attackChoices)}}
-    </div>
-    <div class="dialog-column">
-      {{> cthack-roll-save}}
-      {{> cthack-roll-modifiers fill=true}}
-      {{> cthack-roll-avantages fill=(not saveModifiers.length)}}
-    </div>
-  </div>
-{{else if isSingleLayout}}
-  {{!-- Sans cible : une seule colonne --}}
-  <div class="cthack-roll-dialog single-column">
-    {{> cthack-roll-save}}
-    {{> cthack-roll-modifiers}}
-    {{> cthack-roll-avantages}}
-    {{> cthack-roll-visibility}}
-  </div>
-{{else}}
-  <div class="cthack-roll-dialog">
-    {{> cthack-roll-target}}
-    {{#if (or isMaterial isSanity)}}
-      {{> cthack-roll-avantages}}
-    {{/if}}
-    {{#if (or isDamage isAttack)}}
-      <fieldSet>
-        <legend>{{localize "CTHACK.Label.degats"}}</legend>
-        <div class="dialog-damage">{{damageDice}}</div>
-      </fieldSet>
-    {{/if}}
-    {{#if isResource}}
-      <fieldSet>
-        <legend>{{localize "CTHACK.Label.ressource"}}</legend>
-        <div class="dialog-resource" data-tooltip="{{resourceLabel}}" data-tooltip-direction="UP">{{formula}}</div>
-      </fieldSet>
-      {{!-- Ressource : avantages après le dé de ressource, avant la visibilité --}}
-      {{> cthack-roll-avantages}}
-    {{/if}}
-    {{#if isMaterial}}
-      <fieldSet>
-        <legend>{{localize "CTHACK.Label.material"}}</legend>
-        <div class="dialog-resource">{{formula}}</div>
-      </fieldSet>
-    {{/if}}  
-    {{#if isSanity}}
-      <fieldSet>
-        <legend>{{localize "CTHACK.Label.sanity"}}</legend>
-        <div class="dialog-resource">{{formula}}</div>
-      </fieldSet>
-    {{/if}}
-    {{> cthack-roll-visibility}}
-  </div>
-{{/if}}
+
+  {{#if hasAdvantages}}
+    {{> "cthack.dialog-advantages" choices=advantageChoices hint=hint advantages=advantages disadvantages=disadvantages reminders=reminders}}
+  {{/if}}
+
+  {{!-- Déplacé à côté du bouton de lancer à l'affichage de la fenêtre --}}
+  <label class="dialog-visibility">
+    <span class="sheet-label">{{localize "CTHACK.Roll.visibiliteCourt"}}</span>
+    <select name="visibility">
+      {{selectOptions rollModes selected=defaultRollMode localize=true}}
+    </select>
+  </label>
+</div>

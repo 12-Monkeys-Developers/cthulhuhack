@@ -27,6 +27,12 @@ system:
     <p>Roll with&nbsp;Advantage on Saves when&nbsp;performing athletic tasks,
     like&nbsp;climbing, jumping, leaping,&nbsp;swinging, flipping.</p>
   key: SWILEA
+  advantageGiven: true
+  advantageText: 'Roll with Advantage on Saves when performing athletic tasks, like climbing, jumping, leaping, swinging, flipping.'
+  advantageRolls:
+    - str
+    - dex
+    - con
   uses:
     value: 0
     max: 0
@@ -34,8 +40,6 @@ system:
     last: ''
   multiple: false
   isCustom: false
-  advantageGiven: false
-  advantageText: ''
   name: ''
 _key: '!items!ZyOI1yQbx2wY38m1'
 

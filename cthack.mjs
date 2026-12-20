@@ -1,11 +1,11 @@
 // Import Modules
-import { CTHACK } from "./module/config.mjs"
-import { SYSTEM_NAME, LOG_HEAD } from "./module/constants.mjs"
+import { ASCII, SYSTEM_NAME, LOG_HEAD } from "./module/constants.mjs"
 import { registerHandlebarsHelpers } from "./module/helpers.mjs"
-import { registerSystemSettings } from "./module/settings.mjs"
+import { registerSystemKeybindings, registerSystemSettings } from "./module/settings.mjs"
 import { CthackUtils } from "./module/utils.mjs"
 import { Macros } from "./module/macros.mjs"
 import { registerHooks } from "./module/hooks.mjs"
+import News from "./module/news.mjs"
 import { setupTextEnrichers } from "./module/enrichers.mjs"
 import { CombatCard } from "./module/chat/combat-card.mjs"
 
@@ -19,11 +19,9 @@ import * as models from "./module/data/_module.mjs"
 import * as applications from "./module/applications/_module.mjs"
 import * as documents from "./module/documents/_module.mjs"
 
-export default class FullsearchJournalSheet extends foundry.appv1.sheets.JournalSheet {}
-
 Hooks.once("init", function () {
   console.log(LOG_HEAD + "Initialization of Cthulhu Hack system")
-  console.log(CTHACK.ASCII)
+  console.log(ASCII)
 
   globalThis.cthack = game.system
   game.system.CONST = SYSTEM
@@ -49,7 +47,9 @@ Hooks.once("init", function () {
     CthackUtils.performSocketMesssage(data)
   })
 
-  CONFIG.CTHACK = CTHACK
+  // Labels of the saves and of the attributes, localized in the "setup" hook. Kept for the modules (Token Action HUD) : the system reads SYSTEM.
+  const getLabels = (entries) => Object.fromEntries(Object.values(entries).map(({ id, label }) => [id, label]))
+  CONFIG.CTHACK = { saves: getLabels(SYSTEM.SAVES), attributes: getLabels({ ...SYSTEM.RESOURCES, ...SYSTEM.DAMAGES }) }
 
   // Define custom Entity classes
   CONFIG.Actor.documentClass = documents.CtHackActor
@@ -78,50 +78,61 @@ Hooks.once("init", function () {
   CONFIG.Macro.compendiumBanner = "systems/cthack/ui/cthulhu-hack-banner.webp"
 
   // Register sheet application classes
+  // themes: null : pas de choix de thème dans la configuration des fiches, elles imposent le thème sombre (document-sheet-mixin.mjs)
   foundry.documents.collections.Actors.unregisterSheet("core", foundry.applications.sheets.ActorSheetV2)
   foundry.documents.collections.Actors.registerSheet(SYSTEM_NAME, applications.PersonnageSheet, {
     types: ["character"],
     label: "CTHACK.SheetClassCharacter",
     makeDefault: true,
+    themes: null,
   })
   foundry.documents.collections.Actors.registerSheet(SYSTEM_NAME, applications.AdversaireSheet, {
     types: ["opponent"],
     label: "CTHACK.SheetClassOpponent",
     makeDefault: true,
+    themes: null,
   })
 
   foundry.documents.collections.Items.unregisterSheet("core", foundry.appv1.sheets.ItemSheet)
   foundry.documents.collections.Items.registerSheet(SYSTEM_NAME, applications.CapaciteSheet, {
     types: ["ability"],
     makeDefault: true,
+    themes: null,
   })
   foundry.documents.collections.Items.registerSheet(SYSTEM_NAME, applications.ObjetSheet, {
     types: ["item"],
     makeDefault: true,
+    themes: null,
   })
   foundry.documents.collections.Items.registerSheet(SYSTEM_NAME, applications.ArmeSheet, {
     types: ["weapon"],
     makeDefault: true,
+    themes: null,
   })
   foundry.documents.collections.Items.registerSheet(SYSTEM_NAME, applications.MagieSheet, {
     types: ["magic"],
     makeDefault: true,
+    themes: null,
   })
   foundry.documents.collections.Items.registerSheet(SYSTEM_NAME, applications.ArchetypeSheet, {
     types: ["archetype"],
     makeDefault: true,
+    themes: null,
   })
   foundry.documents.collections.Items.registerSheet(SYSTEM_NAME, applications.AttaqueSheet, {
     types: ["attack"],
     makeDefault: true,
+    themes: null,
   })
   foundry.documents.collections.Items.registerSheet(SYSTEM_NAME, applications.AdversaireCapaciteSheet, {
     types: ["opponentAbility"],
     makeDefault: true,
+    themes: null,
   })
   foundry.documents.collections.Items.registerSheet(SYSTEM_NAME, applications.DefinitionSheet, {
     types: ["definition"],
     makeDefault: true,
+    themes: null,
   })
 
   // Dice system configuration
@@ -132,9 +143,11 @@ Hooks.once("init", function () {
 
   // Register System Settings
   registerSystemSettings()
+  registerSystemKeybindings()
 
   // Register Hooks
   registerHooks()
+  News.registerHooks()
 
   // Add a custom sidebar tab
   CONFIG.ui.sidebar.TABS.cthack = {
@@ -159,9 +172,6 @@ Hooks.once("init", function () {
   CONFIG.queries["cthack.updateCard"] = CombatCard._handleUpdateQuery
   // Queries : a player's roll against an opponent asks the active GM to use one of its attacks
   CONFIG.queries["cthack.useOpponentAction"] = documents.CtHackCombat._handleUseActionQuery
-
-  // Search
-  foundry.documents.collections.Journal.registerSheet(game.system.id, FullsearchJournalSheet, { makeDefault: false })
 
   console.log(LOG_HEAD + "Cthulhu Hack system initialized")
 })
@@ -208,6 +218,16 @@ Hooks.once("ready", function () {
   if (game.user.isGM) {
     game.system.applicationManager.render(true)
   }
+
+  // Release notes, for the GM after an update of the system
+  applications.ReleaseNotes.displayUnseen()
+
+  // News of the publisher, read online, for the GM
+  News.displayUnseen()
+
+  // Compact sheet left open by the user
+  const sheet = game.user.character?.sheet
+  if (sheet instanceof applications.PersonnageSheet) sheet.reopenCompact()
 
   console.log(LOG_HEAD + game.i18n.localize("CTHACK.Logs.ReadyEnd"))
 })

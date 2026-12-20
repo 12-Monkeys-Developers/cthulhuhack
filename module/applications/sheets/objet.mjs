@@ -21,7 +21,6 @@ export default class CtHackObjetSheet extends CtHackItemSheet {
     const context = await super._prepareContext()
     context.useSize = game.settings.get("cthack", "useSize")
     context.hasSizeUnequipped = this.document.system.hasSizeUnequipped()
-    context.hasDefaultImage = this.document.system.hasDefaultImage()
     return context
   }
 }

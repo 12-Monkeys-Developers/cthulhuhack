@@ -212,6 +212,11 @@
     font-size: var(--cthack-fs-sm);
   }
 
+  .card-multiplier {
+    font-size: var(--cthack-fs-md);
+    font-weight: bold;
+  }
+
   .card-formula {
     font-size: var(--cthack-fs-sm);
     color: var(--card-muted);
@@ -220,6 +225,13 @@
     .card-modifiers {
       color: var(--card-success-edge);
     }
+  }
+
+  // Cause d'un Désavantage
+  .card-reason {
+    font-size: var(--cthack-fs-sm);
+    color: var(--card-muted);
+    text-align: right;
   }
 
   // Détail du seuil
@@ -272,6 +284,13 @@
     background: var(--card-failure);
   }
 
+  // Critique : bandeau cerclé et en gras
+  .card-result.is-critical {
+    font-weight: bold;
+    outline: 1px solid currentColor;
+    outline-offset: -3px;
+  }
+
   .card-resource-lost {
     font-size: var(--cthack-fs-sm);
     text-align: center;
@@ -308,6 +327,20 @@
     &.riposte {
       border-color: var(--card-failure-edge);
     }
+  }
+
+  .card-choices {
+    display: flex;
+    gap: 6px;
+    button {
+      flex: 1;
+      min-width: 0;
+    }
+  }
+
+  .card-text {
+    margin: 0;
+    font-size: var(--cthack-fs-sm);
   }
 
   .card-no-damage {

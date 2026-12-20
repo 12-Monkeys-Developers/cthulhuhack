@@ -1,5 +1,4 @@
-import { ARRAY_DICE_VALUES, ABILITY_KEYS_RESERVED } from "./config.mjs"
-import { CTHACK } from "./config.mjs"
+import { SYSTEM } from "./config/system.mjs"
 import { LOG_HEAD } from "./constants.mjs"
 
 /**
@@ -22,17 +21,9 @@ export function formatDate(dt) {
   return date_string
 }
 
-/**
- * Check if the key of the ability is reserved by the standard abilities
- * @param {String} key
- */
-export function isAbilityKeyReserved(key) {
-  return ABILITY_KEYS_RESERVED.includes(key)
-}
-
 export class CthackUtils {
   static performSocketMesssage(sockmsg) {
-    if (CTHACK.debug) console.log(LOG_HEAD + ">>>>> MSG RECV", sockmsg)
+    if (SYSTEM.debug) console.log(LOG_HEAD + ">>>>> MSG RECV", sockmsg)
     switch (sockmsg.msg) {
       case "msg_use_fortune":
         return CthackUtils._handleMsgUseFortune(sockmsg.data)
@@ -84,6 +75,9 @@ export class CthackUtils {
     return opponent.itemTypes.attack.filter((a) => a.system.hasDamage)
   }
 
+  /**
+   * Shared Fortune pool (first edition): no longer sent since 7.0.0, still handled for clients not yet updated.
+   */
   static _handleMsgUseFortune(data) {
     game.settings.set("cthack", "FortuneValue", data.value)
   }
@@ -97,7 +91,7 @@ export class CthackUtils {
 
   // Used when a ressource is lost to find the next lower dice
   static findLowerDice(dice) {
-    let index = ARRAY_DICE_VALUES.indexOf(dice)
-    return ARRAY_DICE_VALUES[index - 1]
+    const values = Object.keys(SYSTEM.DICE_VALUES)
+    return values[values.indexOf(dice) - 1]
   }
 }

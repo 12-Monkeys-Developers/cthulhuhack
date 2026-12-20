@@ -1,6 +1,6 @@
 name: Inspiration
 type: ability
-img: icons/svg/item-bag.svg
+img: systems/cthack/ui/icons/team-idea.png
 system:
   locked: false
   key: inspiration
@@ -13,9 +13,7 @@ system:
   isCustom: true
   advantageGiven: false
   advantageText: ''
-  description: >-
-    <p>Une fois par session, vous pouvez effectuer une Sauvegarde en utilisant
-    le score de Sauvegarde d’un de vos alliés au lieu du vôtre.</p>
+  description: <p>Une fois par session, vous pouvez effectuer une <strong>Sauvegarde</strong> en utilisant le score de <strong>Sauvegarde</strong> d’un de vos alliés au lieu du vôtre.</p>
 effects: []
 folder: null
 ownership:

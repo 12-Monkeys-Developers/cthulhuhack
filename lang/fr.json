@@ -12,18 +12,103 @@
       "archetype": "Archétype",
       "attack": "Attaque",
       "opponentAbility": "Capacité adversaire",
-      "definition": "Définition"
+      "definition": "Condition"
     }
   },
 
   "CTHACK": {
-    "Weapon": {
+    "ItemData": {
       "FIELDS": {
-        "range": {
-          "label": "Portée"
+        "advantageGiven": {
+          "label": "Donne un avantage"
+        },
+        "advantageText": {
+          "label": "Description avantage"
+        },
+        "advantageRolls": {
+          "label": "Jets concernés"
+        },
+        "category": {
+          "label": "Type"
+        },
+        "armor": {
+          "label": "Points d'Armure"
+        },
+        "heavy": {
+          "label": "Armure lourde",
+          "hint": "Désavantage aux Sauvegardes de Dextérité si la Force est strictement inférieure à 15"
         }
       }
     },
+    "Weapon": {
+      "FIELDS": {
+        "advantageGiven": {
+          "label": "Donne un avantage"
+        },
+        "advantageText": {
+          "label": "Description avantage"
+        },
+        "advantageRolls": {
+          "label": "Jets concernés"
+        },
+        "range": {
+          "label": "Portée"
+        },
+        "category": {
+          "label": "Type"
+        },
+        "tool": {
+          "label": "Sert aussi d'outil"
+        }
+      }
+    },
+    "ItemCategory": {
+      "tool": "Outil",
+      "protection": "Protection",
+      "clothing": "Vêtement",
+      "accessory": "Accessoire"
+    },
+    "WeaponAttack": {
+      "noAttack": "Pas de jet d'attaque",
+      "noAttackHint": "L'arme ne se lance pas contre une cible : son d20 est retiré de la fiche de personnage",
+      "noAttackWarning": "« {name} » n'a pas de jet d'attaque.",
+      "jams": "S'enraye sur 20",
+      "jamsHint": "Un 20 au d20 de l'attaque baisse le dé de Matériel d'un niveau",
+      "noDamage": "Aucun dégât",
+      "noDamageShort": "Aucun",
+      "damage": "Dégâts",
+      "characterDice": "Dé armé du personnage",
+      "characterUnarmedDice": "Dé sans arme du personnage",
+      "levels": "Niveaux",
+      "bonus": "Bonus",
+      "maximum": "Dégâts maximum",
+      "maximumHint": "La plus haute valeur du dé, sans le lancer",
+      "doubled": "Dégâts doublés",
+      "doubledHint": "Attaque surprise : le dé et le bonus comptent double, et quadruple sur un critique",
+      "hit": "Toucher",
+      "armor": "Armure de la cible",
+      "armorNormal": "Armure normale",
+      "armorDouble": "Armure doublée",
+      "armorIgnore": "Armure ignorée",
+      "summaryDice": "Dégâts {value}",
+      "summaryLevel": "{value} niveau de dégâts",
+      "summaryLevels": "{value} niveaux de dégâts",
+      "summaryBonus": "{value} aux dégâts",
+      "summaryHit": "{value} au toucher"
+    },
+    "WeaponCategory": {
+      "ranged": "Arme à distance",
+      "melee": "Arme de contact",
+      "rangedMelee": "Arme à distance et de contact",
+      "misc": "Arme diverse",
+      "explosive": "Explosifs"
+    },
+    "ItemCategoryName": "Type",
+    "ArmorPoints": "Points d'Armure",
+    "ArmorPointsAbbr": "PA",
+    "ArmorBonus": "Bonus temporaire",
+    "ArmorName": "Armure",
+    "HeavyArmorDisadvantage": "Armure lourde : Désavantage en Dextérité (Force inférieure à 15)",
     "Magic": {
       "FIELDS": {
         "subtype": {
@@ -87,6 +172,21 @@
         }
       }
     },
+    "Duration": "Durée",
+    "DurationDieHint": "Lancé quand la condition est appliquée à un personnage : le résultat devient la durée",
+    "DurationRoll": "{name} : durée en {unit}",
+    "DisadvantageSaves": "Désavantage à",
+    "SaveReminder": "Rappel",
+    "SaveReminderHint": "Affiché dans la fenêtre des sauvegardes",
+    "DurationUnitName": "Unité de durée",
+    "DurationUnit": {
+      "moment": "moment",
+      "moments": "moments",
+      "minute": "minute",
+      "minutes": "minutes",
+      "hour": "heure",
+      "hours": "heures"
+    },
     "Definition": {
       "FIELDS": {
         "definitionType": {
@@ -97,14 +197,20 @@
         },
         "creationDate": {
           "label": "Date de création"
+        },
+        "advantageGiven": {
+          "label": "Donne un avantage"
+        },
+        "advantageText": {
+          "label": "Description avantage"
+        },
+        "advantageRolls": {
+          "label": "Jets concernés"
         }
       }
     },
     "Ability": {
       "FIELDS": {
-        "key": {
-          "label": "Clé"
-        },
         "uses": {
           "value": {
             "label": "Utilisations restantes"
@@ -122,14 +228,14 @@
         "multiple": {
           "label": "Multiple"
         },
-        "isCustom": {
-          "label": "Custom"
-        },
         "advantageGiven": {
           "label": "Donne un avantage"
         },
         "advantageText": {
           "label": "Description avantage"
+        },
+        "advantageRolls": {
+          "label": "Jets concernés"
         }
       }
     },
@@ -201,9 +307,8 @@
     "Notes": "Notes",
     "Condition": "Condition(s)",
     "Conditions": "Conditions",
-    "Items": "Equipement",
+    "Items": "Équipement",
     "Abilities": "Capacités",
-    "AbilitiesAndMagic": "Capacités & Magie",
     "Damage": "Dégâts",
     "DamageDice": "Dé(s) de Dégâts",
     "Type": "Type",
@@ -235,6 +340,12 @@
     "AbilityIsCustom": "Custom",
     "AbilitySettings": "Paramètres",
     "AbilityUses": "Utilisations",
+    "AbilityRemaining": "Restantes",
+    "AbilityOptions": "Options",
+    "AdvantagePlaceholder": "Sur quels tests ?",
+    "RangedAttack": "Attaque à distance",
+    "AdvantageAllSaves": "Toutes les sauvegardes",
+    "AdvantageAllResources": "Toutes les ressources",
     "AbilityAdvantageGiven": "Donne un avantage",
     "AbilityAdvantageText": "Description avantage",
 
@@ -246,6 +357,7 @@
 
     "DefinitionType": "Type",
     "DefinitionKey": "Clé",
+    "DefinitionKeyHint": "Identifiant qui relie la condition à ses effets automatiques. Son début choisit l'icône du token : OOA (hors jeu), TI (folie passagère) ou SK (choc)",
 
     "Formula": "Formule",
     "RollMode": "Type de jet",
@@ -274,7 +386,7 @@
     "ItemTypeAttack": "Attaque",
     "ItemTypeArchetype": "Archetype",
     "ItemTypeAbility": "Capacité",
-    "ItemTypeDefinition": "Définition",
+    "ItemTypeDefinition": "Condition",
     "ItemTypeMagic": "Magie",
     "ItemTypeOpponentAbility": "Capacité d'adversaire",
 
@@ -282,6 +394,18 @@
     "WealthStart": "Richesse de départ",
     "WealthStartSpecial": "Spécial",
     "PrimarySave": "Sauvegarde primaire",
+    "PrimarySaveHint": "Sauvegarde primaire : elle progresse plus facilement que les autres. Avantage au jet de progression entre deux scénarios, pas aux Sauvegardes en jeu.",
+    "Saves": "Sauvegardes",
+    "Resources": "Ressources",
+    "Fight": "Combat",
+    "EquipmentAndAbilities": "Équipement, Capacités et Magie",
+    "AttacksPerRound": "Attaques par round",
+    "OpponentHitDiceHint": "Changer les Dés de Vie recalcule les points de vie et le malus",
+    "OtherEquipment": "Autre équipement",
+    "Encumbrance": "Encombrement",
+    "HitPointsMax": "Points de Vie maximum",
+    "HitPointsAdd": "Ajouter 1 Point de Vie",
+    "HitPointsRemove": "Retirer 1 Point de Vie",
     "SecondarySave1": "Autre sauvegarde",
     "SecondarySave2": "Autre sauvegarde",
 
@@ -297,7 +421,6 @@
     "AddMagic": "Ajouter un sortilège ou un rituel",
     "AddAttack": "Ajouter une attaque",
     "AddOpponentAbility": "Ajouter une capacité d'adversaire",
-    "AddEquipment": "Clic gauche pour ajouter une arme, SHIFT + clic gauche pour ajouter un objet",
 
     "Attributes": "Attributs",
 
@@ -315,8 +438,8 @@
     "AdvantageHAR": "éviter les effets des poisons, de drogues ou de l'alcool",
 
     "Fortune": "Fortune",
-    "FortuneUse": "Dépenser",
-    "FortuneUseMessage": "Un jeton de Fortune a été dépensé par {name}.<br>Le total restant est de {total}.",
+    "Adrenaline1": "Jeton de Fortune 1",
+    "Adrenaline2": "Jeton de Fortune 2",
     "None": "---",
     "Empty": "",
     "NO": "Non",
@@ -324,7 +447,6 @@
 
     "ItemDiceName": "Dé de Matériel",
     "ItemSizeName": "Encombrement",
-    "EncumbranceCurrent": "Encombrement actuel",
     "EncumbranceMax": "Encombrement max",
     "ItemSizeEquipped": "Encombrement équipé",
     "ItemSizeUnequipped": "Encombrement non équipé",
@@ -342,12 +464,19 @@
     "OpponentArmor": "Points d'Armure",
     "OpponentArmorShort": "PA",
     "OpponentTouchMalus": "Malus au toucher",
+    "OpponentTouchMalusHint": "Malus au toucher : 5 devient -5. Écrivez +1 pour un bonus aux attaquants, très rare.",
     "OpponentTouchMalusShort": "Malus",
     "OpponentAttacks": "Attaques",
     "OpponentMagics": "Magie",
     "OpponentAbilities": "Capacités spéciales",
     "OpponentCombatTab": "Attaques, Capacités, Magie",
     "NbAttacks": "Nombre d'attaques",
+
+    "DefinitionType": {
+      "OutOfAction": "Hors jeu",
+      "TemporaryInsanity": "Folie passagère",
+      "Shock": "Choc"
+    },
 
     "OutOfAction": {
       "Dea": "Mort",
@@ -378,15 +507,22 @@
       "Div": "Frayeur",
       "Scr": "Hurlement"
     },
-    "ContextMenuEdit": "Editer",
+    "ContextMenuEquip": "Équiper",
+    "ContextMenuUnequip": "Déséquiper",
+    "ContextMenuEdit": "Modifier",
     "ContextMenuDelete": "Supprimer",
-    "ContextMenuUse": "Utiliser",
-    "ContextMenuResetUse": "Réinitialiser",
-    "ContextMenuIncreaseUse": "Augmenter",
-    "ContextMenuSendToChatAll": "Envoyer dans le chat pour tous",
-    "ContextMenuSendToChatGM": "Envoyer dans le chat pour le MJ",
+    "ContextMenuUse": "Dépenser une utilisation",
+    "ContextMenuResetUse": "Récupérer toutes les utilisations",
+    "ContextMenuIncreaseUse": "Récupérer une utilisation",
+    "ContextMenuSendToChatAll": "Envoyer dans le tchat",
+    "ContextMenuSendToChatGM": "Envoyer au MJ seulement",
     "Notifications": {
-      "AbilityHasAlready": "La capacité {abilityName} n'a pas la propriété multiple et est déjà présente."
+      "NoCharacter": "Aucun personnage ne vous est attribué : demandez au MJ de vous en attribuer un.",
+      "AbilityHasAlready": "La capacité {abilityName} n'a pas la propriété multiple et est déjà présente.",
+      "DurationInvalid": "La durée « {formula} » de « {name} » n'est pas une formule de dés valide.",
+      "ConditionHasAlready": "La condition « {name} » est déjà présente.",
+      "ItemUnsupported": "« {name} » ne peut pas être ajouté ici.",
+      "DropNeedsEditMode": "Passez la fiche en mode édition (interrupteur en haut à gauche) pour y déposer « {name} »."
     },
     "Logs": {
       "InitStart": "Initialisation du système Cthulhu Hack",
@@ -406,24 +542,56 @@
     },
     "Defense": {
       "title": "Utiliser une attaque",
-      "use": "Utiliser contre le personnage ciblé (il fait une Sauvegarde)",
+      "use": "Utiliser contre le personnage ciblé (il fait une Sauvegarde) ; sans cible, lancer les dégâts",
       "save": "Sauvegarde du personnage",
-      "advantagesTooltip": "Double désavantage - Désavantage - Normal - Avantage - Double avantage",
       "advantage": {
-        "++": "Double Avantage",
+        "++": "Double avantage",
         "+": "Avantage",
         "=": "Normal",
         "-": "Désavantage",
-        "--": "Double Désavantage"
+        "--": "Double désavantage"
       },
       "send": "Demander la Sauvegarde",
       "saveToMake": "Sauvegarde de {save} pour éviter l'attaque",
       "defend": "Se défendre",
-      "noTarget": "Ciblez le personnage attaqué.",
       "noToken": "{name} n'a pas de token sur la scène.",
+      "attackReceived": "Attaque subie",
+      "attackOf": "Attaque · {name}",
+      "strikeBackOf": "Attaque ratée, riposte de",
+      "targetedCharacter": "Personnage visé",
+      "victimSaves": "Fait une Sauvegarde pour éviter l'attaque",
+      "victimHurt": "Subit les dégâts de l'attaque choisie",
+      "failureDamage": "Si la Sauvegarde échoue, l'attaque inflige ses dégâts.",
+      "failureHitDice": "Si la Sauvegarde échoue, le personnage fait un jet de Dé de Vie.",
+      "advantagesHint": "Les désavantages du personnage (blessure, armure lourde) s'ajoutent à ce choix.",
+      "useAttack": "Utiliser {attack}",
       "attackNotFound": "L'Opposant ou son attaque est introuvable."
     },
+    "ArchetypeAbilities": {
+      "primary": "Capacité primaire",
+      "secondary": "Capacités secondaires",
+      "rule": "Le personnage reçoit la capacité primaire. Choisissez une capacité secondaire pour une campagne, deux pour un one-shot.",
+      "dropHere": "Déposez une capacité ici",
+      "remove": "Retirer",
+      "owned": "déjà possédée",
+      "skip": "Ne rien ajouter",
+      "add": "Ajouter les capacités",
+      "missing": "Capacité introuvable ou inaccessible",
+      "unavailable": "Des capacités de l'archétype « {name} » sont introuvables ou inaccessibles.",
+      "embedded": "« {name} » appartient à un acteur : déposez une capacité du monde ou d'un compendium."
+    },
+    "ExhaustedSpell": {
+      "title": "Sort épuisé",
+      "cast": "Sort épuisé : le lancer malgré tout",
+      "confirm": "Lancer « {spell} » alors que sa Sanité est épuisée ?",
+      "rule": "À réserver aux circonstances extrêmes, quand la survie du personnage est menacée : il subit aussitôt une Folie passagère, déterminée au hasard.",
+      "kind": "Sort lancé malgré l'épuisement",
+      "text": "{actor} pousse son esprit au-delà de ses limites et subit aussitôt une Folie passagère.",
+      "draw": "Tirer la Folie passagère",
+      "noTable": "La table des Folies passagères est introuvable dans les compendiums du système."
+    },
     "Card": {
+      "privateTo": "Privé, pour {names}",
       "attack": "Attaque",
       "attackNone": "Pas d'attaque",
       "attackArmed": "Armée",
@@ -441,14 +609,25 @@
       "hiddenMalus": "Malus de l'Opposant (caché)",
       "hiddenMalusHint": "Visible du MJ seul : le malus de l'Opposant est déduit du seuil sans être montré aux joueurs (réglage « Afficher le malus d'adversité »).",
       "awaitingPlayer": "Touché ! En attente des dégâts de {name}",
-      "awaitingGm": "{name} riposte : en attente du MJ",
+      "awaitingGm": "Réponse de {name} : en attente du MJ",
       "rollDamage": "Lancer les dégâts",
       "chooseAttack": "Choisir l'attaque",
+      "otherAction": "Autre action",
+      "otherActionHint": "Déplacement, sortilège… L'attaque de l'Opposant est utilisée, sans dégâts.",
+      "otherActionDone": "{name} fait autre chose : déplacement, sortilège…",
+      "noRiposte": "Pas de riposte",
+      "noRiposteHint": "L'Opposant se réserve : son attaque lui est rendue dans le suivi de combat.",
+      "noRiposteDone": "{name} ne riposte pas",
+      "jammed": "L'arme s'enraye",
+      "criticalDamage": "Critique : dégâts doublés, avant l'armure",
+      "doubledDamage": "Dégâts doublés, avant l'armure",
+      "criticalDoubledDamage": "Critique et dégâts doublés : dégâts quadruplés, avant l'armure",
       "noDamage": "Aucun dégât à lancer.",
       "fixedDamage": "Dégâts fixes",
       "damageDice": "Dés de dégâts",
       "realDamage": "Dégâts réels (armure déduite)",
       "takesDamage": "{name} subit les dégâts",
+      "armorAbsorbs": "L'armure de {name} absorbe tous les dégâts",
       "applyDamage": "Appliquer {value} dégâts à {name}",
       "applied": "Dégâts appliqués",
       "appliedHp": "(PV {before} → {after})",
@@ -472,17 +651,32 @@
       "sanity": "Jet de sanité",
       "roll": "Lancer",
       "adversite": "Adversité",
-      "malus": "Malus",
+      "value": "Valeur",
+      "showDamage": "Afficher les dégâts",
+      "die": "Dé",
+      "visibiliteCourt": "Visibilité",
+      "hintNormal": "Lance {dice}.",
+      "hintLowest": "Lance {dice} et garde le plus bas.",
+      "hintHighest": "Lance {dice} et garde le plus haut.",
+      "hintThreshold": "Réussite à {threshold} ou moins.",
+      "hintLower": "Sur 1 ou 2, le dé baisse au {dice}.",
+      "hintExhausted": "Sur 1 ou 2, le dé est épuisé.",
+      "disadvantageReason": "{label} : {reason}",
+      "reasonHeavyArmor": "Armure lourde (Force inférieure à 15)",
+      "reasonGM": "demandé par le MJ",
       "avantagesDesavantages": "Avantages et désavantages",
       "normal": "Normal",
       "avantage": "Avec avantage",
       "desavantage": "Avec désavantage",
       "doubleAvantage": "Avec double avantage",
       "doubleDesavantage": "Avec double désavantage",
-      "visibilite": "Visibilité du lancer",
       "success": "Réussite",
       "failure": "Echec",
+      "criticalSuccess": "Réussite critique",
+      "criticalFailure": "Échec critique",
       "resourceLost": "Ressource perdue",
+      "sanityLost": "Santé mentale perdue",
+      "armorLost": "Points d'Armure perdus",
       "displayArmor": "{targetName} a une armure de {targetArmor}. Dégâts réels : {realDamage}"
     },
     "Character": {
@@ -521,41 +715,15 @@
     "Warning": {
       "noResource": "Vous n'avez plus de ressource {ressource}"
     },
-    "StandardAbilities": {
-      "SWILEA": {
-        "label": "Agile"
-      },
-      "STA": {
-        "label": "Artiste"
-      },
-      "ANIHAN": {
-        "label": "Dressage"
-      },
-      "IND": {
-        "label": "Indomptable"
-      },
-      "MEC": {
-        "label": "Mécanicien"
-      },
-      "IROMIN": {
-        "label": "Mental d'acier"
-      },
-      "RIP": {
-        "label": "Musclé"
-      },
-      "LEG": {
-        "label": "Prestidigitation"
-      },
-      "SELPRE": {
-        "label": "Sens du danger"
-      },
-      "HAR": {
-        "label": "Vigoureux"
-      }
+    "CompactSheet": {
+      "EmptyEquipment": "Les poches vides, pour l'instant.",
+      "EmptyAbilities": "Aucune capacité ni magie.",
+      "EmptyConditions": "Sain de corps et d'esprit… pour l'instant.",
+      "Rolls": "Sauvegardes, ressources et dégâts",
+      "Abilities": "Capacités et magie"
     },
     "Manager": {
       "Title": "Statut des joueurs",
-      "Adrenaline": "Adrénaline",
       "Fortune": "Fortune",
       "Player": "Joueur",
       "Character": "Personnage",
@@ -571,7 +739,19 @@
       "sanity": "Santé mentale",
       "hitPoints": "Points de Vie",
       "hitDice": "Dé de Vie",
-      "wealthDice": "Richesse"
+      "wealthDice": "Richesse",
+      "NoCharacter": "Aucun personnage lié",
+      "OpenSheet": "Double-clic : ouvrir la fiche",
+      "ToCompact": "Affichage compact",
+      "ToNormal": "Affichage normal",
+      "ToggleFortune": "Un clic : donner le jeton au MJ, ou le rendre au joueur",
+      "Details": "Équipement, capacités, magie et conditions",
+      "Weapons": "Armes",
+      "Objects": "Objets",
+      "RemoveCondition": "Retirer la condition",
+      "RemoveConditionConfirm": "Retirer la condition « {name} » ?",
+      "ItemAdded": "« {name} » ajouté à {actor}",
+      "Keybinding": "Afficher ou masquer le statut des joueurs"
     },
     "Sidebar": {
       "title": "Cthulhu Hack",
@@ -584,7 +764,19 @@
       "gmManager": "Gestionnaire de joueurs",
       "gmManagerTooltip": "Ouvre le gestionnaire de joueurs",
       "search": "Recherche",
-      "searchTooltip": "Ouvre la fenêtre de recherche"
+      "searchTooltip": "Ouvre la fenêtre de recherche",
+      "releaseNotesTooltip": "Ouvre les nouveautés des versions du système"
+    },
+    "News": {
+      "Alias": "Nouvelles des XII Singes"
+    },
+    "ReleaseNotes": {
+      "Title": "Notes de version",
+      "Heading": "Quoi de neuf ?",
+      "Version": "Version {version}",
+      "Empty": "Aucune note de version disponible.",
+      "Hide": "Ne plus afficher les notes de ces versions",
+      "HideHint": "La fenêtre se rouvrira à la prochaine mise à jour du système, avec ses seules nouveautés."
     },
     "Combat": {
       "Drag": "Glisser pour réordonner",
@@ -602,12 +794,12 @@
   },
 
   "SETTINGS": {
-    "FortuneAvailableName": "Option Fortune",
-    "FortuneAvailableHint": "Active la gestion des jetons de Fortune (V1)",
+    "FortuneAvailableName": "Réserve de Fortune commune (1re édition)",
+    "FortuneAvailableHint": "Réglage de la 1re édition, conservé masqué pour les mondes existants",
     "FortuneValueName": "Nb jetons Fortune",
     "FortuneValueHint": "Nombre de jetons Fortune restant",
-    "AdrenalineName": "Option Adrenaline",
-    "AdrenalineHint": "Active la gestion de l'adrénaline (V1) ou de la fortune (V2)",
+    "AdrenalineName": "Option Fortune",
+    "AdrenalineHint": "Ajoute les deux jetons de Fortune de chaque personnage",
     "WealthName": "Richesse",
     "WealthHint": "Choisissez comment est gérée la richesse",
     "WealthNone": "Pas de gestion de la richesse",
@@ -621,15 +813,15 @@
     "HealthDisplayHd": "Afficher les dés de vie",
     "HealthDisplayBoth": "Afficher les points et les dés de vie",
     "MiscellaneousResourceName": "Ressource diverse",
-    "MiscellaneousResourceHint": "Permet de gérer une ressource supplémentaire",
+    "MiscellaneousResourceHint": "Nom d'une ressource supplémentaire, par exemple Respect ou Relations. Laissez vide pour ne pas l'utiliser.",
     "RevisedName": "Cthulhu Hack Réédition",
-    "RevisedHint": "Active les règles de la réédition de Cthulhu Hack",
-    "displayOpponentMalus": "Afficher le malus d'adversité (Version Réédition)",
+    "RevisedHint": "Réglage conservé masqué pour les mondes existants : les règles de la réédition s'appliquent toujours",
+    "displayOpponentMalus": "Afficher le malus d'adversité",
     "displayOpponentMalusHint": "Affiche aux joueurs le malus de l'Opposant ciblé. Désactivé, le malus s'applique toujours, mais seul le MJ le voit.",
     "simultaneousDamage": "Dégâts simultanés",
     "simultaneousDamageHint": "Après une attaque réussie contre un Opposant ciblé, lance aussitôt les dégâts du personnage, armés ou sans arme selon l'attaque déclarée dans la fenêtre de jet. Désactivé, le joueur les lance depuis la carte. En cas d'échec, le MJ choisit toujours l'attaque de l'Opposant depuis la carte.",
-    "UseSizeName": "Utiliser l'option d'encombrement (Section 13)",
-    "UseSizeHint": "Active la gestion de l'encombrement des armes et des objets (cf. module Section 13)"
+    "UseSizeName": "Utiliser l'option d'encombrement",
+    "UseSizeHint": "Active la gestion de l'encombrement des armes et objets, utilisée avec le module Section 13"
   },
 
   "CHAT": {
@@ -655,6 +847,9 @@
     "MultipleTokensSelected": "Vous avez sélectionné plusieurs tokens.",
     "NoTokenSelected": "Aucun token n'est sélectionné ou le joueur n'a pas de personnage attribué.",
     "ObjectNotInInventory": "L'objet {itemName} n'est pas dans l'inventaire de {actorName}.",
+    "UnknownObjectNotInInventory": "L'objet de cette macro n'est pas dans l'inventaire de {actorName}.",
+    "ItemWithoutActor": "« {itemName} » n'appartient à aucun personnage : déposez-le depuis la fiche de son propriétaire.",
+    "DamageAtZero": "{damageName} : aucun dégât à lancer, la valeur est à 0.",
     "ObjectWithoutResource": "L'objet {itemName} n'est pas un objet à ressource.",
     "ObjectEmptyResource": "L'objet {itemName} n'a plus de ressources.",
     "AttackNotFound": "{opponentName} n'a pas l'attaque {itemName}.",
@@ -677,18 +872,18 @@
   "SEARCHTOOL": {
     "WindowTitle": "Rechercher",
     "ButtonSearch": "Rechercher",
-    "ButtonCancel": "Annuler",
     "DialogTitle": "Recherche de texte dans les Journaux, Personnages et Objets",
     "DialogInput": "Texte à rechercher :",
     "ChatIntro": "Résultat de la recherche",
     "ChatText": "Texte recherché : ",
+    "OwnedItems": "Objets des personnages et adversaires",
     "NoResults": "Aucun résultat",
     "TooManyResults": "Plus de 20 résultats, affinez votre recherche.",
     "HighlightButton": "Surligner on/off",
     "HighlightTooltip": "Basculer le surlignage du texte recherché dans les documents",
-    "HighlightedButton": "Surligner Off",
+    "HighlightedButton": "Ne plus surligner",
     "HighlightedTooltip": "Ne plus surligner le texte recherché dans les documents",
-    "UnhighlightedButton": "Surligner On",
+    "UnhighlightedButton": "Surligner le texte",
     "UnhighlightedTooltip": "Surligner le texte recherché dans les documents"
   }
 }

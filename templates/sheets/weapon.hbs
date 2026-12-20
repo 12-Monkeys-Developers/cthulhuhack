@@ -1,108 +1,117 @@
 {{!log "Cthulhu Hack | weapon" this}}
-<section class="weapon-section">    
-        <div class="item-header">
-            <input name="name" type="text" value="{{item.name}}"{{#if locked}} disabled{{/if}} />
-            <div class="item-header-row">                     
-                {{#if unlocked}}
-                    <div class="item-image">
-                        <img class="editable-image" data-action="editImage" data-uuid="{{item.uuid}}" src="{{item.img}}" data-edit="img" data-tooltip="{{localize 'TOOLTIPS.SelectImage'}}" />
-                    </div>
-                    <div class="form-group material edit">
-                        <label>{{localize "CTHACK.Material"}}</label>
-                        <div class="form-fields">
-                            <select class="select-dice-material" name="system.dice">
-                                {{selectOptions diceValues selected=system.dice blank="CTHACK.None" localize=true}}
-                            </select>
-                         </div>
-                    </div>
-                {{else}}
-                    <div class="item-image">
-                        {{#unless hasDefaultImage}}
-                            <img src="{{item.img}}" />
-                        {{/unless}}
-                    </div>
-                    {{#if item.system.hasMaterialDice}}
-                        <div class="form-group material play">
-                            <label>{{localize "CTHACK.Material"}}</label>
-                            <div class="form-fields">
-                                {{#if item.system.isDice}}
-                                    <img {{{getDiceImg item.system.dice}}} class="item-dice-select" data-tooltip="{{item.system.dice}}"/>
-                                {{else}}
-                                    <div>{{item.system.dice}}</div>
-                                {{/if}}
-                            </div>
-                        </div>
-                    {{/if}}
-                {{/if}}
-            </div>
-        </div>
- 
-        {{#if useSize}}
-            {{#if unlocked}}
-                <div class="item-properties grid-2">
-                    <div class="item-size">
-                        <label>{{localize "CTHACK.ItemSizeEquipped"}}</label>
-                        {{formInput systemFields.size.fields.equipped name="system.size.equipped" value=systemSource.size.equipped localize=true disabled=locked}}
-                        <label>{{localize "CTHACK.ItemSizeUnequipped"}}</label>
-                        {{formInput systemFields.size.fields.unequipped name="system.size.unequipped" value=systemSource.size.unequipped localize=true disabled=locked}}
-                        <label>{{localize "CTHACK.Status"}}</label>
-                        {{formInput systemFields.size.fields.status name="system.size.status" value=systemSource.size.status localize=true disabled=locked}}
-                    </div>            
-                    <div class="item-range">
-                        <label>{{localize "CTHACK.ItemRangeName"}}</label>
-                        {{formInput systemFields.range name="system.range" value=systemSource.range localize=true blank="CTHACK.None" classes="select-range" disabled=locked}}
-                    </div>
-                </div>
-            {{else}}
-                <div class="item-properties grid-2 readonly">
-                    <div class="item-size">
-                        <label>{{localize "CTHACK.ItemSizeName"}}</label>
-                        <div>
-                            <span data-tooltip="{{localize "CTHACK.Equipped"}}">{{system.size.equipped}}</span>
-                            {{#if hasSizeUnequipped }}
-                                <span data-tooltip="{{localize "CTHACK.Unequipped"}}">({{system.size.unequipped}})</span>
-                            {{/if}}
-                            {{#if (eq system.size.status "equipped")}}
-                                <i class="fa-solid fa-user-shield" data-tooltip="{{localize "CTHACK.Status"}} {{localize "CTHACK.Equipped"}}"></i>
-                            {{else if (eq system.size.status "unequipped")}}
-                                <i class="fa-solid fa-suitcase" data-tooltip="{{localize "CTHACK.Status"}} {{localize "CTHACK.Unequipped"}}"></i>
-                            {{else if (eq system.size.status "home")}}
-                                <i class="fa-solid fa-house" data-tooltip="{{localize "CTHACK.Status"}} {{localize "CTHACK.Home"}}"></i>
-                            {{/if}}
-                        </div>
-                    </div>            
-                    <div class="item-range">
-                        <label>{{localize "CTHACK.ItemRangeName"}}</label>
-                        {{getRangeLabel system.range}}
-                    </div>
-                </div>
-            {{/if}}
+<section class="item-sheet weapon-section">
+  {{#> cthack.item-header}}
+    {{#if unlocked}}
+      <label class="sheet-stat">
+        <span class="sheet-stat-label">{{localize "CTHACK.Material"}}</span>
+        <select class="sheet-stat-select" name="system.dice">
+          {{selectOptions diceValues selected=system.dice blank="CTHACK.None" localize=true}}
+        </select>
+      </label>
+    {{else if system.hasMaterialDice}}
+      <div class="sheet-stat">
+        <span class="sheet-stat-label">{{localize "CTHACK.Material"}}</span>
+        {{#if system.isDice}}
+          <img {{{getDiceImg system.dice}}} class="sheet-stat-dice" alt="{{system.dice}}" data-tooltip="{{system.dice}}" />
         {{else}}
-            <div class="item-properties grid-1">
-                <div class="item-range">
-                    <label>{{localize "CTHACK.ItemRangeName"}}</label>
-                    {{formInput systemFields.range name="system.range" value=systemSource.range localize=true blank="CTHACK.None" classes="select-range" disabled=locked}}
-                </div>
-            </div>
+          <span class="sheet-stat-value">{{system.dice}}</span>
         {{/if}}
-        
-        <div class="item-description">
-            {{#if unlocked}}
-                <fieldset>
-                    <legend>{{localize "CTHACK.Description"}}</legend>
-                    <div class="description-content">
-                        {{formInput systemFields.description enriched=enrichedDescription value=system.description name="system.description" toggled=true}}
-                    </div>
-                </fieldset>
-            {{else}}
-                {{#if system.hasDescription}}
-                    <fieldset>
-                        <legend>{{localize "CTHACK.Description"}}</legend>
-                        <div class="description-content">
-                            {{formInput systemFields.description enriched=enrichedDescription value=system.description name="system.description" toggled=true}}
-                        </div>
-                    </fieldset>
-                {{/if}}
-            {{/if}}
+      </div>
+    {{/if}}
+  {{/cthack.item-header}}
+
+  <div class="sheet-props">
+    {{> cthack.item-size}}
+
+    {{#if unlocked}}
+      <div class="sheet-row">
+        <span class="sheet-label">{{localize "CTHACK.ItemRangeName"}}</span>
+        <div class="sheet-value">
+          {{formInput systemFields.range name="system.range" value=systemSource.range localize=true blank="CTHACK.None" classes="sheet-field" aria=(object label=(localize "CTHACK.ItemRangeName"))}}
         </div>
+      </div>
+    {{else if system.hasRange}}
+      <div class="sheet-row">
+        <span class="sheet-label">{{localize "CTHACK.ItemRangeName"}}</span>
+        <div class="sheet-value">{{getRangeLabel system.range}}</div>
+      </div>
+    {{/if}}
+
+    {{#if unlocked}}
+      <div class="sheet-row">
+        <span class="sheet-label">{{localize "CTHACK.ItemCategoryName"}}</span>
+        <div class="sheet-value">
+          {{formInput systemFields.category value=systemSource.category name="system.category" localize=true blank="CTHACK.None" classes="sheet-field" aria=(object label=(localize "CTHACK.ItemCategoryName"))}}
+          <label class="sheet-inline">
+            {{formInput systemFields.tool value=systemSource.tool name="system.tool"}}
+            {{localize "CTHACK.Weapon.FIELDS.tool.label"}}
+          </label>
+        </div>
+      </div>
+    {{else if system.hasCategory}}
+      <div class="sheet-row">
+        <span class="sheet-label">{{localize "CTHACK.ItemCategoryName"}}</span>
+        <div class="sheet-value">{{system.categoryLabel}}</div>
+      </div>
+    {{/if}}
+
+    {{#if unlocked}}
+      <div class="sheet-row">
+        <span class="sheet-label">{{localize "CTHACK.WeaponAttack.damage"}}</span>
+        <div class="sheet-value">
+          <select class="sheet-field" name="system.damage.dice" aria-label="{{localize 'CTHACK.WeaponAttack.damage'}}">
+            {{selectOptions weaponDamageChoices selected=systemSource.damage.dice localize=true}}
+          </select>
+          {{#if system.usesCharacterDice}}
+            <label class="sheet-inline">
+              {{localize "CTHACK.WeaponAttack.levels"}}
+              {{formInput systemFields.damage.fields.levels name="system.damage.levels" value=systemSource.damage.levels classes="sheet-field"}}
+            </label>
+          {{/if}}
+          <label class="sheet-inline">
+            {{localize "CTHACK.WeaponAttack.bonus"}}
+            {{formInput systemFields.damage.fields.bonus name="system.damage.bonus" value=systemSource.damage.bonus classes="sheet-field"}}
+          </label>
+          <label class="sheet-inline" data-tooltip="{{localize 'CTHACK.WeaponAttack.maximumHint'}}">
+            {{formInput systemFields.damage.fields.maximum name="system.damage.maximum" value=systemSource.damage.maximum}}
+            {{localize "CTHACK.WeaponAttack.maximum"}}
+          </label>
+        </div>
+      </div>
+      <div class="sheet-row">
+        <span class="sheet-label">{{localize "CTHACK.WeaponAttack.hit"}}</span>
+        <div class="sheet-value">
+          {{formInput systemFields.hitModifier name="system.hitModifier" value=systemSource.hitModifier classes="sheet-field" aria=(object label=(localize "CTHACK.WeaponAttack.hit"))}}
+        </div>
+      </div>
+      <div class="sheet-row">
+        <span class="sheet-label">{{localize "CTHACK.WeaponAttack.armor"}}</span>
+        <div class="sheet-value">
+          {{formInput systemFields.damage.fields.armorEffect name="system.damage.armorEffect" value=systemSource.damage.armorEffect localize=true classes="sheet-field" aria=(object label=(localize "CTHACK.WeaponAttack.armor"))}}
+        </div>
+      </div>
+      <div class="sheet-row">
+        <span class="sheet-label">{{localize "CTHACK.Card.attack"}}</span>
+        <div class="sheet-value">
+          <label class="sheet-inline" data-tooltip="{{localize 'CTHACK.WeaponAttack.noAttackHint'}}">
+            {{formInput systemFields.noAttack name="system.noAttack" value=systemSource.noAttack}}
+            {{localize "CTHACK.WeaponAttack.noAttack"}}
+          </label>
+          <label class="sheet-inline" data-tooltip="{{localize 'CTHACK.WeaponAttack.jamsHint'}}">
+            {{formInput systemFields.jams name="system.jams" value=systemSource.jams}}
+            {{localize "CTHACK.WeaponAttack.jams"}}
+          </label>
+        </div>
+      </div>
+    {{else if system.attackLabel}}
+      <div class="sheet-row">
+        <span class="sheet-label">{{localize "CTHACK.Card.attack"}}</span>
+        <div class="sheet-value">{{system.attackLabel}}</div>
+      </div>
+    {{/if}}
+
+    {{> cthack.item-advantage}}
+  </div>
+
+  {{> cthack.item-description}}
 </section>

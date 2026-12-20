@@ -1,6 +1,6 @@
 name: Jauger l'ennemi amélioré
 type: ability
-img: icons/svg/item-bag.svg
+img: systems/cthack/ui/icons/on-sight.png
 system:
   locked: true
   key: jauger-l'ennemi-ameliore
@@ -13,12 +13,7 @@ system:
   isCustom: true
   advantageGiven: false
   advantageText: ''
-  description: >-
-    <p><em>Nécessite d’avoir la Capacité spéciale « Jauger l’ennemi ».</em> <br
-    />Le personnage peut effectuer une <strong>Sauvegarde de Sagesse</strong>.
-    En cas de succès il détermine le nombre de Points de Vie actuels de son
-    adversaire. <br />En cas d’échec il a un <strong>Désavantage</strong> à son
-    prochain test de Sauvegarde.</p>
+  description: <p><em>Nécessite d’avoir la Capacité spéciale « Jauger l’ennemi ».</em> <br />Le personnage peut effectuer une <strong>Sauvegarde de Sagesse</strong>. En cas de succès il détermine le nombre de <strong>Points de Vie</strong> actuels de son adversaire. <br />En cas d’échec il a un <strong>Désavantage</strong> à son prochain test de <strong>Sauvegarde</strong>.</p>
 effects: []
 folder: null
 ownership:

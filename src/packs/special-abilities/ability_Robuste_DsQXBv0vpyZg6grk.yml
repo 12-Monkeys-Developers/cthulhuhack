@@ -21,13 +21,7 @@ ownership:
 system:
   htmlFields:
     - description
-  description: >-
-    <p>Le personnage b&eacute;n&eacute;ficie d&rsquo;une protection naturelle
-    dans les combats de m&ecirc;l&eacute;e, r&eacute;duisant les
-    d&eacute;g&acirc;ts des armes de m&ecirc;l&eacute;e contre lui d&rsquo;1
-    point (ou d&rsquo;un niveau si vous jetez les d&eacute;s pour les
-    d&eacute;g&acirc;ts). Vous pouvez choisir cette Capacit&eacute;
-    sp&eacute;ciale plusieurs fois.</p>
+  description: <p>Le personnage bénéficie d’une protection naturelle dans les combats de mêlée, réduisant les dégâts des armes de mêlée contre lui de 1 point. Vous pouvez choisir cette Capacité spéciale plusieurs fois.</p>
   key: ROB
   uses:
     value: 0

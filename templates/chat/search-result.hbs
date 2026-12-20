@@ -1,44 +1,60 @@
-<div class="cthack search-chat {{cssClass}}">
-  {{!log "search-chat" this}}
-  <h3>{{localize "SEARCHTOOL.ChatIntro"}}</h3>
-  <div class="motif">{{localize "SEARCHTOOL.ChatText"}}{{searchPattern}}</div>
-  <div class="btn-highlight">
-    <button id="highlight" data-tooltip="SEARCHTOOL.{{#if highlighted}}HighlightedTooltip{{else}}UnhighlightedTooltip{{/if}}">{{#if highlighted}}{{localize "SEARCHTOOL.HighlightedButton"}}{{else}}{{localize "SEARCHTOOL.UnhighlightedButton"}}{{/if}}</button>
-  </div>
-  {{#if hasresults}}
-    {{#if tooMuchResults}}
-      {{localize "SEARCHTOOL.TooManyResults"}}
-    {{else}}
-      {{#if pageresults}}
+<article class="cthack-card search-chat">
+  <header class="card-header">
+    <i class="search-icon fa-solid fa-magnifying-glass" inert></i>
+    <div class="card-title">
+      <span class="card-kind">{{localize "SEARCHTOOL.ChatIntro"}}</span>
+      <span class="card-label">{{searchPattern}}</span>
+    </div>
+    {{#if hasresults}}<span class="search-count">{{hasresults}}</span>{{/if}}
+  </header>
+
+  {{#if tooMuchResults}}
+    <p class="search-empty">{{localize "SEARCHTOOL.TooManyResults"}}</p>
+  {{else if hasresults}}
+    {{#if pageresults}}
+      <section class="search-section">
         <h4>{{localize "DOCUMENT.JournalEntryPages"}}</h4>
-        <div>
-          {{#each pageResultCollection as |journal|}}
-            <div class="journal">{{journal.journalName}}<br />
-              {{#each journal.pages as |page|}}
-                <div class="result">@UUID[JournalEntry.{{journal.journalId}}.JournalEntryPage.{{page.pageId}}]</div>                
-              {{/each}}
-            </div>
-          {{/each}}
-        </div>
-      {{/if}}
-      {{#if actorresults}}
+        {{#each pageResultCollection as |journal|}}
+          <div class="search-group">{{journal.journalName}}</div>
+          <ul>
+            {{#each journal.pages as |page|}}<li>@UUID[JournalEntry.{{journal.journalId}}.JournalEntryPage.{{page.pageId}}]</li>{{/each}}
+          </ul>
+        {{/each}}
+      </section>
+    {{/if}}
+    {{#if actorresults}}
+      <section class="search-section">
         <h4>{{localize "DOCUMENT.Actors"}}</h4>
-        <div>
-          {{#each actorResultCollection as |id|}}
-            <div class="result">@UUID[Actor.{{id}}]</div>
-          {{/each}}
-        </div>
-      {{/if}}
-      {{#if itemresults}}
+        <ul>
+          {{#each actorResultCollection as |id|}}<li>@UUID[Actor.{{id}}]</li>{{/each}}
+        </ul>
+      </section>
+    {{/if}}
+    {{#if itemresults}}
+      <section class="search-section">
         <h4>{{localize "DOCUMENT.Items"}}</h4>
-        <div>
-          {{#each itemResultCollection as |id|}}
-            <div class="result">@UUID[Item.{{id}}]</div>
-          {{/each}}
-        </div>
-      {{/if}}
+        <ul>
+          {{#each itemResultCollection as |id|}}<li>@UUID[Item.{{id}}]</li>{{/each}}
+        </ul>
+      </section>
+    {{/if}}
+    {{#if owneditemresults}}
+      <section class="search-section">
+        <h4>{{localize "SEARCHTOOL.OwnedItems"}}</h4>
+        {{#each ownedItemResultCollection as |owner|}}
+          <div class="search-group">{{owner.name}}</div>
+          <ul>
+            {{#each owner.items as |uuid|}}<li>@UUID[{{uuid}}]</li>{{/each}}
+          </ul>
+        {{/each}}
+      </section>
     {{/if}}
   {{else}}
-    {{localize "SEARCHTOOL.NoResults"}}
+    <p class="search-empty">{{localize "SEARCHTOOL.NoResults"}}</p>
   {{/if}}
-</div>
+
+  {{#if hasresults}}
+    {{!-- Libellé et infobulle posés à l'affichage du message, selon le surlignage en cours (SearchChat.activateHighlightButton) --}}
+    <button type="button" class="search-highlight"></button>
+  {{/if}}
+</article>

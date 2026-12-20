@@ -1,0 +1,168 @@
+_id: k5ZiVMs2PhbfZSoz
+name: Prédateur mineur
+type: opponent
+img: icons/svg/mystery-man.svg
+system:
+  description: >-
+    <p>Les prédateurs mineurs sont des animaux de type chien ou loup. Ils sont
+    féroces et peuvent être dressés pour attaquer une cible précise sur un ordre
+    simple.</p>
+  shortDescription: ''
+  locked: false
+  hitDice: 2
+  armor: 0
+  malus: -1
+  hp:
+    value: 10
+    min: 0
+    max: 10
+items:
+  - _id: BOotl9uCrr0vMb4S
+    name: Morsure
+    type: attack
+    img: icons/creatures/abilities/fangs-teeth-bite.webp
+    system:
+      description: ''
+      locked: true
+      nb: 1
+      damage: 3
+      damageDice: '0'
+    effects: []
+    folder: null
+    sort: 100000
+    ownership:
+      default: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '14.371'
+      systemId: cthack
+      systemVersion: 7.0.0
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!actors.items!k5ZiVMs2PhbfZSoz.BOotl9uCrr0vMb4S'
+  - _id: U6J5FKdUyFQ3bnkr
+    name: Hémorragie
+    type: opponentAbility
+    img: icons/skills/wounds/blood-drip-droplet-red.webp
+    system:
+      description: '<p>Si la Morsure blesse un personnage, lancez un [[/r 1d6]]{d6} et placez-le sur la table en tant que Compteur. Chaque fois que le personnage blessé agit, il perd 1 <strong>Point de Vie</strong> et baisse le Compteur d’un point. Lorsque le Compteur est à 0, l’effet cesse.</p>'
+      locked: true
+      uses:
+        value: 0
+        max: 0
+        per: Permanent
+        last: ''
+    effects: []
+    folder: null
+    sort: 200000
+    ownership:
+      default: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '14.371'
+      systemId: cthack
+      systemVersion: 7.0.0
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!actors.items!k5ZiVMs2PhbfZSoz.U6J5FKdUyFQ3bnkr'
+effects: []
+prototypeToken:
+  flags: {}
+  name: Prédateur mineur
+  displayName: 0
+  width: 1
+  height: 1
+  lockRotation: false
+  rotation: 0
+  actorLink: false
+  disposition: -1
+  displayBars: 0
+  bar1:
+    attribute: hp
+  bar2:
+    attribute: null
+  randomImg: false
+  light:
+    dim: 0
+    bright: 0
+    angle: 360
+    alpha: 1
+    animation:
+      speed: 5
+      intensity: 5
+      type: null
+      reverse: false
+    coloration: 1
+    attenuation: 0.5
+    luminosity: 0.5
+    saturation: 0
+    contrast: 0
+    shadows: 0
+    darkness:
+      min: 0
+      max: 1
+    negative: false
+    priority: 0
+    color: null
+  texture:
+    src: icons/svg/mystery-man.svg
+    tint: '#ffffff'
+    scaleX: 1
+    scaleY: 1
+    offsetX: 0
+    offsetY: 0
+    rotation: 0
+    anchorX: 0.5
+    anchorY: 0.5
+    fit: contain
+    alphaThreshold: 0.75
+  sight:
+    angle: 360
+    enabled: false
+    range: 0
+    brightness: 1
+    visionMode: basic
+    attenuation: 0.1
+    saturation: 0
+    contrast: 0
+    color: null
+  appendNumber: false
+  prependAdjective: false
+  alpha: 1
+  detectionModes: []
+  hexagonalShape: 0
+  occludable:
+    radius: 0
+  ring:
+    enabled: false
+    colors:
+      ring: null
+      background: null
+    effects: 1
+    subject:
+      scale: 1
+      texture: null
+folder: hnvm3AAEXYdO6gCj
+sort: 100001
+ownership:
+  default: 0
+flags: {}
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '14.371'
+  systemId: cthack
+  systemVersion: 7.0.0
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!actors!k5ZiVMs2PhbfZSoz'

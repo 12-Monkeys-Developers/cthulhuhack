@@ -1,0 +1,297 @@
+// Fiche de personnage compacte : mêmes couleurs, libellés et lignes que la fiche normale, dans une petite fenêtre
+&.sheet.actor.character.is-compact {
+  min-width: 340px;
+
+  .window-content {
+    padding: 10px 14px 14px;
+  }
+
+  // La fenêtre suit la hauteur de la page affichée
+  .window-resize-handle {
+    display: none;
+  }
+
+  .character-compact {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  // #region En-tête
+  .compact-header {
+    display: flex;
+    gap: 12px;
+  }
+
+  .compact-portrait {
+    flex: none;
+    width: 72px;
+    height: 84px;
+    object-fit: cover;
+    object-position: top;
+    border: 0;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  .compact-identity {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .compact-name,
+  .compact-occupation {
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .compact-name {
+    font-family: var(--font-primary);
+    font-size: 1.375rem;
+    font-weight: 500;
+    line-height: 1.15;
+    color: var(--cthack-sheet-text-color);
+    border: 0;
+  }
+
+  .compact-occupation {
+    font-size: var(--cthack-fs-sm);
+    color: var(--cthack-sheet-label-color);
+  }
+
+  .compact-stats {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 5px;
+    &:not(:has(*)) {
+      display: none;
+    }
+  }
+
+  .compact-hp {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 5px;
+    .step {
+      flex: none;
+      width: 24px;
+      height: 24px;
+    }
+  }
+
+  // Barre remplie selon les points de vie restants. Fond sombre et texte clair dans tous les thèmes : les valeurs se lisent des deux côtés du remplissage
+  .compact-hp-bar {
+    flex: 1;
+    min-width: 0;
+    height: 24px;
+    font-size: 0.9375rem;
+    line-height: 22px;
+    text-align: center;
+    white-space: nowrap;
+    color: #fff;
+    background-color: #26221d;
+    background-image: linear-gradient(#782e22, #782e22);
+    background-repeat: no-repeat;
+    background-size: var(--hp-percent) 100%;
+    border: 1px solid #782e22;
+    border-radius: 4px;
+    transition: background-size 0.25s;
+  }
+
+  .step {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    font-size: var(--cthack-fs-base);
+    i {
+      margin: 0;
+      font-size: var(--cthack-fs-xs);
+    }
+  }
+
+  .compact-armor {
+    white-space: nowrap;
+    i {
+      font-size: var(--cthack-fs-sm);
+      color: var(--cthack-sheet-label-color);
+    }
+  }
+
+  .compact-fortune {
+    flex: none;
+    display: flex;
+    gap: 3px;
+    margin-left: auto;
+    img {
+      width: 24px;
+      height: 24px;
+      border: 0;
+      cursor: pointer;
+    }
+  }
+
+  .sheet-views {
+    gap: 6px;
+    padding: 0;
+    border: 0;
+    [data-tab] {
+      position: relative;
+      flex: 1;
+      height: 32px;
+      font-size: var(--cthack-fs-base);
+    }
+  }
+
+  // Nombre de conditions du personnage
+  .compact-badge {
+    position: absolute;
+    top: -6px;
+    right: -4px;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 3px;
+    font-size: 0.6875rem;
+    line-height: 16px;
+    text-align: center;
+    color: #fff;
+    background: #6b6455;
+    border-radius: 8px;
+    &.is-disadvantage {
+      background: #a8412c;
+    }
+  }
+  // #endregion
+
+  // #region Pages
+  .compact-pages {
+    max-height: 55vh;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+
+  .sheet-section {
+    min-height: 26px;
+    margin-top: 6px;
+  }
+  .tab > .sheet-section:first-child {
+    margin-top: 0;
+  }
+
+  p {
+    margin: 2px 0;
+  }
+
+  .compact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 14px;
+    // Sauvegardes en colonnes : physiques à gauche, mentales à droite
+    &.is-saves {
+      grid-template-rows: repeat(3, auto);
+      grid-auto-flow: column;
+    }
+  }
+
+  .compact-cell {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 34px;
+    color: var(--cthack-sheet-text-color);
+    border-bottom: var(--cthack-sheet-divider);
+    b {
+      font-size: 1.0625rem;
+    }
+    &.is-fixed {
+      cursor: default;
+    }
+    &.is-fixed .compact-value {
+      opacity: 0.6;
+    }
+  }
+
+  .compact-label {
+    flex: 1;
+    min-width: 0;
+    font-size: 0.875rem;
+    line-height: 1.1;
+  }
+
+  .compact-value {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    line-height: 1.1;
+  }
+
+  .is-lost b,
+  .die-max {
+    color: var(--cthack-sheet-lost-color);
+  }
+
+  .die-max {
+    font-size: 0.6875rem;
+    white-space: nowrap;
+  }
+
+  .primary-save {
+    font-size: var(--cthack-fs-xs);
+    color: var(--cthack-sheet-star-color);
+  }
+
+  .item-line {
+    min-height: 42px;
+  }
+
+  .item-name,
+  .item-sub {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .compact-attack {
+    flex: none;
+    padding: 4px;
+    font-size: var(--cthack-fs-lg);
+  }
+
+  .compact-die {
+    flex: none;
+    width: 34px;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    text-align: center;
+    &.is-empty {
+      opacity: 0.5;
+    }
+  }
+
+  .item-description {
+    padding: 4px 4px 8px;
+  }
+
+  // Onglet vide
+  .compact-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin: 18px 0 14px;
+    font-size: var(--cthack-fs-sm);
+    font-style: italic;
+    text-align: center;
+    color: var(--cthack-sheet-label-color);
+    i {
+      font-size: 1.75rem;
+      opacity: 0.4;
+    }
+  }
+  // #endregion
+}

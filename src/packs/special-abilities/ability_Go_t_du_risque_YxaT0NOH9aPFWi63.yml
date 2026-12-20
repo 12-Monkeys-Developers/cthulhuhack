@@ -1,6 +1,6 @@
 name: Goût du risque
 type: ability
-img: icons/svg/item-bag.svg
+img: systems/cthack/ui/icons/dice-fire.png
 system:
   locked: true
   key: gout-du-risque
@@ -13,11 +13,7 @@ system:
   isCustom: true
   advantageGiven: false
   advantageText: ''
-  description: >-
-    <p>Une fois par session, lorsque vous devez faire un test avec un
-    Désavantage, vous pouvez le faire avec Avantage (si vous avez la Capacité
-    spéciale Ambitieux, votre test ne se fait pas avec un bonus de 2
-    points).</p>
+  description: <p>Une fois par session, lorsque vous devez faire un test avec un <strong>Désavantage</strong>, vous pouvez le faire avec <strong>Avantage</strong> (si vous avez la Capacité spéciale Ambitieux, votre test ne se fait pas avec un bonus de 2 points).</p>
 effects: []
 folder: null
 ownership:

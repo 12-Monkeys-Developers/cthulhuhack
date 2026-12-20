@@ -1,17 +1,14 @@
 <article class="cthack-card {{system.rollType}}{{#if isCombat}} combat{{/if}}{{#unless isPrivate}}{{#if result}} {{result}}{{/if}}{{/unless}}">
-  {{!-- En-tête : qui agit, contre qui --}}
+  {{!-- En-tête : la cible et le titre ; celui qui agit est déjà dans l'en-tête du message --}}
   <header class="card-header">
-    <div class="card-duel">
-      <a class="card-token" data-action="panToToken" data-token-uuid="{{actor.tokenUuid}}" data-tooltip="{{actor.name}}">
-        <img src="{{actor.img}}" alt="{{actor.name}}">
-      </a>
-      {{#if target}}
+    {{#if target}}
+      <div class="card-duel">
         <i class="fa-solid fa-angles-right card-duel-arrow"></i>
         <a class="card-token target" data-action="panToToken" data-token-uuid="{{target.tokenUuid}}" data-tooltip="{{target.name}}">
           <img src="{{target.img}}" alt="{{target.name}}">
         </a>
-      {{/if}}
-    </div>
+      </div>
+    {{/if}}
     <div class="card-title">
       <span class="card-kind">{{title}}</span>
       <span class="card-label">{{subtitle}}</span>
@@ -32,7 +29,7 @@
           {{> "cthack.card-dice" dice=mainDice}}
           <div class="card-versus">
             <span class="card-roll-total">{{mainTotal}}</span>
-            <span class="card-compare">{{#if isSuccess}}≤{{else}}&gt;{{/if}}</span>
+            <span class="card-compare">{{#if showCompare}}{{#if isSuccess}}≤{{else}}&gt;{{/if}}{{else}}/{{/if}}</span>
             <span class="card-threshold" data-tooltip="{{localize 'CTHACK.Card.finalThreshold'}}">{{#if hideThreshold}}?{{else}}{{system.check.threshold}}{{/if}}</span>
           </div>
         </div>
@@ -40,20 +37,26 @@
           {{mainFormula}}{{#if advantageLabel}} — {{advantageLabel}}{{/if}}
           {{#if system.check.modifiers.length}}<span class="card-modifiers">({{#each system.check.modifiers as |modifier|}}{{#unless @first}}, {{/unless}}{{modifier}}{{/each}})</span>{{/if}}
         </div>
+        {{#each system.advantages as |reason|}}<div class="card-reason">{{reason}}</div>{{/each}}
+        {{#each system.disadvantages as |reason|}}<div class="card-reason">{{reason}}</div>{{/each}}
         {{#if hideThreshold}}
         {{else if hasThresholdDetail}}
           <details class="card-breakdown">
             <summary>
               {{localize "CTHACK.Card.threshold"}} {{system.check.threshold}} =
               {{system.label}} {{system.check.base}}
-              {{#if system.check.adversity}}{{numberFormat system.check.adversity sign=true}} {{localize "CTHACK.Roll.adversite"}}{{/if}}
+              {{#if system.check.adversity}}{{numberFormat system.check.adversity sign=true}} {{localize "CTHACK.Label.modificateur"}}{{/if}}
+              {{#each system.check.bonuses as |bonus|}}{{numberFormat bonus.value sign=true}} {{bonus.label}} {{/each}}
               {{#if showHiddenMalus}}{{numberFormat system.check.hiddenMalus sign=true}} <i class="fa-solid fa-eye-slash"></i>{{/if}}
             </summary>
             <ul>
               <li><span>{{system.label}}</span><span>{{system.check.base}}</span></li>
               {{#if system.check.adversity}}
-                <li><span>{{localize "CTHACK.Roll.adversite"}}{{#if target}} ({{target.name}}){{/if}}</span><span>{{numberFormat system.check.adversity sign=true}}</span></li>
+                <li><span>{{localize "CTHACK.Label.modificateur"}}{{#if target}} ({{target.name}}){{/if}}</span><span>{{numberFormat system.check.adversity sign=true}}</span></li>
               {{/if}}
+              {{#each system.check.bonuses as |bonus|}}
+                <li><span>{{bonus.label}}</span><span>{{numberFormat bonus.value sign=true}}</span></li>
+              {{/each}}
               {{#if showHiddenMalus}}
                 <li class="gm-only" data-tooltip="{{localize 'CTHACK.Card.hiddenMalusHint'}}"><span><i class="fa-solid fa-eye-slash"></i> {{localize "CTHACK.Card.hiddenMalus"}}</span><span>{{numberFormat system.check.hiddenMalus sign=true}}</span></li>
               {{/if}}
@@ -64,7 +67,13 @@
           <div class="card-breakdown">{{localize "CTHACK.Card.threshold"}} {{system.check.threshold}} : {{system.label}}</div>
         {{/if}}
       {{/if}}
-      <div class="card-result">{{#if isPrivate}}?{{else}}{{#if isSuccess}}{{localize "CTHACK.Roll.success"}}{{else}}{{localize "CTHACK.Roll.failure"}}{{/if}}{{/if}}</div>
+      <div class="card-result{{#if (and system.isCritical (not isPrivate))}} is-critical{{/if}}">{{#if isPrivate}}?{{else}}{{resultLabel}}{{/if}}</div>
+      {{#if system.jammed}}{{#unless isPrivate}}
+        <div class="card-resource-lost">
+          {{localize "CTHACK.Card.jammed"}}
+          {{#if system.jammed.from}}: <span class="dice-from">{{system.jammed.from}}</span><i class="fa-solid fa-arrow-right"></i><span class="dice-to">{{system.jammed.to}}</span>{{/if}}
+        </div>
+      {{/unless}}{{/if}}
     </section>
   {{/if}}
 
@@ -77,7 +86,12 @@
           {{> "cthack.card-dice" dice=mainDice}}
           <div class="card-versus"><span class="card-roll-total">{{mainTotal}}</span></div>
         </div>
-        <div class="card-formula">{{mainFormula}}{{#if advantageLabel}} — {{advantageLabel}}{{/if}}</div>
+        <div class="card-formula">
+          {{mainFormula}}{{#if advantageLabel}} — {{advantageLabel}}{{/if}}
+          {{#if system.check.modifiers.length}}<span class="card-modifiers">({{#each system.check.modifiers as |modifier|}}{{#unless @first}}, {{/unless}}{{modifier}}{{/each}})</span>{{/if}}
+        </div>
+        {{#each system.advantages as |reason|}}<div class="card-reason">{{reason}}</div>{{/each}}
+        {{#each system.disadvantages as |reason|}}<div class="card-reason">{{reason}}</div>{{/each}}
       {{/if}}
       <div class="card-result">
         {{#if isPrivate}}?{{else}}{{#if isSuccess}}{{localize "CTHACK.Roll.success"}}{{else}}{{localize "CTHACK.Roll.failure"}}{{/if}}{{/if}}
@@ -86,6 +100,18 @@
         <div class="card-resource-lost">
           {{localize "CTHACK.Roll.resourceLost"}} :
           <span class="dice-from">{{system.resource.from}}</span><i class="fa-solid fa-arrow-right"></i><span class="dice-to">{{system.resource.to}}</span>
+        </div>
+      {{/unless}}{{/if}}
+      {{#if sanityLost}}{{#unless isPrivate}}
+        <div class="card-resource-lost">
+          {{localize "CTHACK.Roll.sanityLost"}} :
+          <span class="dice-from">{{system.sanityLost.from}}</span><i class="fa-solid fa-arrow-right"></i><span class="dice-to">{{system.sanityLost.to}}</span>
+        </div>
+      {{/unless}}{{/if}}
+      {{#if armorLost}}{{#unless isPrivate}}
+        <div class="card-resource-lost">
+          {{localize "CTHACK.Roll.armorLost"}} :
+          <span class="dice-from">{{system.armorLost.from}}</span><i class="fa-solid fa-arrow-right"></i><span class="dice-to">{{system.armorLost.to}}</span>
         </div>
       {{/unless}}{{/if}}
     </section>
@@ -108,6 +134,12 @@
           {{#if canRollOpponentDamage}}
             <button type="button" data-action="rollOpponentDamage"><i class="fa-solid fa-skull"></i> {{localize "CTHACK.Card.chooseAttack"}}</button>
           {{/if}}
+          {{#if canDeclineRiposte}}
+            <div class="card-choices">
+              <button type="button" data-action="otherAction" data-tooltip="{{localize 'CTHACK.Card.otherActionHint'}}">{{localize "CTHACK.Card.otherAction"}}</button>
+              <button type="button" data-action="noRiposte" data-tooltip="{{localize 'CTHACK.Card.noRiposteHint'}}">{{localize "CTHACK.Card.noRiposte"}}</button>
+            </div>
+          {{/if}}
         </div>
       {{/if}}
       {{#if awaitingOpponentDice}}
@@ -124,10 +156,22 @@
           {{#if canRollHitDice}}
             <button type="button" data-action="rollHitDice"><i class="fa-solid fa-dice"></i> {{localize "CTHACK.Card.rollHitDice" name=actor.name}}</button>
           {{/if}}
+          {{#if canDeclineRiposte}}
+            <div class="card-choices">
+              <button type="button" data-action="otherAction" data-tooltip="{{localize 'CTHACK.Card.otherActionHint'}}">{{localize "CTHACK.Card.otherAction"}}</button>
+              <button type="button" data-action="noRiposte" data-tooltip="{{localize 'CTHACK.Card.noRiposteHint'}}">{{localize "CTHACK.Card.noRiposte"}}</button>
+            </div>
+          {{/if}}
         </div>
       {{/if}}
       {{#if hitDiceDone}}
         <div class="card-applied"><i class="fa-solid fa-check"></i> {{localize "CTHACK.Card.hitDiceRolled"}}</div>
+      {{/if}}
+      {{#if otherAction}}
+        <div class="card-no-damage">{{localize "CTHACK.Card.otherActionDone" name=target.name}}</div>
+      {{/if}}
+      {{#if noRiposte}}
+        <div class="card-no-damage">{{localize "CTHACK.Card.noRiposteDone" name=target.name}}</div>
       {{/if}}
       {{#if noDamage}}
         <div class="card-no-damage">{{localize "CTHACK.Card.noDamage"}}</div>

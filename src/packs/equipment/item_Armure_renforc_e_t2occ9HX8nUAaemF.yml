@@ -1,0 +1,34 @@
+_id: t2occ9HX8nUAaemF
+name: Armure renforcée
+type: item
+img: systems/cthack/ui/gear/kevlar-vest.webp
+system:
+  description: <p>2 <strong>Points d’Armure</strong> (gilet pare-balles).</p>
+  locked: true
+  dice: d6
+  size:
+    equipped: 0
+    unequipped: 0
+    status: equipped
+  advantageGiven: false
+  advantageText: ''
+  category: protection
+  armor: 2
+  heavy: false
+effects: []
+folder: 8XHshOZBZJUvrVCD
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '14.371'
+  systemId: cthack
+  systemVersion: 7.0.0
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!items!t2occ9HX8nUAaemF'

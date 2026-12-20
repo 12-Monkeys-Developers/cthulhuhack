@@ -11,7 +11,7 @@ items:
     type: attack
     sort: 100000
     flags: {}
-    img: icons/svg/mystery-man.svg
+    img: icons/creatures/claws/claw-curved-jagged-gray.webp
     effects: []
     system:
       htmlFields:
@@ -24,7 +24,7 @@ items:
       default: 0
     _stats:
       systemId: cthack
-      systemVersion: '4.3.1#'
+      systemVersion: 4.3.1#
       coreVersion: '12.327'
       createdTime: null
       modifiedTime: 1711902537919
@@ -37,7 +37,7 @@ items:
     type: attack
     sort: 200000
     flags: {}
-    img: icons/svg/mystery-man.svg
+    img: icons/creatures/abilities/fangs-teeth-bite.webp
     effects: []
     _stats:
       coreVersion: '12.327'
@@ -61,7 +61,7 @@ items:
     type: attack
     sort: 300000
     flags: {}
-    img: icons/svg/mystery-man.svg
+    img: icons/skills/wounds/injury-triple-slash-bleed.webp
     effects: []
     _stats:
       coreVersion: '12.327'
@@ -85,7 +85,7 @@ items:
     type: attack
     sort: 400000
     flags: {}
-    img: icons/svg/mystery-man.svg
+    img: icons/skills/movement/arrow-down-pink.webp
     effects: []
     _stats:
       coreVersion: '12.327'
@@ -107,7 +107,7 @@ items:
   - name: Déchirer
     type: opponentAbility
     _id: 5QSWhmzRrqZFUKej
-    img: icons/svg/item-bag.svg
+    img: icons/skills/wounds/injury-triple-slash-bleed.webp
     system:
       htmlFields:
         - description
@@ -129,7 +129,7 @@ items:
     flags: {}
     _stats:
       systemId: cthack
-      systemVersion: '4.3.1#'
+      systemVersion: 4.3.1#
       coreVersion: '12.327'
       createdTime: 1711902568393
       modifiedTime: 1711902598541
@@ -137,10 +137,10 @@ items:
       compendiumSource: null
       duplicateSource: null
     _key: '!actors.items!exQuOApAPlETC2ck.5QSWhmzRrqZFUKej'
-  - name: Chuter
+  - name: Chute
     type: opponentAbility
     _id: zs71Ur804gZDFLJW
-    img: icons/svg/item-bag.svg
+    img: icons/skills/movement/arrow-down-pink.webp
     system:
       htmlFields:
         - description
@@ -151,7 +151,7 @@ items:
         per: Permanent
         last: ''
       description: >-
-        <p>Si le dé de Sauvegarde indique 1 ou 2, ajouter une attaque Chute (6
+        <p>Si la défense est un échec critique, ajouter une attaque Chute (6
         dégâts).</p>
     effects: []
     folder: null
@@ -162,7 +162,7 @@ items:
     flags: {}
     _stats:
       systemId: cthack
-      systemVersion: '4.3.1#'
+      systemVersion: 4.3.1#
       coreVersion: '12.327'
       createdTime: 1711902611052
       modifiedTime: 1711902631647
@@ -180,13 +180,11 @@ system:
     min: 0
     max: 16
   description: >-
-    <p>Le Byakhee ressemble à un croisement entre une taupe à nez étoilé, une
-    chauve-souris vampire, un grizzly, un vautour, un cheval et un primate
-    zombi. Il peut se déplacer facilement dans n’importe quel milieu (l’air, la
+    <p>Le Byakhee ressemble à une sorte de ptérodactyle, empruntant des traits aux chauve-souris (ses ailes membraneuses), au grizzly (sa puissance), au cheval (il est parfois utilisé comme monture), et aux dinosaures (sa mâchoire puissante est garnie de dents acérées). Il peut se déplacer facilement dans n’importe quel milieu (l’air, la
     mer et même le vide de l’espace) et y survivre. Lorsqu’il n’est pas invoqué
-    pour servir de monture, il voyage à travers l’espace pour atteindre ses
+    pour servir de monture, il voyage à travers le cosmos pour atteindre ses
     propres buts. La survie des chevaucheurs de Byakhee dépend de leur propre
-    préparation : les Byakhee ne se préoccupent pas du bien-être de ceux qui
+    préparation : les Byakhees ne se préoccupent pas du bien-être de ceux qui
     voyagent sur leur dos.</p>
   hitDice: '4'
   armor: '2'
@@ -290,10 +288,10 @@ prototypeToken:
     subject:
       scale: 1
       texture: null
-folder: null
+folder: sD6pdnVxCJnpYm1G
 _stats:
   systemId: cthack
-  systemVersion: '4.3.1#'
+  systemVersion: 4.3.1#
   coreVersion: '12.327'
   createdTime: 1711902537919
   modifiedTime: 1711902640906
@@ -301,4 +299,3 @@ _stats:
   compendiumSource: null
   duplicateSource: null
 _key: '!actors!exQuOApAPlETC2ck'
-

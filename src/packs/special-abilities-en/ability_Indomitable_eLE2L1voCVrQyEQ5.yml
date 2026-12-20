@@ -27,6 +27,12 @@ system:
     <p>Roll with Advantage when making a Save against&nbsp;deception, mind
     control or attempts&nbsp;to cloud perception.</p>
   key: IND
+  advantageGiven: true
+  advantageText: 'Roll with Advantage when making a Save against deception, mind control or attempts to cloud perception.'
+  advantageRolls:
+    - wis
+    - int
+    - cha
   uses:
     value: 0
     max: 0
@@ -34,7 +40,5 @@ system:
     last: ''
   multiple: false
   isCustom: false
-  advantageGiven: false
-  advantageText: ''
 _key: '!items!eLE2L1voCVrQyEQ5'
 

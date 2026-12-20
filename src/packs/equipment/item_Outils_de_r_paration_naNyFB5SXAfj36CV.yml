@@ -1,0 +1,37 @@
+_id: naNyFB5SXAfj36CV
+name: Outils de réparation
+type: item
+img: systems/cthack/ui/icons/auto-repair.png
+system:
+  description: <p>Donne un <strong>Avantage</strong> aux tests visant à réparer des objets, des armes ou des armures. Peut également servir d’arme (réduisez le score de dégât(s) armé d’un niveau).</p>
+  locked: true
+  dice: d6
+  size:
+    equipped: 0
+    unequipped: 0
+    status: equipped
+  advantageGiven: true
+  advantageText: Tests visant à réparer des objets, des armes ou des armures
+  advantageRolls:
+    - str
+    - dex
+  category: tool
+  armor: 0
+  heavy: false
+effects: []
+folder: 3XGkuUDt1eG5pL4T
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '14.371'
+  systemId: cthack
+  systemVersion: 7.0.0
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!items!naNyFB5SXAfj36CV'

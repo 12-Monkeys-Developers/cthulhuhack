@@ -4,11 +4,11 @@
   <h3>Les jets disponibles</h3>
   <ul>
     <li><strong>Sauvegarde</strong> : clic sur le nom d'une sauvegarde dans la fiche. Réussite si le d20 est inférieur ou égal au seuil.</li>
-    <li><strong>Ressource</strong> : clic sur Torche, Bagou, Santé mentale, Richesse ou la ressource diverse. Sur un échec, le dé baisse d'un cran.</li>
-    <li><strong>Matériel</strong> : icône de dé d'une arme ou d'un objet. Sur un échec, le dé de matériel baisse.</li>
-    <li><strong>Sanité</strong> : icône de dé d'un sort.</li>
-    <li><strong>Dégâts</strong> : clic sur les dégâts armés ou sans arme d'un personnage, ou sur l'icône de dé d'une attaque d'Adversaire.</li>
-    <li><strong>Attaque</strong> : macro d'une arme, ou sauvegarde de Force ou de Dextérité déclarée comme attaque contre un Adversaire ciblé.</li>
+    <li><strong>Ressource</strong> : clic sur Torche, Bagou, Santé mentale, Richesse, la ressource diverse ou le Dé de Vie. Sur un échec, le dé baisse d'un cran.</li>
+    <li><strong>Matériel</strong> : clic sur le dé de matériel d'une arme ou d'un objet. Sur un échec, il baisse d'un cran.</li>
+    <li><strong>Sanité</strong> : clic sur le dé d'un sort.</li>
+    <li><strong>Dégâts</strong> : clic sur les dégâts armés ou sans arme d'un personnage, ou sur les dégâts d'une attaque d'Adversaire, sans personnage ciblé.</li>
+    <li><strong>Attaque</strong> : icône de d20 ou macro d'une arme, ou sauvegarde de Force ou de Dextérité déclarée comme attaque contre un Adversaire ciblé.</li>
   </ul>
 
   <h2>La fenêtre de jet</h2>
@@ -20,20 +20,26 @@
       MJ voit aussi son armure. Si plusieurs tokens sont ciblés, seul le premier est pris en compte et un avertissement le signale.
     </li>
     <li>
-      <strong>Attaque</strong> : quand un Adversaire est ciblé, le joueur déclare une attaque <strong>Armée</strong> ou <strong>Sans arme</strong> (avec le dé de dégâts
-      correspondant). Pour une sauvegarde de Force ou de Dextérité, le choix <strong>Pas d'attaque</strong> est proposé, et sélectionné par défaut.
+      <strong>Attaque</strong> : quand un Adversaire est ciblé, ou pour un jet d'arme sans cible, le joueur déclare une attaque <strong>Armée</strong> ou <strong>Sans arme</strong> (avec le dé de dégâts
+      correspondant). Pour une sauvegarde de Force ou de Dextérité, le choix <strong>Pas d'attaque</strong> est proposé, et sélectionné par défaut. Les dégâts de l'attaque (dé, bonus, maximum) sont
+      préremplis avec ceux du personnage et de l'arme, et peuvent être changés pour ce jet. <strong>Dégâts doublés</strong> sert à la capacité Attaque surprise.
     </li>
-    <li><strong>Sauvegarde</strong> et <strong>Malus</strong> : la valeur de la sauvegarde et un malus de 0 à −10, prérempli avec celui de l'Adversaire ciblé.</li>
-    <li><strong>Seuil final</strong> : le seuil à atteindre, mis à jour à chaque changement.</li>
+    <li><strong>Valeur</strong> et <strong>Modificateur</strong> : la valeur de la sauvegarde et un modificateur de +10 à −10, prérempli avec le malus de l'Adversaire ciblé.</li>
+    <li><strong>Seuil</strong> : le seuil à atteindre, mis à jour à chaque changement.</li>
     <li>
-      <strong>Modificateurs</strong> : le métier, les compétences (règles de la réédition), les capacités standard qui s'appliquent et les capacités personnelles qui donnent un
-      avantage. Cliquer sur un modificateur ajoute un cran d'avantage.
+      <strong>Modificateurs</strong> : le métier, les compétences, puis les capacités, objets et armes qui donnent un avantage
+      pour ce jet. Cliquer sur un modificateur ajoute un cran d'avantage ; cliquer de nouveau le retire. L'origine de chacun est indiquée, et une infobulle donne le texte complet quand il est trop long. Le métier et les compétences sont aussi proposés pour les tests de Torche, Bagou, Richesse et Divers.
     </li>
-    <li><strong>Avantages et désavantages</strong> : un curseur à cinq crans, du double désavantage au double avantage.</li>
-    <li><strong>Visibilité du lancer</strong> : public, privé pour le MJ, aveugle ou pour soi seul.</li>
+    <li>
+      <strong>Avantages et désavantages</strong> : cinq boutons, du double désavantage au double avantage. La phrase en dessous
+      explique le jet : les dés lancés, celui qui est gardé et ce qu'il faut obtenir.
+    </li>
+    <li><strong>Visibilité</strong>, à côté du bouton de lancer : public, privé pour le MJ, aveugle ou pour soi seul. La fenêtre reprend le choix fait dans le tchat de Foundry ; le changer ne
+      vaut que pour ce jet. Un joueur qui attaque un Adversaire ou s'en défend ne peut pas choisir « pour soi seul », car le MJ doit voir la carte pour continuer l'échange.</li>
   </ul>
+  <p>Quand un personnage se défend contre un Adversaire, la fenêtre rappelle l'attaque subie et ses dégâts.</p>
   <p>
-    Les conditions qui imposent un désavantage (Commotion, Titubant, Essoufflé) sont déjà prises en compte à l'ouverture de la fenêtre. Avec un avantage, le système lance des
+    Les conditions qui imposent un désavantage (Commotion, Titubant, Essoufflé) et l'armure lourde portée avec moins de 15 en Force sont déjà prises en compte à l'ouverture de la fenêtre, qui en donne la cause ; la carte du tchat la rappelle. Avec un avantage, le système lance des
     dés supplémentaires et garde le meilleur ; avec un désavantage, il garde le moins bon.
   </p>
 
@@ -47,18 +53,30 @@
         <li>le type d'attaque déclaré (Armée ou Sans arme) ;</li>
         <li>les dés lancés : avec un avantage ou un désavantage, le dé écarté apparaît grisé ;</li>
         <li>le résultat face au seuil, la formule et les modificateurs utilisés ;</li>
-        <li>le détail du seuil, à déplier (sauvegarde, adversité, malus) ;</li>
+        <li>le détail du seuil, à déplier (sauvegarde, adversité, modificateur) ;</li>
         <li>le bandeau <strong>Réussite</strong> ou <strong>Échec</strong> ;</li>
         <li>pour une ressource perdue, l'évolution du dé (par exemple « d4 → 0 »).</li>
       </ul>
-      <p>Un clic sur le portrait d'un token dans la carte centre la scène sur ce token.</p>
+      <p>Un clic sur le portrait du personnage, en tête de carte, ou sur celui de la cible centre la scène sur son token.</p>
     </div>
   </div>
   <div class="guide-image guide-image-card"><img src="@@img:carte-ressource@@" alt="Carte de jet de ressource raté" /></div>
 
+  <h3>Les messages privés</h3>
+  <p>
+    Un message qui n'est pas public a une <strong>bordure en pointillés</strong>. Ceux qui peuvent le lire y voient aussi un bandeau avec sa visibilité : MJ, aveugle, soi-même, ou le nom des destinataires. Les
+    autres voient seulement qu'un jet privé a été fait, sans son résultat.
+  </p>
+
   <h2>Le combat depuis le tchat</h2>
   <p>
     Quand un personnage attaque un Adversaire ciblé, tout le déroulé de l'échange tient sur <strong>une seule carte</strong>, mise à jour au fil des actions.
+  </p>
+
+  <h3>Les critiques</h3>
+  <p>
+    Dans une attaque, ou une défense contre un Adversaire, un <strong>1 naturel</strong> est une réussite critique et un <strong>20 naturel</strong> un échec critique, quel que soit le seuil. Une attaque critique réussie
+    double les dégâts du personnage ; un échec critique double ceux qu'il subit. Les dégâts, bonus compris, sont doublés avant de déduire l'armure. Une attaque critique dont les dégâts sont déjà doublés (Attaque surprise) inflige quatre fois les dégâts.
   </p>
 
   <h3>L'attaque réussit</h3>
@@ -68,7 +86,7 @@
       réglage <strong>Dégâts simultanés</strong>, ce jet est fait automatiquement.
     </li>
     <li>Les dégâts s'ajoutent à la carte. Vous seul voyez l'armure déduite et les dégâts réels.</li>
-    <li>Le bouton <strong>Appliquer … dégâts à …</strong>, réservé au MJ, retire les dégâts réels des PV de l'Adversaire. La carte affiche alors l'évolution des PV.</li>
+    <li>Le bouton <strong>Appliquer … dégâts à …</strong>, réservé au MJ, retire les dégâts réels des PV de l'Adversaire. La carte vous affiche alors l'évolution des PV ; les joueurs ne la voient pas. Si l'armure absorbe tout, la carte vous le dit et il n'y a pas de bouton.</li>
   </ol>
   <div class="guide-row">
     <div class="guide-image guide-image-card"><img src="@@img:carte-degats@@" alt="Dégâts lancés sur la carte" /></div>
@@ -77,8 +95,11 @@
 
   <h3>L'attaque échoue : la riposte</h3>
   <ol>
-    <li>La carte indique que l'Adversaire riposte et attend le MJ. Cliquez sur <strong>Choisir l'attaque</strong>.</li>
-    <li>Une fenêtre liste les attaques de l'Adversaire, avec leurs dés ou leurs dégâts fixes. Choisissez-en une et cliquez sur <strong>Choisir l'attaque</strong>.</li>
+    <li>
+      La carte attend la réponse du MJ. Pour riposter, cliquez sur <strong>Choisir l'attaque</strong>. Sinon, terminez l'échange sans dégâts : <strong>Autre action</strong> si l'Adversaire se déplace ou lance un sort
+      (son attaque est utilisée), <strong>Pas de riposte</strong> s'il se réserve (son attaque lui est rendue dans le suivi de combat).
+    </li>
+    <li>Une fenêtre liste les attaques de l'Adversaire, avec leurs dés ou leurs dégâts fixes. Choisissez-en une et cliquez sur <strong>Utiliser …</strong>.</li>
     <li>
       Des dégâts fixes s'ajoutent aussitôt à la carte. Un dé de dégâts (Adversaire d'un ancien supplément) est lancé par le joueur, avec le bouton
       <strong>Lancer les dégâts</strong> de la carte.
@@ -100,7 +121,10 @@
   <h3>Les autres jets de dégâts</h3>
   <ul>
     <li>Un jet de dégâts d'un personnage contre un Adversaire ciblé déduit son armure et propose le bouton Appliquer.</li>
-    <li>Une attaque d'Adversaire lancée depuis sa fiche contre un personnage ciblé propose aussi le bouton Appliquer.</li>
+    <li>
+      Une attaque d'Adversaire utilisée depuis sa fiche contre un personnage ciblé lui demande une Sauvegarde ; en cas d'échec, la carte propose le bouton Appliquer. Sans
+      personnage ciblé, les dégâts sont lancés, à appliquer à la main.
+    </li>
   </ul>
 
   <h2>Demander un jet depuis un journal : @jet</h2>

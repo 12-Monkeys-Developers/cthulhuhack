@@ -40,26 +40,30 @@ export class Macros {
     } else if (dropData.type == "Item") {
       const item = await fromUuid(dropData.uuid)
       const actor = item.actor
+      // The macros use the item of the selected token : an item of the world or of a compendium has no owner
+      if (!actor) return ui.notifications.warn(game.i18n.format("MACROS.ItemWithoutActor", { itemName: item.name }))
 
+      // The name is written in the command as a JavaScript string, whatever its quotes
+      const itemName = JSON.stringify(item.name)
       let command = null
       let macroName = null
 
       // Character's item
       if (item.type === "item") {
-        command = `game.cthack.macros.rollItemMacro("${item.id}");`
-        macroName = item.name + " (" + game.actors.get(actor.id).name + ")"
+        command = `game.cthack.macros.rollItemMacro("${item.id}", ${itemName});`
+        macroName = `${item.name} (${actor.name})`
       }
 
       // Character's weapon
       else if (item.type === "weapon") {
-        command = `if (event?.shiftKey) {\n game.cthack.macros.rollItemMacro("${item.id}");\n }\n else game.cthack.macros.rollWeaponMacro("${item._id}");`
-        macroName = item.name + " (" + game.actors.get(actor.id).name + ")"
+        command = `if (event?.shiftKey) {\n game.cthack.macros.rollItemMacro("${item.id}", ${itemName});\n }\n else game.cthack.macros.rollWeaponMacro("${item.id}", "=", ${itemName});`
+        macroName = `${item.name} (${actor.name})`
       }
 
       // Attack for opponent
       else if (item.type === "attack") {
-        command = `game.cthack.macros.rollAttackMacro("${item.id}", "${item.name}");`
-        macroName = item.name + " (" + game.actors.get(actor.id).name + ")"
+        command = `game.cthack.macros.rollAttackMacro("${item.id}", ${itemName});`
+        macroName = `${item.name} (${actor.name})`
       }
 
       // Ability
@@ -69,14 +73,14 @@ export class Macros {
           return ui.notifications.warn(game.i18n.format("MACROS.AbilityWithoutUsage", { itemName: item.name }))
         }
 
-        command = `game.cthack.macros.useAbilityMacro("${item.id}", "${item.name}");`
-        macroName = item.name + " (" + game.actors.get(actor.id).name + ")"
+        command = `game.cthack.macros.useAbilityMacro("${item.id}", ${itemName});`
+        macroName = `${item.name} (${actor.name})`
       }
 
       // Magic (character or opponent)
       else if (item.type === "magic") {
-        command = `game.cthack.macros.rollMagicMacro("${item.id}", "${item.name}");`
-        macroName = item.name + " (" + game.actors.get(actor.id).name + ")"
+        command = `game.cthack.macros.rollMagicMacro("${item.id}", ${itemName});`
+        macroName = `${item.name} (${actor.name})`
       }
 
       // Opponent's ability
@@ -86,12 +90,12 @@ export class Macros {
           return ui.notifications.warn(game.i18n.format("MACROS.AbilityWithoutUsage", { itemName: item.name }))
         }
 
-        command = `game.cthack.macros.useOpponentAbilityMacro("${item.id}", "${item.name}");`
-        macroName = item.name + " (" + game.actors.get(actor.id).name + ")"
+        command = `game.cthack.macros.useOpponentAbilityMacro("${item.id}", ${itemName});`
+        macroName = `${item.name} (${actor.name})`
       }
 
       if (command !== null) {
-        await this.createMacro(slot, macroName, command, item.img)
+        await this.createMacro(slot, macroName, command, item.displayImg)
       }
     }
 
@@ -134,6 +138,16 @@ export class Macros {
   }
 
   /**
+   * Warn that the selected actor does not have the item of the macro. The macros created before 7.0.0 do not give its name.
+   * @param {CtHackActor} actor
+   * @param {string} [itemName]
+   */
+  static #warnNotInInventory(actor, itemName) {
+    const key = itemName ? "MACROS.ObjectNotInInventory" : "MACROS.UnknownObjectNotInInventory"
+    ui.notifications.warn(game.i18n.format(key, { itemName, actorName: actor.name }))
+  }
+
+  /**
    * @name rollItemMacro
    * @description Roll the item
    *              Check that only one token is selected and he has the item
@@ -144,7 +158,7 @@ export class Macros {
    *
    * @returns     Launch the item roll window
    */
-  static rollItemMacro = async function (itemId) {
+  static rollItemMacro = async function (itemId, itemName) {
     // Check only one token is selected
     const tokens = canvas.tokens.controlled
     if (tokens.length > 1) return ui.notifications.warn(game.i18n.localize("MACROS.MultipleTokensSelected"))
@@ -155,7 +169,7 @@ export class Macros {
 
     // Check the actor has the item
     let item = actor.items.get(itemId)
-    if (!item) return ui.notifications.warn(game.i18n.format("MACROS.ObjectNotInInventory", { itemName: item.name, actorName: actor.name }))
+    if (!item) return Macros.#warnNotInInventory(actor, itemName)
 
     // Open the roll window if the item uses resource and is not at 0
     if (item.system.dice === "") {
@@ -173,6 +187,7 @@ export class Macros {
    *
    * @param {string} itemId - The ID of the item to roll.
    * @param {string} [rollAdvantage='='] - The roll advantage, default is '='.
+   * @param {string} [itemName] - The name of the item, for the warning displayed when the actor does not have it.
    *
    * @returns {Promise<void>} - A promise that resolves when the roll is complete.
    *
@@ -181,7 +196,7 @@ export class Macros {
    * @throws {Error} If the actor does not have the item.
    * @throws {Error} If the item's resource is empty.
    */
-  static rollWeaponMacro = async function (itemId, rollAdvantage = "=") {
+  static rollWeaponMacro = async function (itemId, rollAdvantage = "=", itemName) {
     // Check only one token is selected
     const tokens = canvas.tokens.controlled
     if (tokens.length > 1) return ui.notifications.warn(game.i18n.localize("MACROS.MultipleTokensSelected"))
@@ -192,7 +207,7 @@ export class Macros {
 
     // Check the actor has the item
     let item = actor.items.get(itemId)
-    if (!item) return ui.notifications.warn(game.i18n.format("MACROS.ObjectNotInInventory", { itemName: item.name, actorName: actor.name }))
+    if (!item) return Macros.#warnNotInInventory(actor, itemName)
 
     // Open the save window if the item uses resource and is not at 0, or if the item uses no resource ; the opponent's malus comes from the target in the roll window
     return actor.rollWeapon(item, { rollAdvantage })
@@ -257,7 +272,7 @@ export class Macros {
     if (item.system.uses.value === 0) {
       ui.notifications.warn(game.i18n.format("MACROS.AbilityUsesAtZero", { itemName: itemName }))
     }
-    actor.useAbility(item)
+    return await actor.useAbility(item)
   }
 
   /**

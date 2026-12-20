@@ -2,55 +2,72 @@
   <h2>L'Adversaire</h2>
   <p>
     Les créatures et les PNJ hostiles utilisent la fiche <strong>Adversaire</strong>. Les cartes du tchat les appellent « Opposant ». Le compendium <strong>Adversaires</strong>
-    contient les créatures du livre de base, prêtes à l'emploi.
+    contient les créatures du Mythe et les ennemis communs du livre de base, prêts à l'emploi.
   </p>
   <div class="guide-row">
-    <div class="guide-image guide-image-half"><img src="@@img:fiche-adversaire@@" alt="Fiche d'Adversaire, onglet Description" /></div>
-    <div class="guide-image guide-image-half"><img src="@@img:fiche-adversaire-combat@@" alt="Fiche d'Adversaire, onglet Attaques" /></div>
+    <div class="guide-image guide-image-half"><img src="@@img:fiche-adversaire@@" alt="Fiche d'Adversaire, page Description" /></div>
+    <div class="guide-image guide-image-half"><img src="@@img:fiche-adversaire-combat@@" alt="Fiche d'Adversaire, page Attaques, Capacités, Magie" /></div>
   </div>
 
-  <h3>L'en-tête</h3>
+  <h3>La colonne de gauche</h3>
+  <p>Elle reste visible sur les deux pages de la fiche :</p>
   <ul>
-    <li><strong>DV</strong> : les dés de vie de l'Adversaire ;</li>
-    <li><strong>PV</strong> : points de vie actuels et maximum ;</li>
-    <li><strong>PA</strong> : points d'armure, déduits automatiquement des dégâts qu'il subit ;</li>
-    <li><strong>Malus</strong> : le malus au toucher que subissent les personnages qui l'attaquent ou lui résistent.</li>
+    <li><strong>Points de Vie</strong> : actuels et maximum. Les boutons <strong>−</strong> et <strong>+</strong> en retirent ou en ajoutent un ; vous pouvez aussi saisir la valeur ;</li>
+    <li><strong>Dé de Vie</strong> : le nombre de dés de vie de l'Adversaire ;</li>
+    <li><strong>Armure</strong> : ses points d'armure, déduits automatiquement des dégâts qu'il subit ;</li>
+    <li><strong>Malus</strong> : le malus que subissent les personnages qui l'attaquent ou lui résistent. Saisi sans signe, il est négatif (5 donne −5) ; seul un « + » en fait un bonus.</li>
   </ul>
   <div class="guide-astuce">
     <p>
-      Fiche déverrouillée, changer les <strong>DV</strong> recalcule tout seul les PV maximum (4 par DV, en conservant les blessures déjà subies) et le malus (−1 par DV au-delà
-      du premier).
+      Fiche déverrouillée, changer les <strong>Dés de Vie</strong> recalcule tout seul les points de vie maximum (4 par dé, en conservant les blessures déjà subies) et le malus
+      (−1 par dé au-delà du premier).
     </p>
   </div>
 
-  <h3>Les onglets</h3>
+  <h3>Les deux pages</h3>
+  <p>Deux boutons, en bas de la colonne de gauche, choisissent la page affichée à droite :</p>
   <ul>
-    <li><strong>Description</strong> : le texte de la créature (ouvert par défaut).</li>
-    <li><strong>Attaques, Capacités, Magie</strong> : trois listes, avec un bouton <strong>+</strong> pour chacune quand la fiche est déverrouillée.</li>
+    <li>
+      <strong>Attaques, Capacités, Magie</strong> (ouverte par défaut) : trois listes, avec un bouton <strong>+</strong> pour chacune quand la fiche est déverrouillée. Un clic sur une
+      ligne déplie sa description.
+    </li>
+    <li><strong>Description</strong> : le texte de la créature, modifiable sans déverrouiller la fiche.</li>
   </ul>
   <p>
-    Seuls les attaques, les capacités d'adversaire et les sorts peuvent être déposés sur cette fiche. Un clic droit sur un élément permet de l'éditer ou de le supprimer.
+    Seuls les attaques, les capacités d'adversaire et les sorts peuvent être déposés sur cette fiche, une fois déverrouillée. Un clic droit sur un élément permet de le modifier ou
+    de le supprimer.
   </p>
+
+  <p>Sans attaque, capacité ni sort, la fiche s'ouvre réduite à sa colonne de gauche. Elle s'élargit sur la page Description, ou une fois déverrouillée.</p>
 
   <h3>Les attaques</h3>
   <p>
     Une attaque se définit par des dégâts fixes, un nombre d'attaques et, pour les Adversaires des anciens suppléments, un dé de dégâts (dé + dégâts fixes, par exemple
-    « d8 + 2 »). Dans Cthulhu Hack, ce sont toujours les joueurs qui lancent les dés : le MJ n'a aucun jet à faire pour un Adversaire.
+    « d8 + 2 »). Dans Cthulhu Hack, ce sont toujours les joueurs qui lancent les dés : le MJ n'a pas de jet d'attaque à faire pour un Adversaire.
   </p>
   <p>
-    Pour utiliser une attaque contre un personnage (une attaque restante en fin de round, par exemple), ciblez son token puis cliquez sur l'icône de dé de l'attaque. Choisissez
-    la Sauvegarde à faire (Dextérité ou Force) et l'avantage éventuel : l'attaque est décomptée dans le suivi de combat, et un message visible de tous annonce l'attaque ;
-    seuls les joueurs du personnage y ont le bouton <strong>Se défendre</strong>. Sur une réussite, il ne se passe rien ; sur un échec, la carte du jet porte les dégâts de l'attaque (le joueur lance le dé de
-    dégâts s'il y en a un), avec le bouton <strong>Appliquer</strong> pour le MJ. La macro d'attaque fait de même.
+    Pour utiliser une attaque contre un personnage (une attaque restante en fin de round, par exemple), ciblez son token puis cliquez sur les <strong>dégâts</strong> de l'attaque.
+    Choisissez la Sauvegarde à faire (Dextérité ou Force) et l'avantage éventuel, puis <strong>Demander la Sauvegarde</strong> : l'attaque est décomptée dans le suivi de combat, et
+    un message visible de tous annonce l'attaque ; seuls les joueurs du personnage y ont le bouton <strong>Se défendre</strong>. Sur une réussite, il ne se passe rien ; sur un
+    échec, la carte du jet porte les dégâts de l'attaque (le joueur lance le dé de dégâts s'il y en a un), avec le bouton <strong>Appliquer</strong> pour le MJ.
+  </p>
+  <p>
+    <strong>Sans personnage ciblé</strong>, le même clic lance simplement les dégâts de l'attaque. Dans un combat, elle est aussi décomptée du round. La macro d'attaque fait de même.
+  </p>
+  <p>
+    Fiche déverrouillée, les dégâts fixes et le nombre d'attaques se changent directement sur la ligne ; le dé de dégâts se choisit dans la fiche de l'attaque. Une attaque utilisable
+    plusieurs fois par round porte la mention « ×2 », « ×3 »…
   </p>
   <p>Une attaque sert aussi à la riposte quand un personnage rate son attaque (voir @@page:jets@@).</p>
 
   <h3>Capacités et sorts</h3>
   <ul>
     <li>
-      Les <strong>capacités d'adversaire</strong> gèrent des utilisations limitées comme celles des personnages : clic droit pour <strong>Utiliser</strong>,
-      <strong>Augmenter</strong> ou <strong>Réinitialiser</strong>.
+      Les <strong>capacités d'adversaire</strong> gèrent des utilisations limitées comme celles des personnages : un clic sur les utilisations restantes en dépense une, et le clic
+      droit permet de les récupérer.
     </li>
-    <li>Les <strong>sorts</strong> se lancent avec l'icône de dé (jet de sanité) ; le dé du sort baisse sur un échec.</li>
+    <li>
+      Les <strong>sorts</strong> se lancent d'un clic sur leur dé (jet de sanité), qui baisse sur un échec. Un clic droit sur ce dé permet de choisir sa valeur.
+    </li>
   </ul>
 </div>

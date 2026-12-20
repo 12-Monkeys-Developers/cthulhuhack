@@ -1,0 +1,9 @@
+{{!-- Description commune des fiches d'item : toujours en mode édition, seulement si elle est remplie en mode jeu --}}
+{{#if showDescription}}
+  <section class="sheet-desc">
+    <h2 class="sheet-section">{{localize "CTHACK.Description"}}</h2>
+    <div class="description-content">
+      {{formInput systemFields.description enriched=enrichedDescription value=system.description name="system.description" toggled=true}}
+    </div>
+  </section>
+{{/if}}

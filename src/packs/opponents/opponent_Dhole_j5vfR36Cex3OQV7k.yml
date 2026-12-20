@@ -11,7 +11,7 @@ items:
     type: attack
     sort: 100000
     flags: {}
-    img: icons/svg/mystery-man.svg
+    img: icons/creatures/abilities/mouth-teeth-lamprey-red.webp
     effects: []
     _stats:
       coreVersion: '12.327'
@@ -35,7 +35,7 @@ items:
     type: attack
     sort: 200000
     flags: {}
-    img: icons/svg/mystery-man.svg
+    img: icons/creatures/abilities/mouth-teeth-rows-red.webp
     effects: []
     _stats:
       coreVersion: '12.327'
@@ -54,6 +54,93 @@ items:
     ownership:
       default: 0
     _key: '!actors.items!j5vfR36Cex3OQV7k.7GBLOfTXroQfFRlQ'
+  - _id: cGsjof9kcnnHuJDF
+    name: Engloutir
+    type: opponentAbility
+    img: icons/creatures/abilities/mouth-teeth-rows-red.webp
+    system:
+      description: <p>Si la défense échoue de plus de 4 points, ajouter une attaque Engloutir (6 dégâts / Moment) contre laquelle l’adversaire subit un <strong>Désavantage</strong> pour s’échapper.</p>
+      locked: true
+      uses:
+        value: 0
+        max: 0
+        per: Permanent
+        last: ''
+    effects: []
+    folder: null
+    sort: 100000
+    ownership:
+      default: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '14.371'
+      systemId: cthack
+      systemVersion: 7.0.0
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!actors.items!j5vfR36Cex3OQV7k.cGsjof9kcnnHuJDF'
+  - _id: TSsRpp37HQpH1AAp
+    name: Tremblements
+    type: opponentAbility
+    img: icons/magic/earth/barrier-stone-explosion-debris.webp
+    system:
+      description: <p>Demander une <strong>Sauvegarde de Dextérité</strong> à chaque début de Moment pour éviter de chuter à cause des tremblements.</p>
+      locked: true
+      uses:
+        value: 0
+        max: 0
+        per: Permanent
+        last: ''
+    effects: []
+    folder: null
+    sort: 200000
+    ownership:
+      default: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '14.371'
+      systemId: cthack
+      systemVersion: 7.0.0
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!actors.items!j5vfR36Cex3OQV7k.TSsRpp37HQpH1AAp'
+  - _id: 694whOsJ9G6wo6he
+    name: Immunité au feu
+    type: opponentAbility
+    img: icons/magic/defensive/shield-barrier-flaming-diamond-orange.webp
+    system:
+      description: ''
+      locked: true
+      uses:
+        value: 0
+        max: 0
+        per: Permanent
+        last: ''
+    effects: []
+    folder: null
+    sort: 300000
+    ownership:
+      default: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '14.371'
+      systemId: cthack
+      systemVersion: 7.0.0
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!actors.items!j5vfR36Cex3OQV7k.694whOsJ9G6wo6he'
 effects: []
 system:
   htmlFields:
@@ -64,16 +151,10 @@ system:
     min: 0
     max: 36
   description: >-
-    <p>Monstrueuses entités massives, moitié-sangsue moitié-taupe, le Dhole a un
-    don naturel pour creuser à travers n’importe quoi, même la réalité ou les
+    <p>Monstrueuses entités massives, moitié-sangsues moitié-taupes, les Dholes ont un don naturel pour creuser à travers n’importe quoi, même la réalité ou les
     rêves. Notre réalité est tellement absconse pour leurs sens surdéveloppés
     qu’ils semblent être des créatures stupides se débattant sans but lorsqu’ils
-    sont invoqués dans notre monde.</p><h2>Capacités spéciales</h2><ul><li><p>Si
-    la défense échoue de plus de 4 points, ajouter une attaque Engloutir (6
-    dégâts par Moment) contre laquelle l’adversaire subit un Désavantage pour
-    s’échapper (Sauvegarde de Dextérité).</p></li><li><p>Réussir une Sauvegarde
-    de Dextérité à chaque début de Moment est nécessaire pour éviter de chuter à
-    cause des tremblements.</p></li><li><p>Immunité au feu.</p></li></ul>
+    sont invoqués dans notre monde.</p>
   hitDice: 8
   armor: '8'
   abilities: []
@@ -158,10 +239,10 @@ prototypeToken:
     subject:
       scale: 1
       texture: null
-folder: null
+folder: sD6pdnVxCJnpYm1G
 _stats:
   systemId: cthack
-  systemVersion: '4.3.1#'
+  systemVersion: 4.3.1#
   coreVersion: '12.327'
   createdTime: null
   modifiedTime: 1711903048057
@@ -169,4 +250,3 @@ _stats:
   compendiumSource: null
   duplicateSource: null
 _key: '!actors!j5vfR36Cex3OQV7k'
-

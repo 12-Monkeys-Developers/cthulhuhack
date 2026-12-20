@@ -88,6 +88,9 @@ export default class CtHackCharacter extends foundry.abstract.TypeDataModel {
       max: new fields.NumberField({ required: true, nullable: false, integer: true, initial: 10 }),
     })
 
+    // Bonus temporaire de Points d'Armure (Comme un roc, Loup solitaire, sorts), ajouté à la meilleure protection portée
+    schema.armorBonus = new fields.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0 })
+
     // Encombrement : géré via une option, utilisé pour le module Section 13
     schema.encumbrance = new fields.SchemaField({
       value: new fields.NumberField({ required: true, nullable: false, initial: 0, min: 0 }),
@@ -112,6 +115,11 @@ export default class CtHackCharacter extends foundry.abstract.TypeDataModel {
   }
 
   //#region Getters
+  /** @type {boolean} Does the encumbrance exceed the maximum, when there is one */
+  get isOverloaded() {
+    return this.encumbrance.max > 0 && this.encumbrance.value > this.encumbrance.max
+  }
+
   get hasShortDescription() {
     return !!this.shortDescription
   }
@@ -128,13 +136,57 @@ export default class CtHackCharacter extends foundry.abstract.TypeDataModel {
     return !!this.skills
   }
 
+  /**
+   * Protections worn by the character : the equipped objects of type Protection, with or without the Size setting.
+   * @type {Item[]}
+   */
+  get wornProtections() {
+    return this.parent.itemTypes.item.filter((item) => item.system.isProtection && item.system.isWorn)
+  }
+
+  /**
+   * The best protection worn : several armors do not add up, the strongest one is kept.
+   * @type {Item|null}
+   */
+  get bestProtection() {
+    return this.wornProtections.reduce((best, item) => (!best || item.system.armor > best.system.armor ? item : best), null)
+  }
+
+  /**
+   * Armor points of the character : the best protection worn plus the temporary bonus. Deducted from the damage taken.
+   * @type {number}
+   */
+  get armor() {
+    return (this.bestProtection?.system.armor ?? 0) + this.armorBonus
+  }
+
+  /**
+   * Detail of the armor points, for the tooltip of the sheet.
+   * @type {string}
+   */
+  get armorDetail() {
+    const parts = []
+    const best = this.bestProtection
+    if (best) parts.push(`${best.name} : ${best.system.armor}`)
+    if (this.armorBonus > 0) parts.push(`${game.i18n.localize("CTHACK.ArmorBonus")} : +${this.armorBonus}`)
+    return parts.join("<br>")
+  }
+
+  /**
+   * A heavy armor is worn while the Strength is strictly lower than 15 : disadvantage to the Dexterity saves.
+   * @type {boolean}
+   */
+  get hasHeavyArmorDisadvantage() {
+    return this.saves.str.value < 15 && this.wornProtections.some((item) => item.system.isHeavyArmor)
+  }
+
   get infos() {
     const abilities = this.parent.itemTypes.ability
     const abilitiesTitle = game.i18n.localize("CTHACK.Abilities")
     const abilitiesName = abilities.map((ability) => ability.name)
 
     const magics = this.parent.itemTypes.magic
-    const magicsTitle = game.i18n.localize("CTHACK.Magic")
+    const magicsTitle = game.i18n.localize("CTHACK.Ui.Magic")
     const magicsName = magics.map((magic) => magic.name)
 
     if (abilities.length === 0 && magics.length === 0) return ""
@@ -147,12 +199,33 @@ export default class CtHackCharacter extends foundry.abstract.TypeDataModel {
   //#endregion
 
   /**
-   * Out of Action conditions which give a disadvantage to saves and weapon rolls (Mild concussion, Staggered, Winded).
+   * Out of Action conditions which give a disadvantage to saves, weapon, resource and sanity rolls (Mild concussion, Staggered, Winded).
    * Computed from the condition items, so that removing one condition keeps the disadvantage of another.
    * @type {boolean}
    */
   get hasOutOfActionDisadvantage() {
-    return this.parent.itemTypes.definition.some((item) => ["OOA-MIC", "OOA-STA", "OOA-WIN"].includes(item.system.key))
+    return this.disadvantageConditions.length > 0
+  }
+
+  /**
+   * The conditions which give a disadvantage : Mild concussion, Staggered, Winded.
+   * @type {CtHackItem[]}
+   */
+  get disadvantageConditions() {
+    return this.parent.itemTypes.definition.filter(({ system }) => system.hasGeneralDisadvantage)
+  }
+
+  /**
+   * The conditions which give a disadvantage to a roll : the Out of Action ones to every roll, and the ones with a disadvantage to this save.
+   * @param {string} rollType The type of the roll.
+   * @param {string} rollTarget The save of a save or of a weapon roll.
+   * @returns {CtHackItem[]}
+   */
+  getDisadvantageConditions(rollType, rollTarget) {
+    const isCheck = [ROLL_TYPE.SAVE, ROLL_TYPE.WEAPON].includes(rollType)
+    if (!isCheck && ![ROLL_TYPE.RESOURCE, ROLL_TYPE.SANITY].includes(rollType)) return []
+    const isSaveCondition = ({ system }) => isCheck && system.disadvantageSaves.has(rollTarget)
+    return [...new Set([...this.disadvantageConditions, ...this.parent.itemTypes.definition.filter(isSaveCondition)])]
   }
 
   /**
@@ -162,6 +235,7 @@ export default class CtHackCharacter extends foundry.abstract.TypeDataModel {
    * @param {string} rollTarget - The target of the roll, which can be a save, attribute, or item. If the roll is a damage roll, this is the id of the item.
    * @param {Object} [options={}] - Additional options for the roll.
    * @param {string} [options.rollAdvantage="="] - The advantage or disadvantage for the roll. If there is an avantage (+), a disadvantage (-), a double advantage (++), a double disadvantage (--) or a normal roll (=).
+   * @param {boolean} [options.askedByGM=false] - Is the roll, with its advantage, asked by the GM.
    * @param {Object} [options.defense] - A save asked by the GM to defend against an opponent's attack.
    * @param {string} options.defense.opponentTokenUuid - The uuid of the opponent's token.
    * @param {string} options.defense.attackId - The id of the attack.
@@ -170,11 +244,39 @@ export default class CtHackCharacter extends foundry.abstract.TypeDataModel {
   async roll(rollType, rollTarget, options = {}) {
     // "normal" : no advantage, as sent by roll requests created before 6.2.0
     let rollAdvantage = !options.rollAdvantage || options.rollAdvantage === "normal" ? "=" : options.rollAdvantage
-    if ((rollType === ROLL_TYPE.SAVE || rollType === ROLL_TYPE.WEAPON) && this.hasOutOfActionDisadvantage) {
+    // Les causes du Désavantage, expliquées dans la fenêtre de jet et sur la carte
+    const disadvantages = []
+    const addReason = (label, reason) => disadvantages.push(game.i18n.format("CTHACK.Roll.disadvantageReason", { label: game.i18n.localize(label), reason }))
+    if (options.askedByGM && ["-", "--"].includes(rollAdvantage)) {
+      addReason(rollAdvantage === "--" ? "CTHACK.DoubleDisadvantage" : "CTHACK.Disadvantage", game.i18n.localize("CTHACK.Roll.reasonGM"))
+    }
+    const conditions = this.getDisadvantageConditions(rollType, rollTarget)
+    if (conditions.length) {
       rollAdvantage = CtHackRoll.addDisadvantage(rollAdvantage)
+      addReason("CTHACK.Disadvantage", conditions.map((item) => item.name).join(", "))
+    }
+    // Armure lourde sans 15 en Force : Désavantage aux Sauvegardes de Dextérité, attaques à distance comprises
+    if ([ROLL_TYPE.SAVE, ROLL_TYPE.WEAPON].includes(rollType) && rollTarget === "dex" && this.hasHeavyArmorDisadvantage) {
+      rollAdvantage = CtHackRoll.addDisadvantage(rollAdvantage)
+      addReason("CTHACK.Disadvantage", game.i18n.localize("CTHACK.Roll.reasonHeavyArmor"))
+    }
+    // Soigneux et Profiteur amélioré : un Avantage chacun aux tests de Matériel
+    const advantages = []
+    if (rollType === ROLL_TYPE.MATERIAL) {
+      const item = this.parent.items.get(rollTarget)
+      const { CAREFUL, IMPROVED_SCROUNGER } = SYSTEM.ABILITY_AUTOMATED
+      const abilities = [item.system.dice === "d4" && this.parent.getAbility(CAREFUL), item.type === "weapon" && this.parent.getAbility(IMPROVED_SCROUNGER)]
+      for (const ability of abilities.filter(Boolean)) {
+        rollAdvantage = CtHackRoll.addAdvantage(rollAdvantage)
+        advantages.push(game.i18n.format("CTHACK.Roll.disadvantageReason", { label: game.i18n.localize("CTHACK.Advantage"), reason: ability.name }))
+      }
     }
     let rollValue, opponentTarget
-    let rollOptions = {}
+    let rollOptions = { advantages, disadvantages }
+    // Rappels des états, par exemple l'Hystérie qui n'agit que sur le sens affecté
+    if ([ROLL_TYPE.SAVE, ROLL_TYPE.WEAPON].includes(rollType)) {
+      rollOptions.reminders = this.parent.itemTypes.definition.filter(({ system }) => system.saveReminder).map(({ name, system }) => `${name} : ${system.saveReminder}`)
+    }
     switch (rollType) {
       case ROLL_TYPE.SAVE:
         rollValue = this.saves[rollTarget].value
@@ -190,6 +292,7 @@ export default class CtHackCharacter extends foundry.abstract.TypeDataModel {
         rollValue = this.saves[rollTarget].value
         opponentTarget = game.user.targets.first()
         rollOptions.itemName = options.itemName
+        rollOptions.weapon = options.weapon
         break
       case ROLL_TYPE.RESOURCE:
         rollValue = this.attributes[rollTarget].value
@@ -234,7 +337,12 @@ export default class CtHackCharacter extends foundry.abstract.TypeDataModel {
       target: opponentTarget,
       rollAdvantage,
       itemName: rollOptions.itemName ? rollOptions.itemName : undefined,
+      weapon: rollOptions.weapon,
       isDefense: !!rollOptions.defenseAttack,
+      defenseAttack: rollOptions.defenseAttack,
+      advantages: rollOptions.advantages,
+      disadvantages: rollOptions.disadvantages,
+      reminders: rollOptions.reminders,
     })
     if (!roll) return null
 
@@ -243,23 +351,54 @@ export default class CtHackCharacter extends foundry.abstract.TypeDataModel {
 
     // Perte de ressource pour un jet de ressource, de matériel ou de sanité : le dé perdu est affiché dans la carte
     let lostResource
+    let lostSanity
+    let lostArmor
     if (failed && [ROLL_TYPE.RESOURCE, ROLL_TYPE.MATERIAL, ROLL_TYPE.SANITY].includes(rollType)) {
       const from = rollType === ROLL_TYPE.RESOURCE ? this.attributes[rollTarget].value : this.parent.items.get(rollTarget).system.dice
       lostResource = { from, to: CthackUtils.findLowerDice(from) }
       system.resource = lostResource
+
+      // Usure d'une protection : son dé de Matériel baisse d'un cran et elle perd 1 Point d'Armure
+      const item = rollType === ROLL_TYPE.MATERIAL ? this.parent.items.get(rollTarget) : null
+      if (item?.system.isProtection && item.system.armor > 0) {
+        lostArmor = { from: item.system.armor, to: item.system.armor - 1 }
+        system.armorLost = lostArmor
+      }
+
+      // Épuisement d'un sort (sortilège ou rituel) : le personnage perd un niveau de Santé mentale s'il le peut
+      if (rollType === ROLL_TYPE.SANITY && lostResource.to === "0") {
+        const sanityFrom = this.attributes.sanity.value
+        if (sanityFrom && sanityFrom !== "0") {
+          const sanityTo = CthackUtils.findLowerDice(sanityFrom)
+          if (sanityTo !== undefined) {
+            lostSanity = { from: sanityFrom, to: sanityTo }
+            system.sanityLost = lostSanity
+          }
+        }
+      }
     }
 
-    // Attaque déclarée contre un Opposant : carte de combat, les dégâts (armés ou sans arme) sont lancés ensuite sur la même carte
+    // Arme qui s'enraye : un 20 au d20 (échec critique) baisse son dé de Matériel d'un cran, que l'attaque ait une cible ou non
+    const weapon = rollOptions.weapon
+    let jammedDice
+    if (weapon?.system.jams && roll.total === 20 && weapon.system.isUsedBy(roll.options.attack)) {
+      const from = weapon.system.isDice ? weapon.system.dice : ""
+      jammedDice = from ? CthackUtils.findLowerDice(from) : undefined
+      system.jammed = { from, to: jammedDice ?? "" }
+    }
+
+    // Attaque déclarée contre un Opposant, ou avec une arme sans cible : carte de combat, les dégâts (armés ou sans arme) sont lancés ensuite sur la même carte
     const attackDamage = roll.options.attack
-    if (attackDamage && opponentTarget?.actor?.type === "opponent") {
+    if (attackDamage) {
       system.attackDamage = attackDamage
-      system.combat = this._getCombatStatus(roll.resultType, opponentTarget.actor, attackDamage)
+      system.attackDetail = roll.options.attackDetail
+      system.combat = this._getCombatStatus(roll.resultType, opponentTarget?.actor, roll.options.attackDetail.dice)
     }
 
     // Défense contre une attaque d'Opposant : l'échec inflige les dégâts de cette attaque
     let defenseRoll
     if (rollOptions.defenseAttack) {
-      const defense = await CombatCard.resolveDefense(roll.resultType, rollOptions.defenseAttack, CthackUtils.getActorInfo(this.parent))
+      const defense = await CombatCard.resolveDefense(roll.resultType, rollOptions.defenseAttack, CthackUtils.getActorInfo(this.parent), !!roll.options.critical)
       Object.assign(system, defense.system)
       defenseRoll = defense.roll
     }
@@ -270,7 +409,8 @@ export default class CtHackCharacter extends foundry.abstract.TypeDataModel {
 
     // Une sauvegarde ou un jet d'arme contre un Opposant utilise une de ses attaques du round, sauf une défense : l'attaque a été décomptée à la demande du MJ
     if ([ROLL_TYPE.SAVE, ROLL_TYPE.WEAPON].includes(rollType) && opponentTarget?.actor?.type === "opponent" && !rollOptions.defenseAttack) {
-      await CtHackCombat.useOpponentAction(opponentTarget.actor)
+      const usedAction = await CtHackCombat.useOpponentAction(opponentTarget.actor)
+      if (usedAction && message?.system.canDeclineRiposte) await CombatCard.updateCard(message, { usedAction })
     }
 
     // Dégâts simultanés : le dé de dégâts de l'attaque subie est lancé tout de suite par le joueur
@@ -285,7 +425,11 @@ export default class CtHackCharacter extends foundry.abstract.TypeDataModel {
 
     if (lostResource) {
       if (rollType === ROLL_TYPE.RESOURCE) await this.parent.update({ [`system.attributes.${rollTarget}.value`]: lostResource.to })
-      else await this.parent.items.get(rollTarget).update({ "system.dice": lostResource.to })
+      else await this.parent.items.get(rollTarget).update({ "system.dice": lostResource.to, ...(lostArmor ? { "system.armor": lostArmor.to } : {}) })
+    }
+    if (jammedDice) await weapon.update({ "system.dice": jammedDice })
+    if (lostSanity) {
+      await this.parent.update({ "system.attributes.sanity.value": lostSanity.to })
     }
     return roll
   }
@@ -311,24 +455,24 @@ export default class CtHackCharacter extends foundry.abstract.TypeDataModel {
    * The status of the combat card after an attack (weapon roll or save declared as an attack) against an opponent.
    * On success the character deals its armed or unarmed damage (rolled from the card, or at once with simultaneous damage),
    * on failure the opponent deals damage (the GM chooses the attack from the card),
-   * or, when the health is managed with the Hit Dice, the character rolls its Hit Dice.
+   * or, when the health is managed with the Hit Dice, the character rolls its Hit Dice. Without a target, nothing follows a failure.
    * @param {"success"|"failure"} resultType The result of the weapon roll.
-   * @param {CtHackActor} opponent The targeted opponent.
-   * @param {"armedDamage"|"unarmedDamage"} attackDamage The damage attribute of the declared attack.
+   * @param {CtHackActor} [opponent] The targeted opponent, if any.
+   * @param {string} dice The damage die of the declared attack.
    * @returns {string} The combat status of the card.
    */
-  _getCombatStatus(resultType, opponent, attackDamage) {
+  _getCombatStatus(resultType, opponent, dice) {
     if (resultType === "success") {
-      const dice = this.attributes[attackDamage].value
       return dice && dice !== "0" ? COMBAT_STATUS.AWAITING_PLAYER : COMBAT_STATUS.NO_DAMAGE
     }
+    if (!opponent) return COMBAT_STATUS.NONE
     if (!CthackUtils.getDamagingAttacks(opponent).length) return COMBAT_STATUS.NO_DAMAGE
     // Santé en Dés de vie : pas de choix d'attaque par le MJ, le personnage fait directement son jet de Dé de vie
     if (game.settings.get("cthack", "HealthDisplay") === "hd") return COMBAT_STATUS.AWAITING_HIT_DICE
     return COMBAT_STATUS.AWAITING_GM
   }
 
-  getSaveModifiers(saveId) {
-    return this.parent.findSavesAdvantages(saveId)
+  getSaveModifiers(saveId, weapon) {
+    return this.parent.findSavesAdvantages(saveId, weapon)
   }
 }

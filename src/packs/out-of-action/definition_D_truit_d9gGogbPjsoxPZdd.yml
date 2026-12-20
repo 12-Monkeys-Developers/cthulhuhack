@@ -19,9 +19,7 @@ ownership:
 system:
   htmlFields:
     - description
-  description: >-
-    <p>Enlevez d&eacute;finitivement 6 points parmi les valeurs de Sauvegardes.
-    Choisissez deux Sauvegardes diff&eacute;rentes.</p>
+  description: <p>Enlevez définitivement 6 points parmi les valeurs de <strong>Sauvegardes</strong>. Choisissez deux <strong>Sauvegardes</strong> différentes.</p>
   definitionType: OutOfAction
   key: OOA-BRO
   creationDate: ''

@@ -1,643 +1,351 @@
+// Fiche de personnage : en-tête fixe (identité, santé, sauvegardes, dés), puis une page à la fois, choisie par les boutons de l'en-tête
 &.sheet.actor.character {
-  min-width: 960px;
+  &:not(.is-compact) {
+    min-width: 960px;
+  }
 
   .character-content {
-    display: grid;
-    grid-template-columns: 240px 1fr;
-    grid-template-rows: auto auto 1fr;
-    grid-template-areas:
-      "sidebar header"
-      "sidebar tabs"
-      "sidebar content";
-    column-gap: 10px;
-    min-height: 0;
-    overflow: hidden;
-    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
 
-    > .tab:not(.active) {
-      display: none;
+  // #region En-tête
+  .character-sheet-header {
+    flex: none;
+    display: grid;
+    grid-template-columns: 100px minmax(0, 1fr);
+    gap: 10px 20px;
+    padding-bottom: 14px;
+    border-bottom: var(--border-standard);
+
+    .header-main {
+      container-type: inline-size;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
-    > .tab.active {
-      grid-area: content;
+    .header-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 22px;
+    }
+
+    .identity {
+      flex: 1 1 auto;
+      min-width: 0;
+      p {
+        margin: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+      }
+      .short-description {
+        font-size: 0.875rem;
+        font-style: italic;
+        color: var(--cthack-sheet-label-color);
+        .sheet-label {
+          font-style: normal;
+        }
+      }
+      // Métier et compétences : à la ligne plutôt que coupés
+      .skills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0 14px;
+        margin-top: 4px;
+        font-size: 0.875rem;
+        white-space: normal;
+      }
+    }
+
+    .identity-fields {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr 1fr 2fr;
+      gap: 12px;
+      label {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        min-width: 0;
+      }
+    }
+
+    .armor-content i {
+      font-size: var(--cthack-fs-base);
+    }
+
+    .armor-bonus {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      input[type="number"] {
+        width: 40px;
+      }
+    }
+
+    .adrenaline-img {
+      width: 30px;
+      height: 30px;
+      border: 0;
+      cursor: pointer;
+    }
+
+    .conditions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .condition {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 22px;
+      padding: 1px 9px;
+      font-size: var(--cthack-fs-sm);
+      font-weight: 600;
+      background: rgba(120, 46, 34, 0.45);
+      border: 1px solid var(--cthack-sheet-accent);
+      border-radius: 11px;
+      img {
+        width: 16px;
+        height: 16px;
+        border: 0;
+      }
+      // Date d'ajout et durée lancée
+      .condition-details {
+        font-size: var(--cthack-fs-xs);
+        color: var(--cthack-sheet-label-color);
+      }
+    }
+
+    .header-groups {
+      display: flex;
+      gap: 24px;
+    }
+
+    .saves {
+      flex: 0 0 320px;
+    }
+
+    // En colonnes : physiques à gauche, mentales à droite
+    .saves-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: repeat(3, auto);
+      grid-auto-flow: column;
+      column-gap: 16px;
+      padding-top: 2px;
+    }
+
+    .save {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      height: 33px;
+      border-bottom: var(--cthack-sheet-divider);
+      .save-name {
+        flex: 1 1 auto;
+      }
+      .save-value {
+        font-size: 1.0625rem;
+        font-weight: 600;
+      }
+      input[type="number"] {
+        flex: none;
+        width: 36px;
+        height: 26px;
+      }
+    }
+
+    // Sauvegarde primaire : petite étoile couleur os ; en édition, une étoile à cliquer par sauvegarde
+    .primary-save {
+      flex: none;
+      font-size: var(--cthack-fs-xs);
+      color: var(--cthack-sheet-star-color);
+    }
+
+    button.primary-save {
+      width: 24px;
+      height: 24px;
       min-height: 0;
-      overflow-y: auto;
-      scrollbar-width: thin;
-      scrollbar-color: var(--primary) transparent;
-      padding: 10px 30px 10px 10px;
-      width: 100%;
+      padding: 0;
+      background: none;
+      border: 0;
+      box-shadow: none;
+      i {
+        margin: 0;
+        color: var(--cthack-sheet-star-color);
+      }
+      &[aria-pressed="false"] i {
+        opacity: 0.5;
+      }
+      &:hover:enabled i {
+        opacity: 1;
+      }
+    }
+
+    .dice-group {
+      flex: 1 1 0;
       min-width: 0;
     }
 
-    > .tab.biography.active,
-    > .tab.character-notes.active {
-      display: flex;
-      flex-direction: column;
-      overflow-y: auto;
-
-      > prose-mirror {
-        flex: 1;
-        min-height: 0;
-        display: flex;
-        flex-direction: column;
-
-        > .editor-content {
-          flex: 1;
-          min-height: 0;
-          overflow-y: auto;
-        }
-      }
-    }
-  }
-
-  select {
-    color: var(--font-color-primary);
-  }
-
-  .rollable {
-    cursor: pointer;
-
-    &:hover,
-    &:focus {
-      color: var(--rollable-color);
-      text-shadow: 0 0 10px rgb(238, 163, 163);
-    }
-  }
-
-  .no-dice {
-    color: var(--font-color-primary);
-  }
-
-  .dice-d4 {
-    background-image: url("systems/cthack/ui/dice/d4-grey.svg");
-  }
-
-  .dice-d6 {
-    background-image: url("systems/cthack/ui/dice/d6-grey.svg");
-  }
-
-  .dice-d8 {
-    background-image: url("systems/cthack/ui/dice/d8-grey.svg");
-  }
-
-  .dice-d10 {
-    background-image: url("systems/cthack/ui/dice/d10-grey.svg");
-  }
-
-  .dice-d12 {
-    background-image: url("systems/cthack/ui/dice/d12-grey.svg");
-  }
-
-  nav {
-    &#context-menu {
-      text-align: left;
-      width: auto;
-    }
-    &.sheet-tabs {
-      grid-area: tabs;
-      border-top: 0;
-      border-bottom: 1px solid var(--nav-active-color);
-      margin: 25px 10px 0 5px;
-      display: flex;
-      flex-direction: row;
-      gap: 4px;
-      overflow-x: auto;
-      overflow-y: hidden;
-      scrollbar-width: thin;
-      [data-tab] {
-        flex: 0 0 auto;
-        height: 40px;
-        line-height: 40px;
-        font-weight: bold;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        white-space: nowrap;
-        padding: 0 12px;
-        &:hover {
-          color: var(--nav-active-color);
-          text-shadow: 0 0 10px var(--nav-active-shadow-color);
-        }
-        &.active {
-          color: var(--nav-active-color);
-          font-weight: bold;
-          border-top: 1px solid var(--nav-active-color);
-          border-right: 1px solid var(--nav-active-color);
-          border-left: 1px solid var(--nav-active-color);
-          border-radius: 10px 10px 0 0;
-          box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.5);
-          padding: 0 12px;
-          text-shadow: 0 0 10px var(--nav-active-shadow-color);
-        }
-      }
-    }
-  }
-
-  .sidebar {
-    grid-area: sidebar;
-    margin: 30px 10px 0 20px;
-    padding: 0 10px 10px 10px;
-    min-height: 0;
-    overflow-y: auto;
-    scrollbar-width: thin;
-    scrollbar-color: var(--primary) transparent;
-
-    .image-container {
-      img.editable-image {
-        border: none;
-        max-width: 100%;
-        border-radius: 10px;
-      }
-      img.actor-image {
-        border: none;
-        max-width: 100%;
-        min-width: 150px;
-        border-radius: 10px;
-      }
-      .hover-icon {
-        visibility: hidden;
-        position: absolute;
-        top: 32px;
-        left: 32px;
-        font-size: var(--cthack-fs-base);
-        color: black;
-
-        body.theme-light & {
-          top: 70px;
-        }
-      }
-      &:hover {
-        .hover-icon {
-          visibility: visible;
-        }
-      }
-    }
-
-    .sidebar-section {
-      display: flex;
-      flex-direction: row;
-      width: 100%;
-      align-items: center;
-      gap: 0.5rem;
-      padding-top: 2px;
-      label {
-        flex: 1;
-        font-weight: bold;
-        font-family: var(--font-secondary);
-        //font-size: var(--font-size-24);
-      }
-      input[type="text"],
-      input[type="number"] {
-        flex: 0 0 auto;
-        width: 2.5rem;
-        text-align: center;
-      }
-    }
-
-    .fortune {
-      margin-top: 10px;
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-    }
-
-    .adrenaline {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      .adrenaline-img {
-        height: 30px;
-        width: 30px;
-        border: none;
-      }
-    }
-    .conditions {
-      display: flex;
-      flex-direction: column;
-      margin-top: 10px;
-      .conditions-title {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-      }
-      .items-list {
-        display: flex;
-        flex-direction: column;
-        .item-line {
-          display: grid;
-          grid-template-columns: 1fr;
-          .item-name-img {
-            display: flex;
-            align-items: center;
-            img {
-              width: 30px;
-              height: 30px;
-              margin: 0 5px 0 5px;
-            }
-          }
-          .has-description {
-            font-style: italic;
-          }
-        }
-        .item-summary {
-          font-size: var(--cthack-fs-sm);
-        }
-      }
-    }
-  }
-
-  .character-sheet-header {
-    grid-area: header;
-    max-height: 300px;
-    margin: 30px 30px 0 0;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    .name {
-      margin-left: 10px;
-      font-size: var(--cthack-fs-lg);
-      font-weight: bold;
-    }
-    .header-occupation {
-      display: flex;
-      flex-direction: row;
-      justify-content: space-between;
-      .occupation-archetype {
-        text-align: left;
-        //font-size: var(--font-size-20);
-      }
-    }
-    .occupation {
-      display: flex;
-      flex-direction: row;
-      padding: 10px 10px 10px 0;
-      label {
-        margin-left: 20px;
-        margin-right: 10px;
-      }
-      input[name="system.occupation"] {
-        border: 1px solid;
-        width: 150px;
-      }
-      input[name="system.skills"] {
-        border: 1px solid;
-        width: 250px;
-      }
-    }
-    .archetype {
-      display: flex;
-      flex-direction: row;
-      padding: 10px 0 10px 0;
-      label {
-        margin-right: 20px;
-      }
-      input {
-        border: 1px solid;
-        width: 200px;
-      }
-    }
-    .short-description {
-      grid-column-start: 1;
-      grid-column-end: 3;
-      font-style: italic;
-      padding-left: 50px;
-      input {
-        border: 1px solid;
-        width: 100%;
-        font-style: italic;
-      }
-    }
-    .resources {
-      grid-column-start: 1;
-      grid-column-end: 3;
-      margin: 5px 0 5px 0;
+    .tiles {
       display: grid;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid;
-      border-radius: 10px;
-      box-shadow: 5px 5px 20px rgba(0, 0, 0, 0.5);
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+      gap: 6px;
+      padding-top: 8px;
     }
-    .resources-3 {
-      grid-template-columns: repeat(3, 1fr);
-    }
-    .resources-4 {
-      grid-template-columns: repeat(4, 1fr);
-    }
-    .resources-5 {
-      grid-template-columns: repeat(5, 1fr);
-    }
-    .fight {
-      margin-top: 10px;
-      grid-column-start: 1;
-      grid-column-end: 3;
-      display: grid;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid;
-      border-radius: 10px;
-      box-shadow: 5px 5px 20px rgba(0, 0, 0, 0.5);
-    }
-    .fight-3 {
-      grid-template-columns: repeat(3, 1fr);
-    }
-    .fight-4 {
-      grid-template-columns: repeat(4, 1fr);
-    }
-    .resource {
+
+    .tile {
       display: flex;
       flex-direction: column;
+      align-items: center;
       justify-content: flex-start;
-      align-items: center;
+      gap: 3px;
+      height: 108px;
+      padding: 6px 3px 0;
       text-align: center;
-      padding: 5px;
-      font-weight: bold;
-
-      &.hitpoints {
-        justify-content: space-between;
+      color: var(--cthack-sheet-text-color);
+      background: rgba(0, 0, 0, 0.25);
+      border: var(--border-standard);
+      border-radius: 4px;
+      &.rollable:hover {
+        background: rgba(120, 46, 34, 0.35);
+        border-color: var(--cthack-sheet-accent);
       }
-
-      label {
-        font-family: var(--font-secondary);
-        margin-bottom: 8px;
+      &.is-fixed {
+        border-style: dashed;
       }
-
-      .resource-content {
-        display: flex;
-        flex: 1;
-        justify-content: center;
-        align-items: center;
-        select {
-          color: var(--font-color-primary);
-        }
-        option {
-          color: var(--font-color-primary);
-          background: var(--select-background-color);
-        }
-        img {
-          border: none;
-          width: 80px;
-          height: 80px;
-        }
-        &.resource-lost select {
-          text-shadow: 0 0 10px red;
-        }
+      &.resource-lost {
+        border-color: var(--cthack-sheet-accent);
+        box-shadow: inset 0 0 0 1px var(--cthack-sheet-accent);
       }
-
-      .hitpoints-content {
-        display: flex;
-        flex: 1;
-        align-items: center;
-        justify-content: center;
-        gap: 5px;
-        input {
-          height: 40px;
-          width: 40px;
-          text-align: center;
-          color: #fff;
-        }
+      img {
+        width: 46px;
+        height: 46px;
+        object-fit: contain;
+        border: 0;
       }
     }
-  }
 
-  .editor {
-    min-height: 150px;
-  }
-
-  .editor-container {
-    flex: 1;
-    position: relative;
-    margin: 0;
-    min-height: 200px;
-  }
-
-  .editor-content {
-    margin: 0px 5px;
-    font-weight: normal;
-    font-size: var(--cthack-fs-md);
-  }
-
-  .prosemirror menu {
-    font-size: var(--cthack-fs-xs);
-    li {
-      margin: 0px 0px;
-    }
-    button {
-      color: var(--font-color-primary);
-      &:hover {
-        box-shadow: none;
-        background: lightslategray;
-        color: var(--font-color-primary);
-      }
-      &.active {
-        box-shadow: none;
-        background: grey;
-        color: var(--font-color-primary);
-      }
-    }
-  }
-
-  .equipment {
-    display: grid;
-    grid-template-columns: 1fr;
-    align-content: start;
-    .items-list {
-      div.title {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        input {
-          width: 30px;
-        }
-        i {
-          padding: 10px 20px 0 0;
-          font-size: var(--cthack-fs-base);
-          padding-left: 50px;
-        }
-      }
-
+    // Toujours la hauteur de deux lignes : les dés et les listes restent alignés d'une tuile à l'autre
+    .tile-label {
       display: flex;
-      flex-direction: column;
-      .item-line {
-        display: grid;
-        &.weapon {
-          grid-template-columns: 4fr 1fr 2fr;
-        }
-        &.other {
-          grid-template-columns: 2fr 1fr;
-        }
-        .item-name-img {
-          display: flex;
-          align-items: center;
-          img {
-            width: 30px;
-            height: 30px;
-            margin: 0 5px 0 5px;
-          }
-        }
-        .item-dice {
-          display: flex;
-          align-items: center;
-          img {
-            border: none;
-            width: 50px;
-            height: 50px;
-            &.dice-d20 {
-              width: 30px;
-              height: 30px;
-            }
-          }
-        }
-        .item-range {
-          display: flex;
-          align-items: center;
-          justify-content: center;
-        }
-        .has-description {
-          font-style: italic;
-        }
-      }
-      .item-description {
-        display: flex;
-        align-items: center;
-        justify-content: left;
-        text-align: left;
-      }
-      .item-summary {
+      align-items: center;
+      justify-content: center;
+      height: 2.2em;
+      font-size: 0.875rem;
+      font-weight: 600;
+      line-height: 1.1;
+    }
+
+    .tile-max {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      line-height: 1;
+      color: var(--cthack-sheet-lost-color);
+    }
+
+    .tile-fields {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      select {
+        width: 27px;
+        height: 24px;
+        min-height: 0;
+        padding: 0;
         font-size: var(--cthack-fs-sm);
+        line-height: 22px;
       }
+      .stat-of {
+        font-size: var(--cthack-fs-xs);
+      }
+    }
+
+    // « Dégât(s) sans arme » tient sur deux lignes
+    .dice-group.fight .tile {
+      padding-inline: 0;
+    }
+
+    .dice-group.fight .tile-label {
+      font-size: var(--cthack-fs-sm);
+      line-height: 1.2;
+    }
+
+    @container (width < 940px) {
+      .dice-group.fight .tile-label {
+        font-size: var(--cthack-fs-xs);
+        letter-spacing: -0.02em;
+      }
+    }
+
+    // Mode édition : dé plus petit, pour laisser la place aux listes
+    .tile:has(.tile-fields) img {
+      width: 32px;
+      height: 32px;
+    }
+
+    .tile:has(.tile-fields) .tile-label {
+      font-size: var(--cthack-fs-sm);
+    }
+  }
+  // #endregion
+
+  // #region Pages
+  .character-content > .tab.active {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding-top: 10px;
+  }
+
+  // Équipement à gauche, capacités et magie à droite : chaque colonne défile séparément
+  .tab.equipment.active {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .encumbrance {
+    white-space: nowrap;
+    font-size: var(--cthack-fs-sm);
+    color: var(--cthack-sheet-label-color);
+    b {
+      font-size: 0.9375rem;
+      color: var(--cthack-sheet-text-color);
+    }
+    // Au-dessus du maximum
+    &.is-over b {
+      color: var(--cthack-sheet-lost-color);
+    }
+    input[type="number"] {
+      width: 36px;
+      height: 24px;
     }
   }
 
-  .abilities-magic {
-    display: flex;
-    flex-direction: column;
-
-    .abilities {
-      display: flex;
-      flex-direction: column;
-      .title {
-        border: none;
-        font-size: var(--cthack-fs-md);
-        font-weight: bold;
-        margin: 5px 0 5px 0;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        a {
-          padding-left: 10px;
-          font-size: var(--cthack-fs-xs);
-          display: flex;
-          justify-content: center;
-          align-items: center;
-        }
-      }
-    }
-
-    .magics {
-      display: flex;
-      flex-direction: column;
-      .title {
-        border: none;
-        font-size: var(--cthack-fs-md);
-        font-weight: bold;
-        margin: 5px 0 5px 0;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        a {
-          padding-left: 10px;
-          font-size: var(--cthack-fs-xs);
-          display: flex;
-          justify-content: center;
-          align-items: center;
-        }
-      }
-    }
-
-    .grid-abilities {
-      display: grid;
-      grid-template-columns: 1fr;
-      grid-gap: 5px;
-      padding-left: 10px;
-      align-items: center;
-      font-size: var(--cthack-fs-base);
-      .item-line {
-        display: grid;
-        grid-template-columns: 1fr 1fr 1fr;
-        height: 40px;
-        .item-name {
-          font-weight: bold;
-          display: flex;
-          align-items: center;
-          img {
-            width: 30px;
-            height: 30px;
-            margin: 0 5px 0 5px;
-          }
-        }
-        .item-use {
-          display: flex;
-          align-items: center;
-        }
-        .item-use-last {
-          display: flex;
-          align-items: center;
-        }
-      }
-      .has-description {
-        font-style: italic;
-      }
-    }
-
-    .grid-magics {
-      display: grid;
-      grid-template-columns: 1fr;
-      grid-gap: 5px;
-      padding-left: 10px;
-      align-items: center;
-      font-size: var(--cthack-fs-base);
-      .item-line {
-        display: grid;
-        grid-template-columns: 2fr 1fr 1fr 1fr;
-        height: 40px;
-        select {
-          height: 40px;
-        }
-        .item-name {
-          font-weight: bold;
-          display: flex;
-          align-items: center;
-          img {
-            width: 30px;
-            height: 30px;
-            margin: 0 5px 0 5px;
-          }
-        }
-        .item-dice {
-          display: flex;
-          align-items: center;
-          img {
-            border: none;
-            width: 50px;
-            height: 50px;
-            &.dice-d20 {
-              width: 30px;
-              height: 30px;
-            }
-          }
-        }
-        .item-subtype {
-          display: flex;
-          align-items: center;
-        }
-        .item-incantation {
-          display: flex;
-          align-items: center;
-        }
-      }
-      .has-description {
-        font-style: italic;
-      }
-    }
+  .tile.context {
+    border-color: var(--cthack-sheet-accent);
   }
+
+  .misc,
+  .magics {
+    padding-top: 14px;
+  }
+
+  .equipment-content {
+    padding-top: 6px;
+    line-height: 1.45;
+  }
+
+  .misc prose-mirror {
+    min-height: 110px;
+  }
+  // #endregion
 }

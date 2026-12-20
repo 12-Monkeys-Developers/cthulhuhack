@@ -1,5 +1,5 @@
 _id: QVjRXaHhjFEFHjAe
-name: Oeil de lynx amélioré
+name: Œil de lynx amélioré
 type: ability
 flags:
   core:
@@ -21,10 +21,7 @@ ownership:
 system:
   htmlFields:
     - description
-  description: >-
-    <p><em>Nécessite d’avoir la Capacité spéciale « Oeil de lynx »</em>. <br
-    />Si le personnage obtient un score inférieur au score Dé de Vie de
-    l’adversaire, ce dernier tombe au sol.</p>
+  description: '<p><em>Nécessite d’avoir la Capacité spéciale « Œil de lynx »</em>. <br />Si le personnage obtient un score inférieur au score <strong>Dé de Vie</strong> de l’adversaire, ce dernier tombe au sol.</p>'
   key: IMPDEADEY
   uses:
     value: 0

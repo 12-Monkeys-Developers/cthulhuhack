@@ -1,0 +1,23 @@
+{{!-- Valeur clé des capacités : utilisations restantes sur le maximum, en champs en édition, en chiffres et en pastilles en jeu --}}
+{{#if system.hasUse}}
+  {{#if unlocked}}
+    <div class="sheet-stat">
+      <span class="sheet-stat-label">{{localize "CTHACK.AbilityRemaining"}}</span>
+      <span class="sheet-stat-uses">
+        {{formInput systemFields.uses.fields.value value=systemSource.uses.value name="system.uses.value" classes="sheet-field sheet-field-number" aria=(object label=systemFields.uses.fields.value.label)}}
+        /
+        {{formInput systemFields.uses.fields.max value=systemSource.uses.max name="system.uses.max" classes="sheet-field sheet-field-number" aria=(object label=systemFields.uses.fields.max.label)}}
+      </span>
+    </div>
+  {{else}}
+    <div class="sheet-stat" role="group" aria-label="{{systemFields.uses.fields.value.label}} : {{system.uses.value}} / {{system.uses.max}}">
+      <span class="sheet-stat-label">{{localize "CTHACK.AbilityRemaining"}}</span>
+      <span class="sheet-stat-value">{{system.uses.value}}<span class="sheet-stat-of"> / {{system.uses.max}}</span></span>
+      {{#if usePips}}
+        <span class="sheet-pips" aria-hidden="true">
+          {{#each usePips}}<span class="sheet-pip{{#if this}} on{{/if}}"></span>{{/each}}
+        </span>
+      {{/if}}
+    </div>
+  {{/if}}
+{{/if}}

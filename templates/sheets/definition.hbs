@@ -1,42 +1,63 @@
 {{!log "Cthulhu Hack | definition" this}}
-<section class="definition-section">
-    <div class="item-header">
-        <input name="name" type="text" value="{{item.name}}"{{#if locked}} disabled{{/if}} />
-        <div class="item-header-row">
-            <div class="item-image">
-                {{#if unlocked}}
-                    <img class="editable-image" data-action="editImage" data-uuid="{{item.uuid}}" src="{{item.img}}" data-edit="img" data-tooltip="{{localize 'TOOLTIPS.SelectImage'}}" />
-                {{else}}
-                    {{#unless hasDefaultImage}}
-                        <img src="{{item.img}}" />
-                    {{/unless}}                        
-                {{/if}}
-            </div>
-        </div>
-    </div>
+<section class="item-sheet definition-section">
+  {{#> cthack.item-header}}{{/cthack.item-header}}
 
-  <div class="item-properties grid-2">
-      {{formGroup systemFields.definitionType name="system.definitionType" value=systemSource.definitionType localize=true disabled=locked}}
-      {{formGroup systemFields.key name="system.key" value=systemSource.key localize=true disabled=locked}}
-  </div>
-
-  <div class="item-description">
+  <div class="sheet-props">
     {{#if unlocked}}
-      <fieldset>
-        <legend>{{localize "CTHACK.Description"}}</legend>
-        <div class="description-content">
-          {{formInput systemFields.description enriched=enrichedDescription value=system.description name="system.description" toggled=true}}
+      {{formGroup systemFields.definitionType name="system.definitionType" value=systemSource.definitionType choices=definitionTypes localize=true}}
+      {{!-- Identifiant technique, affiché en édition seulement, donc au MJ : l'effacer retire les effets automatiques de la condition --}}
+      <div class="sheet-row">
+        <span class="sheet-label">{{systemFields.key.label}}</span>
+        <div class="sheet-value">
+          {{formInput systemFields.key name="system.key" value=systemSource.key classes="sheet-field" dataset=(object tooltip="CTHACK.DefinitionKeyHint") aria=(object label=systemFields.key.label)}}
         </div>
-      </fieldset>
+      </div>
+      <div class="sheet-row">
+        <span class="sheet-label">{{localize "CTHACK.Duration"}}</span>
+        <div class="sheet-value">
+          {{formInput systemFields.duration.fields.formula name="system.duration.formula" value=systemSource.duration.formula placeholder="1d6" classes="sheet-field" dataset=(object tooltip="CTHACK.DurationDieHint") aria=(object label=(localize "CTHACK.DurationDieHint"))}}
+          {{formInput systemFields.duration.fields.unit name="system.duration.unit" value=systemSource.duration.unit localize=true classes="sheet-field" aria=(object label=(localize "CTHACK.DurationUnitName"))}}
+        </div>
+      </div>
+      <div class="sheet-row">
+        <span class="sheet-label">{{localize "CTHACK.DisadvantageSaves"}}</span>
+        <div class="sheet-value">
+          {{formInput systemFields.disadvantageSaves name="system.disadvantageSaves" value=system.disadvantageSaves type="checkboxes" options=saveOptions classes="sheet-rolls" aria=(object label=(localize "CTHACK.DisadvantageSaves"))}}
+        </div>
+      </div>
+      <div class="sheet-row">
+        <span class="sheet-label">{{localize "CTHACK.SaveReminder"}}</span>
+        <div class="sheet-value">
+          {{formInput systemFields.saveReminder name="system.saveReminder" value=systemSource.saveReminder placeholder=(localize "CTHACK.SaveReminderHint") classes="sheet-field sheet-field-grow" aria=(object label=(localize "CTHACK.SaveReminder"))}}
+        </div>
+      </div>
     {{else}}
-      {{#if system.hasDescription}}
-        <fieldset>
-          <legend>{{localize "CTHACK.Description"}}</legend>
-          <div class="description-content">
-            {{formInput systemFields.description enriched=enrichedDescription value=system.description name="system.description" toggled=true}}
-          </div>
-        </fieldset>
+      <div class="sheet-row">
+        <span class="sheet-label">{{systemFields.definitionType.label}}</span>
+        <div class="sheet-value">{{system.typeLabel}}</div>
+      </div>
+      {{#if system.durationText}}
+        <div class="sheet-row">
+          <span class="sheet-label">{{localize "CTHACK.Duration"}}</span>
+          <div class="sheet-value">{{system.durationText}}</div>
+        </div>
+      {{/if}}
+      {{#if system.disadvantageSavesLabel}}
+        <div class="sheet-row">
+          <span class="sheet-label">{{localize "CTHACK.DisadvantageSaves"}}</span>
+          <div class="sheet-value">{{system.disadvantageSavesLabel}}</div>
+        </div>
+      {{/if}}
+      {{#if system.saveReminder}}
+        <div class="sheet-row">
+          <span class="sheet-label">{{localize "CTHACK.SaveReminder"}}</span>
+          <div class="sheet-value">{{system.saveReminder}}</div>
+        </div>
       {{/if}}
     {{/if}}
+
+    {{> cthack.item-advantage}}
   </div>
+
+  {{> cthack.item-description}}
 </section>

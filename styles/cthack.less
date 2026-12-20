@@ -6,7 +6,6 @@
 /* Global styles */
 @import "global/window.less";
 @import "global/chat.less";
-@import "global/dialog.less";
 @import "global/guide.less";
 
 /* App styles*/
@@ -14,23 +13,22 @@
 @import "app/search.less";
 @import "app/sidebar.less";
 @import "app/combat-tracker.less";
+@import "app/context-menu.less";
+@import "app/release-notes.less";
 
 /* Styles limited to cthack sheets */
 .cthack {
   @import "components/global.less";
   @import "components/main.less";
+  @import "components/actor-sheet.less";
   @import "components/character.less";
+  @import "components/character-compact.less";
   @import "components/opponent.less";
-  @import "components/archetype.less";
-  @import "components/magic.less";
-  @import "components/ability.less";
-  @import "components/item.less";
-  @import "components/definition.less";
-  @import "components/weapon.less";
-  @import "components/attack.less";
-  @import "components/opponent-ability.less";
+  @import "components/item-sheet.less";
+  @import "components/select.less";
 }
 
 @import "components/roll.less";
 @import "components/chat-card.less";
+@import "components/chat-news.less";
 @import "./elements/_index.less";

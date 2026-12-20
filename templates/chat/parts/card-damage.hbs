@@ -13,19 +13,32 @@
         {{> "cthack.card-dice" dice=damage.dice}}
       {{/if}}
       <div class="card-versus">
+        {{#if damage.hasParentheses}}<span class="card-multiplier">(</span>{{/if}}
         <span class="card-roll-total">{{damage.total}}</span>
+        {{#if damage.bonus}}
+          <span class="card-multiplier" data-tooltip="{{localize 'CTHACK.WeaponAttack.bonus'}}">{{numberFormat damage.bonus sign=true}}</span>
+        {{/if}}
+        {{#if damage.hasParentheses}}<span class="card-multiplier">)</span>{{/if}}
+        {{#if damage.isMultiplied}}
+          <span class="card-multiplier" data-tooltip="{{localize damage.multiplierTooltip}}">×{{damage.multiplier}}</span>
+        {{/if}}
         {{#if damage.showArmor}}
-          <span class="card-armor" data-tooltip="{{localize 'CTHACK.Card.armor'}}"><i class="fa-solid fa-shield-halved"></i> −{{damage.armor}}</span>
+          <span class="card-armor" data-tooltip="{{localize damage.armorTooltip}}"><i class="fa-solid fa-shield-halved"></i> −{{damage.armor}}</span>
+        {{else if damage.showArmorIgnored}}
+          <span class="card-armor" data-tooltip="{{localize 'CTHACK.WeaponAttack.armorIgnore'}}"><i class="fa-solid fa-shield-halved"></i> 0</span>
         {{/if}}
         {{#if damage.showReal}}
           <span class="card-compare">=</span>
           <span class="card-real" data-tooltip="{{localize 'CTHACK.Card.realDamage'}}">{{damage.real}}</span>
+        {{else if damage.hasSubtotal}}
+          <span class="card-compare">=</span>
+          <span class="card-real">{{damage.subtotal}}</span>
         {{/if}}
       </div>
     </div>
     {{#unless damage.isFixed}}<div class="card-formula">{{damage.formula}}</div>{{/unless}}
     {{#if damage.victim}}
-      <div class="card-victim">{{localize "CTHACK.Card.takesDamage" name=damage.victim.name}}</div>
+      <div class="card-victim">{{#if damage.showAbsorbed}}{{localize "CTHACK.Card.armorAbsorbs" name=damage.victim.name}}{{else}}{{localize "CTHACK.Card.takesDamage" name=damage.victim.name}}{{/if}}</div>
     {{/if}}
     {{#if damage.canApply}}
       <button type="button" class="card-apply" data-action="applyDamage">
@@ -43,10 +56,10 @@
         <div class="card-pending"><span><i class="fa-solid fa-hourglass-half"></i> {{localize "CTHACK.Card.awaitingHitDice" name=damage.victim.name}}</span></div>
       {{/if}}
     {{/if}}
-    {{#if damage.applied}}
+    {{#if (and damage.isGM damage.applied)}}
       <div class="card-applied">
         <i class="fa-solid fa-check"></i> {{localize "CTHACK.Card.applied"}}
-        {{#if damage.isGM}}<span class="card-hp">{{localize "CTHACK.Card.appliedHp" before=damage.hpBefore after=damage.hpAfter}}</span>{{/if}}
+        <span class="card-hp">{{localize "CTHACK.Card.appliedHp" before=damage.hpBefore after=damage.hpAfter}}</span>
       </div>
     {{/if}}
   {{/if}}

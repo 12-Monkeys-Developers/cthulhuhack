@@ -21,11 +21,7 @@ ownership:
 system:
   htmlFields:
     - description
-  description: >-
-    <p>Une fois par heure de jeu, vous r&eacute;ussissez automatiquement une
-    Sauvegarde d&eacute;fensive et retournez les d&eacute;g&acirc;ts de
-    l&rsquo;attaquant contre lui (il subit les d&eacute;g&acirc;ts de sa propre
-    arme).</p>
+  description: <p>Une fois par heure de jeu, vous réussissez automatiquement une <strong>Sauvegarde</strong> défensive et retournez les dégâts de l’attaquant contre lui (il subit les dégâts de sa propre arme).</p>
   key: BAC
   uses:
     value: 1

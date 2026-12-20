@@ -21,7 +21,7 @@ ownership:
 system:
   htmlFields:
     - description
-  description: "<p><em>Charlatan, criminel, esclavagiste, contrebandier, trafiquant d’armes</em></p><p>\_</p><p><strong>Métiers (équipement)</strong></p><p>Criminel (chloroforme anesthésiant, pistolet), espion (fusil de sniper, vêtements de camouflage), médium (ouvrage d’interprétation du langage corporel, symbole sacré), missionnaire (boussole, cartes et plans, symbole sacré), négociateur (équipement radio, vêtements chics), vagabond (spray au poivre artisanal, vêtements chauds).</p><p></p><p><strong>Capacités spéciales</strong></p><p><strong>Primaire</strong> : Sens du danger</p><p><strong>Secondaires</strong> : Attaque surprise, Château de cartes, Jauger l’ennemi</p>"
+  description: "<p><em>Charlatan, criminel, esclavagiste, contrebandier, trafiquant d’armes</em></p><p>\_</p><p><strong>Métiers (équipement)</strong></p><p>Criminel (chloroforme anesthésiant, pistolet), espion (fusil de sniper, vêtements de camouflage), médium (ouvrage d’interprétation du langage corporel, symbole sacré), missionnaire (boussole, cartes et plans, symbole sacré), négociateur (équipement radio, vêtements chics), vagabond (spray au poivre artisanal, vêtements chauds).</p><p></p>"
   flashlights: d10
   smokes: d8
   hitdice: d6
@@ -34,7 +34,12 @@ system:
   primarysave: cha
   secondarysave1: wis
   secondarysave2: dex
-  capacities: []
+  abilities:
+    primary: Compendium.cthack.abilities.Item.PYW04ytDl8H2qqS8
+    secondary:
+      - Compendium.cthack.abilities.Item.rYsuqubwUNjGadzj
+      - Compendium.cthack.abilities.Item.iOzFHD0ekNiL4E9n
+      - Compendium.cthack.abilities.Item.zT193zE0el7HsvvU
   locked: true
 _key: '!items!9o47l8SwvXUR94Yu'
 

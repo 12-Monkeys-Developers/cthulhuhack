@@ -26,11 +26,7 @@ items:
     system:
       htmlFields:
         - description
-      description: >-
-        <p>Lorsqu&rsquo;il effectue une action, le personnage peut faire une
-        attaque suppl&eacute;mentaire contre la m&ecirc;me cible ou une autre.
-        Vous pouvez choisir cette Capacit&eacute; sp&eacute;ciale&nbsp;
-        plusieurs fois.</p>
+      description: '<p>Une fois par combat, lorsqu’il effectue une action, le personnage peut faire une attaque supplémentaire contre la même cible ou une autre. Vous pouvez choisir cette Capacité spéciale plusieurs fois.</p>'
       key: TACADV
       uses:
         value: 1
@@ -63,12 +59,7 @@ items:
     system:
       htmlFields:
         - description
-      description: >-
-        <p>Une fois par session de jeu, vous pouvez d&eacute;cider que votre
-        personnage casse un &eacute;quipement (vous devez raconter comment cela
-        se produit) afin d&rsquo;&eacute;viter des d&eacute;g&acirc;ts suite
-        &agrave; une Sauvegarde de Force ou de Dext&eacute;rit&eacute;
-        rat&eacute;e.</p>
+      description: <p>Une fois par session de jeu, vous pouvez décider que votre personnage casse un équipement (vous devez raconter comment cela se produit) afin d’éviter des dégâts suite à une <strong>Sauvegarde de Force</strong> ou de <strong>Dextérité</strong> ratée.</p>
       key: NARESC
       uses:
         value: 1
@@ -101,10 +92,7 @@ items:
     system:
       htmlFields:
         - description
-      description: >-
-        <p>Le personnage b&eacute;n&eacute;ficie d'un <strong>Avantage
-        </strong>pour les <strong>Sauvegardes </strong>lorsqu'il utilise sa
-        force pour soulever, d&eacute;placer ou lutter.</p>
+      description: <p>Le personnage bénéficie d'un <strong>Avantage</strong> pour les <strong>Sauvegardes</strong> lorsqu'il utilise sa force pour soulever, déplacer ou lutter.</p>
       key: RIP
       uses:
         value: 0
@@ -137,13 +125,7 @@ items:
     system:
       htmlFields:
         - description
-      description: >-
-        <p>Une fois par heure de jeu, en combat, lancez votre D&eacute; de Vie
-        et ajoutez la valeur obtenue aux Points de Vie actuels du personnage
-        (cela ne peut pas vous permettre de d&eacute;passer vos Points de Vie
-        maximum). Si vous utilisez l&rsquo;option D&eacute; de Vie en tant que
-        Ressource (voir p. 10), vous regagnez &agrave; la place un niveau de
-        D&eacute; de Vie.</p>
+      description: '<p>Une fois par heure de jeu, en combat, lancez votre <strong>Dé de Vie</strong> et ajoutez la valeur obtenue aux <strong>Points de Vie</strong> actuels du personnage (cela ne peut pas vous permettre de dépasser vos <strong>Points de Vie</strong> maximum).</p>'
       key: ADRRUS
       uses:
         value: 1

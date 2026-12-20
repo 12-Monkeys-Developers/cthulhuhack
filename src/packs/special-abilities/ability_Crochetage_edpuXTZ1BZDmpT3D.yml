@@ -21,9 +21,7 @@ ownership:
 system:
   htmlFields:
     - description
-  description: >-
-    <p>Le personnage peut d&eacute;verrouiller n&rsquo;importe quelle serrure ou
-    cadenas gr&acirc;ce &agrave; un test de <strong>Torche</strong>.</p>
+  description: <p>Le personnage peut déverrouiller en quelques secondes n’importe quelle serrure ou cadenas grâce à un test de <strong>Torche</strong>.</p>
   key: LOC
   uses:
     value: 0

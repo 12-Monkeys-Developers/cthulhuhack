@@ -1,8 +1,7 @@
 <article class="cthack-card ask-defense combat">
-  {{!-- En-tête comme les cartes de jet : l'Opposant attaque le personnage --}}
+  {{!-- En-tête comme les cartes de jet : le personnage attaqué ; l'Opposant est déjà dans l'en-tête du message --}}
   <header class="card-header">
     <div class="card-duel">
-      <span class="card-token" data-tooltip="{{opponent.name}}"><img src="{{opponent.img}}" alt="{{opponent.name}}"></span>
       <i class="fa-solid fa-angles-right card-duel-arrow"></i>
       <span class="card-token target" data-tooltip="{{victim.name}}"><img src="{{victim.img}}" alt="{{victim.name}}"></span>
     </div>

@@ -21,11 +21,7 @@ ownership:
 system:
   htmlFields:
     - description
-  description: >-
-    <p>Si votre investigateur est arm&eacute; lorsqu&rsquo;un combat commence,
-    il inflige deux fois les d&eacute;g&acirc;ts habituels avec l&rsquo;arme
-    qu&rsquo;il a en main lors de sa premi&egrave;re action si elle vise
-    &agrave; blesser quelqu&rsquo;un.</p>
+  description: <p>Si le personnage est armé lorsqu’un combat commence, il inflige deux fois les dégâts habituels avec l’arme qu’il a en main lors de sa première action si elle vise à blesser quelqu’un.</p>
   key: SURATT
   uses:
     value: 1

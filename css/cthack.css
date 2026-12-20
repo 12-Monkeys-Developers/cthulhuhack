@@ -10,13 +10,26 @@
   --nav-active-color: darkgrey;
   --nav-active-shadow-color: #782e22;
   --rollable-color: #d44d54;
-  --select-background-color: #37372d;
+  --select-background-color: #1b1916;
   --item-line-hover-color: #fff;
   --item-line-hover-background-color: #37372d;
-  --gm-manager-header-background-color: rgba(0, 0, 0, 0.5);
   --context-menu-background-color: #37372d;
   --context-menu-color: #fff;
   --content-link-color: #fff;
+  /* Fiches d'item et de personnage : voile sur le fond, libellés, texte et champs */
+  --cthack-sheet-veil: rgba(14, 13, 11, 0.6);
+  --cthack-sheet-label-color: #cbbfa8;
+  --cthack-sheet-text-color: #f3ece0;
+  --cthack-sheet-pip-color: #e8dcc4;
+  --cthack-sheet-accent: #c4553b;
+  --cthack-sheet-lost-color: #e8957c;
+  --cthack-sheet-star-color: #e8dcc4;
+  /* sauvegarde primaire, icônes et valeur courante des menus, avertissement des fenêtres de jet */
+  --cthack-sheet-divider: 1px solid rgba(120, 46, 34, 0.6);
+  --cthack-field-background: rgba(0, 0, 0, 0.35);
+  --cthack-field-border: #6b6455;
+  --cthack-field-border-dashed: 1px dashed #8a8270;
+  --cthack-field-disabled-color: #a79d8a;
   /* Échelle typographique */
   --cthack-fs-xs: 0.75rem;
   /* 12 px — liens auxiliaires, menus ProseMirror, sheet-lock */
@@ -104,6 +117,21 @@ a.inline-roll {
 .chat-message {
   padding: 0;
 }
+.chat-message.cthack-private {
+  border: 2px dashed #e0b04c !important;
+}
+.chat-message.cthack-private .private-notice {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: #e0b04c;
+  color: #1b1916;
+  font-size: 12px;
+  font-weight: bold;
+}
 .chat-message .message-content .chat-save-roll,
 .chat-message .message-content .chat-resource-roll,
 .chat-message .message-content .chat-other-roll,
@@ -135,6 +163,9 @@ a.inline-roll {
   flex-direction: row;
   align-items: center;
   font-weight: bold;
+}
+.chat-message .message-header .avatar.pan-to-token:hover img {
+  box-shadow: 0 0 6px var(--font-color-primary);
 }
 .chat-message .message,
 .chat-message .message-header,
@@ -176,51 +207,24 @@ a.inline-roll {
 .chat-message .table-result a.content-link {
   color: var(--content-link-color);
 }
+.chat-message a.inline-roll {
+  color: var(--font-color-primary);
+  background: color-mix(in srgb, var(--font-color-primary) 15%, transparent);
+}
+.chat-message a.inline-roll > i {
+  color: inherit;
+}
+.chat-message a.inline-roll:hover {
+  color: #f3ece0;
+  background: #782e22;
+  text-shadow: none;
+}
 .chat-message .roll.die {
   color: var(--font-color-primary);
 }
 .chat-message .roll.die.discarded {
   color: black;
   filter: none;
-}
-.cthack.dialog-roll input.field-value {
-  border: var(--border-standard);
-}
-.cthack.dialog-roll .dialog-buttons {
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  justify-content: flex-start;
-  justify-content: space-around;
-}
-.cthack.dialog-roll .dialog-buttons > * {
-  flex: 1;
-}
-.cthack.dialog-roll .dialog-buttons > .flex0 {
-  display: block;
-  flex: 0;
-}
-.cthack.dialog-roll .dialog-buttons > .flex1 {
-  flex: 1;
-}
-.cthack.dialog-roll .dialog-buttons > .flex2 {
-  flex: 2;
-}
-.cthack.dialog-roll .dialog-buttons > .flex3 {
-  flex: 3;
-}
-.cthack.dialog-roll .dialog-buttons button {
-  background: rgba(0, 0, 0, 0.1);
-  border: 2px groove var(--color-border-light-highlight);
-  margin: 0 5px 0 0;
-  color: var(--font-color-primary);
-}
-.cthack.dialog-roll .dialog-buttons button:last-child {
-  margin-right: 0;
-}
-.cthack.dialog-roll .dialog-buttons button.default {
-  background: rgba(0, 0, 0, 0.05);
-  border: 2px groove var(--color-border-light-secondary);
 }
 /* Guide du système : pages de journal des compendiums « Guide du système » / « System guide » */
 :root {
@@ -298,93 +302,347 @@ a.inline-roll {
 }
 /* App styles*/
 .cthack.gm-manager {
-  font-size: var(--cthack-fs-sm);
-  display: flex;
-  flex-direction: column;
-}
-.cthack.gm-manager label {
-  margin-left: 30px;
+  padding: 18px 20px 20px;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  color: var(--cthack-sheet-text-color);
+  background: linear-gradient(var(--cthack-sheet-veil), var(--cthack-sheet-veil)), var(--background-image-standard) center / 100% 100% no-repeat;
 }
 .cthack.gm-manager table {
-  width: auto;
-  margin: 0 20px 0 20px;
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-collapse: collapse;
+  background: none;
 }
-.cthack.gm-manager table thead {
-  background: var(--gm-manager-header-background-color);
+.cthack.gm-manager thead {
+  background: none;
+  border: 0;
 }
-.cthack.gm-manager .character-resume {
-  background-image: var(--background-image-standard);
-  background-repeat: no-repeat;
-  background-size: 100% 100%;
-  color: var(--font-color-primary);
-  font-size: var(--cthack-fs-lg);
-  scrollbar-width: thin;
+.cthack.gm-manager thead tr,
+.cthack.gm-manager tbody tr,
+.cthack.gm-manager tbody tr:nth-child(even) {
+  background: none;
+}
+.cthack.gm-manager th {
+  padding: 6px 8px;
+  font-size: var(--cthack-fs-xs);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   text-align: center;
+  text-shadow: none;
+  color: var(--cthack-sheet-label-color);
+  border: 0;
+  border-bottom: var(--border-standard);
 }
-.cthack.gm-manager .character-resume .adrenaline {
-  display: flex;
+.cthack.gm-manager td {
+  height: 46px;
+  padding: 4px 8px;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  text-align: center;
+  border: 0;
+  border-bottom: var(--cthack-sheet-divider);
 }
-.cthack.gm-manager .character-resume .adrenaline .adrenaline-img {
-  height: 25px;
+.cthack.gm-manager th:first-child,
+.cthack.gm-manager > :not(.is-compact) th:nth-child(2),
+.cthack.gm-manager .player,
+.cthack.gm-manager .character {
+  text-align: left;
+}
+.cthack.gm-manager .player {
+  font-size: 0.9375rem;
+  font-weight: 400;
+  color: var(--cthack-sheet-label-color);
+}
+.cthack.gm-manager [data-action] {
+  cursor: pointer;
+}
+.cthack.gm-manager [data-action]:hover {
+  color: #fff;
+  background: rgba(120, 46, 34, 0.5);
+}
+.cthack.gm-manager [data-die] {
+  cursor: context-menu;
+}
+.cthack.gm-manager [data-die][data-action] {
+  cursor: pointer;
+}
+.cthack.gm-manager .character {
+  cursor: pointer;
+  user-select: none;
+}
+.cthack.gm-manager .character:hover {
+  color: var(--cthack-sheet-accent);
+}
+.cthack.gm-manager .character i {
+  font-size: var(--cthack-fs-sm);
+  color: var(--cthack-sheet-lost-color);
+}
+.cthack.gm-manager .die-max {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.6875rem;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--cthack-sheet-lost-color);
+}
+.cthack.gm-manager .of-max {
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--cthack-sheet-label-color);
+}
+.cthack.gm-manager .no-character {
+  font-size: 0.9375rem;
+  font-weight: 400;
+  text-align: left;
+  color: var(--cthack-sheet-label-color);
+}
+.cthack.gm-manager button {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  min-height: 0;
+  padding: 0;
+  font-size: var(--cthack-fs-xs);
+  color: var(--cthack-sheet-text-color);
+  background: var(--cthack-field-background);
+  border: var(--border-standard);
+  border-radius: 4px;
+  box-shadow: none;
+}
+.cthack.gm-manager button:hover:enabled {
+  border-color: var(--cthack-sheet-accent);
+}
+.cthack.gm-manager button:disabled {
+  opacity: 0.4;
+}
+.cthack.gm-manager .badge {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 3px;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  line-height: 16px;
+  color: #fff;
+  background: #6b6455;
+  border-radius: 8px;
+}
+.cthack.gm-manager .badge.is-disadvantage {
+  background: #a8412c;
+}
+.cthack.gm-manager.is-drop-target,
+.cthack.gm-manager .is-drop-target {
+  outline: 2px dashed var(--cthack-sheet-accent);
+  outline-offset: -3px;
+}
+.cthack.gm-manager .adrenaline {
+  white-space: nowrap;
+}
+.cthack.gm-manager .adrenaline .adrenaline-img:hover {
+  background: none;
+  filter: drop-shadow(0 0 4px var(--cthack-sheet-accent));
+}
+.cthack.gm-manager .hp-content {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.cthack.gm-manager .hp-content button {
+  width: 22px;
+  height: 22px;
+  font-size: var(--cthack-fs-sm);
+}
+.cthack.gm-manager .adrenaline .adrenaline-img {
+  display: inline-block;
   width: 25px;
+  height: 25px;
+  margin: 0 2px;
+  vertical-align: middle;
   border: none;
 }
-.search-chat {
-  padding: 0 0 5px 0;
+.cthack.gm-manager:has(> .is-compact) {
+  padding: 0;
 }
-.search-chat h3 {
-  padding-top: 10px;
-  margin: 10px;
-  color: var(--font-color-primary);
-  font-size: var(--cthack-fs-base);
-  text-align: center;
-  border: none;
+.cthack.gm-manager:has(> .is-compact) th {
+  padding: 4px;
 }
-.search-chat h4 {
-  margin: 10px;
+.cthack.gm-manager:has(> .is-compact) th i {
+  font-size: var(--cthack-fs-sm);
+}
+.cthack.gm-manager:has(> .is-compact) td {
+  height: 34px;
+  padding: 1px 4px;
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+.cthack.gm-manager:has(> .is-compact) th:first-child,
+.cthack.gm-manager:has(> .is-compact) td:first-child {
+  padding-left: 8px;
+}
+.cthack.gm-manager:has(> .is-compact) th:last-child,
+.cthack.gm-manager:has(> .is-compact) td:last-child {
+  padding-right: 8px;
+}
+.cthack.gm-manager:has(> .is-compact) tbody tr:last-child td {
+  border-bottom: 0;
+}
+.cthack.gm-manager:has(> .is-compact) .player,
+.cthack.gm-manager:has(> .is-compact) .no-character {
+  font-size: var(--cthack-fs-sm);
+}
+.cthack.gm-manager:has(> .is-compact) .player,
+.cthack.gm-manager:has(> .is-compact) .character {
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cthack.gm-manager:has(> .is-compact) .character {
+  line-height: 1.15;
+}
+.cthack.gm-manager:has(> .is-compact) .character-name,
+.cthack.gm-manager:has(> .is-compact) .character-occupation {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cthack.gm-manager:has(> .is-compact) .character-occupation {
+  font-size: 0.6875rem;
+  font-weight: 400;
+  color: var(--cthack-sheet-label-color);
+}
+.cthack.gm-manager:has(> .is-compact) .die-max {
+  margin-top: 1px;
+  font-size: 0.625rem;
+}
+.cthack.gm-manager:has(> .is-compact) .of-max {
+  font-size: var(--cthack-fs-xs);
+}
+.cthack.gm-manager:has(> .is-compact) .details button {
+  width: 24px;
+  height: 24px;
+}
+.cthack.gm-manager:has(> .is-compact) .badge {
+  top: -5px;
+  right: -5px;
+  min-width: 14px;
+  height: 14px;
+  font-size: 0.625rem;
+  line-height: 14px;
+}
+.cthack.gm-manager:has(> .is-compact) .hp-content {
+  gap: 4px;
+}
+.cthack.gm-manager:has(> .is-compact) .hp-content button {
+  width: 18px;
+  height: 18px;
+  font-size: var(--cthack-fs-xs);
+}
+.cthack.gm-manager:has(> .is-compact) .adrenaline .adrenaline-img {
+  width: 18px;
+  height: 18px;
+  margin: 0 1px;
+}
+.chat-message .cthack-card.search-chat .search-icon {
+  flex: none;
+  font-size: var(--cthack-fs-xl);
+  color: var(--card-muted);
+}
+.chat-message .cthack-card.search-chat .card-label {
+  overflow-wrap: anywhere;
+}
+.chat-message .cthack-card.search-chat .search-count {
+  flex: none;
+  min-width: 30px;
+  margin-left: auto;
+  padding: 0 4px;
+  border: 1px solid var(--card-ink);
+  border-radius: 4px;
+  font-size: var(--cthack-fs-md);
   font-weight: bold;
   text-align: center;
 }
-.search-chat .motif {
-  padding-bottom: 5px;
+.chat-message .cthack-card.search-chat .search-section {
+  padding: 4px 6px 6px;
+  border: 1px solid var(--card-line);
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.3);
 }
-.search-chat .search-header {
-  padding-top: 10px;
+.chat-message .cthack-card.search-chat h4 {
+  margin: 0 0 4px;
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--card-line);
+  font-family: var(--font-secondary);
+  font-size: var(--cthack-fs-xs);
+  font-weight: normal;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--card-muted);
 }
-.search-chat .search-result {
-  padding: 5px 0 5px 0;
+.chat-message .cthack-card.search-chat .search-group {
+  margin-top: 4px;
+  font-size: var(--cthack-fs-sm);
+  font-style: italic;
+  color: var(--card-muted);
 }
-.search-chat .journal {
-  margin: 10px 0 10px 0;
+.chat-message .cthack-card.search-chat ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
-.search-chat .result {
-  margin-top: 5px;
+.chat-message .cthack-card.search-chat li {
+  margin: 0;
+  padding: 2px 0;
+}
+.chat-message .cthack-card.search-chat a.content-link {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 2px 4px;
   border: none;
+  border-radius: 3px;
   background: none;
-  color: var(--font-color-primary);
+  color: var(--card-ink);
+  white-space: normal;
 }
-.search-chat .result .content-link {
-  color: var(--font-color-primary);
-  background: none;
-  border: none;
-}
-.search-chat .btn-highlight button {
-  color: var(--font-color-primary);
-  padding: 5px;
-  margin: 5px;
-  line-height: 18px;
-}
-.search-dialog h3 {
-  margin: 10px;
-  font-weight: bold;
+.chat-message .cthack-card.search-chat a.content-link i {
+  flex: none;
+  width: 16px;
+  margin: 0;
   text-align: center;
+  color: var(--card-muted);
 }
-.search-dialog .dialog-buttons button {
-  color: var(--font-color-primary);
+.chat-message .cthack-card.search-chat a.content-link:hover {
+  background: rgba(120, 46, 34, 0.6);
+  text-shadow: none;
+}
+.chat-message .cthack-card.search-chat .search-empty {
+  margin: 0;
+  font-size: var(--cthack-fs-sm);
+  font-style: italic;
+  text-align: center;
+  color: var(--card-muted);
+}
+.search-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.search-dialog .dialog-hint {
+  margin: 0 0 6px;
 }
 .search-dialog input[type="text"].searchtext {
-  border: 1px solid #6e0000;
-  margin: 10px 0 10px 0;
+  width: 100%;
 }
 .cthack-sidebar {
   flex-direction: column;
@@ -538,6 +796,174 @@ a.inline-roll {
   color: var(--color-text-secondary);
   font-size: var(--font-size-11);
 }
+#context-menu.cthack-context-menu {
+  min-width: 220px;
+  padding: 0;
+  font-family: var(--font-sans);
+  color: var(--cthack-sheet-text-color);
+  background: #1b1916;
+  border: 1px solid #782e22;
+  border-radius: 4px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.7);
+}
+#context-menu.cthack-context-menu .context-items {
+  margin: 0;
+  padding: 4px 0;
+}
+#context-menu.cthack-context-menu .context-group {
+  margin: 0;
+  padding: 4px 0;
+  border-bottom: var(--cthack-sheet-divider);
+}
+#context-menu.cthack-context-menu .context-group:last-child {
+  border-bottom: 0;
+}
+#context-menu.cthack-context-menu .context-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px;
+  font-size: 0.875rem;
+  line-height: 1.2;
+  border: 0;
+}
+#context-menu.cthack-context-menu .context-item > i {
+  width: 20px;
+  margin: 0;
+  font-size: 0.9375rem;
+  text-align: center;
+  color: var(--cthack-sheet-star-color);
+}
+#context-menu.cthack-context-menu .context-item:hover {
+  color: #fff;
+  background: rgba(120, 46, 34, 0.6);
+}
+#context-menu.cthack-context-menu .context-item.is-danger,
+#context-menu.cthack-context-menu .context-item.is-danger > i {
+  color: var(--cthack-sheet-lost-color);
+}
+#context-menu.cthack-context-menu .context-item.is-danger:hover,
+#context-menu.cthack-context-menu .context-item.is-danger:hover > i {
+  color: #fff;
+}
+#context-menu.cthack-context-menu.die-menu {
+  min-width: 0;
+  max-width: none;
+}
+#context-menu.cthack-context-menu.die-menu .context-items {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+}
+#context-menu.cthack-context-menu.die-menu .context-item {
+  justify-content: center;
+  min-width: 40px;
+  height: 34px;
+  padding: 0 8px;
+  font-weight: 600;
+  background: var(--cthack-field-background);
+  border: 1px solid var(--cthack-field-border);
+  border-radius: 4px;
+}
+#context-menu.cthack-context-menu.die-menu .context-item:hover {
+  background: rgba(120, 46, 34, 0.6);
+  border-color: var(--cthack-sheet-accent);
+}
+#context-menu.cthack-context-menu.die-menu .context-item.is-current {
+  color: var(--cthack-sheet-star-color);
+  border-color: var(--cthack-sheet-star-color);
+}
+.cthack.release-notes .window-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 20px 16px;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--cthack-sheet-text-color);
+  background: linear-gradient(var(--cthack-sheet-veil), var(--cthack-sheet-veil)), var(--background-image-standard) center / 100% 100% no-repeat;
+}
+.cthack.release-notes .window-content h1,
+.cthack.release-notes .window-content h2,
+.cthack.release-notes .window-content h3 {
+  margin: 0;
+  color: var(--cthack-sheet-text-color);
+  border: 0;
+  text-shadow: none;
+}
+.cthack.release-notes .window-content h1 {
+  font-family: var(--font-primary);
+  font-size: 1.875rem;
+  font-weight: 500;
+}
+.cthack.release-notes .window-content .release-notes-header {
+  flex: none;
+  padding-bottom: 8px;
+  border-bottom: var(--border-standard);
+}
+.cthack.release-notes .window-content .release-notes-body {
+  flex: 1;
+  padding-right: 8px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.cthack.release-notes .window-content .release-note + .release-note {
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: var(--cthack-sheet-divider);
+}
+.cthack.release-notes .window-content .release-note h2 {
+  font-family: var(--font-primary);
+  font-size: 1.375rem;
+  font-weight: 500;
+}
+.cthack.release-notes .window-content .release-note h2 ~ h2 {
+  margin: 16px 0 4px;
+  font-family: var(--font-sans);
+  font-size: var(--cthack-fs-sm);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cthack-sheet-label-color);
+}
+.cthack.release-notes .window-content .release-note p {
+  margin: 6px 0;
+}
+.cthack.release-notes .window-content .release-note ul {
+  margin: 4px 0;
+  padding-left: 20px;
+}
+.cthack.release-notes .window-content .release-note li {
+  margin: 4px 0;
+}
+.cthack.release-notes .window-content .release-note blockquote {
+  margin: 10px 0;
+  padding: 8px 12px;
+  color: inherit;
+  background: rgba(120, 46, 34, 0.35);
+  border: 0;
+  border-left: 3px solid var(--cthack-sheet-accent);
+}
+.cthack.release-notes .window-content .release-note blockquote p {
+  margin: 4px 0;
+}
+.cthack.release-notes .window-content .release-notes-footer {
+  flex: none;
+  padding-top: 10px;
+  border-top: var(--border-standard);
+}
+.cthack.release-notes .window-content .release-notes-footer label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.cthack.release-notes .window-content .release-notes-footer input {
+  flex: none;
+  margin: 0;
+}
 /* Styles limited to cthack sheets */
 .cthack .window-content {
   background: var(--background-standard);
@@ -548,6 +974,9 @@ a.inline-roll {
 .cthack .item-line:hover {
   background-color: var(--item-line-hover-background-color);
   color: var(--item-line-hover-color);
+  --cthack-sheet-text-color: var(--item-line-hover-color);
+  --cthack-sheet-label-color: var(--item-line-hover-color);
+  --cthack-field-background: rgba(0, 0, 0, 0.35);
   border-radius: 5px 5px 5px 5px;
 }
 .cthack .input-small,
@@ -561,10 +990,6 @@ a.inline-roll {
 .cthack .input-extralarge,
 .cthack .select-extralarge {
   width: 150px;
-}
-.cthack #context-menu {
-  background: var(--context-menu-background-color);
-  color: var(--context-menu-color);
 }
 .cthack nav.tabs.vertical [data-tab].active {
   border-bottom-color: var(--color-shadow-primary);
@@ -606,7 +1031,7 @@ a.inline-roll {
 .cthack select option,
 .cthack select option:checked,
 .cthack select option:hover {
-  color: var(--font-color-primary);
+  color: var(--cthack-sheet-text-color);
   background: var(--select-background-color);
 }
 .cthack textarea:read-only {
@@ -646,2253 +1071,1952 @@ a.inline-roll {
 .cthack .field-name.description {
   font-weight: bold;
 }
-.cthack.sheet.actor.character {
+.cthack input[type="checkbox"] {
+  --checkbox-checked-color: #782e22;
+  --checkbox-checkmark-color: #f3ece0;
+}
+.cthack.sheet.actor .window-content {
+  min-height: 0;
+  overflow: hidden;
+  padding: 18px 20px;
+  background: linear-gradient(var(--cthack-sheet-veil), var(--cthack-sheet-veil)), var(--background-image-standard) center / 100% 100% no-repeat;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  color: var(--cthack-sheet-text-color);
+}
+.cthack.sheet.actor .sheet-label,
+.cthack.sheet.actor .sheet-section {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--cthack-fs-xs);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cthack-sheet-label-color);
+}
+.cthack.sheet.actor .sheet-section {
+  display: flex;
+  align-items: center;
+  min-height: 30px;
+  color: var(--cthack-sheet-text-color);
+  border: 0;
+  border-bottom: var(--border-standard);
+}
+.cthack.sheet.actor .rollable {
+  cursor: pointer;
+}
+.cthack.sheet.actor .rollable:hover,
+.cthack.sheet.actor .rollable:focus-visible {
+  color: var(--rollable-color);
+  text-shadow: 0 0 10px #eea3a3;
+}
+.cthack.sheet.actor img.rollable:hover {
+  filter: drop-shadow(0 0 5px var(--rollable-color));
+}
+.cthack.sheet.actor input[type="text"],
+.cthack.sheet.actor input[type="number"],
+.cthack.sheet.actor select {
+  height: 28px;
+  padding: 0 6px;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  color: var(--cthack-sheet-text-color);
+  background: var(--cthack-field-background);
+  border: 1px solid var(--cthack-field-border);
+  border-radius: 3px;
+}
+.cthack.sheet.actor input[type="number"] {
+  padding: 0;
+  text-align: center;
+}
+.cthack.sheet.actor .step,
+.cthack.sheet.actor .add-item,
+.cthack.sheet.actor .use {
+  flex: none;
+  width: auto;
+  min-height: 0;
+  font-family: var(--font-sans);
+  color: var(--cthack-sheet-text-color);
+  background: var(--cthack-field-background);
+  border: var(--border-standard);
+  border-radius: 4px;
+  box-shadow: none;
+}
+.cthack.sheet.actor .step:hover:enabled,
+.cthack.sheet.actor .add-item:hover:enabled,
+.cthack.sheet.actor .use:hover:enabled {
+  border-color: var(--cthack-sheet-accent);
+  background: rgba(120, 46, 34, 0.5);
+}
+.cthack.sheet.actor .add-item {
+  height: 24px;
+  padding: 0 8px;
+  gap: 5px;
+  font-size: var(--cthack-fs-sm);
+}
+.cthack.sheet.actor .identity {
+  min-width: 0;
+}
+.cthack.sheet.actor .identity .name {
+  margin: 2px 0;
+  font-family: var(--font-primary);
+  font-size: 1.875rem;
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--cthack-sheet-text-color);
+  border: 0;
+  overflow-wrap: anywhere;
+}
+.cthack.sheet.actor .identity input.name {
+  height: auto;
+  padding: 0 0 2px;
+  background: transparent;
+  border-bottom: var(--cthack-field-border-dashed);
+  border-radius: 0;
+}
+.cthack.sheet.actor .image-container {
+  position: relative;
+}
+.cthack.sheet.actor .image-container img {
+  display: block;
+  width: 100%;
+  max-height: 150px;
+  object-fit: contain;
+  object-position: top;
+  border: 0;
+  border-radius: 4px;
+}
+.cthack.sheet.actor .image-container img.editable-image {
+  border: var(--cthack-field-border-dashed);
+}
+.cthack.sheet.actor .image-container .hover-icon {
+  visibility: hidden;
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  padding: 3px;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 3px;
+}
+.cthack.sheet.actor .image-container:hover .hover-icon {
+  visibility: visible;
+}
+.cthack.sheet.actor .stat {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.cthack.sheet.actor .stat-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 40px;
+  font-size: 1.875rem;
+  font-weight: 600;
+  line-height: 1;
+}
+.cthack.sheet.actor .stat-content input[type="number"] {
+  width: 52px;
+  height: 36px;
+  font-size: 1.375rem;
+  font-weight: 600;
+}
+.cthack.sheet.actor .stat-of {
+  font-size: 1.0625rem;
+  font-weight: 400;
+  color: var(--cthack-sheet-label-color);
+}
+.cthack.sheet.actor .step {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  font-size: var(--cthack-fs-lg);
+}
+.cthack.sheet.actor .sheet-views {
+  flex: none;
+  display: flex;
+  gap: 8px;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0 0 0 20px;
+  border: 0;
+  border-left: var(--cthack-sheet-divider);
+}
+.cthack.sheet.actor .sheet-views [data-tab] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  font-size: var(--cthack-fs-md);
+  color: var(--cthack-sheet-text-color);
+  background: var(--cthack-field-background);
+  border: var(--border-standard);
+  border-radius: 4px;
+}
+.cthack.sheet.actor .sheet-views [data-tab]:hover {
+  border-color: var(--cthack-sheet-accent);
+  text-shadow: none;
+}
+.cthack.sheet.actor .sheet-views [data-tab].active {
+  background: #782e22;
+  border-color: var(--cthack-sheet-accent);
+}
+.cthack.sheet.actor .tab.text-page.active {
+  display: flex;
+  flex-direction: column;
+}
+.cthack.sheet.actor .tab.text-page.active > prose-mirror {
+  flex: 1;
+  min-height: 0;
+}
+.cthack.sheet.actor .tab.text-page.active .text-content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 10px 6px 0 0;
+  line-height: 1.5;
+}
+.cthack.sheet.actor .sheet-column {
+  min-height: 0;
+  padding-right: 6px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.cthack.sheet.actor .section-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  border-bottom: var(--border-standard);
+}
+.cthack.sheet.actor .section-head .sheet-section {
+  flex: 1 1 auto;
+  border: 0;
+}
+.cthack.sheet.actor .section-head .slot {
+  font-size: 0.6875rem;
+}
+.cthack.sheet.actor .slot {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  text-align: center;
+}
+.cthack.sheet.actor .slot img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  border: 0;
+}
+.cthack.sheet.actor .slot img.dice-d20 {
+  width: 30px;
+  height: 30px;
+}
+.cthack.sheet.actor .item-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  cursor: pointer;
+  list-style: none;
+  border-bottom: var(--cthack-sheet-divider);
+}
+.cthack.sheet.actor .item-line .item-img {
+  flex: none;
+  width: 32px;
+  height: 32px;
+}
+.cthack.sheet.actor .item-line .item-img img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  border: 0;
+}
+.cthack.sheet.actor .item-line .item-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.cthack.sheet.actor .item-line .item-name,
+.cthack.sheet.actor .item-line .item-name-img {
+  font-weight: 600;
+  line-height: 1.25;
+}
+.cthack.sheet.actor .item-line .item-sub {
+  font-size: var(--cthack-fs-sm);
+  line-height: 1.25;
+  color: var(--cthack-sheet-label-color);
+}
+.cthack.sheet.actor .item.is-unworn .item-line > :not(.item-size, .step) {
+  opacity: 0.5;
+}
+.cthack.sheet.actor .item-line .item-size {
+  width: 28px;
+  height: 28px;
+  font-size: var(--cthack-fs-sm);
+}
+.cthack.sheet.actor .item-dice.is-empty {
+  opacity: 0.5;
+}
+.cthack.sheet.actor .item.context .item-line {
+  background: rgba(120, 46, 34, 0.35);
+}
+.cthack.sheet.actor .use {
+  height: 26px;
+  padding: 0 12px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border: 1px solid var(--cthack-sheet-pip-color);
+  border-radius: 13px;
+}
+.cthack.sheet.actor .use:disabled {
+  color: var(--cthack-field-disabled-color);
+  border-style: dashed;
+  opacity: 1;
+}
+.cthack.sheet.actor .item-description {
+  padding: 6px 8px 8px 40px;
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+.cthack.sheet.actor .item-description p {
+  margin: 0 0 6px;
+}
+.cthack.sheet.actor .text-page.is-locked prose-mirror:not(:hover) button.toggle:not(:focus-visible) {
+  opacity: 0;
+}
+.cthack.sheet.actor prose-mirror button,
+.cthack.sheet.actor prose-mirror button i,
+.cthack.sheet.actor prose-mirror button span {
+  --button-text-color: var(--cthack-sheet-text-color);
+  --button-hover-text-color: var(--cthack-sheet-text-color);
+  --color-form-label-hover: var(--cthack-sheet-text-color);
+  color: var(--cthack-sheet-text-color);
+}
+.cthack.sheet.actor prose-mirror menu {
+  --color-control-hover: rgba(255, 255, 255, 0.15);
+}
+.cthack.sheet.actor prose-mirror button.toggle:enabled {
+  display: block;
+  width: 30px;
+  height: 30px;
+  background: var(--cthack-field-background);
+  border: var(--border-standard);
+  border-radius: 3px;
+}
+.cthack.sheet.actor prose-mirror .editor-content {
+  padding: 6px 36px 0 0;
+  line-height: 1.5;
+}
+.cthack.sheet.actor.character:not(.is-compact) {
   min-width: 960px;
 }
 .cthack.sheet.actor.character .character-content {
-  display: grid;
-  grid-template-columns: 240px 1fr;
-  grid-template-rows: auto auto 1fr;
-  grid-template-areas: "sidebar header" "sidebar tabs" "sidebar content";
-  column-gap: 10px;
-  min-height: 0;
-  overflow: hidden;
-  padding: 0;
-}
-.cthack.sheet.actor.character .character-content > .tab:not(.active) {
-  display: none;
-}
-.cthack.sheet.actor.character .character-content > .tab.active {
-  grid-area: content;
-  min-height: 0;
-  overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: var(--primary) transparent;
-  padding: 10px 30px 10px 10px;
-  width: 100%;
-  min-width: 0;
-}
-.cthack.sheet.actor.character .character-content > .tab.biography.active,
-.cthack.sheet.actor.character .character-content > .tab.character-notes.active {
   display: flex;
   flex-direction: column;
-  overflow-y: auto;
-}
-.cthack.sheet.actor.character .character-content > .tab.biography.active > prose-mirror,
-.cthack.sheet.actor.character .character-content > .tab.character-notes.active > prose-mirror {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-}
-.cthack.sheet.actor.character .character-content > .tab.biography.active > prose-mirror > .editor-content,
-.cthack.sheet.actor.character .character-content > .tab.character-notes.active > prose-mirror > .editor-content {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-}
-.cthack.sheet.actor.character select {
-  color: var(--font-color-primary);
-}
-.cthack.sheet.actor.character .rollable {
-  cursor: pointer;
-}
-.cthack.sheet.actor.character .rollable:hover,
-.cthack.sheet.actor.character .rollable:focus {
-  color: var(--rollable-color);
-  text-shadow: 0 0 10px #eea3a3;
-}
-.cthack.sheet.actor.character .no-dice {
-  color: var(--font-color-primary);
-}
-.cthack.sheet.actor.character .dice-d4 {
-  background-image: url("systems/cthack/ui/dice/d4-grey.svg");
-}
-.cthack.sheet.actor.character .dice-d6 {
-  background-image: url("systems/cthack/ui/dice/d6-grey.svg");
-}
-.cthack.sheet.actor.character .dice-d8 {
-  background-image: url("systems/cthack/ui/dice/d8-grey.svg");
-}
-.cthack.sheet.actor.character .dice-d10 {
-  background-image: url("systems/cthack/ui/dice/d10-grey.svg");
-}
-.cthack.sheet.actor.character .dice-d12 {
-  background-image: url("systems/cthack/ui/dice/d12-grey.svg");
-}
-.cthack.sheet.actor.character nav#context-menu {
-  text-align: left;
-  width: auto;
-}
-.cthack.sheet.actor.character nav.sheet-tabs {
-  grid-area: tabs;
-  border-top: 0;
-  border-bottom: 1px solid var(--nav-active-color);
-  margin: 25px 10px 0 5px;
-  display: flex;
-  flex-direction: row;
-  gap: 4px;
-  overflow-x: auto;
-  overflow-y: hidden;
-  scrollbar-width: thin;
-}
-.cthack.sheet.actor.character nav.sheet-tabs [data-tab] {
-  flex: 0 0 auto;
-  height: 40px;
-  line-height: 40px;
-  font-weight: bold;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  white-space: nowrap;
-  padding: 0 12px;
-}
-.cthack.sheet.actor.character nav.sheet-tabs [data-tab]:hover {
-  color: var(--nav-active-color);
-  text-shadow: 0 0 10px var(--nav-active-shadow-color);
-}
-.cthack.sheet.actor.character nav.sheet-tabs [data-tab].active {
-  color: var(--nav-active-color);
-  font-weight: bold;
-  border-top: 1px solid var(--nav-active-color);
-  border-right: 1px solid var(--nav-active-color);
-  border-left: 1px solid var(--nav-active-color);
-  border-radius: 10px 10px 0 0;
-  box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.5);
-  padding: 0 12px;
-  text-shadow: 0 0 10px var(--nav-active-shadow-color);
-}
-.cthack.sheet.actor.character .sidebar {
-  grid-area: sidebar;
-  margin: 30px 10px 0 20px;
-  padding: 0 10px 10px 10px;
-  min-height: 0;
-  overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: var(--primary) transparent;
-}
-.cthack.sheet.actor.character .sidebar .image-container img.editable-image {
-  border: none;
-  max-width: 100%;
-  border-radius: 10px;
-}
-.cthack.sheet.actor.character .sidebar .image-container img.actor-image {
-  border: none;
-  max-width: 100%;
-  min-width: 150px;
-  border-radius: 10px;
-}
-.cthack.sheet.actor.character .sidebar .image-container .hover-icon {
-  visibility: hidden;
-  position: absolute;
-  top: 32px;
-  left: 32px;
-  font-size: var(--cthack-fs-base);
-  color: black;
-}
-body.theme-light .cthack.sheet.actor.character .sidebar .image-container .hover-icon {
-  top: 70px;
-}
-.cthack.sheet.actor.character .sidebar .image-container:hover .hover-icon {
-  visibility: visible;
-}
-.cthack.sheet.actor.character .sidebar .sidebar-section {
-  display: flex;
-  flex-direction: row;
-  width: 100%;
-  align-items: center;
-  gap: 0.5rem;
-  padding-top: 2px;
-}
-.cthack.sheet.actor.character .sidebar .sidebar-section label {
-  flex: 1;
-  font-weight: bold;
-  font-family: var(--font-secondary);
-}
-.cthack.sheet.actor.character .sidebar .sidebar-section input[type="text"],
-.cthack.sheet.actor.character .sidebar .sidebar-section input[type="number"] {
-  flex: 0 0 auto;
-  width: 2.5rem;
-  text-align: center;
-}
-.cthack.sheet.actor.character .sidebar .fortune {
-  margin-top: 10px;
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-}
-.cthack.sheet.actor.character .sidebar .adrenaline {
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-}
-.cthack.sheet.actor.character .sidebar .adrenaline .adrenaline-img {
-  height: 30px;
-  width: 30px;
-  border: none;
-}
-.cthack.sheet.actor.character .sidebar .conditions {
-  display: flex;
-  flex-direction: column;
-  margin-top: 10px;
-}
-.cthack.sheet.actor.character .sidebar .conditions .conditions-title {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.cthack.sheet.actor.character .sidebar .conditions .items-list {
-  display: flex;
-  flex-direction: column;
-}
-.cthack.sheet.actor.character .sidebar .conditions .items-list .item-line {
-  display: grid;
-  grid-template-columns: 1fr;
-}
-.cthack.sheet.actor.character .sidebar .conditions .items-list .item-line .item-name-img {
-  display: flex;
-  align-items: center;
-}
-.cthack.sheet.actor.character .sidebar .conditions .items-list .item-line .item-name-img img {
-  width: 30px;
-  height: 30px;
-  margin: 0 5px 0 5px;
-}
-.cthack.sheet.actor.character .sidebar .conditions .items-list .item-line .has-description {
-  font-style: italic;
-}
-.cthack.sheet.actor.character .sidebar .conditions .items-list .item-summary {
-  font-size: var(--cthack-fs-sm);
 }
 .cthack.sheet.actor.character .character-sheet-header {
-  grid-area: header;
-  max-height: 300px;
-  margin: 30px 30px 0 0;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-}
-.cthack.sheet.actor.character .character-sheet-header .name {
-  margin-left: 10px;
-  font-size: var(--cthack-fs-lg);
-  font-weight: bold;
-}
-.cthack.sheet.actor.character .character-sheet-header .header-occupation {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-}
-.cthack.sheet.actor.character .character-sheet-header .header-occupation .occupation-archetype {
-  text-align: left;
-}
-.cthack.sheet.actor.character .character-sheet-header .occupation {
-  display: flex;
-  flex-direction: row;
-  padding: 10px 10px 10px 0;
-}
-.cthack.sheet.actor.character .character-sheet-header .occupation label {
-  margin-left: 20px;
-  margin-right: 10px;
-}
-.cthack.sheet.actor.character .character-sheet-header .occupation input[name="system.occupation"] {
-  border: 1px solid;
-  width: 150px;
-}
-.cthack.sheet.actor.character .character-sheet-header .occupation input[name="system.skills"] {
-  border: 1px solid;
-  width: 250px;
-}
-.cthack.sheet.actor.character .character-sheet-header .archetype {
-  display: flex;
-  flex-direction: row;
-  padding: 10px 0 10px 0;
-}
-.cthack.sheet.actor.character .character-sheet-header .archetype label {
-  margin-right: 20px;
-}
-.cthack.sheet.actor.character .character-sheet-header .archetype input {
-  border: 1px solid;
-  width: 200px;
-}
-.cthack.sheet.actor.character .character-sheet-header .short-description {
-  grid-column-start: 1;
-  grid-column-end: 3;
-  font-style: italic;
-  padding-left: 50px;
-}
-.cthack.sheet.actor.character .character-sheet-header .short-description input {
-  border: 1px solid;
-  width: 100%;
-  font-style: italic;
-}
-.cthack.sheet.actor.character .character-sheet-header .resources {
-  grid-column-start: 1;
-  grid-column-end: 3;
-  margin: 5px 0 5px 0;
-  display: grid;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid;
-  border-radius: 10px;
-  box-shadow: 5px 5px 20px rgba(0, 0, 0, 0.5);
-}
-.cthack.sheet.actor.character .character-sheet-header .resources-3 {
-  grid-template-columns: repeat(3, 1fr);
-}
-.cthack.sheet.actor.character .character-sheet-header .resources-4 {
-  grid-template-columns: repeat(4, 1fr);
-}
-.cthack.sheet.actor.character .character-sheet-header .resources-5 {
-  grid-template-columns: repeat(5, 1fr);
-}
-.cthack.sheet.actor.character .character-sheet-header .fight {
-  margin-top: 10px;
-  grid-column-start: 1;
-  grid-column-end: 3;
-  display: grid;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid;
-  border-radius: 10px;
-  box-shadow: 5px 5px 20px rgba(0, 0, 0, 0.5);
-}
-.cthack.sheet.actor.character .character-sheet-header .fight-3 {
-  grid-template-columns: repeat(3, 1fr);
-}
-.cthack.sheet.actor.character .character-sheet-header .fight-4 {
-  grid-template-columns: repeat(4, 1fr);
-}
-.cthack.sheet.actor.character .character-sheet-header .resource {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  align-items: center;
-  text-align: center;
-  padding: 5px;
-  font-weight: bold;
-}
-.cthack.sheet.actor.character .character-sheet-header .resource.hitpoints {
-  justify-content: space-between;
-}
-.cthack.sheet.actor.character .character-sheet-header .resource label {
-  font-family: var(--font-secondary);
-  margin-bottom: 8px;
-}
-.cthack.sheet.actor.character .character-sheet-header .resource .resource-content {
-  display: flex;
-  flex: 1;
-  justify-content: center;
-  align-items: center;
-}
-.cthack.sheet.actor.character .character-sheet-header .resource .resource-content select {
-  color: var(--font-color-primary);
-}
-.cthack.sheet.actor.character .character-sheet-header .resource .resource-content option {
-  color: var(--font-color-primary);
-  background: var(--select-background-color);
-}
-.cthack.sheet.actor.character .character-sheet-header .resource .resource-content img {
-  border: none;
-  width: 80px;
-  height: 80px;
-}
-.cthack.sheet.actor.character .character-sheet-header .resource .resource-content.resource-lost select {
-  text-shadow: 0 0 10px red;
-}
-.cthack.sheet.actor.character .character-sheet-header .resource .hitpoints-content {
-  display: flex;
-  flex: 1;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-}
-.cthack.sheet.actor.character .character-sheet-header .resource .hitpoints-content input {
-  height: 40px;
-  width: 40px;
-  text-align: center;
-  color: #fff;
-}
-.cthack.sheet.actor.character .editor {
-  min-height: 150px;
-}
-.cthack.sheet.actor.character .editor-container {
-  flex: 1;
-  position: relative;
-  margin: 0;
-  min-height: 200px;
-}
-.cthack.sheet.actor.character .editor-content {
-  margin: 0px 5px;
-  font-weight: normal;
-  font-size: var(--cthack-fs-md);
-}
-.cthack.sheet.actor.character .prosemirror menu {
-  font-size: var(--cthack-fs-xs);
-}
-.cthack.sheet.actor.character .prosemirror menu li {
-  margin: 0px 0px;
-}
-.cthack.sheet.actor.character .prosemirror menu button {
-  color: var(--font-color-primary);
-}
-.cthack.sheet.actor.character .prosemirror menu button:hover {
-  box-shadow: none;
-  background: lightslategray;
-  color: var(--font-color-primary);
-}
-.cthack.sheet.actor.character .prosemirror menu button.active {
-  box-shadow: none;
-  background: grey;
-  color: var(--font-color-primary);
-}
-.cthack.sheet.actor.character .equipment {
-  display: grid;
-  grid-template-columns: 1fr;
-  align-content: start;
-}
-.cthack.sheet.actor.character .equipment .items-list {
-  display: flex;
-  flex-direction: column;
-}
-.cthack.sheet.actor.character .equipment .items-list div.title {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.cthack.sheet.actor.character .equipment .items-list div.title input {
-  width: 30px;
-}
-.cthack.sheet.actor.character .equipment .items-list div.title i {
-  padding: 10px 20px 0 0;
-  font-size: var(--cthack-fs-base);
-  padding-left: 50px;
-}
-.cthack.sheet.actor.character .equipment .items-list .item-line {
-  display: grid;
-}
-.cthack.sheet.actor.character .equipment .items-list .item-line.weapon {
-  grid-template-columns: 4fr 1fr 2fr;
-}
-.cthack.sheet.actor.character .equipment .items-list .item-line.other {
-  grid-template-columns: 2fr 1fr;
-}
-.cthack.sheet.actor.character .equipment .items-list .item-line .item-name-img {
-  display: flex;
-  align-items: center;
-}
-.cthack.sheet.actor.character .equipment .items-list .item-line .item-name-img img {
-  width: 30px;
-  height: 30px;
-  margin: 0 5px 0 5px;
-}
-.cthack.sheet.actor.character .equipment .items-list .item-line .item-dice {
-  display: flex;
-  align-items: center;
-}
-.cthack.sheet.actor.character .equipment .items-list .item-line .item-dice img {
-  border: none;
-  width: 50px;
-  height: 50px;
-}
-.cthack.sheet.actor.character .equipment .items-list .item-line .item-dice img.dice-d20 {
-  width: 30px;
-  height: 30px;
-}
-.cthack.sheet.actor.character .equipment .items-list .item-line .item-range {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.cthack.sheet.actor.character .equipment .items-list .item-line .has-description {
-  font-style: italic;
-}
-.cthack.sheet.actor.character .equipment .items-list .item-description {
-  display: flex;
-  align-items: center;
-  justify-content: left;
-  text-align: left;
-}
-.cthack.sheet.actor.character .equipment .items-list .item-summary {
-  font-size: var(--cthack-fs-sm);
-}
-.cthack.sheet.actor.character .abilities-magic {
-  display: flex;
-  flex-direction: column;
-}
-.cthack.sheet.actor.character .abilities-magic .abilities {
-  display: flex;
-  flex-direction: column;
-}
-.cthack.sheet.actor.character .abilities-magic .abilities .title {
-  border: none;
-  font-size: var(--cthack-fs-md);
-  font-weight: bold;
-  margin: 5px 0 5px 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.cthack.sheet.actor.character .abilities-magic .abilities .title a {
-  padding-left: 10px;
-  font-size: var(--cthack-fs-xs);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.cthack.sheet.actor.character .abilities-magic .magics {
-  display: flex;
-  flex-direction: column;
-}
-.cthack.sheet.actor.character .abilities-magic .magics .title {
-  border: none;
-  font-size: var(--cthack-fs-md);
-  font-weight: bold;
-  margin: 5px 0 5px 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.cthack.sheet.actor.character .abilities-magic .magics .title a {
-  padding-left: 10px;
-  font-size: var(--cthack-fs-xs);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.cthack.sheet.actor.character .abilities-magic .grid-abilities {
-  display: grid;
-  grid-template-columns: 1fr;
-  grid-gap: 5px;
-  padding-left: 10px;
-  align-items: center;
-  font-size: var(--cthack-fs-base);
-}
-.cthack.sheet.actor.character .abilities-magic .grid-abilities .item-line {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  height: 40px;
-}
-.cthack.sheet.actor.character .abilities-magic .grid-abilities .item-line .item-name {
-  font-weight: bold;
-  display: flex;
-  align-items: center;
-}
-.cthack.sheet.actor.character .abilities-magic .grid-abilities .item-line .item-name img {
-  width: 30px;
-  height: 30px;
-  margin: 0 5px 0 5px;
-}
-.cthack.sheet.actor.character .abilities-magic .grid-abilities .item-line .item-use {
-  display: flex;
-  align-items: center;
-}
-.cthack.sheet.actor.character .abilities-magic .grid-abilities .item-line .item-use-last {
-  display: flex;
-  align-items: center;
-}
-.cthack.sheet.actor.character .abilities-magic .grid-abilities .has-description {
-  font-style: italic;
-}
-.cthack.sheet.actor.character .abilities-magic .grid-magics {
-  display: grid;
-  grid-template-columns: 1fr;
-  grid-gap: 5px;
-  padding-left: 10px;
-  align-items: center;
-  font-size: var(--cthack-fs-base);
-}
-.cthack.sheet.actor.character .abilities-magic .grid-magics .item-line {
-  display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr;
-  height: 40px;
-}
-.cthack.sheet.actor.character .abilities-magic .grid-magics .item-line select {
-  height: 40px;
-}
-.cthack.sheet.actor.character .abilities-magic .grid-magics .item-line .item-name {
-  font-weight: bold;
-  display: flex;
-  align-items: center;
-}
-.cthack.sheet.actor.character .abilities-magic .grid-magics .item-line .item-name img {
-  width: 30px;
-  height: 30px;
-  margin: 0 5px 0 5px;
-}
-.cthack.sheet.actor.character .abilities-magic .grid-magics .item-line .item-dice {
-  display: flex;
-  align-items: center;
-}
-.cthack.sheet.actor.character .abilities-magic .grid-magics .item-line .item-dice img {
-  border: none;
-  width: 50px;
-  height: 50px;
-}
-.cthack.sheet.actor.character .abilities-magic .grid-magics .item-line .item-dice img.dice-d20 {
-  width: 30px;
-  height: 30px;
-}
-.cthack.sheet.actor.character .abilities-magic .grid-magics .item-line .item-subtype {
-  display: flex;
-  align-items: center;
-}
-.cthack.sheet.actor.character .abilities-magic .grid-magics .item-line .item-incantation {
-  display: flex;
-  align-items: center;
-}
-.cthack.sheet.actor.character .abilities-magic .grid-magics .has-description {
-  font-style: italic;
-}
-.cthack.sheet.actor.opponent {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-}
-.cthack.sheet.actor.opponent #context-menu {
-  width: 50px;
-  text-align: left;
-}
-.cthack.sheet.actor.opponent .window-content {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-height: 0;
-  overflow: hidden;
-  padding: 20px;
-}
-.cthack.sheet.actor.opponent nav#context-menu {
-  text-align: left;
-  width: auto;
-}
-.cthack.sheet.actor.opponent nav.sheet-tabs {
-  border-top: 0;
-  border-bottom: 1px solid var(--nav-active-color);
-  margin: 10px 10px 0 10px;
-  display: flex;
-  flex-direction: row;
-}
-.cthack.sheet.actor.opponent nav.sheet-tabs [data-tab] {
-  flex: 1;
-  height: 40px;
-  line-height: 40px;
-  font-weight: bold;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0 5px;
-}
-.cthack.sheet.actor.opponent nav.sheet-tabs [data-tab]:hover {
-  color: var(--nav-active-color);
-  text-shadow: 0 0 10px var(--nav-active-shadow-color);
-}
-.cthack.sheet.actor.opponent nav.sheet-tabs [data-tab].active {
-  color: var(--nav-active-color);
-  font-weight: bold;
-  border-top: 1px solid var(--nav-active-color);
-  border-right: 1px solid var(--nav-active-color);
-  border-left: 1px solid var(--nav-active-color);
-  border-radius: 10px 10px 0 0;
-  box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.5);
-  padding: 0 5px 0 5px;
-  text-shadow: 0 0 10px var(--nav-active-shadow-color);
-}
-.cthack.sheet.actor.opponent .rollable {
-  cursor: pointer;
-}
-.cthack.sheet.actor.opponent .rollable:hover,
-.cthack.sheet.actor.opponent .rollable:focus {
-  color: var(--rollable-color);
-  text-shadow: 0 0 10px #eea3a3;
-}
-.cthack.sheet.actor.opponent .opponent-section {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-height: 0;
-}
-.cthack.sheet.actor.opponent .opponent-section .tab.active {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-height: 0;
-}
-.cthack.sheet.actor.opponent .sheet-header {
-  display: grid;
-  margin-bottom: 10px;
-}
-.cthack.sheet.actor.opponent .sheet-header.grid-image {
-  grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr;
-  grid-template-rows: 1fr 0.5fr 1fr;
-}
-.cthack.sheet.actor.opponent .sheet-header.grid-image .character {
-  grid-row-start: 1;
-  grid-row-end: 2;
-  grid-column-start: 2;
-  grid-column-end: 6;
-}
-.cthack.sheet.actor.opponent .sheet-header.grid-image .short-description {
-  grid-row-start: 2;
-  grid-row-end: 3;
-  grid-column-start: 2;
-  grid-column-end: 6;
-}
-.cthack.sheet.actor.opponent .sheet-header.grid-image .hitdice {
-  grid-row-start: 3;
-  grid-row-end: 4;
-  grid-column-start: 2;
-  grid-column-end: 3;
-}
-.cthack.sheet.actor.opponent .sheet-header.grid-image .hp {
-  grid-row-start: 3;
-  grid-row-end: 4;
-  grid-column-start: 3;
-  grid-column-end: 4;
-}
-.cthack.sheet.actor.opponent .sheet-header.grid-image .armor {
-  grid-row-start: 3;
-  grid-row-end: 4;
-  grid-column-start: 4;
-  grid-column-end: 5;
-}
-.cthack.sheet.actor.opponent .sheet-header.grid-image .malus {
-  grid-row-start: 3;
-  grid-row-end: 4;
-  grid-column-start: 5;
-  grid-column-end: 6;
-}
-.cthack.sheet.actor.opponent .sheet-header.grid-noimage {
-  grid-template-columns: 1fr 1fr 1fr 1fr;
-}
-.cthack.sheet.actor.opponent .sheet-header.grid-noimage .character {
-  grid-row-start: 1;
-  grid-row-end: 2;
-  grid-column-start: 1;
-  grid-column-end: 5;
-}
-.cthack.sheet.actor.opponent .sheet-header.grid-noimage .short-description {
-  grid-row-start: 2;
-  grid-row-end: 3;
-  grid-column-start: 1;
-  grid-column-end: 5;
-}
-.cthack.sheet.actor.opponent .sheet-header.grid-noimage .hitdice {
-  grid-row-start: 3;
-  grid-row-end: 4;
-  grid-column-start: 1;
-  grid-column-end: 2;
-}
-.cthack.sheet.actor.opponent .sheet-header.grid-noimage .hp {
-  grid-row-start: 3;
-  grid-row-end: 4;
-  grid-column-start: 2;
-  grid-column-end: 3;
-}
-.cthack.sheet.actor.opponent .sheet-header.grid-noimage .armor {
-  grid-row-start: 3;
-  grid-row-end: 4;
-  grid-column-start: 3;
-  grid-column-end: 4;
-}
-.cthack.sheet.actor.opponent .sheet-header.grid-noimage .malus {
-  grid-row-start: 3;
-  grid-row-end: 4;
-  grid-column-start: 4;
-  grid-column-end: 5;
-}
-.cthack.sheet.actor.opponent .sheet-header .opponent-image {
-  grid-row-start: 1;
-  grid-row-end: 4;
-  grid-column-start: 1;
-  grid-column-end: 2;
-  display: flex;
-  padding-left: 10px;
-}
-.cthack.sheet.actor.opponent .sheet-header .opponent-image .editable-image {
-  border: none;
-  height: 200px;
-  border-radius: 10px;
-}
-.cthack.sheet.actor.opponent .sheet-header .opponent-image img.actor-image {
-  border: none;
-  height: 150px;
-  border-radius: 10px;
-}
-.cthack.sheet.actor.opponent .sheet-header .opponent-image .hover-icon {
-  visibility: hidden;
-  position: absolute;
-  top: 22px;
-  left: 32px;
-  font-size: var(--cthack-fs-base);
-  color: black;
-}
-body.theme-light .cthack.sheet.actor.opponent .sheet-header .opponent-image .hover-icon {
-  top: 60px;
-}
-.cthack.sheet.actor.opponent .sheet-header .opponent-image:hover .hover-icon {
-  visibility: visible;
-}
-.cthack.sheet.actor.opponent .sheet-header .sheet-lock {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding-left: 15px;
-  font-size: var(--cthack-fs-xs);
-}
-.cthack.sheet.actor.opponent .sheet-header .character {
-  display: flex;
-  justify-content: center;
-  text-align: center;
-  border-top: 2px solid #000;
-  border-bottom: 2px solid #000;
-  padding: 5px 0 5px 0;
-  margin-right: 20px;
-}
-.cthack.sheet.actor.opponent .sheet-header .data-group {
-  border: none;
-  font-size: var(--cthack-fs-base);
-}
-.cthack.sheet.actor.opponent .sheet-header .data-group label {
-  font-weight: bold;
-  padding-right: 5px;
-}
-.cthack.sheet.actor.opponent .sheet-header .data-group input {
-  border: var(--border-standard);
-  width: 30px;
-  text-align: center;
-  margin-right: 5px;
-}
-.cthack.sheet.actor.opponent .sheet-header .short-description {
-  display: flex;
-  justify-content: center;
-  text-align: center;
-  padding: 5px 0 10px 0;
-  font-style: italic;
-}
-.cthack.sheet.actor.opponent .sheet-header .short-description input {
-  border: var(--border-standard);
-  margin-right: 20px;
-}
-.cthack.sheet.actor.opponent .sheet-header .hitdice {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.cthack.sheet.actor.opponent .sheet-header .hitdice select {
-  color: #fff;
-}
-.cthack.sheet.actor.opponent .sheet-header .hitdice .selectHitDice {
-  border: var(--border-standard);
-  width: 30px;
-  height: var(--form-field-height);
-  text-align: center;
-}
-.cthack.sheet.actor.opponent .sheet-header .hp {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.cthack.sheet.actor.opponent .sheet-header .hp .hp-input {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.cthack.sheet.actor.opponent .sheet-header .hp .hp-input input {
-  width: 45px;
-}
-.cthack.sheet.actor.opponent .sheet-header .hp .hp-input .hp-max {
-  width: 45px;
-  text-align: center;
-}
-.cthack.sheet.actor.opponent .sheet-header .armor {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.cthack.sheet.actor.opponent .sheet-header .armor input {
-  width: 40px;
-}
-.cthack.sheet.actor.opponent .sheet-header .malus {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.cthack.sheet.actor.opponent .sheet-header .malus label {
-  text-transform: lowercase;
-}
-.cthack.sheet.actor.opponent .sheet-header .malus label::first-letter {
-  text-transform: uppercase;
-}
-.cthack.sheet.actor.opponent .sheet-header .malus input {
-  width: 40px;
-}
-.cthack.sheet.actor.opponent .sheet-body {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: var(--primary) transparent;
-  margin: 10px 0 10px 0;
-  padding: 0 10px 10px 10px;
-}
-.cthack.sheet.actor.opponent .sheet-body::-webkit-scrollbar {
-  display: block;
-  width: 6px;
-}
-.cthack.sheet.actor.opponent .sheet-body::-webkit-scrollbar-thumb {
-  background-color: var(--primary);
-  border-radius: 3px;
-}
-.cthack.sheet.actor.opponent .sheet-body::-webkit-scrollbar-track {
-  background: transparent;
-}
-.cthack.sheet.actor.opponent .sheet-body .description-editable {
-  border: none;
-  font-size: var(--cthack-fs-base);
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-}
-.cthack.sheet.actor.opponent .sheet-body .description-editable .title {
-  font-size: var(--cthack-fs-md);
-  font-weight: bold;
-  padding: 10px 0 10px 0;
-  text-align: center;
-}
-.cthack.sheet.actor.opponent .sheet-body .description-editable > prose-mirror {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-}
-.cthack.sheet.actor.opponent .sheet-body .description-editable > prose-mirror > .editor-content {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  margin: 0px 5px;
-  font-weight: normal;
-}
-.cthack.sheet.actor.opponent .sheet-body .description-editable .prosemirror menu {
-  font-size: var(--cthack-fs-xs);
-}
-.cthack.sheet.actor.opponent .sheet-body .description-editable .prosemirror menu li {
-  margin: 0px 0px;
-}
-.cthack.sheet.actor.opponent .sheet-body .description-editable .prosemirror menu button {
-  color: var(--font-color-primary);
-}
-.cthack.sheet.actor.opponent .sheet-body .description-editable .prosemirror menu button:hover {
-  box-shadow: none;
-  background: lightslategray;
-  color: var(--font-color-primary);
-}
-.cthack.sheet.actor.opponent .sheet-body .description-editable .prosemirror menu button.active {
-  box-shadow: none;
-  background: grey;
-  color: var(--font-color-primary);
-}
-.cthack.sheet.actor.opponent .sheet-body .description {
-  padding: 0 10px 0 10px;
-}
-.cthack.sheet.actor.opponent .sheet-body .attacks {
-  display: flex;
-  flex-direction: column;
-}
-.cthack.sheet.actor.opponent .sheet-body .attacks .title {
-  border: none;
-  font-size: var(--cthack-fs-md);
-  font-weight: bold;
-  padding: 0 0 10px 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.cthack.sheet.actor.opponent .sheet-body .attacks .title a {
-  padding-left: 10px;
-  font-size: var(--cthack-fs-xs);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.cthack.sheet.actor.opponent .sheet-body .attacks .grid-attacks {
-  display: grid;
-  grid-template-columns: 1fr;
-  grid-gap: 5px;
-  padding-left: 10px;
-  align-items: center;
-  font-size: var(--cthack-fs-base);
-}
-.cthack.sheet.actor.opponent .sheet-body .attacks .grid-attacks .item-line {
-  display: grid;
-  grid-template-columns: 1fr 2fr;
-  height: 40px;
-}
-.cthack.sheet.actor.opponent .sheet-body .attacks .grid-attacks .item-line .item-name {
-  font-weight: bold;
-  display: flex;
-  align-items: center;
-}
-.cthack.sheet.actor.opponent .sheet-body .attacks .grid-attacks .item-line .item-name img {
-  width: 30px;
-  height: 30px;
-  margin: 0 5px 0 5px;
-}
-.cthack.sheet.actor.opponent .sheet-body .attacks .grid-attacks .item-line .item-details {
-  display: flex;
-  align-items: center;
-}
-.cthack.sheet.actor.opponent .sheet-body .attacks .grid-attacks .has-description {
-  font-style: italic;
-}
-.cthack.sheet.actor.opponent .sheet-body .magics {
-  display: flex;
-  flex-direction: column;
-}
-.cthack.sheet.actor.opponent .sheet-body .magics .title {
-  border: none;
-  font-size: var(--cthack-fs-md);
-  font-weight: bold;
-  padding: 10px 0 10px 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.cthack.sheet.actor.opponent .sheet-body .magics .title a {
-  padding-left: 10px;
-  font-size: var(--cthack-fs-xs);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.cthack.sheet.actor.opponent .sheet-body .magics .grid-magics {
-  display: grid;
-  grid-template-columns: 1fr;
-  grid-gap: 5px;
-  padding-left: 10px;
-  align-items: center;
-  font-size: var(--cthack-fs-base);
-}
-.cthack.sheet.actor.opponent .sheet-body .magics .grid-magics .item-line {
-  display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr;
-  height: 40px;
-}
-.cthack.sheet.actor.opponent .sheet-body .magics .grid-magics .item-line .item-name {
-  font-weight: bold;
-  display: flex;
-  align-items: center;
-}
-.cthack.sheet.actor.opponent .sheet-body .magics .grid-magics .item-line .item-name img {
-  width: 30px;
-  height: 30px;
-  margin: 0 5px 0 5px;
-}
-.cthack.sheet.actor.opponent .sheet-body .magics .grid-magics .item-line .item-subtype {
-  display: flex;
-  align-items: center;
-}
-.cthack.sheet.actor.opponent .sheet-body .magics .grid-magics .item-line .item-dice {
-  display: flex;
-  align-items: center;
-}
-.cthack.sheet.actor.opponent .sheet-body .magics .grid-magics .item-line .item-incantation {
-  display: flex;
-  align-items: center;
-}
-.cthack.sheet.actor.opponent .sheet-body .magics .grid-magics .has-description {
-  font-style: italic;
-}
-.cthack.sheet.actor.opponent .sheet-body .abilities {
-  display: flex;
-  flex-direction: column;
-}
-.cthack.sheet.actor.opponent .sheet-body .abilities .title {
-  border: none;
-  font-size: var(--cthack-fs-md);
-  font-weight: bold;
-  padding: 10px 0 10px 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.cthack.sheet.actor.opponent .sheet-body .abilities .title a {
-  padding-left: 10px;
-  font-size: var(--cthack-fs-xs);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.cthack.sheet.actor.opponent .sheet-body .abilities .grid-opponent-abilities {
-  display: grid;
-  grid-template-columns: 1fr;
-  grid-gap: 5px;
-  padding-left: 10px;
-  align-items: center;
-  font-size: var(--cthack-fs-base);
-}
-.cthack.sheet.actor.opponent .sheet-body .abilities .grid-opponent-abilities .item-line {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  height: 40px;
-}
-.cthack.sheet.actor.opponent .sheet-body .abilities .grid-opponent-abilities .item-line .item-name {
-  font-weight: bold;
-  display: flex;
-  align-items: center;
-}
-.cthack.sheet.actor.opponent .sheet-body .abilities .grid-opponent-abilities .item-line .item-name img {
-  width: 30px;
-  height: 30px;
-  margin: 0 5px 0 5px;
-}
-.cthack.sheet.actor.opponent .sheet-body .abilities .grid-opponent-abilities .item-line .item-details {
-  display: flex;
-  align-items: center;
-}
-.cthack.sheet.actor.opponent .sheet-body .abilities .grid-opponent-abilities .item-line .item-use {
-  display: flex;
-  align-items: center;
-}
-.cthack.sheet.actor.opponent .sheet-body .abilities .grid-opponent-abilities .has-description {
-  font-style: italic;
-}
-.cthack.sheet.item.archetype .archetype-content .archetype-section .archetype-header {
-  display: flex;
-  grid-gap: 10px;
-  padding: 0 20px 0 20px;
-}
-.cthack.sheet.item.archetype .archetype-content .archetype-section .archetype-header .archetype-header-left img {
-  height: 350px;
-  width: 150px;
-  border: none;
-}
-.cthack.sheet.item.archetype .archetype-content .archetype-section .archetype-header .archetype-header-right {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
-.cthack.sheet.item.archetype .archetype-content .archetype-section .archetype-header .archetype-header-right .item-description {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  margin-top: 0;
-  margin-bottom: 10px;
-}
-.cthack.sheet.item.archetype .archetype-content .archetype-section .archetype-header .archetype-header-right .item-description .description-content {
-  font-size: var(--cthack-fs-base);
-  display: flex;
-  flex: 1;
-}
-.cthack.sheet.item.archetype .archetype-content .archetype-section .archetype-header .archetype-header-right .item-description .description-content prose-mirror {
-  flex: 1;
-  overflow: auto;
-}
-.cthack.sheet.item.archetype .archetype-content .archetype-section .archetype-header .archetype-header-right .item-description .description-content prose-mirror button {
-  color: white;
-}
-.cthack.sheet.item.archetype .archetype-content .archetype-section .archetype-grid {
-  padding-top: 20px;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  padding-left: 20px;
-  padding-right: 20px;
-  font-size: var(--cthack-fs-base);
-  text-align: center;
-  color: var(--font-color-primary);
-}
-.cthack.sheet.item.archetype .archetype-content .archetype-section .archetype-grid .data-group {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-}
-.cthack.sheet.item.archetype .archetype-content .archetype-section .archetype-grid .data-group .field-name {
-  text-transform: uppercase;
-  margin-bottom: 5px;
-}
-.cthack.sheet.item.archetype .archetype-content .archetype-section .archetype-grid .data-group input,
-.cthack.sheet.item.archetype .archetype-content .archetype-section .archetype-grid .data-group select {
-  height: 40px;
-  padding: 0;
-}
-.cthack.sheet.item.archetype .archetype-content .archetype-section .archetype-grid .data-group input[type="checkbox"] {
   flex: none;
-}
-.cthack.sheet.item.archetype .archetype-content .archetype-section .archetype-grid input {
-  text-align: center;
-}
-.cthack.sheet.item.archetype .archetype-content .archetype-section .archetype-grid select {
-  width: auto;
-  text-align: center;
-}
-.cthack.sheet.item.magic .magic-content .magic-section {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  overflow: hidden;
-}
-.cthack.sheet.item.magic .magic-content .magic-section .item-header {
-  display: flex;
-  flex-direction: column;
-}
-.cthack.sheet.item.magic .magic-content .magic-section .item-header input {
-  width: auto;
-  font-size: var(--cthack-fs-md);
-  text-align: center;
-  border: 0px;
-  margin: 10px 0 0 0;
-  padding: 0;
-}
-.cthack.sheet.item.magic .magic-content .magic-section .item-header .item-header-row {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-around;
-  align-items: center;
-  padding: 10px 0 20px 0;
-}
-.cthack.sheet.item.magic .magic-content .magic-section .item-header .item-header-row .item-image {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.cthack.sheet.item.magic .magic-content .magic-section .item-header .item-header-row .item-image img {
-  border: 0px;
-  max-height: 150px;
-  max-width: auto;
-  margin-right: 10px;
-}
-.cthack.sheet.item.magic .magic-content .magic-section .item-header .item-header-row .form-group.material {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  align-items: center;
-  font-size: var(--cthack-fs-md);
-}
-.cthack.sheet.item.magic .magic-content .magic-section .item-header .item-header-row .form-group.material img {
-  max-height: 80px;
-}
-.cthack.sheet.item.magic .magic-content .magic-section .item-properties.grid-2 {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  padding-left: 20px;
-  padding-right: 20px;
-  font-size: var(--cthack-fs-base);
-  text-align: center;
-  color: var(--font-color-primary);
+  grid-template-columns: 100px minmax(0, 1fr);
+  gap: 10px 20px;
+  padding-bottom: 14px;
+  border-bottom: var(--border-standard);
 }
-.cthack.sheet.item.magic .magic-content .magic-section .item-properties.grid-2.readonly label {
-  margin-right: 20px;
-}
-.cthack.sheet.item.magic .magic-content .magic-section .item-properties.grid-2 select {
-  width: auto;
-}
-.cthack.sheet.item.magic .magic-content .magic-section .item-properties.grid-2 input {
-  text-align: center;
-}
-.cthack.sheet.item.magic .magic-content .magic-section .item-description {
+.cthack.sheet.actor.character .character-sheet-header .header-main {
+  container-type: inline-size;
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  flex: 1;
-  margin-top: 0;
-  margin-bottom: 10px;
-  overflow: hidden;
-  min-height: 0;
+  gap: 10px;
 }
-.cthack.sheet.item.magic .magic-content .magic-section .item-description fieldset {
+.cthack.sheet.actor.character .character-sheet-header .header-top {
   display: flex;
-  flex-direction: column;
-  flex: 1;
-  margin-top: 10px;
-  min-height: 0;
-  overflow: hidden;
+  align-items: flex-start;
+  gap: 22px;
 }
-.cthack.sheet.item.magic .magic-content .magic-section .item-description fieldset legend {
-  font-size: var(--cthack-fs-base);
-  flex-shrink: 0;
-}
-.cthack.sheet.item.magic .magic-content .magic-section .item-description fieldset .description-content {
-  font-size: var(--cthack-fs-base);
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-height: 0;
-  overflow: hidden;
-}
-.cthack.sheet.item.magic .magic-content .magic-section .item-description fieldset .description-content prose-mirror {
-  flex: 1;
-  overflow: auto;
-  min-height: 0;
-}
-.cthack.sheet.item.magic .magic-content .magic-section .item-description fieldset .description-content prose-mirror button {
-  color: white;
-}
-.cthack.sheet.item.ability .ability-content .ability-section {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  overflow: hidden;
-}
-.cthack.sheet.item.ability .ability-content .ability-section .item-header {
-  display: flex;
-  flex-direction: column;
-}
-.cthack.sheet.item.ability .ability-content .ability-section .item-header input {
-  width: auto;
-  font-size: var(--cthack-fs-md);
-  text-align: center;
-  border: 0px;
-  margin: 10px 0 0 0;
-  padding: 0;
-}
-.cthack.sheet.item.ability .ability-content .ability-section .item-header .item-header-row {
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
-  padding: 10px 0 20px 0;
-}
-.cthack.sheet.item.ability .ability-content .ability-section .item-header .item-header-row .item-image {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.cthack.sheet.item.ability .ability-content .ability-section .item-header .item-header-row .item-image img {
-  border: 0px;
-  max-height: 100px;
-  max-width: auto;
-  margin-right: 10px;
-}
-.cthack.sheet.item.ability .ability-content .ability-section .item-header .item-header-row .form-group.material {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  font-size: var(--cthack-fs-md);
-}
-.cthack.sheet.item.ability .ability-content .ability-section .item-header .item-header-row .form-group.material img {
-  max-height: 70px;
-}
-.cthack.sheet.item.ability .ability-content .ability-section .item-properties.grid-3 {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  padding-left: 20px;
-  padding-right: 20px;
-  font-size: var(--cthack-fs-base);
-  text-align: center;
-  color: var(--font-color-primary);
-}
-.cthack.sheet.item.ability .ability-content .ability-section .item-properties.grid-3 select {
-  width: auto;
-}
-.cthack.sheet.item.ability .ability-content .ability-section .item-properties.grid-3 input {
-  text-align: center;
-}
-.cthack.sheet.item.ability .ability-content .ability-section .ability-group {
-  margin: 0 10px 6px 10px;
-  font-size: var(--cthack-fs-base);
-  color: var(--font-color-primary);
-}
-.cthack.sheet.item.ability .ability-content .ability-section .ability-group legend {
-  font-size: var(--cthack-fs-base);
-}
-.cthack.sheet.item.ability .ability-content .ability-section .ability-group .ability-summary-line,
-.cthack.sheet.item.ability .ability-content .ability-section .ability-group .ability-advantage-text {
-  padding: 4px 20px 0 20px;
-  text-align: center;
-}
-.cthack.sheet.item.ability .ability-content .ability-section .ability-group .ability-advantage-text .form-group {
-  flex-direction: column;
-}
-.cthack.sheet.item.ability .ability-content .ability-section .ability-group .ability-advantage-text .form-group input {
-  text-align: center;
-}
-.cthack.sheet.item.ability .ability-content .ability-section .ability-summary {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  font-size: var(--cthack-fs-base);
-  color: var(--font-color-primary);
-}
-.cthack.sheet.item.ability .ability-content .ability-section .item-description {
-  display: flex;
-  flex-direction: column;
+.cthack.sheet.actor.character .character-sheet-header .identity {
   flex: 1 1 auto;
-  margin-top: 0;
-  margin-bottom: 10px;
-  overflow: hidden;
-  min-height: 0;
-}
-.cthack.sheet.item.ability .ability-content .ability-section .item-description fieldset {
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-  margin-top: 10px;
-  min-height: 0;
-  overflow: hidden;
-}
-.cthack.sheet.item.ability .ability-content .ability-section .item-description fieldset legend {
-  font-size: var(--cthack-fs-base);
-  flex-shrink: 0;
-}
-.cthack.sheet.item.ability .ability-content .ability-section .item-description fieldset .description-content {
-  font-size: var(--cthack-fs-base);
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow: hidden;
-}
-.cthack.sheet.item.ability .ability-content .ability-section .item-description fieldset .description-content prose-mirror {
-  flex: 1 1 auto;
-  overflow: auto;
-  min-height: 3em;
-  max-height: 40vh;
-}
-.cthack.sheet.item.ability .ability-content .ability-section .item-description fieldset .description-content prose-mirror button {
-  color: white;
-}
-.cthack.sheet.item.object .object-content .item-section {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  overflow: hidden;
-}
-.cthack.sheet.item.object .object-content .item-section .item-header {
-  display: flex;
-  flex-direction: column;
-}
-.cthack.sheet.item.object .object-content .item-section .item-header input {
-  width: auto;
-  font-size: var(--cthack-fs-md);
-  text-align: center;
-  border: 0px;
-  margin: 10px 0 0 0;
-  padding: 0;
-}
-.cthack.sheet.item.object .object-content .item-section .item-header .item-header-row {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-around;
-  align-items: center;
-  padding: 10px 0 20px 0;
-}
-.cthack.sheet.item.object .object-content .item-section .item-header .item-header-row .item-image {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.cthack.sheet.item.object .object-content .item-section .item-header .item-header-row .item-image img {
-  border: 0px;
-  max-height: 100px;
-  max-width: auto;
-}
-.cthack.sheet.item.object .object-content .item-section .item-header .item-header-row .form-group.material {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  align-items: center;
-  font-size: var(--cthack-fs-md);
-}
-.cthack.sheet.item.object .object-content .item-section .item-header .item-header-row .form-group.material img {
-  max-height: 70px;
-}
-.cthack.sheet.item.object .object-content .item-section .item-properties.grid-1 {
-  display: grid;
-  grid-template-columns: repeat(1, 1fr);
-  padding-left: 20px;
-  padding-right: 20px;
-  font-size: var(--cthack-fs-base);
-  text-align: center;
-  color: var(--font-color-primary);
-}
-.cthack.sheet.item.object .object-content .item-section .item-properties.grid-1 .item-size {
-  display: flex;
-  flex-direction: column;
-}
-.cthack.sheet.item.object .object-content .item-section .item-properties.grid-1 .item-size select {
-  width: auto;
-  font-size: var(--cthack-fs-base);
-  text-align: center;
-  border: 0px;
-  padding: 5px;
-}
-.cthack.sheet.item.object .object-content .item-section .item-description {
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-  margin-top: 0;
-  margin-bottom: 10px;
-  overflow: hidden;
-  min-height: 0;
-}
-.cthack.sheet.item.object .object-content .item-section .item-description fieldset {
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-  margin: 0;
-  min-height: 0;
-  overflow: hidden;
-}
-.cthack.sheet.item.object .object-content .item-section .item-description fieldset legend {
-  font-size: var(--cthack-fs-base);
-  flex-shrink: 0;
-}
-.cthack.sheet.item.object .object-content .item-section .item-description fieldset .description-content {
-  font-size: var(--cthack-fs-base);
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow: hidden;
-}
-.cthack.sheet.item.object .object-content .item-section .item-description fieldset .description-content prose-mirror {
-  flex: 1 1 auto;
-  overflow: auto;
-  min-height: 3em;
-  max-height: 40vh;
-}
-.cthack.sheet.item.object .object-content .item-section .item-description fieldset .description-content prose-mirror button {
-  color: white;
-}
-.cthack.sheet.item.definition .definition-content .definition-section {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  overflow: hidden;
-}
-.cthack.sheet.item.definition .definition-content .definition-section .item-header {
-  display: flex;
-  flex-direction: column;
-}
-.cthack.sheet.item.definition .definition-content .definition-section .item-header input {
-  width: auto;
-  font-size: var(--cthack-fs-md);
-  text-align: center;
-  border: 0px;
-  margin: 10px 0 0 0;
-  padding: 0;
-}
-.cthack.sheet.item.definition .definition-content .definition-section .item-header .item-header-row {
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
-  padding: 10px 0 20px 0;
-}
-.cthack.sheet.item.definition .definition-content .definition-section .item-header .item-header-row .item-image {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.cthack.sheet.item.definition .definition-content .definition-section .item-header .item-header-row .item-image img {
-  border: 0px;
-  max-height: 150px;
-  max-width: auto;
-  margin-right: 10px;
-}
-.cthack.sheet.item.definition .definition-content .definition-section .item-header .item-header-row .form-group.material {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  font-size: var(--cthack-fs-md);
-}
-.cthack.sheet.item.definition .definition-content .definition-section .item-header .item-header-row .form-group.material img {
-  max-height: 80px;
-}
-.cthack.sheet.item.definition .definition-content .definition-section .item-properties.grid-2 {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  padding-left: 20px;
-  padding-right: 20px;
-  font-size: var(--cthack-fs-base);
-  text-align: center;
-  color: var(--font-color-primary);
-}
-.cthack.sheet.item.definition .definition-content .definition-section .item-properties.grid-2.readonly label {
-  margin-right: 20px;
-}
-.cthack.sheet.item.definition .definition-content .definition-section .item-properties.grid-2 select {
-  width: auto;
-}
-.cthack.sheet.item.definition .definition-content .definition-section .item-properties.grid-2 input {
-  text-align: center;
-}
-.cthack.sheet.item.definition .definition-content .definition-section .item-description {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  margin-top: 0;
-  margin-bottom: 10px;
-  overflow: auto;
-  min-height: 0;
-}
-.cthack.sheet.item.definition .definition-content .definition-section .item-description fieldset {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  margin: 0;
-  min-height: 0;
-  overflow: hidden;
-}
-.cthack.sheet.item.definition .definition-content .definition-section .item-description fieldset legend {
-  font-size: var(--cthack-fs-base);
-}
-.cthack.sheet.item.definition .definition-content .definition-section .item-description fieldset .description-content {
-  font-size: var(--cthack-fs-base);
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-height: 0;
-  overflow: hidden;
-}
-.cthack.sheet.item.definition .definition-content .definition-section .item-description fieldset .description-content prose-mirror {
-  flex: 1;
-  overflow: auto;
-}
-.cthack.sheet.item.definition .definition-content .definition-section .item-description fieldset .description-content prose-mirror button {
-  color: white;
-}
-.cthack.sheet.item.weapon .weapon-content .weapon-section {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  overflow: hidden;
-}
-.cthack.sheet.item.weapon .weapon-content .weapon-section .item-header {
-  display: flex;
-  flex-direction: column;
-}
-.cthack.sheet.item.weapon .weapon-content .weapon-section .item-header input {
-  width: auto;
-  font-size: var(--cthack-fs-md);
-  text-align: center;
-  border: 0px;
-  margin: 10px 0 0 0;
-  padding: 0;
-}
-.cthack.sheet.item.weapon .weapon-content .weapon-section .item-header .item-header-row {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-around;
-  align-items: center;
-  padding: 10px 0 20px 0;
-}
-.cthack.sheet.item.weapon .weapon-content .weapon-section .item-header .item-header-row .item-image {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.cthack.sheet.item.weapon .weapon-content .weapon-section .item-header .item-header-row .item-image img {
-  border: 0px;
-  max-height: 100px;
-  max-width: auto;
-  margin-right: 10px;
-}
-.cthack.sheet.item.weapon .weapon-content .weapon-section .item-header .item-header-row .form-group.material {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  align-items: center;
-  font-size: var(--cthack-fs-md);
-}
-.cthack.sheet.item.weapon .weapon-content .weapon-section .item-header .item-header-row .form-group.material img {
-  max-height: 70px;
-  max-width: 150px;
-}
-.cthack.sheet.item.weapon .weapon-content .weapon-section .item-properties.grid-1 {
-  display: grid;
-  grid-template-columns: repeat(1, 1fr);
-  padding-left: 20px;
-  padding-right: 20px;
-  font-size: var(--cthack-fs-base);
-  text-align: center;
-  color: var(--font-color-primary);
-}
-.cthack.sheet.item.weapon .weapon-content .weapon-section .item-properties.grid-2 {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  padding-left: 20px;
-  padding-right: 20px;
-  font-size: var(--cthack-fs-base);
-  text-align: center;
-  color: var(--font-color-primary);
-}
-.cthack.sheet.item.weapon .weapon-content .weapon-section .item-properties.grid-2.readonly label {
-  margin-right: 20px;
-}
-.cthack.sheet.item.weapon .weapon-content .weapon-section .item-properties.grid-2 .item-size {
-  display: flex;
-  flex-direction: column;
-}
-.cthack.sheet.item.weapon .weapon-content .weapon-section .item-properties.grid-2 .item-size select {
-  width: auto;
-  font-size: var(--cthack-fs-base);
-  text-align: center;
-  border: 0px;
-  padding: 5px;
-}
-.cthack.sheet.item.weapon .weapon-content .weapon-section .item-properties .item-range {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.cthack.sheet.item.weapon .weapon-content .weapon-section .item-properties .item-range label {
-  font-size: var(--cthack-fs-base);
-  margin-right: 10px;
-}
-.cthack.sheet.item.weapon .weapon-content .weapon-section .item-properties .item-range .select-range {
-  width: auto;
-  font-size: var(--cthack-fs-base);
-  text-align: center;
-  border: 0px;
-  padding: 5px;
-}
-.cthack.sheet.item.weapon .weapon-content .weapon-section .item-description {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  margin-top: 0;
-  margin-bottom: 10px;
-  overflow: hidden;
-  min-height: 0;
-}
-.cthack.sheet.item.weapon .weapon-content .weapon-section .item-description fieldset {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  margin-top: 10px;
-  min-height: 0;
-  overflow: hidden;
-}
-.cthack.sheet.item.weapon .weapon-content .weapon-section .item-description fieldset legend {
-  font-size: var(--cthack-fs-base);
-  flex-shrink: 0;
-}
-.cthack.sheet.item.weapon .weapon-content .weapon-section .item-description fieldset .description-content {
-  font-size: var(--cthack-fs-base);
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-height: 0;
-  overflow: hidden;
-}
-.cthack.sheet.item.weapon .weapon-content .weapon-section .item-description fieldset .description-content prose-mirror {
-  flex: 1;
-  overflow: auto;
-  min-height: 0;
-}
-.cthack.sheet.item.weapon .weapon-content .weapon-section .item-description fieldset .description-content prose-mirror button {
-  color: white;
-}
-.cthack.sheet.item.attack .attack-content .attack-section {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  overflow: hidden;
-}
-.cthack.sheet.item.attack .attack-content .attack-section .item-header {
-  display: flex;
-  flex-direction: column;
-}
-.cthack.sheet.item.attack .attack-content .attack-section .item-header input {
-  width: auto;
-  font-size: var(--cthack-fs-md);
-  text-align: center;
-  border: 0px;
-  margin: 10px 0 0 0;
-  padding: 0;
-}
-.cthack.sheet.item.attack .attack-content .attack-section .item-header .item-header-row {
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
-  padding: 10px 0 20px 0;
-}
-.cthack.sheet.item.attack .attack-content .attack-section .item-header .item-header-row .item-image {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.cthack.sheet.item.attack .attack-content .attack-section .item-header .item-header-row .item-image img {
-  border: 0px;
-  max-height: 150px;
-  max-width: auto;
-  margin-right: 10px;
-}
-.cthack.sheet.item.attack .attack-content .attack-section .item-header .item-header-row .form-group.material {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  font-size: var(--cthack-fs-md);
-}
-.cthack.sheet.item.attack .attack-content .attack-section .item-header .item-header-row .form-group.material img {
-  max-height: 80px;
-}
-.cthack.sheet.item.attack .attack-content .attack-section .item-properties.grid-3 {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  padding-left: 20px;
-  padding-right: 20px;
-  font-size: var(--cthack-fs-base);
-  text-align: center;
-  color: var(--font-color-primary);
-}
-.cthack.sheet.item.attack .attack-content .attack-section .item-properties.grid-3.readonly label {
-  margin-right: 20px;
-}
-.cthack.sheet.item.attack .attack-content .attack-section .item-properties.grid-3 select {
-  width: auto;
-}
-.cthack.sheet.item.attack .attack-content .attack-section .item-properties.grid-3 input {
-  text-align: center;
-}
-.cthack.sheet.item.attack .attack-content .attack-section .item-description {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  margin-top: 0;
-  margin-bottom: 10px;
-  overflow: auto;
-  min-height: 0;
-}
-.cthack.sheet.item.attack .attack-content .attack-section .item-description fieldset {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  margin: 0;
-  min-height: 0;
-  overflow: hidden;
-}
-.cthack.sheet.item.attack .attack-content .attack-section .item-description fieldset legend {
-  font-size: var(--cthack-fs-base);
-}
-.cthack.sheet.item.attack .attack-content .attack-section .item-description fieldset .description-content {
-  font-size: var(--cthack-fs-base);
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-height: 0;
-  overflow: hidden;
-}
-.cthack.sheet.item.attack .attack-content .attack-section .item-description fieldset .description-content prose-mirror {
-  flex: 1;
-  overflow: auto;
-}
-.cthack.sheet.item.attack .attack-content .attack-section .item-description fieldset .description-content prose-mirror button {
-  color: white;
-}
-.cthack.sheet.item.opponent-ability .opponent-ability-content .opponent-ability-section {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  overflow: hidden;
-}
-.cthack.sheet.item.opponent-ability .opponent-ability-content .opponent-ability-section .item-header {
-  display: flex;
-  flex-direction: column;
-}
-.cthack.sheet.item.opponent-ability .opponent-ability-content .opponent-ability-section .item-header input {
-  width: auto;
-  font-size: var(--cthack-fs-md);
-  text-align: center;
-  border: 0px;
-  margin: 10px 0 0 0;
-  padding: 0;
-}
-.cthack.sheet.item.opponent-ability .opponent-ability-content .opponent-ability-section .item-header .item-header-row {
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
-  padding: 10px 0 20px 0;
-}
-.cthack.sheet.item.opponent-ability .opponent-ability-content .opponent-ability-section .item-header .item-header-row .item-image {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.cthack.sheet.item.opponent-ability .opponent-ability-content .opponent-ability-section .item-header .item-header-row .item-image img {
-  border: 0px;
-  max-height: 100px;
-  max-width: auto;
-  margin-right: 10px;
-}
-.cthack.sheet.item.opponent-ability .opponent-ability-content .opponent-ability-section .item-header .item-header-row .form-group.material {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  font-size: var(--cthack-fs-md);
-}
-.cthack.sheet.item.opponent-ability .opponent-ability-content .opponent-ability-section .item-header .item-header-row .form-group.material img {
-  max-height: 70px;
-}
-.cthack.sheet.item.opponent-ability .opponent-ability-content .opponent-ability-section .item-properties.grid-3 {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  padding-left: 20px;
-  padding-right: 20px;
-  font-size: var(--cthack-fs-base);
-  text-align: center;
-  color: var(--font-color-primary);
-}
-.cthack.sheet.item.opponent-ability .opponent-ability-content .opponent-ability-section .item-properties.grid-3 select {
-  width: auto;
-}
-.cthack.sheet.item.opponent-ability .opponent-ability-content .opponent-ability-section .item-properties.grid-3 input {
-  text-align: center;
-}
-.cthack.sheet.item.opponent-ability .opponent-ability-content .opponent-ability-section .item-properties.grid-2 {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  padding-left: 20px;
-  padding-right: 20px;
-  font-size: var(--cthack-fs-base);
-  text-align: center;
-  color: var(--font-color-primary);
-}
-.cthack.sheet.item.opponent-ability .opponent-ability-content .opponent-ability-section .item-properties.grid-2 select {
-  width: auto;
-}
-.cthack.sheet.item.opponent-ability .opponent-ability-content .opponent-ability-section .item-properties.grid-2 input {
-  text-align: center;
-}
-.cthack.sheet.item.opponent-ability .opponent-ability-content .opponent-ability-section .ability-group {
-  margin: 0 10px 6px 10px;
-  font-size: var(--cthack-fs-base);
-  color: var(--font-color-primary);
-}
-.cthack.sheet.item.opponent-ability .opponent-ability-content .opponent-ability-section .ability-group legend {
-  font-size: var(--cthack-fs-base);
-}
-.cthack.sheet.item.opponent-ability .opponent-ability-content .opponent-ability-section .ability-group .ability-summary-line,
-.cthack.sheet.item.opponent-ability .opponent-ability-content .opponent-ability-section .ability-group .ability-advantage-text {
-  padding: 4px 20px 0 20px;
-  text-align: center;
-}
-.cthack.sheet.item.opponent-ability .opponent-ability-content .opponent-ability-section .ability-group .ability-advantage-text .form-group {
-  flex-direction: column;
-}
-.cthack.sheet.item.opponent-ability .opponent-ability-content .opponent-ability-section .ability-group .ability-advantage-text .form-group input {
-  text-align: center;
-}
-.cthack.sheet.item.opponent-ability .opponent-ability-content .opponent-ability-section .ability-summary {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  font-size: var(--cthack-fs-base);
-  color: var(--font-color-primary);
-}
-.cthack.sheet.item.opponent-ability .opponent-ability-content .opponent-ability-section .item-description {
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-  margin-top: 0;
-  margin-bottom: 10px;
-  overflow: hidden;
-  min-height: 0;
-}
-.cthack.sheet.item.opponent-ability .opponent-ability-content .opponent-ability-section .item-description fieldset {
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-  margin-top: 10px;
-  min-height: 0;
-  overflow: hidden;
-}
-.cthack.sheet.item.opponent-ability .opponent-ability-content .opponent-ability-section .item-description fieldset legend {
-  font-size: var(--cthack-fs-base);
-  flex-shrink: 0;
-}
-.cthack.sheet.item.opponent-ability .opponent-ability-content .opponent-ability-section .item-description fieldset .description-content {
-  font-size: var(--cthack-fs-base);
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow: hidden;
-}
-.cthack.sheet.item.opponent-ability .opponent-ability-content .opponent-ability-section .item-description fieldset .description-content prose-mirror {
-  flex: 1 1 auto;
-  overflow: auto;
-  min-height: 3em;
-  max-height: 40vh;
-}
-.cthack.sheet.item.opponent-ability .opponent-ability-content .opponent-ability-section .item-description fieldset .description-content prose-mirror button {
-  color: white;
-}
-.application.dialog.cthack {
-  color: var(--color-light-1);
-}
-.application.dialog.cthack input,
-.application.dialog.cthack select {
-  background-color: rgba(0, 0, 0, 0.1);
-  border-color: var(--color-light-1);
-  color: var(--color-light-1);
-  font-size: var(--cthack-fs-md);
-}
-.application.dialog.cthack legend {
-  letter-spacing: 1px;
-}
-.application.dialog.cthack .cthack-roll-dialog.two-columns {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0 12px;
-  align-items: stretch;
-}
-.application.dialog.cthack .cthack-roll-dialog.two-columns .dialog-column {
-  display: flex;
-  flex-direction: column;
   min-width: 0;
 }
-.application.dialog.cthack .cthack-roll-dialog.two-columns .dialog-fill {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-.application.dialog.cthack .cthack-roll-dialog.two-columns .dialog-attack {
-  display: grid;
-  align-content: center;
-  justify-content: center;
-  justify-items: start;
-}
-.application.dialog.cthack .cthack-roll-dialog.two-columns .dialog-avantages input[type="range"] {
-  width: 100%;
-}
-.application.dialog.cthack .cthack-roll-dialog.single-column .dialog-avantages input[type="range"] {
-  width: 100%;
-}
-.application.dialog.cthack .cthack-roll-dialog fieldset {
-  margin: 10px 0 0 0;
-  padding: 5px;
-}
-.application.dialog.cthack .cthack-roll-dialog .select {
-  width: 100px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.application.dialog.cthack .cthack-roll-dialog .dialog-aide-gene {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.application.dialog.cthack .cthack-roll-dialog .dialog-aide-gene select {
-  border: none;
-  background-color: rgba(0, 0, 0, 0.1);
-  color: var(--color-light-1);
-  width: 60px;
-  text-align: center;
-}
-.application.dialog.cthack .cthack-roll-dialog .dialog-avantages {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-}
-.application.dialog.cthack .cthack-roll-dialog .dialog-avantages #selectAvantages {
-  background-color: inherit;
-  font-family: var(--font-secondary);
-  font-size: var(--cthack-fs-md);
-}
-.application.dialog.cthack .cthack-roll-dialog .dialog-avantages input[type="range"] {
-  width: 300px;
-  margin-top: 5px;
-  border: 2px solid var(--color-light-1);
-  --range-track-color: var(--color-light-1);
-  --range-thumb-background-color: rgba(11, 10, 19, 0.9);
-  --range-thumb-border-color: var(--color-light-1);
-}
-.application.dialog.cthack .cthack-roll-dialog .dialog-avantages input[name="selectAvantages"] {
-  border: none;
-  text-align: center;
-}
-.application.dialog.cthack .cthack-roll-dialog .dialog-bonus {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-.application.dialog.cthack .cthack-roll-dialog .dialog-bonus .bonus.checked {
-  background: var(--color-dark-4);
-}
-.application.dialog.cthack .cthack-roll-dialog .dialog-modificateur {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-}
-.application.dialog.cthack .cthack-roll-dialog .dialog-modificateur select {
-  border: none;
-  background-color: rgba(0, 0, 0, 0.1);
-  color: var(--color-light-1);
-  width: 60px;
-  height: auto;
-  font-family: var(--font-secondary);
-  font-size: var(--cthack-fs-xl);
-  text-align: center;
-}
-.application.dialog.cthack .cthack-roll-dialog .dialog-visibility {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.application.dialog.cthack .cthack-roll-dialog .dialog-visibility select {
-  border: none;
-  background-color: rgba(0, 0, 0, 0.1);
-  color: var(--color-light-1);
-  width: 100%;
-  text-align: center;
-}
-.application.dialog.cthack .cthack-roll-dialog .dialog-row {
-  display: flex;
-  gap: 10px;
-}
-.application.dialog.cthack .cthack-roll-dialog .dialog-row > fieldset {
-  flex: 1;
-}
-.application.dialog.cthack .cthack-roll-dialog .dialog-target .target-row {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-}
-.application.dialog.cthack .cthack-roll-dialog .dialog-target .target-img {
-  width: 48px;
-  height: 48px;
-  object-fit: cover;
-  border: 2px solid var(--color-light-1);
-  border-radius: 50%;
-}
-.application.dialog.cthack .cthack-roll-dialog .dialog-target .target-info {
-  display: flex;
-  flex-direction: column;
-}
-.application.dialog.cthack .cthack-roll-dialog .dialog-target .target-name {
-  font-family: var(--font-secondary);
-  font-size: var(--cthack-fs-md);
-}
-.application.dialog.cthack .cthack-roll-dialog .dialog-target .target-stat {
-  font-size: var(--cthack-fs-sm);
-  opacity: 0.8;
-}
-.application.dialog.cthack .cthack-roll-dialog .dialog-target .target-warning {
-  margin: 6px 0 0;
-  font-size: var(--cthack-fs-sm);
-  color: #e8c26a;
-}
-.application.dialog.cthack .cthack-roll-dialog .dialog-target .no-target {
+.cthack.sheet.actor.character .character-sheet-header .identity p {
   margin: 0;
-  font-style: italic;
-  opacity: 0.7;
-  text-align: center;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
-.application.dialog.cthack .cthack-roll-dialog .dialog-attack {
+.cthack.sheet.actor.character .character-sheet-header .identity .short-description {
+  font-size: 0.875rem;
+  font-style: italic;
+  color: var(--cthack-sheet-label-color);
+}
+.cthack.sheet.actor.character .character-sheet-header .identity .short-description .sheet-label {
+  font-style: normal;
+}
+.cthack.sheet.actor.character .character-sheet-header .identity .skills {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 4px 12px;
+  gap: 0 14px;
+  margin-top: 4px;
+  font-size: 0.875rem;
+  white-space: normal;
 }
-.application.dialog.cthack .cthack-roll-dialog .dialog-attack .attack-choice {
+.cthack.sheet.actor.character .character-sheet-header .identity-fields {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr 1fr 2fr;
+  gap: 12px;
+}
+.cthack.sheet.actor.character .character-sheet-header .identity-fields label {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.cthack.sheet.actor.character .character-sheet-header .armor-content i {
+  font-size: var(--cthack-fs-base);
+}
+.cthack.sheet.actor.character .character-sheet-header .armor-bonus {
   display: flex;
   align-items: center;
   gap: 4px;
+}
+.cthack.sheet.actor.character .character-sheet-header .armor-bonus input[type="number"] {
+  width: 40px;
+}
+.cthack.sheet.actor.character .character-sheet-header .adrenaline-img {
+  width: 30px;
+  height: 30px;
+  border: 0;
   cursor: pointer;
 }
-.application.dialog.cthack .cthack-roll-dialog .dialog-threshold .threshold-formula {
+.cthack.sheet.actor.character .character-sheet-header .conditions {
   display: flex;
-  justify-content: center;
-  align-items: baseline;
-  gap: 8px;
-  font-family: var(--font-secondary);
-  font-size: var(--cthack-fs-lg);
-}
-.application.dialog.cthack .cthack-roll-dialog .dialog-threshold .threshold-formula strong {
-  cursor: help;
-  font-size: var(--cthack-fs-xl);
-}
-.application.dialog.cthack .cthack-roll-dialog .dialog-damage,
-.application.dialog.cthack .cthack-roll-dialog .dialog-resource,
-.application.dialog.cthack .cthack-roll-dialog .dialog-save {
-  display: flex;
-  justify-content: center;
+  flex-wrap: wrap;
   align-items: center;
-  font-family: var(--font-secondary);
-  font-size: var(--cthack-fs-xl);
-  color: var(--color-light-1);
+  gap: 6px;
 }
-.application.dialog.cthack .cthack-roll-dialog .dialog-save[data-tooltip],
-.application.dialog.cthack .cthack-roll-dialog .dialog-resource[data-tooltip] {
-  cursor: help;
+.cthack.sheet.actor.character .character-sheet-header .condition {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 22px;
+  padding: 1px 9px;
+  font-size: var(--cthack-fs-sm);
+  font-weight: 600;
+  background: rgba(120, 46, 34, 0.45);
+  border: 1px solid var(--cthack-sheet-accent);
+  border-radius: 11px;
 }
-.application.dialog.cthack .cthack-choose-attack-dialog .duel {
+.cthack.sheet.actor.character .character-sheet-header .condition img {
+  width: 16px;
+  height: 16px;
+  border: 0;
+}
+.cthack.sheet.actor.character .character-sheet-header .condition .condition-details {
+  font-size: var(--cthack-fs-xs);
+  color: var(--cthack-sheet-label-color);
+}
+.cthack.sheet.actor.character .character-sheet-header .header-groups {
+  display: flex;
+  gap: 24px;
+}
+.cthack.sheet.actor.character .character-sheet-header .saves {
+  flex: 0 0 320px;
+}
+.cthack.sheet.actor.character .character-sheet-header .saves-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(3, auto);
+  grid-auto-flow: column;
+  column-gap: 16px;
+  padding-top: 2px;
+}
+.cthack.sheet.actor.character .character-sheet-header .save {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 12px;
-  margin-bottom: 6px;
+  gap: 6px;
+  height: 33px;
+  border-bottom: var(--cthack-sheet-divider);
 }
-.application.dialog.cthack .cthack-choose-attack-dialog .participant {
+.cthack.sheet.actor.character .character-sheet-header .save .save-name {
+  flex: 1 1 auto;
+}
+.cthack.sheet.actor.character .character-sheet-header .save .save-value {
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+.cthack.sheet.actor.character .character-sheet-header .save input[type="number"] {
+  flex: none;
+  width: 36px;
+  height: 26px;
+}
+.cthack.sheet.actor.character .character-sheet-header .primary-save {
+  flex: none;
+  font-size: var(--cthack-fs-xs);
+  color: var(--cthack-sheet-star-color);
+}
+.cthack.sheet.actor.character .character-sheet-header button.primary-save {
+  width: 24px;
+  height: 24px;
+  min-height: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+.cthack.sheet.actor.character .character-sheet-header button.primary-save i {
+  margin: 0;
+  color: var(--cthack-sheet-star-color);
+}
+.cthack.sheet.actor.character .character-sheet-header button.primary-save[aria-pressed="false"] i {
+  opacity: 0.5;
+}
+.cthack.sheet.actor.character .character-sheet-header button.primary-save:hover:enabled i {
+  opacity: 1;
+}
+.cthack.sheet.actor.character .character-sheet-header .dice-group {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.cthack.sheet.actor.character .character-sheet-header .tiles {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 6px;
+  padding-top: 8px;
+}
+.cthack.sheet.actor.character .character-sheet-header .tile {
   display: flex;
   flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 3px;
+  height: 108px;
+  padding: 6px 3px 0;
+  text-align: center;
+  color: var(--cthack-sheet-text-color);
+  background: rgba(0, 0, 0, 0.25);
+  border: var(--border-standard);
+  border-radius: 4px;
+}
+.cthack.sheet.actor.character .character-sheet-header .tile.rollable:hover {
+  background: rgba(120, 46, 34, 0.35);
+  border-color: var(--cthack-sheet-accent);
+}
+.cthack.sheet.actor.character .character-sheet-header .tile.is-fixed {
+  border-style: dashed;
+}
+.cthack.sheet.actor.character .character-sheet-header .tile.resource-lost {
+  border-color: var(--cthack-sheet-accent);
+  box-shadow: inset 0 0 0 1px var(--cthack-sheet-accent);
+}
+.cthack.sheet.actor.character .character-sheet-header .tile img {
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+  border: 0;
+}
+.cthack.sheet.actor.character .character-sheet-header .tile-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.2em;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+.cthack.sheet.actor.character .character-sheet-header .tile-max {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--cthack-sheet-lost-color);
+}
+.cthack.sheet.actor.character .character-sheet-header .tile-fields {
+  display: flex;
   align-items: center;
   gap: 2px;
-  font-family: var(--font-secondary);
 }
-.application.dialog.cthack .cthack-choose-attack-dialog .participant img {
-  width: 48px;
-  height: 48px;
-  object-fit: cover;
-  border: 2px solid var(--color-light-1);
-  border-radius: 50%;
+.cthack.sheet.actor.character .character-sheet-header .tile-fields select {
+  width: 27px;
+  height: 24px;
+  min-height: 0;
+  padding: 0;
+  font-size: var(--cthack-fs-sm);
+  line-height: 22px;
 }
-.application.dialog.cthack .cthack-choose-attack-dialog .duel-arrow {
-  opacity: 0.7;
+.cthack.sheet.actor.character .character-sheet-header .tile-fields .stat-of {
+  font-size: var(--cthack-fs-xs);
 }
-.application.dialog.cthack .cthack-choose-attack-dialog .attack-list {
+.cthack.sheet.actor.character .character-sheet-header .dice-group.fight .tile {
+  padding-inline: 0;
+}
+.cthack.sheet.actor.character .character-sheet-header .dice-group.fight .tile-label {
+  font-size: var(--cthack-fs-sm);
+  line-height: 1.2;
+}
+@container (width < 940px) {
+  .dice-group.fight .tile-label {
+    font-size: var(--cthack-fs-xs);
+    letter-spacing: -0.02em;
+  }
+}
+.cthack.sheet.actor.character .character-sheet-header .tile:has(.tile-fields) img {
+  width: 32px;
+  height: 32px;
+}
+.cthack.sheet.actor.character .character-sheet-header .tile:has(.tile-fields) .tile-label {
+  font-size: var(--cthack-fs-sm);
+}
+.cthack.sheet.actor.character .character-content > .tab.active {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding-top: 10px;
+}
+.cthack.sheet.actor.character .tab.equipment.active {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
+  gap: 28px;
+}
+.cthack.sheet.actor.character .encumbrance {
+  white-space: nowrap;
+  font-size: var(--cthack-fs-sm);
+  color: var(--cthack-sheet-label-color);
+}
+.cthack.sheet.actor.character .encumbrance b {
+  font-size: 0.9375rem;
+  color: var(--cthack-sheet-text-color);
+}
+.cthack.sheet.actor.character .encumbrance.is-over b {
+  color: var(--cthack-sheet-lost-color);
+}
+.cthack.sheet.actor.character .encumbrance input[type="number"] {
+  width: 36px;
+  height: 24px;
+}
+.cthack.sheet.actor.character .tile.context {
+  border-color: var(--cthack-sheet-accent);
+}
+.cthack.sheet.actor.character .misc,
+.cthack.sheet.actor.character .magics {
+  padding-top: 14px;
+}
+.cthack.sheet.actor.character .equipment-content {
+  padding-top: 6px;
+  line-height: 1.45;
+}
+.cthack.sheet.actor.character .misc prose-mirror {
+  min-height: 110px;
+}
+.cthack.sheet.actor.character.is-compact {
+  min-width: 340px;
+}
+.cthack.sheet.actor.character.is-compact .window-content {
+  padding: 10px 14px 14px;
+}
+.cthack.sheet.actor.character.is-compact .window-resize-handle {
+  display: none;
+}
+.cthack.sheet.actor.character.is-compact .character-compact {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-}
-.application.dialog.cthack .cthack-choose-attack-dialog .attack-choice {
-  display: flex;
-  align-items: center;
   gap: 8px;
-  padding: 4px 6px;
-  border: 1px solid transparent;
+}
+.cthack.sheet.actor.character.is-compact .compact-header {
+  display: flex;
+  gap: 12px;
+}
+.cthack.sheet.actor.character.is-compact .compact-portrait {
+  flex: none;
+  width: 72px;
+  height: 84px;
+  object-fit: cover;
+  object-position: top;
+  border: 0;
   border-radius: 4px;
   cursor: pointer;
 }
-.application.dialog.cthack .cthack-choose-attack-dialog .attack-choice:has(input:checked) {
-  border-color: var(--color-light-1);
-  background: var(--color-dark-4);
-}
-.application.dialog.cthack .cthack-choose-attack-dialog .attack-choice img {
-  width: 32px;
-  height: 32px;
-  border: none;
-}
-.application.dialog.cthack .cthack-choose-attack-dialog .attack-choice .attack-name {
+.cthack.sheet.actor.character.is-compact .compact-identity {
   flex: 1;
-  font-family: var(--font-secondary);
-  font-size: var(--cthack-fs-md);
+  min-width: 0;
 }
-.application.dialog.cthack .cthack-choose-attack-dialog .attack-choice .attack-nb {
-  opacity: 0.7;
-}
-.application.dialog.cthack .cthack-choose-attack-dialog .attack-choice .attack-formula {
-  font-weight: bold;
+.cthack.sheet.actor.character.is-compact .compact-name,
+.cthack.sheet.actor.character.is-compact .compact-occupation {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
   white-space: nowrap;
 }
-.application.dialog.cthack button {
-  border-color: var(--color-light-1);
-  color: var(--color-light-1);
-  font-size: var(--cthack-fs-md);
+.cthack.sheet.actor.character.is-compact .compact-name {
+  font-family: var(--font-primary);
+  font-size: 1.375rem;
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--cthack-sheet-text-color);
+  border: 0;
 }
-.application.dialog.cthack button:hover {
-  background: var(--color-dark-3);
+.cthack.sheet.actor.character.is-compact .compact-occupation {
+  font-size: var(--cthack-fs-sm);
+  color: var(--cthack-sheet-label-color);
+}
+.cthack.sheet.actor.character.is-compact .compact-stats {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 5px;
+}
+.cthack.sheet.actor.character.is-compact .compact-stats:not(:has(*)) {
+  display: none;
+}
+.cthack.sheet.actor.character.is-compact .compact-hp {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 5px;
+}
+.cthack.sheet.actor.character.is-compact .compact-hp .step {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+.cthack.sheet.actor.character.is-compact .compact-hp-bar {
+  flex: 1;
+  min-width: 0;
+  height: 24px;
+  font-size: 0.9375rem;
+  line-height: 22px;
+  text-align: center;
+  white-space: nowrap;
+  color: #fff;
+  background-color: #26221d;
+  background-image: linear-gradient(#782e22, #782e22);
+  background-repeat: no-repeat;
+  background-size: var(--hp-percent) 100%;
+  border: 1px solid #782e22;
+  border-radius: 4px;
+  transition: background-size 0.25s;
+}
+.cthack.sheet.actor.character.is-compact .step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  font-size: var(--cthack-fs-base);
+}
+.cthack.sheet.actor.character.is-compact .step i {
+  margin: 0;
+  font-size: var(--cthack-fs-xs);
+}
+.cthack.sheet.actor.character.is-compact .compact-armor {
+  white-space: nowrap;
+}
+.cthack.sheet.actor.character.is-compact .compact-armor i {
+  font-size: var(--cthack-fs-sm);
+  color: var(--cthack-sheet-label-color);
+}
+.cthack.sheet.actor.character.is-compact .compact-fortune {
+  flex: none;
+  display: flex;
+  gap: 3px;
+  margin-left: auto;
+}
+.cthack.sheet.actor.character.is-compact .compact-fortune img {
+  width: 24px;
+  height: 24px;
+  border: 0;
+  cursor: pointer;
+}
+.cthack.sheet.actor.character.is-compact .sheet-views {
+  gap: 6px;
+  padding: 0;
+  border: 0;
+}
+.cthack.sheet.actor.character.is-compact .sheet-views [data-tab] {
+  position: relative;
+  flex: 1;
+  height: 32px;
+  font-size: var(--cthack-fs-base);
+}
+.cthack.sheet.actor.character.is-compact .compact-badge {
+  position: absolute;
+  top: -6px;
+  right: -4px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 3px;
+  font-size: 0.6875rem;
+  line-height: 16px;
+  text-align: center;
+  color: #fff;
+  background: #6b6455;
+  border-radius: 8px;
+}
+.cthack.sheet.actor.character.is-compact .compact-badge.is-disadvantage {
+  background: #a8412c;
+}
+.cthack.sheet.actor.character.is-compact .compact-pages {
+  max-height: 55vh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.cthack.sheet.actor.character.is-compact .sheet-section {
+  min-height: 26px;
+  margin-top: 6px;
+}
+.cthack.sheet.actor.character.is-compact .tab > .sheet-section:first-child {
+  margin-top: 0;
+}
+.cthack.sheet.actor.character.is-compact p {
+  margin: 2px 0;
+}
+.cthack.sheet.actor.character.is-compact .compact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 14px;
+}
+.cthack.sheet.actor.character.is-compact .compact-grid.is-saves {
+  grid-template-rows: repeat(3, auto);
+  grid-auto-flow: column;
+}
+.cthack.sheet.actor.character.is-compact .compact-cell {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  color: var(--cthack-sheet-text-color);
+  border-bottom: var(--cthack-sheet-divider);
+}
+.cthack.sheet.actor.character.is-compact .compact-cell b {
+  font-size: 1.0625rem;
+}
+.cthack.sheet.actor.character.is-compact .compact-cell.is-fixed {
+  cursor: default;
+}
+.cthack.sheet.actor.character.is-compact .compact-cell.is-fixed .compact-value {
+  opacity: 0.6;
+}
+.cthack.sheet.actor.character.is-compact .compact-label {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.875rem;
+  line-height: 1.1;
+}
+.cthack.sheet.actor.character.is-compact .compact-value {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.1;
+}
+.cthack.sheet.actor.character.is-compact .is-lost b,
+.cthack.sheet.actor.character.is-compact .die-max {
+  color: var(--cthack-sheet-lost-color);
+}
+.cthack.sheet.actor.character.is-compact .die-max {
+  font-size: 0.6875rem;
+  white-space: nowrap;
+}
+.cthack.sheet.actor.character.is-compact .primary-save {
+  font-size: var(--cthack-fs-xs);
+  color: var(--cthack-sheet-star-color);
+}
+.cthack.sheet.actor.character.is-compact .item-line {
+  min-height: 42px;
+}
+.cthack.sheet.actor.character.is-compact .item-name,
+.cthack.sheet.actor.character.is-compact .item-sub {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cthack.sheet.actor.character.is-compact .compact-attack {
+  flex: none;
+  padding: 4px;
+  font-size: var(--cthack-fs-lg);
+}
+.cthack.sheet.actor.character.is-compact .compact-die {
+  flex: none;
+  width: 34px;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  text-align: center;
+}
+.cthack.sheet.actor.character.is-compact .compact-die.is-empty {
+  opacity: 0.5;
+}
+.cthack.sheet.actor.character.is-compact .item-description {
+  padding: 4px 4px 8px;
+}
+.cthack.sheet.actor.character.is-compact .compact-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: 18px 0 14px;
+  font-size: var(--cthack-fs-sm);
+  font-style: italic;
+  text-align: center;
+  color: var(--cthack-sheet-label-color);
+}
+.cthack.sheet.actor.character.is-compact .compact-empty i {
+  font-size: 1.75rem;
+  opacity: 0.4;
+}
+.cthack.sheet.actor.opponent {
+  min-width: 620px;
+}
+.cthack.sheet.actor.opponent .opponent-content {
+  display: grid;
+  grid-template-columns: 290px minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 28px;
+}
+.cthack.sheet.actor.opponent.is-reduced {
+  min-width: 300px;
+}
+.cthack.sheet.actor.opponent.is-reduced .opponent-content {
+  grid-template-columns: minmax(0, 1fr);
+}
+.cthack.sheet.actor.opponent.is-reduced .tab.combat.active {
+  display: none;
+}
+.cthack.sheet.actor.opponent .sheet-header {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.cthack.sheet.actor.opponent .opponent-identity {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.cthack.sheet.actor.opponent .opponent-identity .image-container {
+  flex: 0 0 88px;
+}
+.cthack.sheet.actor.opponent .opponent-identity .image-container img {
+  max-height: 110px;
+}
+.cthack.sheet.actor.opponent .opponent-identity .identity {
+  flex: 1 1 auto;
+}
+.cthack.sheet.actor.opponent .short-description {
+  font-size: 0.875rem;
+  font-style: italic;
+  color: var(--cthack-sheet-label-color);
+}
+.cthack.sheet.actor.opponent .stat-content {
+  gap: 10px;
+  height: 48px;
+}
+.cthack.sheet.actor.opponent .stat-content input[type="number"] {
+  width: 68px;
+  height: 46px;
+  font-size: 1.875rem;
+}
+.cthack.sheet.actor.opponent .stat-content .stat-of {
+  font-size: 1.375rem;
+}
+.cthack.sheet.actor.opponent .stat-content .step {
+  width: 42px;
+  height: 42px;
+}
+.cthack.sheet.actor.opponent .chips {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.cthack.sheet.actor.opponent .chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  min-height: 62px;
+  padding: 8px 0;
+  background: rgba(0, 0, 0, 0.25);
+  border: var(--border-standard);
+  border-radius: 4px;
+}
+.cthack.sheet.actor.opponent .chip .sheet-label {
+  font-size: 0.6875rem;
+}
+.cthack.sheet.actor.opponent .chip b {
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+.cthack.sheet.actor.opponent .chip input[type="number"],
+.cthack.sheet.actor.opponent .chip input[type="text"],
+.cthack.sheet.actor.opponent .chip select {
+  width: 56px;
+  height: 26px;
+  min-height: 0;
+  padding: 0;
+  line-height: 24px;
+  text-align: center;
+}
+.cthack.sheet.actor.opponent .sheet-views {
+  justify-content: center;
+  padding: 0;
+  border: 0;
+}
+.cthack.sheet.actor.opponent .tab.combat.active {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.cthack.sheet.actor.opponent .item-line > img {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  border: 0;
+}
+.cthack.sheet.actor.opponent .attack-use {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 32px;
+  border-radius: 16px;
+}
+.cthack.sheet.actor.opponent .attack-use strong {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+.cthack.sheet.actor.opponent .attack-use:has(.attack-nb) {
+  padding-right: 4px;
+}
+.cthack.sheet.actor.opponent .attack-nb {
+  flex: none;
+  min-width: 24px;
+  padding: 0 7px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 22px;
+  text-align: center;
+  color: #fff;
+  background: #782e22;
+  border-radius: 11px;
+}
+.cthack.sheet.actor.opponent .attack-fields {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.cthack.sheet.actor.opponent .attack-fields input[type="number"] {
+  width: 48px;
+}
+.cthack.sheet.item .window-content {
+  background: linear-gradient(var(--cthack-sheet-veil), var(--cthack-sheet-veil)), var(--background-image-standard) center / 100% 100% no-repeat;
+  padding: 20px 20px 18px;
+  font-family: var(--font-sans);
+  color: var(--cthack-sheet-text-color);
+}
+.cthack.sheet.item .item-sheet {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.cthack.sheet.item .sheet-eyebrow,
+.cthack.sheet.item .sheet-stat-label,
+.cthack.sheet.item .sheet-label,
+.cthack.sheet.item .sheet-props .form-group > label,
+.cthack.sheet.item .sheet-section {
+  font-family: var(--font-sans);
+  font-size: var(--cthack-fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cthack-sheet-label-color);
+}
+.cthack.sheet.item .sheet-head input[type="text"],
+.cthack.sheet.item .sheet-props input[type="text"],
+.cthack.sheet.item .sheet-head input[type="number"],
+.cthack.sheet.item .sheet-props input[type="number"],
+.cthack.sheet.item .sheet-head select,
+.cthack.sheet.item .sheet-props select {
+  width: auto;
+  height: 30px;
+  padding: 0 8px;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  text-align: left;
+  text-align-last: auto;
+  color: var(--cthack-sheet-text-color);
+  background: var(--cthack-field-background);
+  border: 1px solid var(--cthack-field-border);
+  border-radius: 3px;
+  appearance: auto;
+}
+.cthack.sheet.item .sheet-head input[type="text"]:disabled,
+.cthack.sheet.item .sheet-props input[type="text"]:disabled,
+.cthack.sheet.item .sheet-head input[type="number"]:disabled,
+.cthack.sheet.item .sheet-props input[type="number"]:disabled,
+.cthack.sheet.item .sheet-head select:disabled,
+.cthack.sheet.item .sheet-props select:disabled {
+  color: var(--cthack-field-disabled-color);
+  border-style: dashed;
+}
+.cthack.sheet.item .sheet-head input[type="number"],
+.cthack.sheet.item .sheet-props input[type="number"],
+.cthack.sheet.item .sheet-head input.sheet-field-number,
+.cthack.sheet.item .sheet-props input.sheet-field-number {
+  width: 52px;
+  padding: 0;
+  text-align: center;
+}
+.cthack.sheet.item .sheet-head input[type="checkbox"],
+.cthack.sheet.item .sheet-props input[type="checkbox"] {
+  flex: none;
+  margin: 0;
+}
+.cthack.sheet.item .sheet-head .sheet-field-grow,
+.cthack.sheet.item .sheet-props .sheet-field-grow {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.cthack.sheet.item .sheet-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: var(--border-standard);
+}
+.cthack.sheet.item .sheet-head .sheet-portrait {
+  flex: none;
+  width: 88px;
+  height: 88px;
+  object-fit: contain;
+  border: 0;
+}
+.cthack.sheet.item .sheet-head .sheet-portrait.editable-image {
+  border: var(--cthack-field-border-dashed);
+}
+.cthack.sheet.item .sheet-head .sheet-title {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.cthack.sheet.item .sheet-head .sheet-eyebrow {
+  margin: 0 0 4px;
+  letter-spacing: 0.12em;
+}
+.cthack.sheet.item .sheet-head .sheet-name {
+  margin: 0;
+  font-family: var(--font-primary);
+  font-size: 1.875rem;
+  font-weight: 500;
+  line-height: 1.05;
+  color: var(--cthack-sheet-text-color);
+  border: 0;
+  overflow-wrap: anywhere;
+}
+.cthack.sheet.item .sheet-head input.sheet-name {
+  width: 100%;
+  height: auto;
+  padding: 0 0 2px;
+  font-family: var(--font-primary);
+  font-size: 1.875rem;
+  background: transparent;
+  border: 0;
+  border-bottom: var(--cthack-field-border-dashed);
+  border-radius: 0;
+}
+.cthack.sheet.item .sheet-head .sheet-stat {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 88px;
+  min-height: 88px;
+}
+.cthack.sheet.item .sheet-head .sheet-stat-dice {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  border: 0;
+}
+.cthack.sheet.item .sheet-head .sheet-stat-value {
+  font-size: 1.875rem;
+  font-weight: 600;
+  line-height: 1;
+}
+.cthack.sheet.item .sheet-head .sheet-stat-of {
+  font-size: 1.0625rem;
+  font-weight: 400;
+  color: var(--cthack-sheet-label-color);
+}
+.cthack.sheet.item .sheet-head select.sheet-stat-select {
+  width: 64px;
+  height: 40px;
+  font-size: var(--cthack-fs-md);
+  text-align: center;
+}
+.cthack.sheet.item .sheet-head .sheet-stat-uses {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 1.0625rem;
+  color: var(--cthack-sheet-label-color);
+}
+.cthack.sheet.item .sheet-head .sheet-stat-uses input.sheet-field-number {
+  width: 38px;
+}
+.cthack.sheet.item .sheet-head .sheet-pips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  max-width: 88px;
+}
+.cthack.sheet.item .sheet-head .sheet-pip {
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--cthack-sheet-pip-color);
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+.cthack.sheet.item .sheet-head .sheet-pip.on {
+  background: var(--cthack-sheet-pip-color);
+}
+.cthack.sheet.item .sheet-props {
+  display: grid;
+  grid-template-columns: minmax(112px, max-content) minmax(0, 1fr);
+  column-gap: 12px;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: var(--cthack-sheet-divider);
+}
+.cthack.sheet.item .sheet-props:not(:has(> *)) {
+  display: none;
+}
+.cthack.sheet.item .sheet-props.two-columns {
+  grid-template-columns: repeat(2, minmax(112px, max-content) minmax(0, 1fr));
+}
+.cthack.sheet.item .sheet-props .sheet-row,
+.cthack.sheet.item .sheet-props .form-group {
+  display: contents;
+}
+.cthack.sheet.item .sheet-props .sheet-label,
+.cthack.sheet.item .sheet-props .form-group > label {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  margin: 0;
+  line-height: 1.2;
+}
+.cthack.sheet.item .sheet-props .form-group.is-wide > .form-fields {
+  grid-column: 2 / -1;
+}
+.cthack.sheet.item .sheet-props .sheet-value,
+.cthack.sheet.item .sheet-props .form-group > .form-fields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  min-width: 0;
+  min-height: 36px;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+.cthack.sheet.item .sheet-props .form-group > .hint {
+  grid-column: 2 / -1;
+  margin: 0 0 4px;
+}
+.cthack.sheet.item .sheet-props .form-group.grow input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.cthack.sheet.item .sheet-props .sheet-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.cthack.sheet.item .sheet-props .sheet-rolls {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  padding: 6px 0;
+}
+.cthack.sheet.item .sheet-props .sheet-rolls .checkbox-group {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: space-between;
+  gap: 2px 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.cthack.sheet.item .sheet-props .sheet-rolls legend {
+  padding: 0;
+  font-size: 0.8125rem;
+  color: var(--cthack-sheet-label-color);
+}
+.cthack.sheet.item .sheet-props .sheet-rolls .checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+.cthack.sheet.item .sheet-props .ability-slot.is-open {
+  margin: 3px 0;
+  padding: 4px 8px;
+  border: var(--cthack-field-border-dashed);
+  border-radius: 4px;
+}
+.cthack.sheet.item .sheet-props .ability-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.cthack.sheet.item .sheet-props .ability-link img {
+  width: 24px;
+  height: 24px;
+  border: 0;
+  vertical-align: middle;
+}
+.cthack.sheet.item .sheet-props .ability-link.is-missing {
+  opacity: 0.6;
+  font-style: italic;
+}
+.cthack.sheet.item .sheet-props .ability-empty {
+  font-size: 0.8125rem;
+  color: var(--cthack-sheet-label-color);
+}
+.cthack.sheet.item .item-sheet.is-locked .sheet-props input:disabled,
+.cthack.sheet.item .item-sheet.is-locked .sheet-props select:disabled {
+  padding: 0;
+  color: var(--cthack-sheet-text-color);
+  background: none;
+  border: 0;
+  appearance: none;
+  opacity: 1;
+  cursor: default;
+}
+.cthack.sheet.item .item-sheet.is-locked .sheet-props input[type="number"]:disabled {
+  width: auto;
+  text-align: left;
+}
+.cthack.sheet.item .sheet-desc {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding-top: 12px;
+}
+.cthack.sheet.item .sheet-desc .sheet-section {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+  margin: 0;
+  border: 0;
+}
+.cthack.sheet.item .sheet-desc .description-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.cthack.sheet.item .sheet-desc .description-content prose-mirror {
+  flex: 1 1 auto;
+  overflow: auto;
+  min-height: 3em;
+  max-height: 40vh;
+}
+.cthack.sheet.item .sheet-desc .description-content prose-mirror:not(.inactive) {
+  min-height: 220px;
+}
+.cthack.sheet.item .sheet-desc .description-content prose-mirror button,
+.cthack.sheet.item .sheet-desc .description-content prose-mirror button i,
+.cthack.sheet.item .sheet-desc .description-content prose-mirror button span {
+  --button-text-color: var(--cthack-sheet-text-color);
+  --button-hover-text-color: var(--cthack-sheet-text-color);
+  --color-form-label-hover: var(--cthack-sheet-text-color);
+  color: var(--cthack-sheet-text-color);
+}
+.cthack.sheet.item .sheet-desc .description-content prose-mirror menu {
+  --color-control-hover: rgba(255, 255, 255, 0.15);
+}
+.cthack.sheet.item .sheet-desc .description-content prose-mirror button.toggle:enabled {
+  display: block;
+  width: 30px;
+  height: 30px;
+  color: var(--cthack-sheet-text-color);
+  background: var(--cthack-field-background);
+  border: var(--border-standard);
+  border-radius: 3px;
+}
+.cthack.sheet.item .sheet-desc .description-content prose-mirror.inactive .editor-content {
+  position: static;
+}
+.cthack.sheet.item .sheet-desc .description-content prose-mirror .editor-content {
+  padding-right: 36px;
+}
+@supports (appearance: base-select) {
+  .cthack select:not([multiple], :disabled) {
+    appearance: base-select !important;
+    field-sizing: fixed;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+  }
+  .cthack select:not([multiple], :disabled)::picker-icon {
+    display: none;
+  }
+  .cthack select:not([multiple], :disabled)::picker(select) {
+    appearance: base-select;
+    padding: 4px 0;
+    font-size: 0.875rem;
+    color: var(--cthack-sheet-text-color);
+    background: var(--select-background-color);
+    border: 1px solid #782e22;
+    border-radius: 4px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.7);
+    scrollbar-width: thin;
+  }
+  .cthack select:not([multiple], :disabled) option {
+    min-height: 26px;
+    padding: 3px 12px;
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1.2;
+    background: none;
+  }
+  .cthack select:not([multiple], :disabled) option::checkmark {
+    display: none;
+  }
+  .cthack select:not([multiple], :disabled) option:checked {
+    font-weight: 600;
+    background: rgba(120, 46, 34, 0.35);
+  }
+  .cthack select:not([multiple], :disabled) option:hover,
+  .cthack select:not([multiple], :disabled) option:focus-visible {
+    color: #fff;
+    background: rgba(120, 46, 34, 0.85);
+    outline: none;
+  }
+  .cthack .sheet-head select:not(.sheet-stat-select, :disabled),
+  .cthack .sheet-props select:not(.sheet-stat-select, :disabled),
+  .cthack .cthack-roll-dialog select:not(:disabled),
+  .cthack .dialog-visibility select:not(:disabled) {
+    justify-content: space-between;
+  }
+  .cthack .sheet-head select:not(.sheet-stat-select, :disabled)::picker-icon,
+  .cthack .sheet-props select:not(.sheet-stat-select, :disabled)::picker-icon,
+  .cthack .cthack-roll-dialog select:not(:disabled)::picker-icon,
+  .cthack .dialog-visibility select:not(:disabled)::picker-icon {
+    display: block;
+    font-size: 0.625rem;
+  }
+  .cthack .cthack-roll-dialog .dialog-modificateur select:not(:disabled),
+  .cthack .cthack-roll-dialog .attack-damage-fields select:not(:disabled) {
+    position: relative;
+    justify-content: center;
+  }
+  .cthack .cthack-roll-dialog .dialog-modificateur select:not(:disabled)::picker-icon,
+  .cthack .cthack-roll-dialog .attack-damage-fields select:not(:disabled)::picker-icon {
+    position: absolute;
+    right: 5px;
+  }
+}
+.application.dialog.cthack {
+  max-height: calc(100vh - 20px);
+}
+.application.dialog.cthack .window-content {
+  padding: 18px 20px 20px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  background: linear-gradient(var(--cthack-sheet-veil), var(--cthack-sheet-veil)), var(--background-image-standard) center / 100% 100% no-repeat;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  color: var(--cthack-sheet-text-color);
+}
+.application.dialog.cthack .dialog-form,
+.application.dialog.cthack .dialog-content,
+.application.dialog.cthack .cthack-roll-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+}
+.application.dialog.cthack .sheet-label,
+.application.dialog.cthack legend {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--cthack-fs-xs);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cthack-sheet-label-color);
+}
+.application.dialog.cthack select,
+.application.dialog.cthack input[type="text"],
+.application.dialog.cthack input[type="number"] {
+  height: 34px;
+  padding: 0 6px;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--cthack-sheet-text-color);
+  background: var(--cthack-field-background);
+  border: 1px solid var(--cthack-field-border);
+  border-radius: 3px;
+}
+.application.dialog.cthack select {
+  appearance: auto;
+  text-align: left;
+}
+.application.dialog.cthack .dialog-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: var(--border-standard);
+}
+.application.dialog.cthack .dialog-header .identity {
+  flex: 1;
+  min-width: 0;
+}
+.application.dialog.cthack .dialog-header .name {
+  margin: 3px 0 0;
+  font-family: var(--font-primary);
+  font-size: 1.875rem;
+  font-weight: 500;
+  line-height: 1.05;
+  color: var(--cthack-sheet-text-color);
+  border: 0;
+  overflow-wrap: anywhere;
+}
+.application.dialog.cthack .dialog-die {
+  flex: none;
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  border: 0;
+}
+.application.dialog.cthack .dialog-stat {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+.application.dialog.cthack .dialog-stat .stat-value {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1;
+}
+.application.dialog.cthack .dialog-stat .stat-value img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  border: 0;
+}
+.application.dialog.cthack .dialog-stat .stat-big {
+  min-height: 34px;
+  font-size: 2.75rem;
+  font-weight: 600;
+  line-height: 34px;
+}
+.application.dialog.cthack .dialog-stat select {
+  width: 62px;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  text-align: center;
+  text-align-last: center;
+}
+.application.dialog.cthack .dialog-threshold {
+  min-width: 66px;
+  padding-left: 18px;
+  border-left: var(--border-standard);
+}
+.application.dialog.cthack .dialog-threshold .stat-big {
+  cursor: help;
+}
+.application.dialog.cthack .dialog-section {
+  display: block;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+.application.dialog.cthack .dialog-section legend {
+  width: 100%;
+  margin-bottom: 9px;
+  padding: 0 0 7px;
+  color: var(--cthack-sheet-text-color);
+  border-bottom: var(--border-standard);
+}
+.application.dialog.cthack .participant {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.application.dialog.cthack .participant .target-img {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  border: 0;
+  border-radius: 4px;
+}
+.application.dialog.cthack .participant .target-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.application.dialog.cthack .participant .target-title {
+  font-size: var(--cthack-fs-base);
+  font-weight: 600;
+}
+.application.dialog.cthack .participant .target-stat {
+  font-size: var(--cthack-fs-sm);
+  color: var(--cthack-sheet-label-color);
+}
+.application.dialog.cthack .participant .attack-damage {
+  gap: 0;
+}
+.application.dialog.cthack .target-warning {
+  margin: 8px 0 0;
+  font-size: var(--cthack-fs-sm);
+  color: var(--cthack-sheet-star-color);
+}
+.application.dialog.cthack .dialog-reason {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  padding: 6px 10px;
+  font-size: var(--cthack-fs-base);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--cthack-sheet-text-color);
+  background: color-mix(in srgb, var(--cthack-sheet-star-color) 16%, transparent);
+  border-left: 3px solid var(--cthack-sheet-star-color);
+  border-radius: 2px;
+}
+.application.dialog.cthack .dialog-reason[hidden] {
+  display: none;
+}
+.application.dialog.cthack .dialog-reason i {
+  flex: none;
+  color: var(--cthack-sheet-star-color);
+}
+.application.dialog.cthack .dialog-modifiers {
+  display: none;
+}
+.application.dialog.cthack .dialog-modifiers:has(.bonus),
+.application.dialog.cthack .dialog-modifiers:has(.dialog-reason:not([hidden])) {
+  display: block;
+}
+.application.dialog.cthack .no-target,
+.application.dialog.cthack .dialog-hint {
+  margin: 0;
+  font-size: var(--cthack-fs-sm);
+  line-height: 1.4;
+  color: var(--cthack-sheet-label-color);
+}
+.application.dialog.cthack .dialog-hint {
+  margin-top: 8px;
+}
+.application.dialog.cthack .choices {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 6px;
+}
+.application.dialog.cthack .choice,
+.application.dialog.cthack .attack-choice {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  margin: 0;
+  padding: 4px;
+  font-size: var(--cthack-fs-sm);
+  font-weight: 600;
+  line-height: 1.15;
+  text-align: center;
+  color: var(--cthack-sheet-text-color);
+  background: var(--cthack-field-background);
+  border: var(--border-standard);
+  border-radius: 4px;
+  cursor: pointer;
+}
+.application.dialog.cthack .choice input[type="radio"],
+.application.dialog.cthack .attack-choice input[type="radio"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.application.dialog.cthack .choice img,
+.application.dialog.cthack .attack-choice img {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  border: 0;
+}
+.application.dialog.cthack .choice small,
+.application.dialog.cthack .attack-choice small {
+  font-size: var(--cthack-fs-sm);
+  font-weight: 400;
+}
+.application.dialog.cthack .choice:hover,
+.application.dialog.cthack .attack-choice:hover {
+  border-color: var(--cthack-sheet-accent);
+}
+.application.dialog.cthack .choice:has(input:checked),
+.application.dialog.cthack .attack-choice:has(input:checked) {
+  background: #782e22;
+  border-color: var(--cthack-sheet-accent);
+}
+.application.dialog.cthack .choice:has(input:focus-visible),
+.application.dialog.cthack .attack-choice:has(input:focus-visible) {
+  outline: 2px solid var(--cthack-sheet-text-color);
+  outline-offset: 1px;
+}
+.application.dialog.cthack .dialog-attack .choice {
+  min-height: 54px;
+  font-size: 0.875rem;
+}
+.application.dialog.cthack .dialog-attack .choice small {
+  display: block;
+  margin-top: 2px;
+}
+.application.dialog.cthack .dialog-attack .choice:has(img) {
+  text-align: left;
+}
+.application.dialog.cthack .attack-damage-fields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-top: 10px;
+}
+.application.dialog.cthack .attack-damage-fields[hidden] {
+  display: none;
+}
+.application.dialog.cthack .attack-damage-fields label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+.application.dialog.cthack .attack-damage-fields select,
+.application.dialog.cthack .attack-damage-fields input[type="number"] {
+  width: 72px;
+  text-align: center;
+}
+.application.dialog.cthack .attack-damage-fields input[type="number"] {
+  width: 52px;
+}
+.application.dialog.cthack .attack-damage-fields input[type="checkbox"] {
+  margin: 0;
+}
+.application.dialog.cthack .ability-choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-top: 8px;
+  padding: 4px 14px;
+  font-weight: 600;
+  background: var(--cthack-field-background);
+  border: var(--border-standard);
+  border-radius: 4px;
+  cursor: pointer;
+}
+.application.dialog.cthack .ability-choice input[type="checkbox"] {
+  flex: none;
+  margin: 0;
+}
+.application.dialog.cthack .ability-choice img {
+  width: 32px;
+  height: 32px;
+  border: 0;
+}
+.application.dialog.cthack .ability-choice span {
+  flex: 1;
+}
+.application.dialog.cthack .ability-choice small {
+  font-weight: 400;
+  color: var(--cthack-sheet-label-color);
+}
+.application.dialog.cthack .ability-choice:hover {
+  border-color: var(--cthack-sheet-accent);
+}
+.application.dialog.cthack .ability-choice.is-owned {
+  opacity: 0.6;
+  cursor: default;
+}
+.application.dialog.cthack .attack-list .attack-choice {
+  justify-content: flex-start;
+  min-height: 52px;
+  margin-top: 8px;
+  padding: 6px 14px;
+  font-size: var(--cthack-fs-base);
+}
+.application.dialog.cthack .attack-list .attack-choice .attack-name {
+  flex: 1;
+  text-align: left;
+}
+.application.dialog.cthack .attack-list .attack-choice .attack-formula {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 1.375rem;
+  white-space: nowrap;
+}
+.application.dialog.cthack .dialog-bonus {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.application.dialog.cthack .bonus {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  width: auto;
+  max-width: calc(50% - 4px);
+  height: auto;
+  min-height: 44px;
+  padding: 4px 14px;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: left;
+  color: var(--cthack-sheet-text-color);
+  background: var(--cthack-field-background);
+  border: 1px solid var(--cthack-field-border);
+  border-radius: 4px;
+  box-shadow: none;
+}
+.application.dialog.cthack .bonus span,
+.application.dialog.cthack .bonus small {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.application.dialog.cthack .bonus small {
+  font-size: var(--cthack-fs-xs);
+  font-weight: 400;
+  color: var(--cthack-sheet-label-color);
+}
+.application.dialog.cthack .bonus:hover {
+  border-color: var(--cthack-sheet-accent);
+  background: rgba(120, 46, 34, 0.3);
+}
+.application.dialog.cthack .bonus[aria-pressed="true"] {
+  border-color: var(--cthack-sheet-accent);
+  background: rgba(120, 46, 34, 0.55);
+}
+.application.dialog.cthack .bonus[aria-pressed="true"] small {
+  color: var(--cthack-sheet-text-color);
+}
+.application.dialog.cthack .form-footer {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+}
+.application.dialog.cthack .form-footer button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 50px;
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: #fff;
+  background: #782e22;
+  border: 1px solid var(--cthack-sheet-accent);
+  border-radius: 4px;
+  box-shadow: none;
+}
+.application.dialog.cthack .form-footer button:hover {
+  background: #933a2b;
+}
+.application.dialog.cthack .form-footer button img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  border: 0;
+}
+.application.dialog.cthack .dialog-visibility {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 170px;
+}
+.application.dialog.cthack .dialog-visibility select {
+  width: 100%;
+  height: 50px;
+}
+.application.dialog.cthack .form-group {
+  margin: 0;
+}
+.application.dialog.cthack .form-group > label {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--cthack-sheet-text-color);
+}
+.application.dialog.cthack .form-group .hint {
+  font-size: var(--cthack-fs-sm);
+  color: var(--cthack-sheet-label-color);
+}
+.application.dialog.cthack input:focus-visible,
+.application.dialog.cthack button:focus-visible,
+.application.dialog.cthack select:focus-visible {
+  outline: 2px solid var(--cthack-sheet-text-color);
+  outline-offset: 1px;
 }
 .dice-roll {
   flex-direction: column;
@@ -3117,6 +3241,10 @@ body.theme-light .cthack.sheet.actor.opponent .sheet-header .opponent-image .hov
   color: var(--card-muted);
   font-size: var(--cthack-fs-sm);
 }
+.chat-message .cthack-card .card-multiplier {
+  font-size: var(--cthack-fs-md);
+  font-weight: bold;
+}
 .chat-message .cthack-card .card-formula {
   font-size: var(--cthack-fs-sm);
   color: var(--card-muted);
@@ -3124,6 +3252,11 @@ body.theme-light .cthack.sheet.actor.opponent .sheet-header .opponent-image .hov
 }
 .chat-message .cthack-card .card-formula .card-modifiers {
   color: var(--card-success-edge);
+}
+.chat-message .cthack-card .card-reason {
+  font-size: var(--cthack-fs-sm);
+  color: var(--card-muted);
+  text-align: right;
 }
 .chat-message .cthack-card .card-breakdown {
   font-size: var(--cthack-fs-sm);
@@ -3169,6 +3302,11 @@ body.theme-light .cthack.sheet.actor.opponent .sheet-header .opponent-image .hov
   border-color: var(--card-failure-edge);
   background: var(--card-failure);
 }
+.chat-message .cthack-card .card-result.is-critical {
+  font-weight: bold;
+  outline: 1px solid currentColor;
+  outline-offset: -3px;
+}
 .chat-message .cthack-card .card-resource-lost {
   font-size: var(--cthack-fs-sm);
   text-align: center;
@@ -3200,6 +3338,18 @@ body.theme-light .cthack.sheet.actor.opponent .sheet-header .opponent-image .hov
 }
 .chat-message .cthack-card .card-pending.riposte {
   border-color: var(--card-failure-edge);
+}
+.chat-message .cthack-card .card-choices {
+  display: flex;
+  gap: 6px;
+}
+.chat-message .cthack-card .card-choices button {
+  flex: 1;
+  min-width: 0;
+}
+.chat-message .cthack-card .card-text {
+  margin: 0;
+  font-size: var(--cthack-fs-sm);
 }
 .chat-message .cthack-card .card-no-damage {
   font-size: var(--cthack-fs-sm);
@@ -3250,12 +3400,44 @@ body.theme-light .cthack.sheet.actor.opponent .sheet-header .opponent-image .hov
     animation: none;
   }
 }
+.chat-message .cthack-card.news {
+  gap: 10px;
+}
+.chat-message .cthack-card.news .news-item + .news-item {
+  padding-top: 10px;
+  border-top: 1px solid var(--card-line);
+}
+.chat-message .cthack-card.news .card-kind {
+  font-size: var(--cthack-fs-xs);
+  letter-spacing: 1px;
+  color: var(--card-muted);
+}
+.chat-message .cthack-card.news .news-title {
+  margin: 0 0 4px;
+  font-family: inherit;
+  font-size: var(--cthack-fs-md);
+  font-weight: bold;
+  line-height: 1.2;
+  color: var(--card-ink);
+  border: 0;
+}
+.chat-message .cthack-card.news .news-text {
+  font-size: var(--cthack-fs-base);
+  line-height: 1.4;
+}
+.chat-message .cthack-card.news .news-text p,
+.chat-message .cthack-card.news .news-text ul {
+  margin: 4px 0;
+}
+.chat-message .cthack-card.news .news-text ul {
+  padding-left: 18px;
+}
 cthack-toggle-switch {
   --toggle-switch-height: 20px;
   --toggle-switch-width: 36px;
   --toggle-switch-padding: 3px;
   --toggle-switch-track-color-unchecked: black;
-  --toggle-switch-track-color-checked: #3ba55d;
+  --toggle-switch-track-color-checked: #782e22;
   --toggle-switch-thumb-color: white;
   --toggle-switch-thumb-width: calc(var(--toggle-switch-height) - var(--toggle-switch-padding) * 2);
   --toggle-switch-thumb-height: var(--toggle-switch-thumb-width);

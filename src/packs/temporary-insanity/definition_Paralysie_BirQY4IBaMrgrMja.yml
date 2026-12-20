@@ -19,20 +19,14 @@ ownership:
 system:
   htmlFields:
     - description
-  description: >-
-    <p>Le personnage se fige, paralys&eacute; de peur. Il ne peut plus se
-    d&eacute;placer de lui-m&ecirc;me durant une Minute.</p>
-
-    <p>Les autres personnages peuvent tenter de le d&eacute;placer ou de le
-    porter, mais le personnage est un poids mort jusqu&rsquo;&agrave; ce
-    qu&rsquo;il retrouve ses esprits - ce qui implique de devoir r&eacute;ussir
-    un test de Sauvegarde de Constitution.</p>
-
-    <p>Un &eacute;chec indique que le personnage paralys&eacute; est
-    laiss&eacute; dans une situation dangereuse.</p>
+  description: <p>Le personnage n’a plus aucune réaction aux stimulus extérieurs, il est totalement figé durant [[/roll 1d6]] Minutes.</p><p>Les autres personnages peuvent tenter de le déplacer ou de le porter, mais le personnage est un poids mort jusqu’à ce qu’il retrouve ses esprits.</p>
   definitionType: TemporaryInsanity
   key: TI-PAS
   creationDate: ''
+  duration:
+    value: 0
+    unit: minute
+    formula: 1d6
   locked: true
 folder: null
 sort: 0

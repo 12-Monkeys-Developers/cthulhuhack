@@ -19,12 +19,12 @@ ownership:
 system:
   htmlFields:
     - description
-  description: >-
-    <p>Le personnage b&eacute;n&eacute;ficie d'un <strong>Avantage</strong> pour
-    les t&acirc;ches n&eacute;cessitant une bonne coordination entre la main et
-    l'oeil, comme les tours de passe-passe, le vol &agrave; la tire et la
-    manipulation de petits objets fragiles.</p>
+  description: '<p>Le personnage bénéficie d’un <strong>Avantage</strong> pour les tâches nécessitant une bonne coordination entre la main et l’œil, comme les tours de passe-passe, le vol à la tire et la manipulation de petits objets fragiles.</p>'
   key: LEG
+  advantageGiven: true
+  advantageText: 'bonne coordination entre la main et l''oeil, tours de passe-passe, vol à la tire et manipulation de petits objets fragiles'
+  advantageRolls:
+    - dex
   name: ''
   uses:
     value: 0

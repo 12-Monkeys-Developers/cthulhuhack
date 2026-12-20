@@ -1,6 +1,6 @@
 name: Chanceux
 type: ability
-img: icons/svg/item-bag.svg
+img: systems/cthack/ui/icons/clover.png
 system:
   locked: true
   key: chanceux
@@ -13,9 +13,7 @@ system:
   isCustom: true
   advantageGiven: false
   advantageText: ''
-  description: >-
-    <p>Une fois par session vous pouvez supprimer un jeton de Fortune de votre
-    personnage ou d’un allié que votre personnage voit.</p>
+  description: <p>Une fois par session vous pouvez supprimer un jeton de <strong>Fortune</strong> de votre personnage ou d’un allié que votre personnage voit.</p>
 effects: []
 folder: null
 ownership:

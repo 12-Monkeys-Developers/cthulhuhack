@@ -26,11 +26,7 @@ items:
     system:
       htmlFields:
         - description
-      description: >-
-        <p>Le personnage b&eacute;n&eacute;ficie d'un <strong>Avantage
-        </strong>pour les <strong>Sauvegardes </strong>n&eacute;cessitant des
-        capacti&eacute;s athl&eacute;tiques, comme grimper, sauter ou se
-        balancer.</p>
+      description: <p>Le personnage bénéficie d'un <strong>Avantage</strong> pour les <strong>Sauvegardes</strong> nécessitant des capacités athlétiques, comme grimper, sauter ou se balancer.</p>
       key: SWILEA
       uses:
         value: 0
@@ -63,11 +59,7 @@ items:
     system:
       htmlFields:
         - description
-      description: >-
-        <p>Une fois par session le personnage peut r&eacute;percuter les
-        cons&eacute;quences d&rsquo;un &eacute;chec de Sauvegarde
-        d&rsquo;Intelligence ou Sagesse &agrave; quelqu&rsquo;un
-        d&rsquo;autre.</p>
+      description: '<p>Une fois par session le personnage peut répercuter les conséquences d’un échec de <strong>Sauvegarde d’Intelligence</strong> ou <strong>Sagesse</strong> sur quelqu’un d’autre.</p>'
       key: SLICUS
       uses:
         value: 1
@@ -135,10 +127,7 @@ items:
     system:
       htmlFields:
         - description
-      description: >-
-        <p>Vous pouvez annuler la perte d&rsquo;un &eacute;quipement suite
-        &agrave; un test de Mat&eacute;riel rat&eacute; en perdant &agrave; la
-        place un niveau dans une Ressource d&rsquo;Investigation.</p>
+      description: <p>Vous pouvez annuler la perte d’un équipement suite à un test de <strong>Matériel</strong> raté en perdant à la place un niveau dans une Ressource d’Investigation.</p>
       key: SCR
       uses:
         value: 0

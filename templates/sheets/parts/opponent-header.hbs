@@ -1,71 +1,78 @@
-  <header class="sheet-header {{#if (or hasImage unlocked)}}grid-image{{else}}grid-noimage{{/if}}">
-
-    <div class="opponent-image">
-      {{#if unlocked}}
-        <img class="editable-image" src="{{actor.img}}" data-action="editImage" data-edit="img" data-uuid="{{actor.uuid}}" data-tooltip="{{localize 'TOOLTIPS.SelectImage'}}"/>
-      {{else}}
-        {{#if hasImage}}
-          <img class="actor-image" src="{{actor.img}}" data-tooltip="{{actor.name}}"/>
+{{!-- Colonne de gauche de la fiche d'adversaire, visible sur toutes les pages : identité, santé, valeurs de combat, navigation --}}
+<header class="sheet-header">
+  <div class="opponent-identity">
+    {{#if (or hasImage unlocked)}}
+      <div class="image-container">
+        {{#if unlocked}}
+          <img class="editable-image" src="{{actor.img}}" data-action="editImage" data-edit="img" data-uuid="{{actor.uuid}}" data-tooltip="{{localize 'TOOLTIPS.SelectImage'}}" alt="{{localize 'TOOLTIPS.SelectImage'}}"/>
+        {{else}}
+          <img class="actor-image" src="{{actor.img}}" alt="{{actor.name}}"/>
           <a class="hover-icon" data-action="shareImage" data-tooltip="{{localize 'TOOLTIPS.ShowImage'}}" data-image="{{actor.img}}" data-name="{{actor.name}}"><i class="fas fa-image fa-fw"></i></a>
         {{/if}}
-      {{/if}}
-    </div>
-
-    <div class="character">
-      <div class="name">
-        {{#if unlocked}}
-          {{formInput fields.name value=actor.name name="name"}}
-        {{else}}
-          <div data-action="searchName" data-name="{{actor.name}}" data-tooltip="{{localize 'TOOLTIPS.SearchName'}}">{{actor.name}}</div>
-        {{/if}}
       </div>
-    </div>
-
-    <div class="short-description">
+    {{/if}}
+    <div class="identity">
+      <p class="sheet-label">{{localize "TYPES.Actor.opponent"}}</p>
       {{#if unlocked}}
-        {{formInput systemFields.shortDescription value=system.shortDescription name="system.shortDescription" elementType="input" placeholder=(localize "CTHACK.ShortDescription")}}
+        <input class="name" name="name" type="text" value="{{actor.name}}" aria-label="{{localize 'CTHACK.Name'}}"/>
       {{else}}
-        {{{system.shortDescription}}}
+        <h1 class="name" data-action="searchName" data-name="{{actor.name}}" data-tooltip="{{localize 'TOOLTIPS.SearchName'}}">{{actor.name}}</h1>
       {{/if}}
     </div>
+  </div>
 
-    <div class="data-group hitdice">
-      <label for="system.hitDice" class="resource-label resource-name" data-tooltip="{{localize 'CTHACK.HitDice'}}">{{localize "CTHACK.HitDiceShort"}}</label>
+  {{#if unlocked}}
+    {{formInput systemFields.shortDescription value=system.shortDescription name="system.shortDescription" elementType="input" placeholder=(localize "CTHACK.ShortDescription")}}
+  {{else if hasShortDescription}}
+    <div class="short-description">{{{system.shortDescription}}}</div>
+  {{/if}}
+
+  <div class="stat hitpoints">
+    <div class="stat-content hitpoints-content">
+      {{#if locked}}<button type="button" class="step" data-action="adjustHp" data-delta="-1" aria-label="{{localize 'CTHACK.HitPointsRemove'}}">−</button>{{/if}}
+      {{formInput systemFields.hp.fields.value value=system.hp.value name="system.hp.value" aria=(object label=(localize "CTHACK.HitPoints"))}}
+      <span class="stat-of">/</span>
       {{#if unlocked}}
-        {{formInput systemFields.hitDice value=system.hitDice name="system.hitDice" choices=opponentHitDice}}
+        {{formInput systemFields.hp.fields.max value=system.hp.max name="system.hp.max" aria=(object label=(localize "CTHACK.HitPointsMax"))}}
       {{else}}
-        <div>{{system.hitDice}}</div>
+        <span class="stat-of">{{system.hp.max}}</span>
+        <button type="button" class="step" data-action="adjustHp" data-delta="1" aria-label="{{localize 'CTHACK.HitPointsAdd'}}">+</button>
       {{/if}}
     </div>
+    <span class="sheet-label">{{localize "CTHACK.HitPoints"}}</span>
+  </div>
 
-    <div class="data-group hp">
-      <label for="system.hp.value" class="resource-label" data-tooltip="{{localize 'CTHACK.HitPoints'}}">{{localize "CTHACK.HitPointsShort"}}</label>
-      <div class="hp-input">
-        {{formInput systemFields.hp.fields.value value=system.hp.value name="system.hp.value"}}
-        /
-        {{#if unlocked}}
-          {{formInput systemFields.hp.fields.max value=system.hp.max name="system.hp.max"}}
-        {{else}}
-          <div class="hp-max">{{system.hp.max}}</div>
-        {{/if}}
-      </div>
-    </div>
-
-    <div class="data-group armor">
-      <label class="resource-label" data-tooltip="{{localize 'CTHACK.OpponentArmor'}}">{{localize "CTHACK.OpponentArmorShort"}}</label>
+  <div class="chips">
+    <div class="chip" {{#if unlocked}}data-tooltip="{{localize 'CTHACK.OpponentHitDiceHint'}}"{{/if}}>
+      <span class="sheet-label">{{localize "CTHACK.HitDice"}}</span>
       {{#if unlocked}}
-        {{formInput systemFields.armor value=system.armor name="system.armor"}}
+        {{formInput systemFields.hitDice value=system.hitDice name="system.hitDice" choices=opponentHitDice aria=(object label=(localize "CTHACK.HitDice"))}}
       {{else}}
-        <div>{{system.armor}}</div>
+        <b>{{system.hitDice}}</b>
       {{/if}}
     </div>
-
-    <div class="data-group malus">
-      <label class="resource-label" data-tooltip="{{localize 'CTHACK.OpponentTouchMalus'}}">{{localize "CTHACK.OpponentTouchMalusShort"}}</label>
+    <div class="chip" data-tooltip="{{localize 'CTHACK.OpponentArmor'}}">
+      <span class="sheet-label">{{localize "CTHACK.ArmorName"}}</span>
       {{#if unlocked}}
-        {{formInput systemFields.malus value=system.malus name="system.malus"}}
+        {{formInput systemFields.armor value=system.armor name="system.armor" aria=(object label=(localize "CTHACK.OpponentArmor"))}}
       {{else}}
-        <div>{{system.malus}}</div>
+        <b>{{system.armor}}</b>
       {{/if}}
     </div>
-  </header>
+    <div class="chip" data-tooltip="{{localize (ifThen unlocked 'CTHACK.OpponentTouchMalusHint' 'CTHACK.OpponentTouchMalus')}}">
+      <span class="sheet-label">{{localize "CTHACK.OpponentTouchMalusShort"}}</span>
+      {{#if unlocked}}
+        <input type="text" name="system.malus" value="{{malus}}" autocomplete="off" aria-label="{{localize 'CTHACK.OpponentTouchMalus'}}">
+      {{else}}
+        <b>{{malus}}</b>
+      {{/if}}
+    </div>
+  </div>
+
+  {{!-- Des liens et non des <button> : Foundry désactive les boutons d'une fiche en lecture seule --}}
+  <nav class="sheet-views tabs" aria-label="{{localize 'SHEETS.FormNavLabel'}}">
+    {{#each tabs as |tab|}}
+      <a class="{{tab.cssClass}}" role="button" data-action="tab" data-group="{{tab.group}}" data-tab="{{tab.id}}" data-tooltip="{{tab.label}}" aria-label="{{localize tab.label}}"><i class="{{tab.icon}}" inert></i></a>
+    {{/each}}
+  </nav>
+</header>

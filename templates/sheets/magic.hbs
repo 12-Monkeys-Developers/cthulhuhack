@@ -1,66 +1,42 @@
 {{!log "Cthulhu Hack | magic" this}}
-<section class="magic-section">
-    <div class="item-header">
-        <input name="name" type="text" value="{{item.name}}"{{#if locked}} disabled{{/if}} />
-        <div class="item-header-row">
-             {{#if unlocked}}
-                <div class="item-image">
-                    <img class="editable-image" data-action="editImage" data-uuid="{{item.uuid}}" src="{{item.img}}" data-edit="img" data-tooltip="{{localize 'TOOLTIPS.SelectImage'}}" />
-                </div>
-                <div class="form-group material edit">
-                    <label>{{localize "CTHACK.Sanitation"}}</label>
-                    <div class="form-fields">
-                        <select class="select-dice-material" name="system.dice">
-                            {{selectOptions diceValues selected=system.dice blank="CTHACK.None" localize=true}}
-                        </select>
-                    </div>
-                </div>
-             {{else}}
-                <div class="item-image">
-                    {{#unless hasDefaultImage}}
-                        <img src="{{item.img}}" />
-                    {{/unless}} 
-                </div>
-                {{#if item.system.hasMaterialDice}}
-                    <div class="form-group material play">
-                        <label>{{localize "CTHACK.Sanitation"}}</label>
-                        <div class="form-fields">
-                            {{#if item.system.isDice}}
-                                <img {{{getDiceImg item.system.dice}}} class="item-dice-select" data-tooltip="{{item.system.dice}}"/>
-                             {{else}}
-                                    <div>{{item.system.dice}}</div>
-                            {{/if}}
-                        </div>
-                    </div>
-                {{/if}}
-             {{/if}}
-        </div>
-    </div>
-
-    <div class="item-properties grid-2">     
-        {{formGroup systemFields.subtype name="system.subtype" value=systemSource.subtype localize=true disabled=locked}}       
-        {{formGroup systemFields.incantation name="system.incantation" value=systemSource.incantation localize=true disabled=locked}}       
-    </div>
-
-
-    <div class="item-description">
-        {{#if unlocked}}
-            <fieldset>
-                <legend>{{localize "CTHACK.Description"}}</legend>
-                <div class="description-content">
-                    {{formInput systemFields.description enriched=enrichedDescription value=system.description name="system.description" toggled=true}}
-                </div>
-            </fieldset>
+<section class="item-sheet magic-section">
+  {{#> cthack.item-header}}
+    {{#if unlocked}}
+      <label class="sheet-stat">
+        <span class="sheet-stat-label">{{localize "CTHACK.Sanitation"}}</span>
+        <select class="sheet-stat-select" name="system.dice">
+          {{selectOptions diceValues selected=system.dice blank="CTHACK.None" localize=true}}
+        </select>
+      </label>
+    {{else if system.hasMaterialDice}}
+      <div class="sheet-stat">
+        <span class="sheet-stat-label">{{localize "CTHACK.Sanitation"}}</span>
+        {{#if system.isDice}}
+          <img {{{getDiceImg system.dice}}} class="sheet-stat-dice" alt="{{system.dice}}" data-tooltip="{{system.dice}}" />
         {{else}}
-            {{#if system.hasDescription}}
-                <fieldset>
-                    <legend>{{localize "CTHACK.Description"}}</legend>
-                    <div class="description-content">
-                        {{formInput systemFields.description enriched=enrichedDescription value=system.description name="system.description" toggled=true}}
-                    </div>
-                </fieldset>
-            {{/if}}
+          <span class="sheet-stat-value">{{system.dice}}</span>
         {{/if}}
-    </div>
-       
+      </div>
+    {{/if}}
+  {{/cthack.item-header}}
+
+  <div class="sheet-props">
+    {{#if unlocked}}
+      {{formGroup systemFields.subtype name="system.subtype" value=systemSource.subtype localize=true}}
+      {{formGroup systemFields.incantation name="system.incantation" value=systemSource.incantation localize=true classes="grow"}}
+    {{else}}
+      <div class="sheet-row">
+        <span class="sheet-label">{{systemFields.subtype.label}}</span>
+        <div class="sheet-value">{{system.subtypeLabel}}</div>
+      </div>
+      {{#if system.incantation}}
+        <div class="sheet-row">
+          <span class="sheet-label">{{systemFields.incantation.label}}</span>
+          <div class="sheet-value">{{system.incantation}}</div>
+        </div>
+      {{/if}}
+    {{/if}}
+  </div>
+
+  {{> cthack.item-description}}
 </section>

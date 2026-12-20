@@ -19,9 +19,7 @@ ownership:
 system:
   htmlFields:
     - description
-  description: >-
-    <p>Enlevez d&eacute;finitivement 2 points parmi les valeurs de Sauvegardes
-    de physique.</p>
+  description: '<p>Enlevez définitivement 2 points parmi les valeurs de <strong>Sauvegardes</strong> de Physique.</p>'
   definitionType: OutOfAction
   key: OOA-CRI
   creationDate: ''

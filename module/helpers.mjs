@@ -1,7 +1,4 @@
-import { isAbilityKeyReserved } from "./utils.mjs"
-import { CTHACK } from "./config.mjs"
-
-import { SAVES } from "./config/character.mjs"
+import { SYSTEM } from "./config/system.mjs"
 
 export const registerHandlebarsHelpers = function () {
   Handlebars.registerHelper("hasModifier", function (modifier) {
@@ -16,14 +13,8 @@ export const registerHandlebarsHelpers = function () {
     return modifier !== null && modifier < 0
   })
 
-  Handlebars.registerHelper("getSaveLabel", function (key, save) {
-    let label = game.i18n.localize(SAVES[key].label)
-    if (save.advantage) label = label.concat(" *")
-    return label
-  })
-
   Handlebars.registerHelper("toDesc", function (save) {
-    return SAVES[save].description
+    return SYSTEM.SAVES[save].description
   })
 
   Handlebars.registerHelper("stringNeitherNullEmpty", function (str) {
@@ -34,10 +25,6 @@ export const registerHandlebarsHelpers = function () {
     const value = game.settings.get("cthack", configKey)
     if (value === false || value === "none" || value === "") return false
     return true
-  })
-
-  Handlebars.registerHelper("getFortuneValue", function () {
-    return game.settings.get("cthack", "FortuneValue")
   })
 
   Handlebars.registerHelper("getMiscellaneousValue", function () {
@@ -82,20 +69,11 @@ export const registerHandlebarsHelpers = function () {
   })
 
   Handlebars.registerHelper("abilityPeriodToString", function (str) {
-    const period = CTHACK.abilityUsePeriod[str]
-    return game.i18n.localize(period)
+    return game.i18n.localize(SYSTEM.ABILITY_USAGE[str].label)
   })
 
   Handlebars.registerHelper("magicTypeToString", function (str) {
-    const period = CTHACK.magicType[str]
-    return game.i18n.localize(period)
-  })
-
-  Handlebars.registerHelper("isAbilityKeyReadOnly", function (key) {
-    if (isAbilityKeyReserved(key)) {
-      return true
-    }
-    return false
+    return game.i18n.localize(SYSTEM.MAGIC_TYPE[str].label)
   })
 
   Handlebars.registerHelper("getStyleForDice", function (value) {
@@ -106,23 +84,8 @@ export const registerHandlebarsHelpers = function () {
 
   Handlebars.registerHelper("getDiceImg", function (value) {
     if (value === undefined) return
-    if (value === "" || value == 0 || value == 1) return
+    if (value === "") return
     return `src="systems/cthack/ui/dice/${value}.webp"`
-  })
-
-  Handlebars.registerHelper("getNbRessources", function () {
-    const wealthEnabled = game.settings.get("cthack", "Wealth") !== "none" ? true : false
-    const miscellaneousEnabled = game.settings.get("cthack", "MiscellaneousResource") !== "" ? true : false
-    if (wealthEnabled && miscellaneousEnabled) return "resources-5"
-    if (wealthEnabled || miscellaneousEnabled) return "resources-4"
-    return "resources-3"
-  })
-
-  Handlebars.registerHelper("getNbFightColumns", function () {
-    const healthDisplay = game.settings.get("cthack", "HealthDisplay")
-
-    if (healthDisplay === "both") return "fight-4"
-    return "fight-3"
   })
 
   Handlebars.registerHelper("getRangeLabel", function (value) {

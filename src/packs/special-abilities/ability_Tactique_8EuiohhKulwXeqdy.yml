@@ -21,10 +21,7 @@ ownership:
 system:
   htmlFields:
     - description
-  description: >-
-    <p>Lorsqu&rsquo;il effectue une action, le personnage peut faire une attaque
-    suppl&eacute;mentaire contre la m&ecirc;me cible ou une autre. Vous pouvez
-    choisir cette Capacit&eacute; sp&eacute;ciale&nbsp; plusieurs fois.</p>
+  description: <p>Une fois par combat, lorsqu’il effectue une action, le personnage peut faire une attaque supplémentaire contre la même cible ou une autre. Vous pouvez choisir cette Capacité spéciale plusieurs fois.</p>
   key: TACADV
   uses:
     value: 1

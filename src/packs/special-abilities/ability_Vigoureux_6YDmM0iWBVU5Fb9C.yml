@@ -21,11 +21,12 @@ ownership:
 system:
   htmlFields:
     - description
-  description: >-
-    <p>Vous b&eacute;n&eacute;ficiez d&rsquo;un <strong>Avantage</strong>
-    lorsque vous testez une <strong>Sauvegarde</strong> pour &eacute;viter les
-    effets de poisons, de drogues ou de l&rsquo;alcool.</p>
+  description: '<p>Le personnage bénéficie d’un <strong>Avantage</strong> lors des <strong>Sauvegardes</strong> visant à éviter les effets de poisons, de drogues ou de l’alcool.</p>'
   key: HAR
+  advantageGiven: true
+  advantageText: 'éviter les effets des poisons, de drogues ou de l''alcool'
+  advantageRolls:
+    - con
   uses:
     value: 0
     max: 0

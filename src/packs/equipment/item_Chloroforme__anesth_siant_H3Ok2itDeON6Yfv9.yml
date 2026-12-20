@@ -1,0 +1,34 @@
+_id: H3Ok2itDeON6Yfv9
+name: Chloroforme, anesthésiant
+type: item
+img: systems/cthack/ui/gear/poison-bottle.webp
+system:
+  description: <p>Placé sur le visage d’une cible, la fait sombrer dans l’inconscience si elle échoue à une <strong>Sauvegarde de Constitution</strong> (un test chaque Moment). Sur un PNJ, le Malus au toucher indique le nombre de Moments où elle résiste.</p>
+  locked: true
+  dice: d6
+  size:
+    equipped: 0
+    unequipped: 0
+    status: equipped
+  advantageGiven: false
+  advantageText: ''
+  category: accessory
+  armor: 0
+  heavy: false
+effects: []
+folder: SqddYRG0P4PxJIFc
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '14.371'
+  systemId: cthack
+  systemVersion: 7.0.0
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!items!H3Ok2itDeON6Yfv9'

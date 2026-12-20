@@ -1,0 +1,197 @@
+_id: orLEPAhWcp9sWORg
+name: Prédateur majeur
+type: opponent
+img: icons/svg/mystery-man.svg
+system:
+  description: >-
+    <p>Les prédateurs majeurs sont des animaux de type crocodiles ou bien ours.
+    Leur mâchoire est puissante et redoutable. Ils n’attaquent généralement pas
+    sans une bonne raison (viol de territoire, progéniture à protéger...).</p>
+  shortDescription: ''
+  locked: false
+  hitDice: 4
+  armor: 1
+  malus: -3
+  hp:
+    value: 30
+    min: 0
+    max: 30
+items:
+  - _id: frGUEeDSHLF7mUjs
+    name: Griffes
+    type: attack
+    img: icons/creatures/claws/claw-bear-paw-swipe-brown.webp
+    system:
+      description: ''
+      locked: true
+      nb: 2
+      damage: 3
+      damageDice: '0'
+    effects: []
+    folder: null
+    sort: 100000
+    ownership:
+      default: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '14.371'
+      systemId: cthack
+      systemVersion: 7.0.0
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!actors.items!orLEPAhWcp9sWORg.frGUEeDSHLF7mUjs'
+  - _id: 1FSejNCoH9iGYe9A
+    name: Morsure
+    type: attack
+    img: icons/creatures/abilities/bear-roar-bite-brown.webp
+    system:
+      description: ''
+      locked: true
+      nb: 1
+      damage: 8
+      damageDice: '0'
+    effects: []
+    folder: null
+    sort: 200000
+    ownership:
+      default: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '14.371'
+      systemId: cthack
+      systemVersion: 7.0.0
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!actors.items!orLEPAhWcp9sWORg.1FSejNCoH9iGYe9A'
+  - _id: d3JczLEV8ZF4c66h
+    name: Acharnement
+    type: opponentAbility
+    img: icons/skills/wounds/injury-triple-slash-bleed.webp
+    system:
+      description: >-
+        <p>Si l’animal blesse deux fois un adversaire durant le même round, il
+        effectue une nouvelle attaque Morsure (8 dégâts) sur cette cible.</p>
+      locked: true
+      uses:
+        value: 0
+        max: 0
+        per: Permanent
+        last: ''
+    effects: []
+    folder: null
+    sort: 300000
+    ownership:
+      default: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '14.371'
+      systemId: cthack
+      systemVersion: 7.0.0
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!actors.items!orLEPAhWcp9sWORg.d3JczLEV8ZF4c66h'
+effects: []
+prototypeToken:
+  flags: {}
+  name: Prédateur majeur
+  displayName: 0
+  width: 1
+  height: 1
+  lockRotation: false
+  rotation: 0
+  actorLink: false
+  disposition: -1
+  displayBars: 0
+  bar1:
+    attribute: hp
+  bar2:
+    attribute: null
+  randomImg: false
+  light:
+    dim: 0
+    bright: 0
+    angle: 360
+    alpha: 1
+    animation:
+      speed: 5
+      intensity: 5
+      type: null
+      reverse: false
+    coloration: 1
+    attenuation: 0.5
+    luminosity: 0.5
+    saturation: 0
+    contrast: 0
+    shadows: 0
+    darkness:
+      min: 0
+      max: 1
+    negative: false
+    priority: 0
+    color: null
+  texture:
+    src: icons/svg/mystery-man.svg
+    tint: '#ffffff'
+    scaleX: 1
+    scaleY: 1
+    offsetX: 0
+    offsetY: 0
+    rotation: 0
+    anchorX: 0.5
+    anchorY: 0.5
+    fit: contain
+    alphaThreshold: 0.75
+  sight:
+    angle: 360
+    enabled: false
+    range: 0
+    brightness: 1
+    visionMode: basic
+    attenuation: 0.1
+    saturation: 0
+    contrast: 0
+    color: null
+  appendNumber: false
+  prependAdjective: false
+  alpha: 1
+  detectionModes: []
+  hexagonalShape: 0
+  occludable:
+    radius: 0
+  ring:
+    enabled: false
+    colors:
+      ring: null
+      background: null
+    effects: 1
+    subject:
+      scale: 1
+      texture: null
+folder: hnvm3AAEXYdO6gCj
+sort: 100001
+ownership:
+  default: 0
+flags: {}
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '14.371'
+  systemId: cthack
+  systemVersion: 7.0.0
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!actors!orLEPAhWcp9sWORg'

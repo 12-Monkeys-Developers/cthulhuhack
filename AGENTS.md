@@ -6,7 +6,7 @@ This file provides guidance to AI coding agents (Claude Code, Codex) when workin
 
 Système **Cthulhu Hack** pour Foundry VTT (id `cthack`, V14 uniquement : `minimum`/`maximum` = 14). Le dépôt est installé directement dans `Data/systems/cthack` ; il n'y a ni bundler ni suite de tests. Foundry charge `cthack.mjs` (ES modules natifs) et `css/cthack.css`. Voir `/mnt/c/dataPath/dataPath14/Data/references.md` pour les chemins du cœur Foundry V14 (`/mnt/c/Foundry14`) quand il faut consulter l'API.
 
-`system.json` contient des jetons `#{VERSION}#` et `#{URL}#` remplacés par le workflow GitHub Actions (`.github/workflows/main.yml`) lors de la publication d'une release : ne pas les remplacer à la main. `CHANGELOG.md` (en français, une section par version) est à tenir à jour.
+`system.json` contient des jetons `#{VERSION}#` et `#{URL}#` remplacés par le workflow GitHub Actions (`.github/workflows/main.yml`) lors de la publication d'une release : ne pas les remplacer à la main. `CHANGELOG.md` (en français, une section par version) est à tenir à jour. `release-notes.md` et `release-notes.en.md` (un titre `# <version>` par version) alimentent la fenêtre « Notes de version » montrée au MJ après une mise à jour : y résumer les nouveautés utiles à la table, dans les deux langues.
 
 ## Commandes
 
@@ -30,7 +30,7 @@ Point d'entrée `cthack.mjs` : le hook `init` expose `game.system.api` / `game.c
 
 Découpage de `module/` :
 - `data/` — `TypeDataModel` par type (actors : `character`, `opponent` ; items : `ability`, `item`, `weapon`, `magic`, `archetype`, `attack`, `opponentAbility`, `definition`). Les types doivent rester synchronisés avec `documentTypes` de `system.json` (dont `htmlFields`).
-- `config/` + `config.mjs` — constantes et listes de choix par type ; `config/system.mjs` agrège tout dans le global `SYSTEM` (aussi `game.system.CONST`), qui contient notamment `ROLL_TYPE` (save, resource, damage, attack, material, weapon, sanity).
+- `config/` — constantes et listes de choix par type ; `config/system.mjs` agrège tout dans le global `SYSTEM` (aussi `game.system.CONST`), qui contient notamment `ROLL_TYPE` (save, resource, damage, attack, material, weapon, sanity).
 - `documents/` — `CtHackActor`/`CtHackItem` (logique métier : jets, ressources, usages), `CtHackRoll` (`roll.mjs`, le gros du système de jets : dialogues d'avantage/désavantage, rendu des cartes), `CtHackChatMessage`.
 - `applications/` — feuilles ApplicationV2 (`sheets/`), construites sur `api/document-sheet-mixin.mjs` (classe `cthack`, soumission au changement, mode verrouillé/déverrouillé exposé au gabarit via `locked`/`unlocked`), plus gestionnaire MJ (`manager.mjs`), recherche (`research.mjs`) et menu latéral.
 - `macros.mjs` + hook `hotbarDrop` — glisser-déposer vers la barre de macros ; la signature du hook a changé en V14 (régression déjà corrigée en 6.1.0). Une macro agit sur le token sélectionné.

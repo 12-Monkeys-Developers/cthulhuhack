@@ -21,11 +21,7 @@ ownership:
 system:
   htmlFields:
     - description
-  description: >-
-    <p>Une fois par session de jeu, vous pouvez décider que votre personnage
-    casse un équipement (vous devez raconter comment cela se produit) afin
-    d’éviter des dégâts suite à une <strong>Sauvegarde de Force</strong> ou
-    <strong>de Dextérité ratée</strong>.</p>
+  description: <p>Une fois par session de jeu, vous pouvez décider que votre personnage casse un équipement (vous devez raconter comment cela se produit) afin d’éviter des dégâts suite à une <strong>Sauvegarde de Force</strong> ou de <strong>Dextérité</strong> ratée.</p>
   key: NARESC
   uses:
     value: 1

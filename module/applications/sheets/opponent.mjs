@@ -8,11 +8,11 @@ export default class CtHackOpponentSheet extends CtHackActorSheet {
   static DEFAULT_OPTIONS = {
     classes: ["opponent"],
     window: {
-      contentClasses: ["opponent-content", "opponent-section"],
+      contentClasses: ["opponent-content"],
     },
     position: {
-      width: 600,
-      height: 500,
+      width: 800,
+      height: 460,
     },
     actions: {
       createItem: CtHackOpponentSheet.#onCreateItem,
@@ -26,27 +26,90 @@ export default class CtHackOpponentSheet extends CtHackActorSheet {
     header: {
       template: "systems/cthack/templates/sheets/parts/opponent-header.hbs",
     },
-    tabs: {
-      template: "templates/generic/tab-navigation.hbs",
+    combat: {
+      template: "systems/cthack/templates/sheets/parts/opponent-combat.hbs",
+      scrollable: [""],
     },
     description: {
       template: "systems/cthack/templates/sheets/parts/opponent-description.hbs",
     },
-    combat: {
-      template: "systems/cthack/templates/sheets/parts/opponent-combat.hbs",
-    },
   }
 
-  /** @override */
+  /**
+   * Pages of the sheet: the navigation is drawn by the buttons of the header, not by a tab bar.
+   * @override
+   */
   static TABS = {
     primary: {
       tabs: [
-        { id: "description", icon: "", label: "CTHACK.Description" },
-        { id: "combat", icon: "", label: "CTHACK.OpponentCombatTab" },
+        { id: "combat", icon: "fa-solid fa-hand-fist", label: "CTHACK.OpponentCombatTab" },
+        { id: "description", icon: "fa-solid fa-book-open", label: "CTHACK.Description" },
       ],
-      initial: "description",
+      initial: "combat",
     },
   }
+
+  // #region Reduced sheet
+
+  /**
+   * Is the sheet displayed with its left column only.
+   * @type {boolean}
+   */
+  #reducedShown = false
+
+  /**
+   * Size of the full sheet, to give it back when the sheet is enlarged.
+   * @type {{width: number, height: number|"auto"}|null}
+   */
+  #fullSize = null
+
+  /**
+   * An opponent without attack, ability and magic has nothing to show on the main page: in play mode, the sheet is reduced to its left column.
+   * @returns {boolean}
+   */
+  get isReduced() {
+    if (!this.isPlayMode || (this.tabGroups.primary ?? "combat") !== "combat") return false
+    const { attack, opponentAbility, magic } = this.document.itemTypes
+    return !attack.length && !opponentAbility.length && !magic.length
+  }
+
+  /**
+   * The size to apply when the sheet is reduced or enlarged.
+   * @returns {{width: number, height: number|"auto"}|null} Null if the display does not change
+   */
+  #switchReduced() {
+    const { isReduced } = this
+    if (isReduced === this.#reducedShown) return null
+    this.#reducedShown = isReduced
+    if (!isReduced) return this.#fullSize
+    const { width, height } = this.position
+    this.#fullSize = { width, height }
+    return { width: 340, height: "auto" }
+  }
+
+  /** @override */
+  _configureRenderOptions(options) {
+    super._configureRenderOptions(options)
+    const size = this.#switchReduced()
+    if (size) options.position = { ...options.position, ...size }
+  }
+
+  /** @override */
+  _replaceHTML(result, content, options) {
+    this.element.classList.toggle("is-reduced", this.#reducedShown)
+    super._replaceHTML(result, content, options)
+  }
+
+  /** @override */
+  changeTab(tab, group, options) {
+    super.changeTab(tab, group, options)
+    const size = this.#switchReduced()
+    if (!size) return
+    this.element.classList.toggle("is-reduced", this.#reducedShown)
+    this.setPosition(size)
+  }
+
+  // #endregion
 
   /** @override */
   async _prepareContext(options) {
@@ -84,16 +147,30 @@ export default class CtHackOpponentSheet extends CtHackActorSheet {
     })
     context.hasShortDescription = !!this.document.system.shortDescription
     context.opponentHitDice = SYSTEM.OPPONENT_HIT_DICE
+    context.malus = CtHackOpponentSheet.#formatMalus(this.document.system.malus)
 
     return context
   }
 
   /** @override */
-  async _onRender(context, options) {
-    await super._onRender(context, options)
+  async _onFirstRender(context, options) {
+    await super._onFirstRender(context, options)
+    this._createItemContextMenu(".opponent-contextmenu")
+    this.element.addEventListener("change", this.#onChangeItemField.bind(this), { capture: true })
+  }
 
-    // Context menu for opponent items
-    new foundry.applications.ux.ContextMenu.implementation(this.element, ".opponent-contextmenu", this._getEntryContextOptions(), { jQuery: false })
+  /**
+   * Handle changing a value of an attack directly from its line: the item is updated, not the opponent.
+   * @param {Event} event
+   */
+  async #onChangeItemField(event) {
+    const { itemField } = event.target.dataset
+    if (!itemField) return
+    event.stopPropagation()
+    const item = this.document.items.get(event.target.closest("[data-item-id]").dataset.itemId)
+    const { valueAsNumber: value, min } = event.target
+    if (Number.isFinite(value)) await item.update({ [itemField]: Math.max(Number(min), Math.round(value)) })
+    else this.render()
   }
 
   /** @override */
@@ -103,6 +180,40 @@ export default class CtHackOpponentSheet extends CtHackActorSheet {
     // Only magic, attack and opponent-ability items can be dropped
     if (["archetype", "ability", "item", "weapon", "definition"].includes(item.type)) return false
     return super._onDropItem(event, data)
+  }
+
+  /**
+   * The malus as it is written in its field : a rare positive one keeps its sign, see #parseMalus.
+   * @param {number} malus
+   * @returns {string}
+   */
+  static #formatMalus(malus) {
+    return malus > 0 ? `+${malus}` : String(malus)
+  }
+
+  /**
+   * Read the malus : a number without sign is a malus, so 5 means -5. Only an explicit plus gives a bonus to the attackers.
+   * @param {string} text
+   * @param {number} fallback The malus kept when the text is not a number
+   * @returns {number}
+   */
+  static #parseMalus(text, fallback) {
+    const value = text.replace(/\s/g, "").replace("−", "-").replace(",", ".")
+    const number = Number(value)
+    if (value === "" || !Number.isFinite(number) || number === 0) return Number.isFinite(number) ? 0 : fallback
+    return value.startsWith("+") ? number : -Math.abs(number)
+  }
+
+  /** @override */
+  _processFormData(event, form, formData) {
+    const submitData = super._processFormData(event, form, formData)
+    const input = form.elements["system.malus"]
+    if (input && submitData.system?.malus !== undefined) {
+      submitData.system.malus = CtHackOpponentSheet.#parseMalus(input.value, this.document.system.malus)
+      // Sans changement de valeur la fiche n'est pas redessinée : le champ montre quand même la valeur retenue
+      input.value = CtHackOpponentSheet.#formatMalus(submitData.system.malus)
+    }
+    return submitData
   }
 
   /**
@@ -121,81 +232,9 @@ export default class CtHackOpponentSheet extends CtHackActorSheet {
       submitData.system.hp ??= {}
       submitData.system.hp.max = newMax
       submitData.system.hp.value = Math.clamp(newMax - wound, 0, newMax)
-      submitData.system.malus = -1 * (newHitDice - 1)
+      submitData.system.malus = 1 - newHitDice
     }
     return submitData
-  }
-
-  /**
-   * Context menu options for opponent items.
-   * @returns {Array}
-   */
-  _getEntryContextOptions() {
-    return [
-      {
-        label: game.i18n.localize("CTHACK.ContextMenuUse"),
-        icon: '<i class="fas fa-check"></i>',
-        visible: (li) => {
-          const item = this.document.items.get(li.dataset.itemId)
-          return item.isOwner && item.type === "opponentAbility" && item.system.isUsable
-        },
-        onClick: (event, li) => {
-          const item = this.document.items.get(li.dataset.itemId)
-          item.system.use()
-          this.render()
-        },
-      },
-      {
-        label: game.i18n.localize("CTHACK.ContextMenuResetUse"),
-        icon: '<i class="fa-solid fa-0"></i>',
-        visible: (li) => {
-          const item = this.document.items.get(li.dataset.itemId)
-          return item.isOwner && item.type === "opponentAbility" && item.system.isResetable
-        },
-        onClick: (event, li) => {
-          const item = this.document.items.get(li.dataset.itemId)
-          item.system.resetUse()
-          this.render()
-        },
-      },
-      {
-        label: game.i18n.localize("CTHACK.ContextMenuIncreaseUse"),
-        icon: '<i class="fa-solid fa-plus"></i>',
-        visible: (li) => {
-          const item = this.document.items.get(li.dataset.itemId)
-          return item.isOwner && item.type === "opponentAbility" && item.system.isIncreaseable
-        },
-        onClick: (event, li) => {
-          const item = this.document.items.get(li.dataset.itemId)
-          item.system.increase()
-          this.render()
-        },
-      },
-      {
-        label: game.i18n.localize("CTHACK.ContextMenuEdit"),
-        icon: '<i class="fas fa-edit"></i>',
-        visible: (li) => {
-          const item = this.document.items.get(li.dataset.itemId)
-          return item.isOwner
-        },
-        onClick: (event, li) => {
-          const item = this.document.items.get(li.dataset.itemId)
-          item.sheet.render(true)
-        },
-      },
-      {
-        label: game.i18n.localize("CTHACK.ContextMenuDelete"),
-        icon: '<i class="fas fa-trash"></i>',
-        visible: (li) => {
-          const item = this.document.items.get(li.dataset.itemId)
-          return item.isOwner
-        },
-        onClick: async (event, li) => {
-          const item = this.document.items.get(li.dataset.itemId)
-          await this.document.deleteEmbeddedDocuments("Item", [item.id])
-        },
-      },
-    ]
   }
 
   /**

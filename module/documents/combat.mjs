@@ -108,22 +108,39 @@ export default class CtHackCombat extends Combat {
    * A player, who cannot modify the opponent's combatant, asks the active GM to do it.
    * Nothing happens outside a started combat, or when the opponent has no attack left.
    * @param {Actor} actor The opponent, the synthetic actor of its token for an unlinked token.
-   * @returns {Promise<void>}
+   * @returns {Promise<{combatantUuid: string, round: number}|null>} The attack used, to give it back with restoreOpponentAction, or null when nothing has been counted.
    */
   static async useOpponentAction(actor) {
     const combat = game.combat
-    if (!combat?.started || actor?.type !== "opponent") return
+    if (!combat?.started || actor?.type !== "opponent") return null
     const candidates = combat.getCombatantsByActor(actor).filter((c) => c.hasActions && c.actionsLeft > 0)
     // Several unlinked tokens of the same actor : the one whose turn it is, else the first one
     const combatant = candidates.find((c) => c === combat.combatant) ?? candidates[0]
-    if (!combatant) return
-    if (combatant.canUserModify(game.user, "update")) return combatant.setFlag(SYSTEM_NAME, "actionsUsed", combatant.actionsUsed + 1)
+    if (!combatant) return null
+    const usedAction = { combatantUuid: combatant.uuid, round: combat.round }
+    if (combatant.canUserModify(game.user, "update")) {
+      await combatant.setFlag(SYSTEM_NAME, "actionsUsed", combatant.actionsUsed + 1)
+      return usedAction
+    }
     const gm = game.users.activeGM
     if (!gm) {
       ui.notifications.warn(game.i18n.localize("CTHACK.Combat.noActiveGM"))
-      return
+      return null
     }
-    await gm.query("cthack.useOpponentAction", { combatantUuid: combatant.uuid })
+    const isUsed = await gm.query("cthack.useOpponentAction", { combatantUuid: combatant.uuid })
+    return isUsed ? usedAction : null
+  }
+
+  /**
+   * Give back to an opponent the attack counted by a roll, when the GM decides that it does not answer. GM only.
+   * Nothing happens once the round is over : the counters have been reset.
+   * @param {{combatantUuid: string, round: number}|null} usedAction The result of useOpponentAction.
+   * @returns {Promise<void>}
+   */
+  static async restoreOpponentAction(usedAction) {
+    const combatant = usedAction ? await fromUuid(usedAction.combatantUuid) : null
+    if (!combatant || combatant.combat?.round !== usedAction.round || combatant.actionsUsed <= 0) return
+    await combatant.setFlag(SYSTEM_NAME, "actionsUsed", combatant.actionsUsed - 1)
   }
 
   /**

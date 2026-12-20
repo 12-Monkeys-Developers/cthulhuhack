@@ -1,29 +1,43 @@
+_id: DiEGFbcbJ6YjicUe
 name: Pistolet
 type: weapon
-flags: {}
 img: systems/cthack/ui/weapons/colt-m1911.png
+system:
+  description: <p>Dissimulable. Si 20 sur la <strong>Sauvegarde</strong>, l’arme s’enraye et le <strong>dé de Matériel</strong> baisse d’un niveau immédiatement.</p>
+  locked: true
+  dice: d8
+  range: near
+  size:
+    equipped: 0
+    unequipped: 0
+    status: equipped
+  advantageGiven: false
+  advantageText: ''
+  category: ranged
+  damage:
+    dice: ''
+    levels: 0
+    bonus: 0
+    maximum: false
+    armorEffect: normal
+  hitModifier: 0
+  noAttack: false
+  jams: true
+  tool: false
 effects: []
-_id: DiEGFbcbJ6YjicUe
+folder: sw7AwSNdVM09ZoOY
+sort: 100000
+ownership:
+  default: 0
+flags: {}
 _stats:
-  coreVersion: '12.327'
-  systemId: null
-  systemVersion: null
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '14.371'
+  systemId: cthack
+  systemVersion: 7.0.0
   createdTime: null
   modifiedTime: null
   lastModifiedBy: null
-  compendiumSource: null
-  duplicateSource: null
-ownership:
-  default: 0
-  Q9eXSbNsJCeaMOSw: 3
-system:
-  htmlFields:
-    - description
-  description: ''
-  dice: d8
-  range: near
-  locked: true
-folder: null
-sort: 0
 _key: '!items!DiEGFbcbJ6YjicUe'
-

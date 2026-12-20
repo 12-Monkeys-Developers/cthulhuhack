@@ -1,6 +1,5 @@
 import { SYSTEM } from "../config/system.mjs"
 import CommonItem from "./common-item.mjs"
-import CtHackItem from "../documents/item.mjs"
 
 export default class CtHackMagic extends CommonItem {
   /** @override */
@@ -30,11 +29,12 @@ export default class CtHackMagic extends CommonItem {
     return this.dice !== "" && this.dice !== "0" && this.dice !== "1"
   }
 
-  get hasMaterialDice() {
-    return this.dice !== ""
+  /** @type {boolean} The Sanity die is at 0 */
+  get isExhausted() {
+    return this.dice === "0"
   }
 
-  hasDefaultImage() {
-    return this.parent.img === CtHackItem.DEFAULT_ICON_MAGIC
+  get hasMaterialDice() {
+    return this.dice !== ""
   }
 }

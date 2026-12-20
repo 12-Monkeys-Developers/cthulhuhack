@@ -12,18 +12,103 @@
       "archetype": "Archetype",
       "attack": "Attack",
       "opponentAbility": "Opponent Ability",
-      "definition": "Definition"
+      "definition": "Condition"
     }
   },
 
   "CTHACK": {
-    "Weapon": {
+    "ItemData": {
       "FIELDS": {
-        "range": {
-          "label": "Range"
+        "advantageGiven": {
+          "label": "Advantage given"
+        },
+        "advantageText": {
+          "label": "Advantage description"
+        },
+        "advantageRolls": {
+          "label": "Rolls concerned"
+        },
+        "category": {
+          "label": "Type"
+        },
+        "armor": {
+          "label": "Armor Points"
+        },
+        "heavy": {
+          "label": "Heavy armor",
+          "hint": "Disadvantage to Dexterity saves if Strength is strictly lower than 15"
         }
       }
     },
+    "Weapon": {
+      "FIELDS": {
+        "advantageGiven": {
+          "label": "Advantage given"
+        },
+        "advantageText": {
+          "label": "Advantage description"
+        },
+        "advantageRolls": {
+          "label": "Rolls concerned"
+        },
+        "range": {
+          "label": "Range"
+        },
+        "category": {
+          "label": "Type"
+        },
+        "tool": {
+          "label": "Also a tool"
+        }
+      }
+    },
+    "ItemCategory": {
+      "tool": "Tool",
+      "protection": "Protection",
+      "clothing": "Clothing",
+      "accessory": "Accessory"
+    },
+    "WeaponAttack": {
+      "noAttack": "No attack roll",
+      "noAttackHint": "The weapon is not used against a target: its d20 is removed from the character sheet",
+      "noAttackWarning": "“{name}” has no attack roll.",
+      "jams": "Jams on 20",
+      "jamsHint": "A 20 on the d20 of the attack lowers the material die by one level",
+      "noDamage": "No damage",
+      "noDamageShort": "None",
+      "damage": "Damage",
+      "characterDice": "Armed die of the character",
+      "characterUnarmedDice": "Unarmed die of the character",
+      "levels": "Levels",
+      "bonus": "Bonus",
+      "maximum": "Maximum damage",
+      "maximumHint": "The highest value of the die, without rolling it",
+      "doubled": "Doubled damage",
+      "doubledHint": "Surprise attack: the die and the bonus count twice, and four times on a critical",
+      "hit": "To hit",
+      "armor": "Armor of the target",
+      "armorNormal": "Normal armor",
+      "armorDouble": "Doubled armor",
+      "armorIgnore": "Ignored armor",
+      "summaryDice": "Damage {value}",
+      "summaryLevel": "{value} damage level",
+      "summaryLevels": "{value} damage levels",
+      "summaryBonus": "{value} to damage",
+      "summaryHit": "{value} to hit"
+    },
+    "WeaponCategory": {
+      "ranged": "Ranged weapon",
+      "melee": "Melee weapon",
+      "rangedMelee": "Ranged and melee weapon",
+      "misc": "Miscellaneous weapon",
+      "explosive": "Explosives"
+    },
+    "ItemCategoryName": "Type",
+    "ArmorPoints": "Armor Points",
+    "ArmorPointsAbbr": "AP",
+    "ArmorBonus": "Temporary bonus",
+    "ArmorName": "Armor",
+    "HeavyArmorDisadvantage": "Heavy armor: Dexterity disadvantage (Strength below 15)",
     "Magic": {
       "FIELDS": {
         "subtype": {
@@ -87,6 +172,21 @@
         }
       }
     },
+    "Duration": "Duration",
+    "DurationDieHint": "Rolled when the condition is applied to a character: the result becomes the duration",
+    "DurationRoll": "{name}: duration in {unit}",
+    "DisadvantageSaves": "Disadvantage to",
+    "SaveReminder": "Reminder",
+    "SaveReminderHint": "Shown in the save dialog",
+    "DurationUnitName": "Duration unit",
+    "DurationUnit": {
+      "moment": "moment",
+      "moments": "moments",
+      "minute": "minute",
+      "minutes": "minutes",
+      "hour": "hour",
+      "hours": "hours"
+    },
     "Definition": {
       "FIELDS": {
         "definitionType": {
@@ -97,14 +197,20 @@
         },
         "creationDate": {
           "label": "Creation Date"
+        },
+        "advantageGiven": {
+          "label": "Advantage given"
+        },
+        "advantageText": {
+          "label": "Advantage description"
+        },
+        "advantageRolls": {
+          "label": "Rolls concerned"
         }
       }
     },
     "Ability": {
       "FIELDS": {
-        "key": {
-          "label": "Key"
-        },
         "uses": {
           "value": {
             "label": "Remaining uses"
@@ -122,14 +228,14 @@
         "multiple": {
           "label": "Multiple"
         },
-        "isCustom": {
-          "label": "Custom"
-        },
         "advantageGiven": {
           "label": "Advantage given"
         },
         "advantageText": {
           "label": "Advantage description"
+        },
+        "advantageRolls": {
+          "label": "Rolls concerned"
         }
       }
     },
@@ -203,7 +309,6 @@
     "Conditions": "Conditions",
     "Items": "Equipment",
     "Abilities": "Special",
-    "AbilitiesAndMagic": "Abilities & Magic",
     "Damage": "Damage",
     "DamageDice": "Damage Dice",
     "Type": "Type",
@@ -235,6 +340,12 @@
     "AbilityIsCustom": "Custom",
     "AbilitySettings": "Settings",
     "AbilityUses": "Uses",
+    "AbilityRemaining": "Remaining",
+    "AbilityOptions": "Options",
+    "AdvantagePlaceholder": "On which tests?",
+    "RangedAttack": "Ranged attack",
+    "AdvantageAllSaves": "All saves",
+    "AdvantageAllResources": "All resources",
     "AbilityAdvantageGiven": "Advantage given",
     "AbilityAdvantageText": "Advantage description",
 
@@ -246,6 +357,7 @@
 
     "DefinitionType": "Type",
     "DefinitionKey": "Key",
+    "DefinitionKeyHint": "Identifier linking the condition to its automatic effects. Its first letters choose the token icon: OOA (out of action), TI (temporary insanity) or SK (shock)",
 
     "Formula": "Formula",
     "RollMode": "Roll Mode",
@@ -274,7 +386,7 @@
     "ItemTypeAttack": "Attack",
     "ItemTypeArchetype": "Archetype",
     "ItemTypeAbility": "Ability",
-    "ItemTypeDefinition": "Definition",
+    "ItemTypeDefinition": "Condition",
     "ItemTypeMagic": "Magic",
     "ItemTypeOpponentAbility": "Opponent Ability",
 
@@ -282,6 +394,18 @@
     "WealthStart": "Starting Wealth",
     "WealthStartSpecial": "Special",
     "PrimarySave": "Primary Save",
+    "PrimarySaveHint": "Primary Save: it improves more easily than the others. Advantage on the experience roll between two scenarios, not on Saves in play.",
+    "Saves": "Saves",
+    "Resources": "Resources",
+    "Fight": "Combat",
+    "EquipmentAndAbilities": "Equipment, Abilities and Magic",
+    "AttacksPerRound": "Attacks per round",
+    "OpponentHitDiceHint": "Changing the Hit Dice recalculates the Hit Points and the malus",
+    "OtherEquipment": "Other equipment",
+    "Encumbrance": "Encumbrance",
+    "HitPointsMax": "Maximum Hit Points",
+    "HitPointsAdd": "Add 1 Hit Point",
+    "HitPointsRemove": "Remove 1 Hit Point",
     "SecondarySave1": "Other Save",
     "SecondarySave2": "Other Save",
 
@@ -297,7 +421,6 @@
     "AddMagic": "Add a spell or a ritual",
     "AddAttack": "Add an attack",
     "AddOpponentAbility": "Add an Opponent Ability",
-    "AddEquipment": "Left click to add a weapon, SHIFT + left click to add an object",
 
     "Attributes": "Attributes",
 
@@ -315,8 +438,8 @@
     "AdvantageHAR": "You roll with Advantage when making Saves to avoid the harmful effects of poison, drugs, chemicals, or alcohol.",
 
     "Fortune": "Fortune",
-    "FortuneUse": "Spend",
-    "FortuneUseMessage": "One token of Fortune has been used by {name}.<br>The remaining total is {total}.",
+    "Adrenaline1": "Fortune token 1",
+    "Adrenaline2": "Fortune token 2",
     "None": "---",
     "Empty": "",
     "NO": "No",
@@ -324,7 +447,6 @@
 
     "ItemDiceName": "Material Dice",
     "ItemSizeName": "Encumbrance",
-    "EncumbranceCurrent": "Current encumbrance",
     "EncumbranceMax": "Maximum encumbrance",
     "ItemSizeEquipped": "Encumbrance equipped",
     "ItemSizeUnequipped": "Encumbrance unequipped",
@@ -342,12 +464,19 @@
     "OpponentArmor": "Armor Points",
     "OpponentArmorShort": "AP",
     "OpponentTouchMalus": "Touch Penalty",
+    "OpponentTouchMalusHint": "Touch Penalty: 5 becomes -5. Write +1 for a bonus to the attackers, very rare.",
     "OpponentTouchMalusShort": "Penalty",
     "OpponentAttacks": "Attacks",
     "OpponentMagics": "Magic",
     "OpponentAbilities": "Special Abilities",
     "OpponentCombatTab": "Attacks, Abilities, Magic",
     "NbAttacks": "Number of attacks",
+
+    "DefinitionType": {
+      "OutOfAction": "Out of Action",
+      "TemporaryInsanity": "Temporary Insanity",
+      "Shock": "Shock"
+    },
 
     "OutOfAction": {
       "Dea": "Dead",
@@ -378,15 +507,22 @@
       "Div": "Dive",
       "Scr": "Scream"
     },
+    "ContextMenuEquip": "Equip",
+    "ContextMenuUnequip": "Unequip",
     "ContextMenuEdit": "Edit",
     "ContextMenuDelete": "Delete",
-    "ContextMenuUse": "Use",
-    "ContextMenuResetUse": "Reset",
-    "ContextMenuIncreaseUse": "Increase",
-    "ContextMenuSendToChatAll": "Send to chat for all",
-    "ContextMenuSendToChatGM": "Send to chat for GM",
+    "ContextMenuUse": "Spend one use",
+    "ContextMenuResetUse": "Recover all uses",
+    "ContextMenuIncreaseUse": "Recover one use",
+    "ContextMenuSendToChatAll": "Send to chat",
+    "ContextMenuSendToChatGM": "Send to the GM only",
     "Notifications": {
-      "AbilityHasAlready": "The ability {abilityName} has not the multiple property and already exists."
+      "NoCharacter": "No character is assigned to you: ask the GM to assign you one.",
+      "AbilityHasAlready": "The ability {abilityName} has not the multiple property and already exists.",
+      "DurationInvalid": "The duration “{formula}” of “{name}” is not a valid dice formula.",
+      "ConditionHasAlready": "The condition “{name}” is already there.",
+      "ItemUnsupported": "“{name}” can not be added here.",
+      "DropNeedsEditMode": "Switch the sheet to edit mode (toggle at the top left) to drop \"{name}\" on it."
     },
     "Logs": {
       "InitStart": "Initialization of Cthulhu Hack system",
@@ -406,9 +542,8 @@
     },
     "Defense": {
       "title": "Use an attack",
-      "use": "Use against the targeted character (they make a save)",
+      "use": "Use against the targeted character (they make a save); without a target, roll the damage",
       "save": "Character's save",
-      "advantagesTooltip": "Double disadvantage - Disadvantage - Normal - Advantage - Double advantage",
       "advantage": {
         "++": "Double Advantage",
         "+": "Advantage",
@@ -419,11 +554,44 @@
       "send": "Ask for the save",
       "saveToMake": "{save} save to avoid the attack",
       "defend": "Defend",
-      "noTarget": "Target the attacked character.",
       "noToken": "{name} has no token on the scene.",
+      "attackReceived": "Incoming attack",
+      "attackOf": "Attack · {name}",
+      "strikeBackOf": "Attack missed, strike back of",
+      "targetedCharacter": "Targeted character",
+      "victimSaves": "Makes a save to avoid the attack",
+      "victimHurt": "Takes the damage of the chosen attack",
+      "failureDamage": "If the save fails, the attack deals its damage.",
+      "failureHitDice": "If the save fails, the character rolls their Hit Dice.",
+      "advantagesHint": "The character's own disadvantages (wound, heavy armor) are added to this choice.",
+      "useAttack": "Use {attack}",
       "attackNotFound": "The opponent or its attack cannot be found."
     },
+    "ArchetypeAbilities": {
+      "primary": "Primary ability",
+      "secondary": "Secondary abilities",
+      "rule": "The character receives the primary ability. Choose one secondary ability for a campaign, two for a one-shot.",
+      "dropHere": "Drop an ability here",
+      "remove": "Remove",
+      "owned": "already owned",
+      "skip": "Add nothing",
+      "add": "Add the abilities",
+      "missing": "Ability not found or not accessible",
+      "unavailable": "Some abilities of the archetype “{name}” are not found or not accessible.",
+      "embedded": "“{name}” belongs to an actor: drop an ability of the world or of a compendium."
+    },
+    "ExhaustedSpell": {
+      "title": "Exhausted spell",
+      "cast": "Exhausted spell: cast it anyway",
+      "confirm": "Cast \"{spell}\" although its Sanity is exhausted?",
+      "rule": "For extreme circumstances only, when the character's survival is at stake: they immediately suffer a random Temporary Insanity.",
+      "kind": "Spell cast despite exhaustion",
+      "text": "{actor} pushes their mind beyond its limits and immediately suffers a Temporary Insanity.",
+      "draw": "Draw the Temporary Insanity",
+      "noTable": "The Temporary Insanity table was not found in the system compendiums."
+    },
     "Card": {
+      "privateTo": "Private, to {names}",
       "attack": "Attack",
       "attackNone": "No attack",
       "attackArmed": "Armed",
@@ -441,14 +609,25 @@
       "hiddenMalus": "Opponent's malus (hidden)",
       "hiddenMalusHint": "GM only: the Opponent's malus is deducted from the threshold without being shown to the players (\"Display Opponent malus\" setting).",
       "awaitingPlayer": "Hit! Waiting for {name}'s damage",
-      "awaitingGm": "{name} strikes back: waiting for the GM",
+      "awaitingGm": "Answer of {name}: waiting for the GM",
       "rollDamage": "Roll damage",
       "chooseAttack": "Choose the attack",
+      "otherAction": "Other action",
+      "otherActionHint": "Move, spell… The opponent's attack is used, without damage.",
+      "otherActionDone": "{name} does something else: move, spell…",
+      "noRiposte": "No riposte",
+      "noRiposteHint": "The opponent waits: its attack is given back in the combat tracker.",
+      "noRiposteDone": "{name} does not strike back",
+      "jammed": "The weapon jams",
+      "criticalDamage": "Critical: damage doubled, before the armor",
+      "doubledDamage": "Damage doubled, before the armor",
+      "criticalDoubledDamage": "Critical and doubled damage: damage multiplied by four, before the armor",
       "noDamage": "No damage to roll.",
       "fixedDamage": "Fixed damage",
       "damageDice": "Damage dice",
       "realDamage": "Real damage (armor deducted)",
       "takesDamage": "{name} takes the damage",
+      "armorAbsorbs": "{name}'s armor absorbs all the damage",
       "applyDamage": "Apply {value} damage to {name}",
       "applied": "Damage applied",
       "appliedHp": "(HP {before} → {after})",
@@ -472,17 +651,32 @@
       "sanity": "Sanity Roll",
       "roll": "Roll",
       "adversite": "Opponent",
-      "malus": "Malus",
+      "value": "Value",
+      "showDamage": "Show the damage",
+      "die": "Die",
+      "visibiliteCourt": "Visibility",
+      "hintNormal": "Rolls {dice}.",
+      "hintLowest": "Rolls {dice} and keeps the lowest.",
+      "hintHighest": "Rolls {dice} and keeps the highest.",
+      "hintThreshold": "Success on {threshold} or less.",
+      "hintLower": "On a 1 or 2, the die drops to {dice}.",
+      "hintExhausted": "On a 1 or 2, the die is exhausted.",
+      "disadvantageReason": "{label}: {reason}",
+      "reasonHeavyArmor": "Heavy armor (Strength below 15)",
+      "reasonGM": "asked by the GM",
       "avantagesDesavantages": "Advantages and disadvantages",
       "normal": "Normal",
       "avantage": "With advantage",
       "desavantage": "With disadvantage",
       "doubleAvantage": "With double advantage",
       "doubleDesavantage": "With double disadvantage",
-      "visibilite": "Roll visibility",
       "success": "Success",
       "failure": "Failure",
+      "criticalSuccess": "Critical success",
+      "criticalFailure": "Critical failure",
       "resourceLost": "Resource lost",
+      "sanityLost": "Sanity lost",
+      "armorLost": "Armor points lost",
       "displayArmor": "{targetName} has an armor of {targetArmor}. Real damages : {realDamage}"
     },
     "Character": {
@@ -521,41 +715,15 @@
     "Warning": {
       "noResource": "You have no more resource {ressource}"
     },
-    "StandardAbilities": {
-      "SWILEA": {
-        "label": "Agile"
-      },
-      "STA": {
-        "label": "Stagecraft"
-      },
-      "ANIHAN": {
-        "label": "Animal Handler"
-      },
-      "IND": {
-        "label": "Indomitable"
-      },
-      "MEC": {
-        "label": "Mechanic"
-      },
-      "IROMIN": {
-        "label": "Iron Mind"
-      },
-      "RIP": {
-        "label": "Ripped"
-      },
-      "LEG": {
-        "label": "Legerdemain"
-      },
-      "SELPRE": {
-        "label": "Self-Preservation"
-      },
-      "HAR": {
-        "label": "Hardy"
-      }
+    "CompactSheet": {
+      "EmptyEquipment": "Empty pockets, for now.",
+      "EmptyAbilities": "No ability or magic.",
+      "EmptyConditions": "Sound of body and mind… for now.",
+      "Rolls": "Saves, resources and damage",
+      "Abilities": "Abilities and magic"
     },
     "Manager": {
       "Title": "Players status",
-      "Adrenaline": "Adrenaline",
       "Player": "Player",
       "Character": "Character",
       "LetsRoll": "Let's roll",
@@ -571,7 +739,19 @@
       "sanity": "Sanity",
       "hitPoints": "Hit Points",
       "hitDice": "Hit Dice",
-      "wealthDice": "Wealth"
+      "wealthDice": "Wealth",
+      "NoCharacter": "No linked character",
+      "OpenSheet": "Double click: open the sheet",
+      "ToCompact": "Compact display",
+      "ToNormal": "Normal display",
+      "ToggleFortune": "Click: give the token to the GM, or back to the player",
+      "Details": "Equipment, abilities, magic and conditions",
+      "Weapons": "Weapons",
+      "Objects": "Objects",
+      "RemoveCondition": "Remove the condition",
+      "RemoveConditionConfirm": "Remove the condition “{name}”?",
+      "ItemAdded": "“{name}” added to {actor}",
+      "Keybinding": "Show or hide the players status"
     },
     "Sidebar": {
       "title": "Cthulhu Hack",
@@ -584,7 +764,19 @@
       "gmManager": "Players Manager",
       "gmManagerTooltip": "Open players manager",
       "search": "Search",
-      "searchTooltip": "Open search window"
+      "searchTooltip": "Open search window",
+      "releaseNotesTooltip": "Open the news of the versions of the system"
+    },
+    "News": {
+      "Alias": "News from Les XII Singes"
+    },
+    "ReleaseNotes": {
+      "Title": "Release Notes",
+      "Heading": "What's new?",
+      "Version": "Version {version}",
+      "Empty": "No release notes available.",
+      "Hide": "Do not show the notes of these versions again",
+      "HideHint": "The window will open again after the next update of the system, with its news only."
     },
     "Combat": {
       "Drag": "Drag to reorder",
@@ -602,12 +794,12 @@
   },
 
   "SETTINGS": {
-    "FortuneAvailableName": "Fortune Option",
-    "FortuneAvailableHint": "Allow Fortune option (V1)",
+    "FortuneAvailableName": "Shared Fortune pool (first edition)",
+    "FortuneAvailableHint": "First edition setting, kept hidden for existing worlds",
     "FortuneValueName": "Fortune available",
     "FortuneValueHint": "Fortune value available to players",
-    "AdrenalineName": "Adrenaline Option",
-    "AdrenalineHint": "Allow Adrenaline option (V1) or Fortune option (V2)",
+    "AdrenalineName": "Fortune Option",
+    "AdrenalineHint": "Adds the two Fortune tokens of each character",
     "WealthName": "Wealth",
     "WealthHint": "Choose how the wealth resource is managed",
     "WealthNone": "No wealth management",
@@ -621,9 +813,9 @@
     "HealthDisplayHd": "Display hit dice",
     "HealthDisplayBoth": "Display hit points and hit dice",
     "MiscellaneousResourceName": "Miscellaneous Resource",
-    "MiscellaneousResourceHint": "Allow to have a additional resource",
+    "MiscellaneousResourceHint": "Name of an additional resource, e.g. Respect or Relationships. Leave empty not to use it.",
     "RevisedName": "Cthulhu Hack Reissue",
-    "RevisedHint": "Activate Cthulhu Hack reissue rules",
+    "RevisedHint": "Setting kept hidden for existing worlds: the reissue rules always apply",
     "displayOpponentMalus": "Display Opponent malus",
     "displayOpponentMalusHint": "Show the targeted Opponent's malus to the players. When off, the malus still applies, but only the GM sees it.",
     "simultaneousDamage": "Simultaneous damage",
@@ -655,6 +847,9 @@
     "MultipleTokensSelected": "You have selected several tokens.",
     "NoTokenSelected": "No token is selected or the player has no character.",
     "ObjectNotInInventory": "The item {itemName} is not in the inventory of {actorName}.",
+    "UnknownObjectNotInInventory": "The item of this macro is not in the inventory of {actorName}.",
+    "ItemWithoutActor": "“{itemName}” does not belong to any character: drop it from the sheet of its owner.",
+    "DamageAtZero": "{damageName}: no damage to roll, the value is 0.",
     "ObjectWithoutResource": "The item {itemName} is an object without resources.",
     "ObjectEmptyResource": "The item {itemName} has no more resources.",
     "AttackNotFound": "{opponentName} has not the attack {itemName}.",
@@ -677,18 +872,18 @@
   "SEARCHTOOL": {
     "WindowTitle": "Search Tool",
     "ButtonSearch": "Search",
-    "ButtonCancel": "Cancel",
     "DialogTitle": "Search for Text in Journals, Characters, Items...",
     "DialogInput": "Text to search :",
     "ChatIntro": "Search result",
     "ChatText": "Searched text: ",
+    "OwnedItems": "Items of characters and opponents",
     "NoResults": "No result",
     "TooManyResults": "More than 20 results, refine your search.",
     "HighlightButton": "Highlight on/off",
     "HighlightTooltip": "Toggle highlighting of pattern in documents",
-    "HighlightedButton": "Highlight Off",
+    "HighlightedButton": "Stop highlighting",
     "HighlightedTooltip": "Toggle off highlighting of pattern in documents",
-    "UnhighlightedButton": "Highlight On",
+    "UnhighlightedButton": "Highlight the text",
     "UnhighlightedTooltip": "Toggle on highlighting of pattern in documents"
   }
 }

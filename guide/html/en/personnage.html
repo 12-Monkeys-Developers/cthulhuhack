@@ -5,59 +5,125 @@
   <h3>Locking the sheet</h3>
   <p>
     Every sheet opens <strong>locked</strong>: you can play (roll dice, use abilities) without changing a value by mistake. The switch at the top left of the title bar
-    <strong>unlocks</strong> it. The sheet then widens and lets you:
+    <strong>unlocks</strong> it. The sheet then lets you:
   </p>
   <ul>
     <li>enter the name, occupation, skills, archetype and a short description;</li>
-    <li>edit the saves, the resources (value and maximum), the hit points and the damage dice;</li>
+    <li>edit the saves, the resources (value and maximum), the maximum hit points and the damage dice;</li>
+    <li>choose the <strong>Primary Save</strong>, by clicking the star of a save;</li>
     <li>create items, weapons, abilities and spells with the <strong>+</strong> buttons;</li>
-    <li>drop elements from the sidebar or a compendium: <strong>a locked sheet refuses drops</strong>.</li>
+    <li>drop elements from the sidebar or a compendium: <strong>a locked sheet refuses drops</strong> and says so in a message. The GM can still drop equipment, abilities, magic and conditions on it.</li>
   </ul>
+  <p>
+    Some values change without unlocking the sheet: the hit points, the dice (see below), the <strong>Description</strong> and the <strong>Notes</strong> (hover over the text to show the edit button).
+  </p>
   <div class="guide-image"><img src="@@img:fiche-personnage-edition@@" alt="Unlocked sheet" /></div>
   <p>
-    Click the portrait to change it when the sheet is unlocked (right-click to go back to the default image). On a locked sheet, hover over it to show it to the players.
+    Click the portrait to change it when the sheet is unlocked (right-click to go back to the default image). On a locked sheet, hover over it and click the icon to show it to the players.
     Right-clicking the character's name searches the world for that name.
   </p>
 
-  <h3>The header: resources, health and damage</h3>
+  <h3>The header</h3>
+  <p>It stays visible on every page of the sheet:</p>
   <ul>
     <li>
-      <strong>Flashlights</strong>, <strong>Smokes</strong>, <strong>Sanity</strong>, plus <strong>Wealth</strong> and the <strong>miscellaneous resource</strong> depending on
-      the settings: click the name to roll the die. On a failure the die automatically goes down one step. A die below its maximum is highlighted.
+      the character's identity, their <strong>Hit Points</strong> (<strong>−</strong> and <strong>+</strong> buttons, or direct input) and their <strong>Armor</strong>, unless health
+      is tracked with Hit Dice only;
     </li>
-    <li><strong>Hit Points</strong> and <strong>Hit Dice</strong>, depending on the "Health Display Option" setting.</li>
-    <li><strong>Armed damage</strong> and <strong>Unarmed damage</strong>: click to roll damage. If an Opponent is targeted, its armour is deducted on the card.</li>
+    <li>the <strong>Fortune</strong> tokens, when the option is on (see @@page:options@@);</li>
+    <li>the <strong>Conditions</strong> the character suffers (see below);</li>
+    <li>
+      the six <strong>Saves</strong>, physical on the left and mental on the right: click a name to roll it (see @@page:jets@@). A star marks the <strong>Primary Save</strong>: it gives an advantage on the experience roll between
+      two scenarios, not on saves in play;
+    </li>
+    <li>
+      the <strong>Resources</strong>: <strong>Flashlights</strong>, <strong>Smokes</strong>, <strong>Sanity</strong>, plus <strong>Wealth</strong> and the
+      <strong>miscellaneous resource</strong> depending on the settings. Click a die to roll it; on a failure it automatically goes down one step. A resource below its maximum is
+      highlighted, with its maximum;
+    </li>
+    <li>
+      <strong>Combat</strong>: the <strong>Hit Dice</strong>, depending on the "Health Display Option" setting, and the <strong>armed</strong> and <strong>unarmed</strong> damage. Click
+      to roll damage; if an Opponent is targeted, its armor is deducted on the card.
+    </li>
   </ul>
+  <div class="guide-astuce">
+    <p>
+      <strong>Right-clicking a die</strong> (resource, Hit Dice, damage, material, spell) offers all its values, without unlocking the sheet. A resource cannot go beyond its maximum,
+      which only changes on an unlocked sheet.
+    </p>
+  </div>
 
-  <h3>The left column</h3>
+  <h3>The pages</h3>
+  <p>Three buttons, at the top right of the header, choose the page:</p>
   <ul>
-    <li>The six <strong>saves</strong>: click a name to roll it (see @@page:jets@@).</li>
-    <li><strong>Fortune</strong> and the <strong>Adrenaline</strong> tokens, when these options are on (see @@page:options@@).</li>
-    <li>The <strong>Conditions</strong> the character suffers (see below).</li>
-  </ul>
-
-  <h3>The tabs</h3>
-  <ul>
-    <li><strong>Description</strong>: the biography.</li>
-    <li><strong>Equipment</strong> (open by default): weapons, then items, encumbrance when the option is on, and a free text area for the rest of the gear.</li>
-    <li><strong>Abilities &amp; Magic</strong>: special abilities, then spells and rituals.</li>
+    <li>
+      <strong>Equipment, Abilities and Magic</strong> (open by default): on the left, weapons, items, encumbrance when the option is on and a free text area,
+      <strong>Other equipment</strong>; on the right, special abilities, then spells and rituals;
+    </li>
+    <li><strong>Description</strong>: the biography;</li>
     <li><strong>Notes</strong>: a free text area.</li>
   </ul>
-  <p>In the lists, clicking a line unfolds its description; drag a line onto another one to reorder the list.</p>
+  <p>
+    In the lists, clicking a line unfolds its description; drag a line onto another one to reorder the list. A text being written is not lost if the sheet changes meanwhile, for
+    example because the character takes damage.
+  </p>
+
+  <h3>The compact sheet</h3>
+  <p>
+    The <strong>Compact display</strong> button of the title bar reduces the sheet to a small window, to keep open during the game; <strong>Normal display</strong> goes back to the
+    full sheet. The choice applies to every character sheet you open afterwards, and only for you.
+  </p>
+  <div class="guide-row">
+    <div class="guide-image guide-image-card"><img src="@@img:fiche-compacte@@" alt="Compact character sheet" /></div>
+    <div>
+      <ul>
+        <li>The header keeps the portrait, the occupation and the skills (in full in a tooltip), the hit points (a bar, between the − and + buttons), the Armor and the Fortune tokens.</li>
+        <li>
+          Four buttons choose the page: saves, resources and damage; equipment; abilities and magic; conditions (with their number, highlighted when one of them gives a disadvantage).
+        </li>
+        <li>Each condition shows on its line its type, the date it was added, its duration and the disadvantage it gives.</li>
+        <li>Rolls, right clicks and macros work as on the normal sheet. With encumbrance, an icon changes the status of each item (equipped, unequipped, home).</li>
+        <li>The compact sheet is made for playing: unlocking it shows the normal sheet.</li>
+      </ul>
+    </div>
+  </div>
+  <p>
+    For the character assigned to the player, the compact sheet finds its place on the screen again, stays open when pressing Escape and reopens when Foundry starts. The
+    <strong>C</strong> key opens or closes it.
+  </p>
 
   <h3>Weapons and items</h3>
   <p>
-    Each weapon or item can have a <strong>material die</strong>, which goes down one step when the material check fails. For a weapon, click the material die to roll
-    this check; for an item, click the small d20 icon. Weapons also show their <strong>range</strong>.
+    Each weapon or item can have a <strong>material die</strong>, which goes down one step when the material check fails: click this die to
+    roll it. An exhausted die stays visible, greyed out. Weapons also show their <strong>range</strong>. On an unlocked sheet, choose the <strong>type</strong>: Tool, Protection, Clothing or Accessory for an item; ranged, melee, ranged and melee, miscellaneous weapon or Explosives for a weapon, with the <strong>Also a tool</strong> checkbox for a weapon such as a machete (shown as "Melee weapon / Tool"). A Protection has <strong>Armor Points</strong> and can be a <strong>heavy armor</strong>.
+    A weapon or an item can <strong>give an advantage</strong> (checkbox, description and rolls concerned, sheet unlocked): it is then offered as a modifier for these rolls, if equipped when encumbrance is enabled. The <strong>Ranged attack</strong> choice keeps it for the attacks made with a weapon that has a range.
   </p>
   <p>
-    To attack with a weapon, click the small d20 icon of its line: it is a Strength attack roll for a weapon without range, Dexterity otherwise, as with the weapon macro
-    (see @@page:outils@@). Target the Opponent first: its malus applies and the combat card handles the damage (see @@page:jets@@).
+    The character's <strong>Armor</strong> is shown next to their hit points: it is the best Protection they wear (armors do not add up, and only equipped Protections count), plus a <strong>temporary bonus</strong> entered on the unlocked sheet (Like a Rock, Better Alone, spells). The tooltip gives the detail. When an Opponent wounds the character, the Armor is deducted from the damage on the card. A failed material roll on a Protection, for instance at the end of a fight, also removes 1 Armor Point. A heavy armor worn with less than 15 in Strength gives a disadvantage to Dexterity saves, ranged attacks included; a weight icon next to the Armor shows it.
   </p>
+  <p>
+    To <strong>equip or unequip</strong> a Protection, click the icon of its line, or right-click it. Unequipped, it gives no Armor Points, no disadvantage and no advantage. With encumbrance, this icon is
+    shown for every weapon and item.
+  </p>
+  <p>
+    To attack with a weapon, click the d20 icon of its line, in the <strong>Attack</strong> column: it is a Strength attack roll for a weapon without range, Dexterity otherwise, as with the weapon macro
+    (see @@page:outils@@). Target the Opponent first: its malus applies and the combat card handles the damage (see @@page:jets@@). Without a target, the damage is also rolled on the card after a success, but without armor, riposte or button to apply it.
+  </p>
+  <p>The unlocked sheet of a weapon sets up its attack:</p>
+  <ul>
+    <li>
+      <strong>Damage</strong>: the character's armed die, or their unarmed die (for a “Bare hands” item), possibly raised by a few <strong>levels</strong>, or a die of the weapon's own (<strong>No damage</strong> included), plus a <strong>bonus</strong>.
+      <strong>Maximum damage</strong> takes the highest value of the die, without rolling it;
+    </li>
+    <li><strong>To hit</strong>: a bonus or a penalty to the threshold of the attack;</li>
+    <li><strong>Armor of the target</strong>: normal, doubled or ignored;</li>
+    <li><strong>No attack roll</strong>: for a weapon which is not used against a target. Its d20 icon disappears;</li>
+    <li><strong>Jams on 20</strong>: a 20 on the d20 of the attack lowers the weapon's material die by one step.</li>
+  </ul>
+  <p>These settings, and the advantage given by a piece of equipment, are shown when its line is unfolded on the character sheet.</p>
   <div class="guide-astuce">
     <p>
-      On an unlocked sheet, the <strong>+</strong> button of the Equipment tab creates a <strong>weapon</strong>; with <strong>Shift + click</strong> it creates an
-      <strong>item</strong>. The new element's sheet opens locked: flip its switch to fill it in.
+      On an unlocked sheet, the <strong>+ Weapon</strong> and <strong>+ Item</strong> buttons create a new element. The new element's sheet opens locked: flip its switch to fill it in.
     </p>
   </div>
 
@@ -67,9 +133,10 @@
     <div>
       <p>Right-clicking a weapon, item, ability, spell or condition opens a menu:</p>
       <ul>
-        <li><strong>Send to chat for all</strong>: posts the description in the chat (when the element has one);</li>
-        <li><strong>Send to chat for GM</strong>: offered to players, to pass you a description privately;</li>
-        <li><strong>Edit</strong>: opens the element's sheet;</li>
+        <li><strong>Send to chat</strong>: posts the description for the whole table (when the element has one);</li>
+        <li><strong>Send to the GM only</strong>: offered to players, to pass you a description privately;</li>
+        <li><strong>Equip</strong> or <strong>Unequip</strong>: for a Protection, and for all the equipment with encumbrance;</li>
+        <li><strong>Edit</strong>: opens the element's sheet (only the GM can change a condition);</li>
         <li><strong>Delete</strong>: removes the element from the character.</li>
       </ul>
     </div>
@@ -78,46 +145,63 @@
   <h3>Special abilities</h3>
   <p>
     An ability can have a limited number of <strong>uses</strong> with a period: permanent, per scenario, per session, per day, per night, per hour, per scene, per fight or per
-    moment. The list shows the remaining uses and the date of the last use. The right-click menu also offers:
+    moment. The list shows the date of the last use and the remaining uses: <strong>clicking this number spends one</strong> and records the date. The right-click
+    menu also offers:
   </p>
   <ul>
-    <li><strong>Use</strong>: removes one use and records the date;</li>
-    <li><strong>Increase</strong>: gives one use back;</li>
-    <li><strong>Reset</strong>: appears as soon as a use has been spent, and restores all uses.</li>
+    <li><strong>Spend one use</strong>;</li>
+    <li><strong>Recover one use</strong>, if the ability has several;</li>
+    <li><strong>Recover all uses</strong>, as soon as a use has been spent.</li>
   </ul>
-  <div class="guide-image"><img src="@@img:fiche-personnage-capacites@@" alt="Abilities and Magic tab" /></div>
+  <div class="guide-image"><img src="@@img:fiche-personnage-capacites@@" alt="The character's abilities and magic" /></div>
   <p>
-    The <strong>standard abilities</strong> of the compendium are recognised by the system: once dropped on the sheet, they are offered automatically as an advantage in the roll
-    dialog when they apply. An ability that is not "Multiple" cannot be added twice.
+    For an ability to <strong>give an advantage</strong>, tick <em>Advantage given</em> on its unlocked sheet, describe the advantage and choose the <strong>rolls concerned</strong>,
+    saves or resources: it will be offered in the dialog of these rolls. The abilities of the compendium are already set, and each one can be changed. An ability that is not
+    "Multiple" cannot be added twice under the same name.
   </p>
-  <p>
-    For a <strong>personal ability</strong>, tick <em>Custom</em>: its key is then computed from its name. For an ability to give an advantage, tick <em>Advantage given</em>
-    and describe the advantage: it will be offered in the roll dialog, for every save.
-  </p>
-  <div class="guide-astuce">
-    <p>Drop standard abilities from the compendium rather than recreating them with the + button: only dropped abilities are recognised by the roll dialog.</p>
-  </div>
+  <p>Two abilities of the English compendium are applied by the rolls themselves:</p>
+  <ul>
+    <li><strong>Improved Scrounger</strong>: an advantage on the material rolls of a weapon;</li>
+    <li><strong>Withering Words</strong>: a Charisma save against a targeted Opponent can be declared as an attack, with the armed damage.</li>
+  </ul>
 
   <h3>Spells and rituals</h3>
-  <p>Each spell shows its type (spell or ritual), its sanity die and its incantation. The die icon rolls a sanity check; on a failure the spell's die goes down one step.</p>
+  <p>
+    Each spell shows its type (spell or ritual), its sanity die and its incantation. Click the die to roll a sanity check; on a failure the spell's die goes down one step.
+    When the spell is exhausted, the character also loses one step of <strong>Sanity</strong>, if they have any left; the roll card says so.
+  </p>
+  <p>
+    An <strong>exhausted</strong> spell can still be cast, when the character's survival is at stake: click its die and confirm. There is no roll, but the character immediately suffers a Temporary Insanity.
+    A private message tells you so: its <strong>Draw the Temporary Insanity</strong> button picks one at random and adds it to the character's conditions.
+  </p>
 
   <h3>Creating a character: archetypes and example characters</h3>
-  <p>The <strong>Example characters</strong> compendium holds a ready-to-play investigator per archetype: drag one into the actors tab to import it.</p>
+  <p>The <strong>Example characters</strong> compendium holds seven ready-to-play investigators: drag one into the actors tab to import it.</p>
   <p>
     To start from a blank sheet, unlock it and drop an <strong>archetype</strong> on it. It fills in the archetype name, Flashlights, Smokes and Sanity (value and maximum), the
-    Hit Dice, Wealth and the armed and unarmed damage dice. Hit points, saves and abilities are left for you to enter.
+    Hit Dice, Wealth and the armed and unarmed damage dice, and chooses the Primary Save. If the archetype has abilities, a window then offers to add them: the primary ability, and the secondary ones to choose (one for a campaign, two for a one-shot). Hit points
+    and saves are left for you to enter.
+  </p>
+  <p>
+    To prepare an archetype, unlock its sheet and drop its abilities on the <strong>Primary ability</strong> and <strong>Secondary abilities</strong> lines. Clicking an ability opens its sheet. The
+    archetypes of the English compendium have no abilities set.
   </p>
 
   <h3>Conditions: Out of Action, Temporary Insanity and Shock</h3>
   <p>
-    When a character suffers a consequence, unlock their sheet and drop the condition from the <strong>Out of action</strong>, <strong>Temporary insanity</strong> or
-    <strong>Shock</strong> compendium. It appears under "Conditions" in the left column (hover over it to read its description) and an icon is shown on the token. Dropping a
-    condition the character already has does nothing.
+    When a character suffers a consequence, drop on their sheet (unlocked, except for the GM) the condition from the <strong>Out of action</strong>, <strong>Temporary insanity</strong> or
+    <strong>Shock</strong> compendium. It appears in the sheet's header (hover over it to read its description), with the date and time it was added, and an icon is shown on the token. A character cannot have the
+    same condition twice. You can also drop the condition on the character's line in the players manager (see @@page:outils@@), without opening their sheet.
   </p>
   <p>Some conditions are applied automatically:</p>
   <ul>
-    <li><strong>Mild Concussion</strong>, <strong>Staggered</strong> and <strong>Winded</strong>: a disadvantage on save rolls;</li>
+    <li><strong>Mild Concussion</strong>, <strong>Staggered</strong> and <strong>Winded</strong>: a disadvantage on saves, resource rolls (including the Hit Die) and spell sanity rolls;</li>
     <li><strong>Cracked Bones</strong>: −4 to the Strength, Dexterity and Constitution saves.</li>
   </ul>
-  <p>The others are reminders: apply their effects at the table. To remove a condition, right-click it and choose <strong>Delete</strong>.</p>
+  <p>
+    Only the GM can change a condition. Its unlocked sheet has settings for more automatic effects, left empty in the English compendiums: a <strong>duration</strong> die, rolled in the chat when the condition is
+    added and whose result stays on the sheet (the system does not count it down), saves with a <strong>disadvantage</strong>, a <strong>reminder</strong> shown in the save dialog, and an advantage. The
+    <strong>key</strong> links a condition to its automatic effects and to the icon of its token: do not change it on the ones of the compendiums.
+  </p>
+  <p>The other conditions are reminders: apply their effects at the table. To remove a condition, right-click it and choose <strong>Delete</strong>.</p>
 </div>

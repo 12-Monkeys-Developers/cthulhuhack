@@ -7,9 +7,6 @@ export default class CtHackArmeSheet extends CtHackItemSheet {
     window: {
       contentClasses: ["weapon-content"],
     },
-    position: {
-      height: 500,
-    },
   }
 
   /** @override */
@@ -25,7 +22,6 @@ export default class CtHackArmeSheet extends CtHackItemSheet {
     context.rangeValues = SYSTEM.RANGE
     context.useSize = game.settings.get("cthack", "useSize")
     context.hasSizeUnequipped = this.document.system.hasSizeUnequipped()
-    context.hasDefaultImage = this.document.system.hasDefaultImage()
     return context
   }
 }

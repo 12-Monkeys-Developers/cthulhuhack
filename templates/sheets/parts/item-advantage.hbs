@@ -1,0 +1,27 @@
+{{!-- Lignes Avantage des objets, des armes et des capacités : case, texte et jets concernés en édition ; texte et jets concernés en jeu --}}
+{{#if unlocked}}
+  <div class="sheet-row">
+    <span class="sheet-label">{{localize "CTHACK.Advantage"}}</span>
+    <div class="sheet-value">
+      {{formInput systemFields.advantageGiven value=system.advantage.given name="system.advantageGiven" aria=(object label=systemFields.advantageGiven.label)}}
+      {{formInput systemFields.advantageText value=system.advantage.text name="system.advantageText" disabled=(not system.advantage.given) placeholder=(localize "CTHACK.AdvantagePlaceholder") classes="sheet-field sheet-field-grow" aria=(object label=systemFields.advantageText.label)}}
+    </div>
+  </div>
+  {{#if system.advantage.given}}
+    <div class="sheet-row">
+      <span class="sheet-label">{{systemFields.advantageRolls.label}}</span>
+      <div class="sheet-value">
+        {{formInput systemFields.advantageRolls value=system.advantage.rolls name="system.advantageRolls" type="checkboxes" options=advantageRollOptions classes="sheet-rolls" aria=(object label=systemFields.advantageRolls.label)}}
+      </div>
+    </div>
+  {{/if}}
+{{else if system.hasAdvantage}}
+  <div class="sheet-row">
+    <span class="sheet-label">{{localize "CTHACK.Advantage"}}</span>
+    <div class="sheet-value">{{system.advantage.text}}</div>
+  </div>
+  <div class="sheet-row">
+    <span class="sheet-label">{{systemFields.advantageRolls.label}}</span>
+    <div class="sheet-value">{{system.advantageRollsLabel}}</div>
+  </div>
+{{/if}}

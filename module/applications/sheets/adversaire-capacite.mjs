@@ -4,9 +4,6 @@ export default class CtHackAdversaireCapaciteSheet extends CtHackItemSheet {
   /** @override */
   static DEFAULT_OPTIONS = {
     classes: ["opponent-ability"],
-    position: {
-      width: 520,
-    },
     window: {
       contentClasses: ["opponent-ability-content"],
     },
@@ -23,7 +20,7 @@ export default class CtHackAdversaireCapaciteSheet extends CtHackItemSheet {
   async _prepareContext() {
     const context = await super._prepareContext()
     context.usage = SYSTEM.ABILITY_USAGE
-    context.hasDefaultImage = this.document.system.hasDefaultImage()
+    context.usePips = this._prepareUsePips()
     return context
   }
 }

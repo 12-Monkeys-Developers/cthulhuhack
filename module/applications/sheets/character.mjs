@@ -1,24 +1,10 @@
 import CtHackActorSheet from "./actor.mjs"
-import { formatDate } from "../../utils.mjs"
+import { offerArchetypeAbilities } from "../archetype-abilities.mjs"
+import { changeItemSize, getSizeDisplay, removeCondition } from "../item-actions.mjs"
 
 const { ux } = foundry.applications
 
 export default class CtHackCharacterSheet extends CtHackActorSheet {
-  constructor(options) {
-    super(options)
-    Hooks.on("updateSetting", async (document, change, options, userId) => {
-      if (document.key === "cthack.FortuneValue") {
-        this.render()
-      }
-    })
-  }
-
-  /** Width of the sheet in play mode. */
-  static PLAY_WIDTH = 1100
-
-  /** Width of the sheet in edit mode. */
-  static EDIT_WIDTH = 1300
-
   /** @override */
   static DEFAULT_OPTIONS = {
     classes: ["character"],
@@ -27,7 +13,7 @@ export default class CtHackCharacterSheet extends CtHackActorSheet {
     },
     position: {
       width: 1100,
-      height: 860,
+      height: 745,
     },
     actions: {
       createItem: CtHackCharacterSheet.#onCreateItem,
@@ -38,50 +24,211 @@ export default class CtHackCharacterSheet extends CtHackActorSheet {
       rollWeapon: CtHackCharacterSheet.#onWeaponRoll,
       rollSanity: CtHackCharacterSheet.#onSanityRoll,
       toggleAdrenaline: CtHackCharacterSheet.#onToggleAdrenaline,
+      togglePrimarySave: CtHackCharacterSheet.#onTogglePrimarySave,
+      toggleCompact: CtHackCharacterSheet.#onToggleCompact,
+      changeSize: CtHackCharacterSheet.#onChangeSize,
+      removeCondition: CtHackCharacterSheet.#onRemoveCondition,
     },
   }
 
   /** @override */
   static PARTS = {
-    sidebar: {
-      template: "systems/cthack/templates/sheets/parts/character-sidebar.hbs",
-    },
     header: {
       template: "systems/cthack/templates/sheets/parts/character-header.hbs",
     },
-    tabs: {
-      template: "templates/generic/tab-navigation.hbs",
+    equipment: {
+      template: "systems/cthack/templates/sheets/parts/character-main.hbs",
+      scrollable: [".column-equipment", ".column-abilities"],
     },
     description: {
       template: "systems/cthack/templates/sheets/parts/character-description.hbs",
     },
-    equipment: {
-      template: "systems/cthack/templates/sheets/parts/character-equipment.hbs",
-    },
-    abilities: {
-      template: "systems/cthack/templates/sheets/parts/character-abilities.hbs",
-    },
     notes: {
       template: "systems/cthack/templates/sheets/parts/character-notes.hbs",
     },
+    compact: {
+      template: "systems/cthack/templates/sheets/parts/character-compact.hbs",
+      scrollable: [".compact-pages"],
+    },
   }
 
-  /** @override */
+  /**
+   * Pages of the sheet: the navigation is drawn by the buttons of the header, not by a tab bar.
+   * @override
+   */
   static TABS = {
     primary: {
       tabs: [
-        { id: "description", icon: "", label: "CTHACK.Description" },
-        { id: "equipment", icon: "", label: "CTHACK.Items" },
-        { id: "abilities", icon: "", label: "CTHACK.AbilitiesAndMagic" },
-        { id: "notes", icon: "", label: "CTHACK.Notes" },
+        { id: "equipment", icon: "fa-solid fa-suitcase", label: "CTHACK.EquipmentAndAbilities" },
+        { id: "description", icon: "fa-solid fa-user", label: "CTHACK.Description" },
+        { id: "notes", icon: "fa-solid fa-book-open", label: "CTHACK.Notes" },
       ],
       initial: "equipment",
     },
+    compact: {
+      tabs: [
+        { id: "rolls", icon: "fa-solid fa-dice-d20", label: "CTHACK.CompactSheet.Rolls" },
+        { id: "equipment", icon: "fa-solid fa-suitcase", label: "CTHACK.Items" },
+        { id: "abilities", icon: "fa-solid fa-star", label: "CTHACK.CompactSheet.Abilities" },
+        { id: "conditions", icon: "fa-solid fa-heart-crack", label: "CTHACK.Conditions" },
+      ],
+      initial: "rolls",
+    },
   }
+
+  // #region Compact display
+
+  /**
+   * Display chosen by the user, kept while the sheet is in edit mode.
+   * @type {boolean}
+   */
+  #compactChosen = false
+
+  /**
+   * Display of the last render.
+   * @type {boolean}
+   */
+  #compactShown = false
+
+  /**
+   * Size and place of the normal display, to find them again after the compact one.
+   * @type {Partial<ApplicationPosition>}
+   */
+  #normalPosition = {}
+
+  /**
+   * Is the sheet displayed in its compact version? The compact version only exists in play mode: the sheet is edited in its normal one.
+   * @returns {boolean}
+   */
+  get isCompact() {
+    return this.#compactChosen && this.isPlayMode
+  }
+
+  /**
+   * Can the dice be rolled from the compact display?
+   * @returns {boolean}
+   */
+  get canRoll() {
+    return true
+  }
+
+  /**
+   * Is it the sheet of the character linked to the user? In compact display it stays open when pressing Escape, finds its place again and
+   * opens with Foundry.
+   * @returns {boolean}
+   */
+  get isOwnCharacter() {
+    return this.document === game.user.character
+  }
+
+  /**
+   * Open the sheet when Foundry starts, if the user had left its compact version open.
+   */
+  async reopenCompact() {
+    if (game.settings.get("cthack", "characterSheetCompact") && game.settings.get("cthack", "compactSheet").isOpen) await this.render({ force: true })
+  }
+
+  /** @param {{left?: number, top?: number, isOpen?: boolean}} changes */
+  async #saveCompactState(changes) {
+    const state = game.settings.get("cthack", "compactSheet")
+    if (!foundry.utils.isEmpty(foundry.utils.diffObject(state, changes))) await game.settings.set("cthack", "compactSheet", { ...state, ...changes })
+  }
+
+  #savePlace = foundry.utils.debounce(() => {
+    if (!this.rendered || !this.isCompact || !this.isOwnCharacter) return
+    const { left, top } = this.position
+    this.#saveCompactState({ left, top })
+  }, 500)
+
+  /** @override */
+  _configureRenderParts(options) {
+    const { compact, ...normal } = super._configureRenderParts(options)
+    return this.isCompact ? { compact } : normal
+  }
+
+  /** @override */
+  _configureRenderOptions(options) {
+    if (options.isFirstRender) this.#compactChosen = game.settings.get("cthack", "characterSheetCompact")
+    const { isCompact } = this
+    const isChanged = isCompact !== this.#compactShown
+    if (isChanged) options.parts = undefined
+    super._configureRenderOptions(options)
+    // A part of the other display can still be asked, for example by an editor which closes
+    const parts = this._configureRenderParts(options)
+    options.parts = options.parts.filter((partId) => partId in parts)
+    if (!isChanged) return
+
+    this.#compactShown = isCompact
+    if (isCompact) {
+      const { width, height, left, top } = this.position
+      this.#normalPosition = { width, height, left, top }
+      options.position = { ...options.position, width: 340, height: "auto" }
+      if (this.isOwnCharacter) {
+        const { left, top } = game.settings.get("cthack", "compactSheet")
+        Object.assign(options.position, { left, top })
+      }
+    } else options.position = { ...options.position, ...this.#normalPosition }
+  }
+
+  /** @override */
+  _replaceHTML(result, content, options) {
+    this.element.classList.toggle("is-compact", this.isCompact)
+    // The parts of the other display
+    for (const part of content.querySelectorAll(":scope > [data-application-part]")) {
+      if ((part.dataset.applicationPart === "compact") !== this.isCompact) part.remove()
+    }
+    super._replaceHTML(result, content, options)
+  }
+
+  /** @override */
+  _getFrameButtons(options) {
+    return [...super._getFrameButtons(options), { action: "toggleCompact", ...this.#getToggle() }]
+  }
+
+  /**
+   * Icon and label of the button which changes the display.
+   * @returns {{icon: string, label: string}}
+   */
+  #getToggle() {
+    return this.isCompact ? { icon: "fa-solid fa-expand", label: "CTHACK.Manager.ToNormal" } : { icon: "fa-solid fa-compress", label: "CTHACK.Manager.ToCompact" }
+  }
+
+  /** @override */
+  async _onRender(context, options) {
+    await super._onRender(context, options)
+    const { icon, label } = this.#getToggle()
+    const button = this.element.querySelector('.window-header [data-action="toggleCompact"]')
+    if (button) {
+      button.className = `header-control ${icon} icon`
+      button.setAttribute("aria-label", game.i18n.localize(label))
+    }
+    if (this.isCompact && this.isOwnCharacter) await this.#saveCompactState({ isOpen: true })
+  }
+
+  /** @override */
+  _onPosition(position) {
+    super._onPosition(position)
+    this.#savePlace()
+  }
+
+  /** @override */
+  async close(options = {}) {
+    if (options.closeKey && this.isCompact && this.isOwnCharacter) return this
+    return super.close(options)
+  }
+
+  /** @override */
+  _onClose(options) {
+    super._onClose(options)
+    if (this.#compactChosen && this.isOwnCharacter) this.#saveCompactState({ isOpen: false })
+  }
+
+  // #endregion
 
   /** @override */
   async _prepareContext(options) {
     const context = await super._prepareContext(options)
+    context.tabs = this._prepareTabs(this.isCompact ? "compact" : "primary")
 
     // Enrich item descriptions
     context.abilities = []
@@ -89,6 +236,7 @@ export default class CtHackCharacterSheet extends CtHackActorSheet {
       item.enrichedDescription = await ux.TextEditor.implementation.enrichHTML(item.system.description, { async: true })
       context.abilities.push(item)
     }
+    context.hasUses = context.abilities.some((item) => item.system.hasUse)
 
     context.magics = []
     for (const item of this.document.itemTypes.magic.toSorted((a, b) => a.sort - b.sort)) {
@@ -101,14 +249,12 @@ export default class CtHackCharacterSheet extends CtHackActorSheet {
       item.enrichedDescription = await ux.TextEditor.implementation.enrichHTML(item.system.description, { async: true })
       context.weapons.push(item)
     }
-    context.nbWeapons = context.weapons.length
 
     context.otheritems = []
     for (const item of this.document.itemTypes.item.toSorted((a, b) => a.sort - b.sort)) {
       item.enrichedDescription = await ux.TextEditor.implementation.enrichHTML(item.system.description, { async: true })
       context.otheritems.push(item)
     }
-    context.nbOtherItems = context.otheritems.length
 
     context.conditions = []
     for (const item of this.document.itemTypes.definition.toSorted((a, b) => a.sort - b.sort)) {
@@ -135,19 +281,23 @@ export default class CtHackCharacterSheet extends CtHackActorSheet {
       context.displayHP = false
     }
 
-    // Resource flags
-    context.isWealthAsResource = game.settings.get("cthack", "Wealth") === "resource"
-    context.hasLostFlashlights = this.document.system.attributes.flashlights.value !== this.document.system.attributes.flashlights.max
-    context.hasLostSmokes = this.document.system.attributes.smokes.value !== this.document.system.attributes.smokes.max
-    context.hasLostSanity = this.document.system.attributes.sanity.value !== this.document.system.attributes.sanity.max
-    context.hasLostMiscellaneous = this.document.system.attributes.miscellaneous.value !== this.document.system.attributes.miscellaneous.max
-    context.hasLostHitDice = this.document.system.attributes.hitDice.value !== this.document.system.attributes.hitDice.max
-    context.hasLostWealthDice = this.document.system.attributes.wealthDice.value !== this.document.system.attributes.wealthDice.max
+    context.diceGroups = this._prepareDiceGroups(context)
 
     // Encumbrance
     context.isEncumbranceEnabled = game.settings.get("cthack", "useSize")
-    if (context.isEncumbranceEnabled) {
-      context.encumbrance = this.document.system.encumbrance.value
+
+    // Status button of the equipment
+    for (const item of [...context.weapons, ...context.otheritems]) Object.assign(item, getSizeDisplay(item))
+
+    if (this.isCompact) {
+      context.canRoll = this.canRoll
+      const { hp } = this.document.system
+      context.hpPercent = hp.max > 0 ? Math.clamp(Math.round((100 * hp.value) / hp.max), 0, 100) : 0
+      context.hasDisadvantage = this.document.system.hasOutOfActionDisadvantage
+      context.equipmentGroups = [
+        { label: "CTHACK.Manager.Weapons", isWeapons: true, items: context.weapons },
+        { label: "CTHACK.Manager.Objects", items: context.otheritems },
+      ].filter(({ items }) => items.length)
     }
 
     // Pre-computed saves context for formInput (Handlebars can't do dynamic schema lookups)
@@ -157,35 +307,70 @@ export default class CtHackCharacterSheet extends CtHackActorSheet {
     const savesSource = this.document._source.system.saves
     context.savesContext = Object.entries(this.document.system.saves).map(([key, save]) => ({
       key,
+      label: SYSTEM.SAVES[key].label,
       value: save.value,
       sourceValue: savesSource[key].value,
       advantage: save.advantage,
       valueField: savesSchema[key].fields.value,
-      advantageField: savesSchema[key].fields.advantage,
       valueName: `system.saves.${key}.value`,
-      advantageName: `system.saves.${key}.advantage`,
     }))
 
     return context
   }
 
-  /** @override */
-  async _onRender(context, options) {
-    await super._onRender(context, options)
+  /**
+   * Dice of the header, in two groups of tiles: the resources, then the fight dice. The tiles depend on the world settings.
+   * @param {object} context The render context, read for displayHD
+   * @returns {{id: string, label: string, tiles: object[]}[]}
+   */
+  _prepareDiceGroups({ displayHD }) {
+    const attributes = this.document.system.attributes
+    const fields = this.document.system.schema.fields.attributes.fields
+    const wealth = game.settings.get("cthack", "Wealth")
+    const miscellaneous = game.settings.get("cthack", "MiscellaneousResource")
 
-    // Context menus
-    new foundry.applications.ux.ContextMenu.implementation(this.element, ".character-contextmenu", this._getCharacterEntryContextOptions(), { jQuery: false })
-    new foundry.applications.ux.ContextMenu.implementation(this.element, ".character-sidebar-contextmenu", this._getCharacterSidebarEntryContextOptions(), { jQuery: false })
+    const faces = (die) => Number(die?.replace("d", "") || 0)
+    const tile = (key, label, { damage = false, fixed = false, tooltip = "" } = {}) => {
+      const { value, max } = attributes[key]
+      return {
+        key,
+        label: game.i18n.localize(label),
+        tooltip: game.i18n.localize(tooltip || label),
+        value,
+        max,
+        img: `systems/cthack/ui/dice/${value || 0}.webp`,
+        valueField: fields[key].fields.value,
+        maxField: damage || fixed ? null : fields[key].fields.max,
+        choices: damage ? SYSTEM.DICE_DAMAGE_VALUES : SYSTEM.DICE_VALUES,
+        // Des dégâts de 1 se lancent aussi : dégâts fixes, avec la même fenêtre et la même carte
+        rollable: !fixed && !(damage ? ["", "0"] : ["", "0", "1"]).includes(value),
+        lost: !damage && !fixed && faces(value) < faces(max),
+        action: damage ? "rollDamage" : "rollResource",
+        dragType: damage ? "damage" : "resource",
+      }
+    }
+
+    const resources = [
+      tile("flashlights", "CTHACK.FlashLights", { tooltip: "CTHACK.FlashLightsDesc" }),
+      tile("smokes", "CTHACK.Smokes", { tooltip: "CTHACK.SmokesDesc" }),
+      tile("sanity", "CTHACK.Sanity", { tooltip: "CTHACK.SanityDesc" }),
+    ]
+    if (wealth !== "none") resources.push(tile("wealthDice", "CTHACK.Wealth", { fixed: wealth !== "resource" }))
+    if (miscellaneous !== "" && (this.isEditMode || attributes.miscellaneous.value)) resources.push(tile("miscellaneous", miscellaneous))
+
+    const fight = [tile("armedDamage", "CTHACK.ArmedDamage", { damage: true }), tile("unarmedDamage", "CTHACK.UnarmedDamage", { damage: true })]
+    if (displayHD) fight.unshift(tile("hitDice", "CTHACK.HitDice"))
+
+    return [
+      { id: "resources", label: "CTHACK.Resources", tiles: resources },
+      { id: "fight", label: "CTHACK.Fight", tiles: fight },
+    ]
   }
 
   /** @override */
-  async _onSheetChangeLock(event) {
-    const modes = this.constructor.SHEET_MODES
-    const isCurrentlyEdit = this._sheetMode === modes.EDIT
-    await super._onSheetChangeLock(event)
-    // Resize width based on new mode
-    const newWidth = isCurrentlyEdit ? this.constructor.PLAY_WIDTH : this.constructor.EDIT_WIDTH
-    this.setPosition({ width: newWidth })
+  async _onFirstRender(context, options) {
+    await super._onFirstRender(context, options)
+    this._createItemContextMenu(".character-contextmenu")
   }
 
   /** @override */
@@ -238,212 +423,58 @@ export default class CtHackCharacterSheet extends CtHackActorSheet {
     const item = await fromUuid(data.uuid)
     // An item already owned by this character is being sorted, not added
     if (item.parent === this.document) return this._onSortItem(event, item)
-    if (!this.isEditMode) return false
+    // In play mode, the GM can still give everything but an archetype, which replaces the dice of the character
+    const isAllowed = this.isEditMode || (game.user.isGM && item.type !== "archetype")
+    if (!isAllowed) {
+      ui.notifications.warn(game.i18n.format("CTHACK.Notifications.DropNeedsEditMode", { name: item.name }))
+      return false
+    }
 
     switch (item.type) {
       case "archetype":
         return await this._onDropArchetypeItem(item.toObject())
       case "ability":
-        return await this._onDropAbilityItem(item.toObject())
       case "definition":
-        return await this._onDropDefinitionItem(item.toObject())
       case "item":
       case "weapon":
       case "magic":
-        return await this._onDropStandardItem(item.toObject())
+        return await this.document.addItem(item.toObject())
       default:
         return
     }
   }
 
+  /**
+   * Update data setting the primary save of the character, marked by a star. The field is named "advantage" because the primary save
+   * gives an advantage to the experience roll made between two scenarios, not to the saves.
+   * @param {string|null} primary Key of the primary save, null for none
+   * @returns {Record<string, boolean>}
+   */
+  _primarySaveUpdate(primary) {
+    return Object.fromEntries(Object.keys(SYSTEM.SAVES).map((key) => [`system.saves.${key}.advantage`, key === primary]))
+  }
+
   // #region Drop handlers
 
-  async _onDropStandardItem(data) {
-    if (!this.document.isOwner) return false
-    return await this.document.createEmbeddedDocuments("Item", [data], { renderSheet: false })
-  }
-
-  async _onDropDefinitionItem(data) {
-    if (!this.document.isOwner) return false
-    const itemData = foundry.utils.deepClone(data)
-    itemData.system.creationDate = formatDate(new Date())
-    return this.document.createDefinitionItem(itemData)
-  }
-
-  _onDropArchetypeItem(itemData) {
-    this.document.update({
+  /**
+   * Give the saves and the dice of an archetype to the character, then offer its abilities.
+   * @param {object} itemData The data of the archetype
+   * @returns {Promise<void>}
+   */
+  async _onDropArchetypeItem(itemData) {
+    await this.document.update({
+      ...this._primarySaveUpdate(itemData.system.primarysave),
       "system.archetype": itemData.name,
       "system.attributes.flashlights": { value: itemData.system.flashlights, max: itemData.system.flashlights },
       "system.attributes.smokes": { value: itemData.system.smokes, max: itemData.system.smokes },
       "system.attributes.sanity": { value: itemData.system.sanity, max: itemData.system.sanity },
-      "system.attributes.hitDice": { value: itemData.system.hitdice },
-      "system.attributes.wealthDice": { value: itemData.system.wealthDice },
+      "system.attributes.hitDice": { value: itemData.system.hitdice, max: itemData.system.hitdice },
+      "system.attributes.wealthDice": { value: itemData.system.wealthDice, max: itemData.system.wealthDice },
       "system.attributes.armedDamage": { value: itemData.system.armeddamage },
       "system.attributes.unarmedDamage": { value: itemData.system.unarmeddamage },
     })
     this.render()
-  }
-
-  async _onDropAbilityItem(itemData) {
-    const key = itemData.system.key
-    const alreadyOwned = this.document.itemTypes.ability.some((ability) => ability.system.key === key)
-    if (alreadyOwned && !itemData.system.multiple) {
-      ui.notifications.warn(game.i18n.format("CTHACK.Notifications.AbilityHasAlready", { abilityName: itemData.name }))
-      return
-    }
-    return await this.document.createEmbeddedDocuments("Item", [itemData], { renderSheet: false })
-  }
-
-  // #endregion
-
-  // #region Context menus
-
-  _getCharacterEntryContextOptions() {
-    return [
-      {
-        label: game.i18n.localize("CTHACK.ContextMenuSendToChatAll"),
-        icon: '<i class="fa-solid fa-users"></i>',
-        visible: (li) => {
-          const item = this.document.items.get(li.dataset.itemId)
-          return item.isOwner && item.system.hasDescription
-        },
-        onClick: async (event, li) => {
-          const item = this.document.items.get(li.dataset.itemId)
-          ChatMessage.create({
-            user: game.user.id,
-            speaker: ChatMessage.getSpeaker({ actor: this.document, scene: canvas.scene }),
-            content: await foundry.applications.handlebars.renderTemplate(`systems/cthack/templates/chat/item-description.hbs`, {
-              item: item,
-            }),
-          })
-        },
-      },
-      {
-        label: game.i18n.localize("CTHACK.ContextMenuSendToChatGM"),
-        icon: '<i class="fa-solid fa-user"></i>',
-        visible: (li) => {
-          const item = this.document.items.get(li.dataset.itemId)
-          return item.isOwner && item.system.hasDescription && !game.user.isGM
-        },
-        onClick: async (event, li) => {
-          const item = this.document.items.get(li.dataset.itemId)
-          ChatMessage.create({
-            user: game.user.id,
-            speaker: ChatMessage.getSpeaker({ actor: this.document, scene: canvas.scene }),
-            whisper: ChatMessage.getWhisperRecipients("GM").map((u) => u.id),
-            content: await foundry.applications.handlebars.renderTemplate(`systems/cthack/templates/chat/item-description.hbs`, {
-              item: item,
-            }),
-          })
-        },
-      },
-      {
-        label: game.i18n.localize("CTHACK.ContextMenuUse"),
-        icon: '<i class="fas fa-check"></i>',
-        visible: (li) => {
-          const item = this.document.items.get(li.dataset.itemId)
-          return item.isOwner && item.type === "ability" && item.system.isUsable
-        },
-        onClick: (event, li) => {
-          const item = this.document.items.get(li.dataset.itemId)
-          item.system.use()
-          this.render()
-        },
-      },
-      {
-        label: game.i18n.localize("CTHACK.ContextMenuResetUse"),
-        icon: '<i class="fa-solid fa-0"></i>',
-        visible: (li) => {
-          const item = this.document.items.get(li.dataset.itemId)
-          return item.isOwner && item.type === "ability" && item.system.isResetable
-        },
-        onClick: (event, li) => {
-          const item = this.document.items.get(li.dataset.itemId)
-          item.system.resetUse()
-          this.render()
-        },
-      },
-      {
-        label: game.i18n.localize("CTHACK.ContextMenuIncreaseUse"),
-        icon: '<i class="fa-solid fa-plus"></i>',
-        visible: (li) => {
-          const item = this.document.items.get(li.dataset.itemId)
-          return item.isOwner && item.type === "ability" && item.system.isIncreaseable
-        },
-        onClick: (event, li) => {
-          const item = this.document.items.get(li.dataset.itemId)
-          item.system.increase()
-          this.render()
-        },
-      },
-      {
-        label: game.i18n.localize("CTHACK.ContextMenuEdit"),
-        icon: '<i class="fas fa-edit"></i>',
-        visible: (li) => {
-          const item = this.document.items.get(li.dataset.itemId)
-          return item.isOwner
-        },
-        onClick: (event, li) => {
-          const item = this.document.items.get(li.dataset.itemId)
-          item.sheet.render(true)
-        },
-      },
-      {
-        label: game.i18n.localize("CTHACK.ContextMenuDelete"),
-        icon: '<i class="fas fa-trash"></i>',
-        visible: (li) => {
-          const item = this.document.items.get(li.dataset.itemId)
-          return item.isOwner
-        },
-        onClick: async (event, li) => {
-          const item = this.document.items.get(li.dataset.itemId)
-          switch (item.type) {
-            case "definition":
-              await this.document.deleteEffectFromItem(item)
-              await this.document.deleteEmbeddedDocuments("Item", [item.id])
-              break
-            default:
-              await this.document.deleteEmbeddedDocuments("Item", [item.id])
-              break
-          }
-        },
-      },
-    ]
-  }
-
-  _getCharacterSidebarEntryContextOptions() {
-    return [
-      {
-        label: game.i18n.localize("CTHACK.ContextMenuUse"),
-        icon: '<i class="fas fa-check"></i>',
-        visible: (li) => {
-          const currentValue = game.settings.get("cthack", "FortuneValue")
-          return currentValue > 0 && game.user.isGM
-        },
-        onClick: (event, li) => {
-          const currentValue = game.settings.get("cthack", "FortuneValue")
-          const newValue = currentValue - 1
-          game.settings.set("cthack", "FortuneValue", newValue)
-          ChatMessage.create({
-            user: game.user.id,
-            speaker: ChatMessage.getSpeaker({ actor: this.document, scene: canvas.scene }),
-            content: game.i18n.format("CTHACK.FortuneUseMessage", { name: this.document.name, total: newValue }),
-          })
-        },
-      },
-      {
-        label: game.i18n.localize("CTHACK.ContextMenuIncreaseUse"),
-        icon: '<i class="fa-solid fa-plus"></i>',
-        visible: (li) => {
-          return game.user.isGM
-        },
-        onClick: (event, li) => {
-          const currentValue = game.settings.get("cthack", "FortuneValue")
-          const newValue = currentValue + 1
-          game.settings.set("cthack", "FortuneValue", newValue)
-        },
-      },
-    ]
+    await offerArchetypeAbilities(this.document, itemData)
   }
 
   // #endregion
@@ -457,8 +488,7 @@ export default class CtHackCharacterSheet extends CtHackActorSheet {
    */
   static async #onCreateItem(event, target) {
     event.stopPropagation()
-    let type
-    event?.shiftKey ? (type = target.dataset.altType) : (type = target.dataset.type)
+    const type = target.dataset.type
     const name = game.i18n.format("CTHACK.ItemNew", { type: game.i18n.localize(`CTHACK.ItemType${type.capitalize()}`) })
     const itemData = { name, type }
     return await this.document.createEmbeddedDocuments("Item", [itemData], { renderSheet: true })
@@ -556,6 +586,50 @@ export default class CtHackCharacterSheet extends CtHackActorSheet {
       const newValue = value === "pj" ? "mj" : "pj"
       this.document.update({ "system.attributes.adrenaline2.value": newValue })
     }
+  }
+
+  /**
+   * Handle choosing the primary save: only one at a time, a click on the current one removes it.
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static async #onTogglePrimarySave(event, target) {
+    const key = target.closest("[data-save]").dataset.save
+    const isPrimary = this.document.system.saves[key].advantage
+    await this.document.update(this._primarySaveUpdate(isPrimary ? null : key))
+  }
+
+  /**
+   * Handle changing the display of the sheet, normal or compact. The choice applies to the next sheets the user opens.
+   */
+  static async #onToggleCompact() {
+    const compact = !this.isCompact
+    if (this.isEditable) await this._saveForm()
+    this._sheetMode = this.constructor.SHEET_MODES.PLAY
+    this.#compactChosen = compact
+    await game.settings.set("cthack", "characterSheetCompact", compact)
+    if (!compact && this.isOwnCharacter) await this.#saveCompactState({ isOpen: false })
+    await this.render()
+  }
+
+  /**
+   * Handle changing the status of an item: equipped, unequipped, home (only for a Protection, and without home, when the Size setting is off).
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static async #onChangeSize(event, target) {
+    const item = this.document.items.get(target.closest("[data-item-id]").dataset.itemId)
+    if (item) await changeItemSize(item)
+  }
+
+  /**
+   * Handle removing a condition.
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static async #onRemoveCondition(event, target) {
+    const item = this.document.items.get(target.closest("[data-item-id]").dataset.itemId)
+    if (item) await removeCondition(item)
   }
 
   // #endregion

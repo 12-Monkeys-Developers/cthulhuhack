@@ -21,10 +21,7 @@ ownership:
 system:
   htmlFields:
     - description
-  description: >-
-    <p>Une fois par heure de jeu, vous r&eacute;ussissez automatiquement une
-    <strong>Sauvegarde</strong> <strong>d&rsquo;Intelligence </strong>ou de
-    <strong>Sagesse</strong>.</p>
+  description: <p>Une fois par heure de jeu, vous réussissez automatiquement une <strong>Sauvegarde d’Intelligence</strong> ou de <strong>Sagesse</strong>.</p>
   key: ERU
   uses:
     value: 1

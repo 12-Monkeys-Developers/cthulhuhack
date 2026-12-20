@@ -1,0 +1,37 @@
+_id: SMGoCVOn3Cu30HDT
+name: Matériel d’escalade
+type: item
+img: systems/cthack/ui/gear/carabiner.webp
+system:
+  description: <p>Donne un <strong>Avantage</strong> aux tests visant à escalader ou grimper sur un bâtiment, une paroi de montagne, etc.</p>
+  locked: true
+  dice: d8
+  size:
+    equipped: 0
+    unequipped: 0
+    status: equipped
+  advantageGiven: true
+  advantageText: Tests visant à escalader ou grimper
+  advantageRolls:
+    - str
+    - dex
+  category: tool
+  armor: 0
+  heavy: false
+effects: []
+folder: 3XGkuUDt1eG5pL4T
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '14.371'
+  systemId: cthack
+  systemVersion: 7.0.0
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!items!SMGoCVOn3Cu30HDT'

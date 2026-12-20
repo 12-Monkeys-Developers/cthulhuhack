@@ -2,24 +2,13 @@ import { highlightSuccessFailure } from "./chat.mjs"
 import { configureDiceSoNice } from "./dice.mjs"
 import { Macros } from "./macros.mjs"
 import { SearchChat } from "./applications/research.mjs"
+import { ExhaustedSpell } from "./chat/exhausted-spell.mjs"
 
 export function registerHooks() {
   Hooks.once("setup", function () {
     // Localize CONFIG objects once up-front
-    const toLocalize = ["saves", "attributes"]
-    // Exclude some from sorting where the default order matters
-    const noSort = ["saves", "attributes"]
-
-    // Localize and sort CONFIG objects
-    for (let o of toLocalize) {
-      const localized = Object.entries(CONFIG.CTHACK[o]).map((e) => {
-        return [e[0], game.i18n.localize(e[1])]
-      })
-      if (!noSort.includes(o)) localized.sort((a, b) => a[1].localeCompare(b[1]))
-      CONFIG.CTHACK[o] = localized.reduce((obj, e) => {
-        obj[e[0]] = e[1]
-        return obj
-      }, {})
+    for (const labels of Object.values(CONFIG.CTHACK)) {
+      for (const [id, label] of Object.entries(labels)) labels[id] = game.i18n.localize(label)
     }
   })
 
@@ -43,6 +32,7 @@ export function registerHooks() {
 
   Hooks.on("renderChatMessageHTML", (app, html, data) => {
     highlightSuccessFailure(app, html, data)
+    ExhaustedSpell.activateButton(app, html)
     if (game.user.isGM) {
       html.querySelectorAll(".ask-roll-dice, .ask-defense-dice").forEach((btn) => {
         btn.style.display = "none"
@@ -57,7 +47,7 @@ export function registerHooks() {
           return
         }
         btn.addEventListener("click", (event) => {
-          character.rollSave(save, { rollAdvantage: avantage || "=", defense: { opponentTokenUuid, attackId } })
+          character.rollSave(save, { rollAdvantage: avantage || "=", askedByGM: true, defense: { opponentTokenUuid, attackId } })
         })
       })
       html.querySelectorAll(".ask-roll-dice").forEach((btn) => {
@@ -67,22 +57,16 @@ export function registerHooks() {
           // Messages created before 6.2.0 store "normal" for no advantage
           const avantage = !btn.dataset.avantage || btn.dataset.avantage === "normal" ? "=" : btn.dataset.avantage
           const character = game.user.character
-          if (type === "resource") character.rollResource(value, { rollAdvantage: avantage })
-          else if (type === "save") character.rollSave(value, { rollAdvantage: avantage })
+          if (!character) return ui.notifications.warn(game.i18n.localize("CTHACK.Notifications.NoCharacter"))
+          if (type === "resource") character.rollResource(value, { rollAdvantage: avantage, askedByGM: true })
+          else if (type === "save") character.rollSave(value, { rollAdvantage: avantage, askedByGM: true })
         })
       })
     } // Search feature
     const typeMessage = data.message.flags.world?.type
     if (typeMessage === "searchPage") {
-      //html.find("#ouvrirpage").click(async (event) => await SearchChat.onOpenJournalPage(event, data.message.flags.world?.searchPattern));
-      //html.find("#highlight").click(async (event) => await SearchChat.toggleEnricher(event, data.message.flags.world?.searchPattern));
-      const messageId = data.message._id
-      const highlightBtn = html.querySelector("#highlight")
-      if (highlightBtn) {
-        highlightBtn.addEventListener("click", async (event) => {
-          await SearchChat.toggleEnricher(event, data.message.flags.world?.searchPattern, messageId)
-        })
-      }
+      const highlightBtn = html.querySelector(SearchChat.HIGHLIGHT_BUTTON)
+      if (highlightBtn) SearchChat.activateHighlightButton(highlightBtn, data.message.flags.world.searchPattern)
     }
   })
 }

@@ -1,0 +1,200 @@
+_id: l4hRyBCH2hHEznEz
+name: Commando
+type: opponent
+img: icons/svg/mystery-man.svg
+system:
+  description: >-
+    <p>Un commando a reçu une formation d’élite, lui permettant de s’adapter à
+    toute situation. Il peut agir seul ou en équipe, et a généralement un but
+    précis (l’élimination d’une cible, l’extraction d’un individu, la
+    récupération d’un artefact) qu’il tente d’atteindre rapidement. Il ne se
+    rend pas, pour les mêmes raisons que le garde.</p>
+  shortDescription: ''
+  locked: false
+  hitDice: 5
+  armor: 2
+  malus: -4
+  hp:
+    value: 25
+    min: 0
+    max: 25
+items:
+  - _id: gvxeAqHFkuHxPXbE
+    name: Fusil d’assaut
+    type: attack
+    img: icons/weapons/guns/rifle-assault-heavy.webp
+    system:
+      description: ''
+      locked: true
+      nb: 2
+      damage: 6
+      damageDice: '0'
+    effects: []
+    folder: null
+    sort: 100000
+    ownership:
+      default: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '14.371'
+      systemId: cthack
+      systemVersion: 7.0.0
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!actors.items!l4hRyBCH2hHEznEz.gvxeAqHFkuHxPXbE'
+  - _id: u3IXhcxYdbQtQmrC
+    name: Couteau de combat
+    type: attack
+    img: icons/weapons/daggers/knife-simple.webp
+    system:
+      description: <p>Fusil d’assaut (6 dégâts) x 2 OU Couteau de combat (3 dégâts) x 2</p>
+      locked: true
+      nb: 2
+      damage: 3
+      damageDice: '0'
+    effects: []
+    folder: null
+    sort: 200000
+    ownership:
+      default: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '14.371'
+      systemId: cthack
+      systemVersion: 7.0.0
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!actors.items!l4hRyBCH2hHEznEz.u3IXhcxYdbQtQmrC'
+  - _id: 1JlbzRvLBh49VY3x
+    name: Coordination
+    type: opponentAbility
+    img: icons/skills/social/diplomacy-unity-alliance.webp
+    system:
+      description: >-
+        <p>Si plusieurs commandos combattent ensemble, le Malus au toucher de
+        chacun est réduit d’1 point par commando au-delà du premier (4 commandos
+        auront chacun un Malus au toucher de -7).</p>
+      locked: true
+      uses:
+        value: 0
+        max: 0
+        per: Permanent
+        last: ''
+    effects: []
+    folder: null
+    sort: 300000
+    ownership:
+      default: 0
+    flags: {}
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '14.371'
+      systemId: cthack
+      systemVersion: 7.0.0
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+    _key: '!actors.items!l4hRyBCH2hHEznEz.1JlbzRvLBh49VY3x'
+effects: []
+prototypeToken:
+  flags: {}
+  name: Commando
+  displayName: 0
+  width: 1
+  height: 1
+  lockRotation: false
+  rotation: 0
+  actorLink: false
+  disposition: -1
+  displayBars: 0
+  bar1:
+    attribute: hp
+  bar2:
+    attribute: null
+  randomImg: false
+  light:
+    dim: 0
+    bright: 0
+    angle: 360
+    alpha: 1
+    animation:
+      speed: 5
+      intensity: 5
+      type: null
+      reverse: false
+    coloration: 1
+    attenuation: 0.5
+    luminosity: 0.5
+    saturation: 0
+    contrast: 0
+    shadows: 0
+    darkness:
+      min: 0
+      max: 1
+    negative: false
+    priority: 0
+    color: null
+  texture:
+    src: icons/svg/mystery-man.svg
+    tint: '#ffffff'
+    scaleX: 1
+    scaleY: 1
+    offsetX: 0
+    offsetY: 0
+    rotation: 0
+    anchorX: 0.5
+    anchorY: 0.5
+    fit: contain
+    alphaThreshold: 0.75
+  sight:
+    angle: 360
+    enabled: false
+    range: 0
+    brightness: 1
+    visionMode: basic
+    attenuation: 0.1
+    saturation: 0
+    contrast: 0
+    color: null
+  appendNumber: false
+  prependAdjective: false
+  alpha: 1
+  detectionModes: []
+  hexagonalShape: 0
+  occludable:
+    radius: 0
+  ring:
+    enabled: false
+    colors:
+      ring: null
+      background: null
+    effects: 1
+    subject:
+      scale: 1
+      texture: null
+folder: hnvm3AAEXYdO6gCj
+sort: 100001
+ownership:
+  default: 0
+flags: {}
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '14.371'
+  systemId: cthack
+  systemVersion: 7.0.0
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!actors!l4hRyBCH2hHEznEz'

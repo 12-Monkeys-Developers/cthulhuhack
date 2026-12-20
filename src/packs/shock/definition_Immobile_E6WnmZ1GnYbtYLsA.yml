@@ -19,12 +19,14 @@ ownership:
 system:
   htmlFields:
     - description
-  description: >-
-    <p>Le personnage ne peut effectuer aucune action ou Sauvegarde physique
-    durant le prochain Moment.</p>
+  description: <p>Le personnage ne peut effectuer aucune action ou <strong>Sauvegarde</strong> physique pendant [[/roll 1d3]] Moments.</p>
   definitionType: Shock
   key: SK-RAB
   creationDate: ''
+  duration:
+    value: 0
+    unit: moment
+    formula: 1d3
   locked: true
 folder: null
 sort: 0

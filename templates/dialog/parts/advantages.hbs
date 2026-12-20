@@ -1,0 +1,23 @@
+{{!-- Les cinq niveaux, de 1 (double désavantage) à 5 (double avantage) --}}
+<fieldset class="dialog-section dialog-avantages">
+  <legend>{{localize "CTHACK.Roll.avantagesDesavantages"}}</legend>
+  {{!-- Ce qui explique le niveau coché à l'ouverture, avant les boutons --}}
+  {{#each advantages as |reason|}}
+    <p class="dialog-reason"><i class="fa-solid fa-circle-check" inert></i> {{reason}}</p>
+  {{/each}}
+  {{#each disadvantages as |reason|}}
+    <p class="dialog-reason"><i class="fa-solid fa-triangle-exclamation" inert></i> {{reason}}</p>
+  {{/each}}
+  {{#each reminders as |reminder|}}
+    <p class="dialog-reason"><i class="fa-solid fa-circle-info" inert></i> {{reminder}}</p>
+  {{/each}}
+  <div class="choices">
+    {{#each choices as |choice|}}
+      <label class="choice">
+        <input type="radio" name="avantages" value="{{choice.value}}" {{checked choice.checked}}>
+        <span>{{choice.label}}</span>
+      </label>
+    {{/each}}
+  </div>
+  <p class="dialog-hint" data-roll-hint>{{hint}}</p>
+</fieldset>

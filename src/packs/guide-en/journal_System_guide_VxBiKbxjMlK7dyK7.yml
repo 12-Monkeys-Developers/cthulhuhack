@@ -23,14 +23,14 @@ pages:
           <h3>Contents</h3>
           <ul>
             <li>@UUID[Compendium.cthack.guide-en.JournalEntry.VxBiKbxjMlK7dyK7.JournalEntryPage.KsksA2v9ze5O80AW]{System settings}: the world settings and what they change at the table.</li>
-            <li>@UUID[Compendium.cthack.guide-en.JournalEntry.VxBiKbxjMlK7dyK7.JournalEntryPage.jUW07znuDRrGJ0cm]{The Character}: the investigators' sheet, their resources, equipment and conditions.</li>
+            <li>@UUID[Compendium.cthack.guide-en.JournalEntry.VxBiKbxjMlK7dyK7.JournalEntryPage.jUW07znuDRrGJ0cm]{The Character}: the investigators' sheet, their resources, equipment, conditions and the compact sheet.</li>
             <li>@UUID[Compendium.cthack.guide-en.JournalEntry.VxBiKbxjMlK7dyK7.JournalEntryPage.FjUQK4jDVqbQww0H]{The Opponent}: the sheet for creatures and hostile NPCs.</li>
             <li>@UUID[Compendium.cthack.guide-en.JournalEntry.VxBiKbxjMlK7dyK7.JournalEntryPage.MkpSqd2pzzBsYpRB]{Rolls and messages}: the roll dialog, the chat cards and combat.</li>
-            <li>@UUID[Compendium.cthack.guide-en.JournalEntry.VxBiKbxjMlK7dyK7.JournalEntryPage.Syeh6uaZWPJzq16a]{GM tools}: the players manager, search, Fortune and macros.</li>
+            <li>@UUID[Compendium.cthack.guide-en.JournalEntry.VxBiKbxjMlK7dyK7.JournalEntryPage.Syeh6uaZWPJzq16a]{GM tools}: the players manager, search and macros.</li>
           </ul>
 
           <h3>Versions</h3>
-          <p>This guide describes version <strong>6.2.0</strong> of the system, which requires <strong>Foundry VTT V14</strong>.</p>
+          <p>This guide describes version <strong>7.0.0</strong> of the system, which requires <strong>Foundry VTT V14</strong>.</p>
 
           <h2>The Cthulhu Hack tab</h2>
           <div class="guide-row">
@@ -40,10 +40,11 @@ pages:
                 The system adds a tab to the sidebar, with the Cthulhu Hack icon. It shows the installed version and links to the communities where you can find help: the XII Singes
                 Discord and the Fonderie Discord (French-speaking).
               </p>
-              <p>It also holds two buttons for the GM only:</p>
+              <p>It also holds three buttons for the GM only:</p>
               <ul>
                 <li><strong>Players Manager</strong>: reopens the "Players status" window (see @UUID[Compendium.cthack.guide-en.JournalEntry.VxBiKbxjMlK7dyK7.JournalEntryPage.Syeh6uaZWPJzq16a]{GM tools});</li>
-                <li><strong>Search</strong>: looks for a text in the world's journals, actors and items.</li>
+                <li><strong>Search</strong>: looks for a text in the world's journals, actors and items;</li>
+                <li><strong>Release Notes</strong>: reopens the presentation of the system's news.</li>
               </ul>
             </div>
           </div>
@@ -53,14 +54,14 @@ pages:
             <div class="guide-image guide-image-narrow"><img src="systems/cthack/ui/guide/en/compendiums.webp" alt="System compendiums" /></div>
             <div>
               <p>
-                The compendiums are grouped in a <strong>Cthulhu Hack</strong> folder, with an <strong>FR</strong> subfolder and an <strong>EN</strong> subfolder: every content exists in
-                both languages.
+                The compendiums are grouped in a <strong>Cthulhu Hack</strong> folder, with an <strong>FR</strong> subfolder and an <strong>EN</strong> subfolder. The French compendiums
+                follow the reissue; the English ones follow the English first edition, and the Equipment compendium only exists in French.
               </p>
               <ul>
                 <li><strong>System guide</strong>: this guide.</li>
-                <li><strong>Example characters</strong>: one ready-to-play investigator per archetype.</li>
+                <li><strong>Example characters</strong>: seven ready-to-play investigators.</li>
                 <li><strong>Archetypes</strong>: drop one on a sheet to set it up.</li>
-                <li><strong>Special abilities</strong> and <strong>Special weapons</strong>: the game's standard abilities and weapons.</li>
+                <li><strong>Special abilities</strong> and <strong>Special weapons</strong>: the game's standard abilities and weapons (the French version also has an Equipment compendium).</li>
                 <li><strong>Opponents</strong>: the creatures of the core book.</li>
                 <li><strong>Tables</strong>: the Out of Action, Temporary Insanity and Shock tables.</li>
                 <li><strong>Out of action</strong>, <strong>Temporary insanity</strong> and <strong>Shock</strong>: the conditions, to drop on a sheet.</li>
@@ -75,7 +76,7 @@ pages:
           <h2>Compatible modules</h2>
           <ul>
             <li><strong>Dice So Nice</strong>: the system provides dice in Cthulhu Hack colours.</li>
-            <li><strong>Token Action HUD Cthulhu Hack</strong> (with Token Action HUD Core): rolls saves, resources and damage from the selected token.</li>
+            <li><strong>Token Action HUD Cthulhu Hack</strong> (with Token Action HUD Core): rolls saves, resources, weapon attacks and damage from the selected token.</li>
           </ul>
 
           <h2>Credits</h2>
@@ -91,7 +92,11 @@ pages:
             The artwork used in Foundry VTT is by Maxime Plasse (maxsmaps.com). It is provided for use in Foundry VTT; any other use or reproduction requires the agreement of ReSpell /
             Les XII Singes.
           </p>
-          <p>The system is developed by Kristov, with Lightbringer contributing the compendiums and testing. Thanks to Limpar for the English translation of the compendiums.</p>
+          <p>
+            Icons: <a href="https://game-icons.net">game-icons.net</a>, by Delapouite, Lorc, Skoll, DarkZaitzev, Sbed, Carl Olsen and Zeromancer, under the
+            <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> license (Zeromancer: CC0), converted to PNG and webp.
+          </p>
+          <p>The system is developed by Khrystov, with Lightbringer contributing the compendiums and testing. Thanks to Limpar for the English translation of the compendiums. Thanks to Maxime for the intensive testing of version 7.0.0.</p>
         </div>
     video:
       controls: true
@@ -121,29 +126,22 @@ pages:
           </p>
           <div class="guide-image"><img src="systems/cthack/ui/guide/en/reglages.webp" alt="System settings" /></div>
 
-          <h3>Cthulhu Hack Reissue</h3>
-          <p>Turns on the rules of the reissue (on by default). In Foundry this means:</p>
-          <ul>
-            <li>the character's <strong>skills</strong> are offered as a modifier in the roll dialog;</li>
-            <li>with the Adrenaline option, the character's two tokens are shown as <strong>Fortune</strong> tokens in the players manager;</li>
-            <li>the shared Fortune pool is no longer shown in the players manager.</li>
-          </ul>
-
-          <h3>Adrenaline Option</h3>
+          <h3>Reissue rules</h3>
           <p>
-            Adds two tokens below the saves of each character. Clicking a token passes it from the player to the GM, and back. The tokens are also shown in the players manager.
+            The system applies the rules of the Cthulhu Hack reissue. In particular, the character's <strong>skills</strong> are offered as a modifier in the roll dialog, like their
+            occupation.
           </p>
 
-          <h3>Fortune Option and Fortune available</h3>
+          <h3>Fortune Option</h3>
           <p>
-            Turns on a pool of Fortune tokens shared by the whole table. The number of tokens left is shown on every character sheet and updates live. You set it here, or directly
-            from a sheet (see @UUID[Compendium.cthack.guide-en.JournalEntry.VxBiKbxjMlK7dyK7.JournalEntryPage.Syeh6uaZWPJzq16a]{GM tools}).
+            Adds the two <strong>Fortune</strong> tokens of each character, in the header of their sheet. Clicking a token passes it from the player to the GM, and back. The tokens are also
+            shown in the players manager.
           </p>
 
           <h3>Wealth</h3>
           <ul>
             <li><strong>No wealth management</strong>: wealth does not appear on the sheet.</li>
-            <li><strong>Wealth as a fixed dice value</strong>: wealth is a die shown on the sheet, which you manage by hand.</li>
+            <li><strong>Wealth as a fixed dice value</strong>: wealth is a die shown on the sheet, which you manage by hand (right-click the die).</li>
             <li><strong>Wealth is managed as a resource</strong>: wealth is rolled and goes down on a failure, like Flashlights or Smokes.</li>
           </ul>
 
@@ -175,12 +173,12 @@ pages:
 
           <h3>Use the encumbrance option</h3>
           <p>
-            Adds encumbrance to weapons and items: a size when equipped, a size when not equipped, and a status <em>Equipped</em>, <em>Unequipped</em> or <em>Home</em>. The sheet's
-            Equipment tab shows the current encumbrance, computed automatically, against the maximum you enter. Items left at home do not count.
+            Used with the Section 13 module. Adds encumbrance to weapons and items: a size when equipped, a size when not equipped, and a status <em>Equipped</em>, <em>Unequipped</em> or <em>Home</em>. The sheet's
+            Equipment, Abilities and Magic page shows the current encumbrance, computed automatically, against the maximum you enter, and turns red when it exceeds it. Items left at home do not count.
           </p>
 
           <h3>Customising the look</h3>
-          <p>The system's colours are defined with CSS variables: a module (a campaign module, for example) can redefine them to restyle the sheets and the chat cards.</p>
+          <p>The system's colours are defined with CSS variables: a module (a campaign module, for example) can redefine them to restyle the sheets and the chat cards. The system's sheets look the same whether the Foundry theme is light or dark.</p>
         </div>
     video:
       controls: true
@@ -209,59 +207,125 @@ pages:
           <h3>Locking the sheet</h3>
           <p>
             Every sheet opens <strong>locked</strong>: you can play (roll dice, use abilities) without changing a value by mistake. The switch at the top left of the title bar
-            <strong>unlocks</strong> it. The sheet then widens and lets you:
+            <strong>unlocks</strong> it. The sheet then lets you:
           </p>
           <ul>
             <li>enter the name, occupation, skills, archetype and a short description;</li>
-            <li>edit the saves, the resources (value and maximum), the hit points and the damage dice;</li>
+            <li>edit the saves, the resources (value and maximum), the maximum hit points and the damage dice;</li>
+            <li>choose the <strong>Primary Save</strong>, by clicking the star of a save;</li>
             <li>create items, weapons, abilities and spells with the <strong>+</strong> buttons;</li>
-            <li>drop elements from the sidebar or a compendium: <strong>a locked sheet refuses drops</strong>.</li>
+            <li>drop elements from the sidebar or a compendium: <strong>a locked sheet refuses drops</strong> and says so in a message. The GM can still drop equipment, abilities, magic and conditions on it.</li>
           </ul>
+          <p>
+            Some values change without unlocking the sheet: the hit points, the dice (see below), the <strong>Description</strong> and the <strong>Notes</strong> (hover over the text to show the edit button).
+          </p>
           <div class="guide-image"><img src="systems/cthack/ui/guide/en/fiche-personnage-edition.webp" alt="Unlocked sheet" /></div>
           <p>
-            Click the portrait to change it when the sheet is unlocked (right-click to go back to the default image). On a locked sheet, hover over it to show it to the players.
+            Click the portrait to change it when the sheet is unlocked (right-click to go back to the default image). On a locked sheet, hover over it and click the icon to show it to the players.
             Right-clicking the character's name searches the world for that name.
           </p>
 
-          <h3>The header: resources, health and damage</h3>
+          <h3>The header</h3>
+          <p>It stays visible on every page of the sheet:</p>
           <ul>
             <li>
-              <strong>Flashlights</strong>, <strong>Smokes</strong>, <strong>Sanity</strong>, plus <strong>Wealth</strong> and the <strong>miscellaneous resource</strong> depending on
-              the settings: click the name to roll the die. On a failure the die automatically goes down one step. A die below its maximum is highlighted.
+              the character's identity, their <strong>Hit Points</strong> (<strong>−</strong> and <strong>+</strong> buttons, or direct input) and their <strong>Armor</strong>, unless health
+              is tracked with Hit Dice only;
             </li>
-            <li><strong>Hit Points</strong> and <strong>Hit Dice</strong>, depending on the "Health Display Option" setting.</li>
-            <li><strong>Armed damage</strong> and <strong>Unarmed damage</strong>: click to roll damage. If an Opponent is targeted, its armour is deducted on the card.</li>
+            <li>the <strong>Fortune</strong> tokens, when the option is on (see @UUID[Compendium.cthack.guide-en.JournalEntry.VxBiKbxjMlK7dyK7.JournalEntryPage.KsksA2v9ze5O80AW]{System settings});</li>
+            <li>the <strong>Conditions</strong> the character suffers (see below);</li>
+            <li>
+              the six <strong>Saves</strong>, physical on the left and mental on the right: click a name to roll it (see @UUID[Compendium.cthack.guide-en.JournalEntry.VxBiKbxjMlK7dyK7.JournalEntryPage.MkpSqd2pzzBsYpRB]{Rolls and messages}). A star marks the <strong>Primary Save</strong>: it gives an advantage on the experience roll between
+              two scenarios, not on saves in play;
+            </li>
+            <li>
+              the <strong>Resources</strong>: <strong>Flashlights</strong>, <strong>Smokes</strong>, <strong>Sanity</strong>, plus <strong>Wealth</strong> and the
+              <strong>miscellaneous resource</strong> depending on the settings. Click a die to roll it; on a failure it automatically goes down one step. A resource below its maximum is
+              highlighted, with its maximum;
+            </li>
+            <li>
+              <strong>Combat</strong>: the <strong>Hit Dice</strong>, depending on the "Health Display Option" setting, and the <strong>armed</strong> and <strong>unarmed</strong> damage. Click
+              to roll damage; if an Opponent is targeted, its armor is deducted on the card.
+            </li>
           </ul>
+          <div class="guide-astuce">
+            <p>
+              <strong>Right-clicking a die</strong> (resource, Hit Dice, damage, material, spell) offers all its values, without unlocking the sheet. A resource cannot go beyond its maximum,
+              which only changes on an unlocked sheet.
+            </p>
+          </div>
 
-          <h3>The left column</h3>
+          <h3>The pages</h3>
+          <p>Three buttons, at the top right of the header, choose the page:</p>
           <ul>
-            <li>The six <strong>saves</strong>: click a name to roll it (see @UUID[Compendium.cthack.guide-en.JournalEntry.VxBiKbxjMlK7dyK7.JournalEntryPage.MkpSqd2pzzBsYpRB]{Rolls and messages}).</li>
-            <li><strong>Fortune</strong> and the <strong>Adrenaline</strong> tokens, when these options are on (see @UUID[Compendium.cthack.guide-en.JournalEntry.VxBiKbxjMlK7dyK7.JournalEntryPage.KsksA2v9ze5O80AW]{System settings}).</li>
-            <li>The <strong>Conditions</strong> the character suffers (see below).</li>
-          </ul>
-
-          <h3>The tabs</h3>
-          <ul>
-            <li><strong>Description</strong>: the biography.</li>
-            <li><strong>Equipment</strong> (open by default): weapons, then items, encumbrance when the option is on, and a free text area for the rest of the gear.</li>
-            <li><strong>Abilities &amp; Magic</strong>: special abilities, then spells and rituals.</li>
+            <li>
+              <strong>Equipment, Abilities and Magic</strong> (open by default): on the left, weapons, items, encumbrance when the option is on and a free text area,
+              <strong>Other equipment</strong>; on the right, special abilities, then spells and rituals;
+            </li>
+            <li><strong>Description</strong>: the biography;</li>
             <li><strong>Notes</strong>: a free text area.</li>
           </ul>
-          <p>In the lists, clicking a line unfolds its description; drag a line onto another one to reorder the list.</p>
+          <p>
+            In the lists, clicking a line unfolds its description; drag a line onto another one to reorder the list. A text being written is not lost if the sheet changes meanwhile, for
+            example because the character takes damage.
+          </p>
+
+          <h3>The compact sheet</h3>
+          <p>
+            The <strong>Compact display</strong> button of the title bar reduces the sheet to a small window, to keep open during the game; <strong>Normal display</strong> goes back to the
+            full sheet. The choice applies to every character sheet you open afterwards, and only for you.
+          </p>
+          <div class="guide-row">
+            <div class="guide-image guide-image-card"><img src="systems/cthack/ui/guide/en/fiche-compacte.webp" alt="Compact character sheet" /></div>
+            <div>
+              <ul>
+                <li>The header keeps the portrait, the occupation and the skills (in full in a tooltip), the hit points (a bar, between the − and + buttons), the Armor and the Fortune tokens.</li>
+                <li>
+                  Four buttons choose the page: saves, resources and damage; equipment; abilities and magic; conditions (with their number, highlighted when one of them gives a disadvantage).
+                </li>
+                <li>Each condition shows on its line its type, the date it was added, its duration and the disadvantage it gives.</li>
+                <li>Rolls, right clicks and macros work as on the normal sheet. With encumbrance, an icon changes the status of each item (equipped, unequipped, home).</li>
+                <li>The compact sheet is made for playing: unlocking it shows the normal sheet.</li>
+              </ul>
+            </div>
+          </div>
+          <p>
+            For the character assigned to the player, the compact sheet finds its place on the screen again, stays open when pressing Escape and reopens when Foundry starts. The
+            <strong>C</strong> key opens or closes it.
+          </p>
 
           <h3>Weapons and items</h3>
           <p>
-            Each weapon or item can have a <strong>material die</strong>, which goes down one step when the material check fails. For a weapon, click the material die to roll
-            this check; for an item, click the small d20 icon. Weapons also show their <strong>range</strong>.
+            Each weapon or item can have a <strong>material die</strong>, which goes down one step when the material check fails: click this die to
+            roll it. An exhausted die stays visible, greyed out. Weapons also show their <strong>range</strong>. On an unlocked sheet, choose the <strong>type</strong>: Tool, Protection, Clothing or Accessory for an item; ranged, melee, ranged and melee, miscellaneous weapon or Explosives for a weapon, with the <strong>Also a tool</strong> checkbox for a weapon such as a machete (shown as "Melee weapon / Tool"). A Protection has <strong>Armor Points</strong> and can be a <strong>heavy armor</strong>.
+            A weapon or an item can <strong>give an advantage</strong> (checkbox, description and rolls concerned, sheet unlocked): it is then offered as a modifier for these rolls, if equipped when encumbrance is enabled. The <strong>Ranged attack</strong> choice keeps it for the attacks made with a weapon that has a range.
           </p>
           <p>
-            To attack with a weapon, click the small d20 icon of its line: it is a Strength attack roll for a weapon without range, Dexterity otherwise, as with the weapon macro
-            (see @UUID[Compendium.cthack.guide-en.JournalEntry.VxBiKbxjMlK7dyK7.JournalEntryPage.Syeh6uaZWPJzq16a]{GM tools}). Target the Opponent first: its malus applies and the combat card handles the damage (see @UUID[Compendium.cthack.guide-en.JournalEntry.VxBiKbxjMlK7dyK7.JournalEntryPage.MkpSqd2pzzBsYpRB]{Rolls and messages}).
+            The character's <strong>Armor</strong> is shown next to their hit points: it is the best Protection they wear (armors do not add up, and only equipped Protections count), plus a <strong>temporary bonus</strong> entered on the unlocked sheet (Like a Rock, Better Alone, spells). The tooltip gives the detail. When an Opponent wounds the character, the Armor is deducted from the damage on the card. A failed material roll on a Protection, for instance at the end of a fight, also removes 1 Armor Point. A heavy armor worn with less than 15 in Strength gives a disadvantage to Dexterity saves, ranged attacks included; a weight icon next to the Armor shows it.
           </p>
+          <p>
+            To <strong>equip or unequip</strong> a Protection, click the icon of its line, or right-click it. Unequipped, it gives no Armor Points, no disadvantage and no advantage. With encumbrance, this icon is
+            shown for every weapon and item.
+          </p>
+          <p>
+            To attack with a weapon, click the d20 icon of its line, in the <strong>Attack</strong> column: it is a Strength attack roll for a weapon without range, Dexterity otherwise, as with the weapon macro
+            (see @UUID[Compendium.cthack.guide-en.JournalEntry.VxBiKbxjMlK7dyK7.JournalEntryPage.Syeh6uaZWPJzq16a]{GM tools}). Target the Opponent first: its malus applies and the combat card handles the damage (see @UUID[Compendium.cthack.guide-en.JournalEntry.VxBiKbxjMlK7dyK7.JournalEntryPage.MkpSqd2pzzBsYpRB]{Rolls and messages}). Without a target, the damage is also rolled on the card after a success, but without armor, riposte or button to apply it.
+          </p>
+          <p>The unlocked sheet of a weapon sets up its attack:</p>
+          <ul>
+            <li>
+              <strong>Damage</strong>: the character's armed die, or their unarmed die (for a “Bare hands” item), possibly raised by a few <strong>levels</strong>, or a die of the weapon's own (<strong>No damage</strong> included), plus a <strong>bonus</strong>.
+              <strong>Maximum damage</strong> takes the highest value of the die, without rolling it;
+            </li>
+            <li><strong>To hit</strong>: a bonus or a penalty to the threshold of the attack;</li>
+            <li><strong>Armor of the target</strong>: normal, doubled or ignored;</li>
+            <li><strong>No attack roll</strong>: for a weapon which is not used against a target. Its d20 icon disappears;</li>
+            <li><strong>Jams on 20</strong>: a 20 on the d20 of the attack lowers the weapon's material die by one step.</li>
+          </ul>
+          <p>These settings, and the advantage given by a piece of equipment, are shown when its line is unfolded on the character sheet.</p>
           <div class="guide-astuce">
             <p>
-              On an unlocked sheet, the <strong>+</strong> button of the Equipment tab creates a <strong>weapon</strong>; with <strong>Shift + click</strong> it creates an
-              <strong>item</strong>. The new element's sheet opens locked: flip its switch to fill it in.
+              On an unlocked sheet, the <strong>+ Weapon</strong> and <strong>+ Item</strong> buttons create a new element. The new element's sheet opens locked: flip its switch to fill it in.
             </p>
           </div>
 
@@ -271,9 +335,10 @@ pages:
             <div>
               <p>Right-clicking a weapon, item, ability, spell or condition opens a menu:</p>
               <ul>
-                <li><strong>Send to chat for all</strong>: posts the description in the chat (when the element has one);</li>
-                <li><strong>Send to chat for GM</strong>: offered to players, to pass you a description privately;</li>
-                <li><strong>Edit</strong>: opens the element's sheet;</li>
+                <li><strong>Send to chat</strong>: posts the description for the whole table (when the element has one);</li>
+                <li><strong>Send to the GM only</strong>: offered to players, to pass you a description privately;</li>
+                <li><strong>Equip</strong> or <strong>Unequip</strong>: for a Protection, and for all the equipment with encumbrance;</li>
+                <li><strong>Edit</strong>: opens the element's sheet (only the GM can change a condition);</li>
                 <li><strong>Delete</strong>: removes the element from the character.</li>
               </ul>
             </div>
@@ -282,48 +347,65 @@ pages:
           <h3>Special abilities</h3>
           <p>
             An ability can have a limited number of <strong>uses</strong> with a period: permanent, per scenario, per session, per day, per night, per hour, per scene, per fight or per
-            moment. The list shows the remaining uses and the date of the last use. The right-click menu also offers:
+            moment. The list shows the date of the last use and the remaining uses: <strong>clicking this number spends one</strong> and records the date. The right-click
+            menu also offers:
           </p>
           <ul>
-            <li><strong>Use</strong>: removes one use and records the date;</li>
-            <li><strong>Increase</strong>: gives one use back;</li>
-            <li><strong>Reset</strong>: appears as soon as a use has been spent, and restores all uses.</li>
+            <li><strong>Spend one use</strong>;</li>
+            <li><strong>Recover one use</strong>, if the ability has several;</li>
+            <li><strong>Recover all uses</strong>, as soon as a use has been spent.</li>
           </ul>
-          <div class="guide-image"><img src="systems/cthack/ui/guide/en/fiche-personnage-capacites.webp" alt="Abilities and Magic tab" /></div>
+          <div class="guide-image"><img src="systems/cthack/ui/guide/en/fiche-personnage-capacites.webp" alt="The character's abilities and magic" /></div>
           <p>
-            The <strong>standard abilities</strong> of the compendium are recognised by the system: once dropped on the sheet, they are offered automatically as an advantage in the roll
-            dialog when they apply. An ability that is not "Multiple" cannot be added twice.
+            For an ability to <strong>give an advantage</strong>, tick <em>Advantage given</em> on its unlocked sheet, describe the advantage and choose the <strong>rolls concerned</strong>,
+            saves or resources: it will be offered in the dialog of these rolls. The abilities of the compendium are already set, and each one can be changed. An ability that is not
+            "Multiple" cannot be added twice under the same name.
           </p>
-          <p>
-            For a <strong>personal ability</strong>, tick <em>Custom</em>: its key is then computed from its name. For an ability to give an advantage, tick <em>Advantage given</em>
-            and describe the advantage: it will be offered in the roll dialog, for every save.
-          </p>
-          <div class="guide-astuce">
-            <p>Drop standard abilities from the compendium rather than recreating them with the + button: only dropped abilities are recognised by the roll dialog.</p>
-          </div>
+          <p>Two abilities of the English compendium are applied by the rolls themselves:</p>
+          <ul>
+            <li><strong>Improved Scrounger</strong>: an advantage on the material rolls of a weapon;</li>
+            <li><strong>Withering Words</strong>: a Charisma save against a targeted Opponent can be declared as an attack, with the armed damage.</li>
+          </ul>
 
           <h3>Spells and rituals</h3>
-          <p>Each spell shows its type (spell or ritual), its sanity die and its incantation. The die icon rolls a sanity check; on a failure the spell's die goes down one step.</p>
+          <p>
+            Each spell shows its type (spell or ritual), its sanity die and its incantation. Click the die to roll a sanity check; on a failure the spell's die goes down one step.
+            When the spell is exhausted, the character also loses one step of <strong>Sanity</strong>, if they have any left; the roll card says so.
+          </p>
+          <p>
+            An <strong>exhausted</strong> spell can still be cast, when the character's survival is at stake: click its die and confirm. There is no roll, but the character immediately suffers a Temporary Insanity.
+            A private message tells you so: its <strong>Draw the Temporary Insanity</strong> button picks one at random and adds it to the character's conditions.
+          </p>
 
           <h3>Creating a character: archetypes and example characters</h3>
-          <p>The <strong>Example characters</strong> compendium holds a ready-to-play investigator per archetype: drag one into the actors tab to import it.</p>
+          <p>The <strong>Example characters</strong> compendium holds seven ready-to-play investigators: drag one into the actors tab to import it.</p>
           <p>
             To start from a blank sheet, unlock it and drop an <strong>archetype</strong> on it. It fills in the archetype name, Flashlights, Smokes and Sanity (value and maximum), the
-            Hit Dice, Wealth and the armed and unarmed damage dice. Hit points, saves and abilities are left for you to enter.
+            Hit Dice, Wealth and the armed and unarmed damage dice, and chooses the Primary Save. If the archetype has abilities, a window then offers to add them: the primary ability, and the secondary ones to choose (one for a campaign, two for a one-shot). Hit points
+            and saves are left for you to enter.
+          </p>
+          <p>
+            To prepare an archetype, unlock its sheet and drop its abilities on the <strong>Primary ability</strong> and <strong>Secondary abilities</strong> lines. Clicking an ability opens its sheet. The
+            archetypes of the English compendium have no abilities set.
           </p>
 
           <h3>Conditions: Out of Action, Temporary Insanity and Shock</h3>
           <p>
-            When a character suffers a consequence, unlock their sheet and drop the condition from the <strong>Out of action</strong>, <strong>Temporary insanity</strong> or
-            <strong>Shock</strong> compendium. It appears under "Conditions" in the left column (hover over it to read its description) and an icon is shown on the token. Dropping a
-            condition the character already has does nothing.
+            When a character suffers a consequence, drop on their sheet (unlocked, except for the GM) the condition from the <strong>Out of action</strong>, <strong>Temporary insanity</strong> or
+            <strong>Shock</strong> compendium. It appears in the sheet's header (hover over it to read its description), with the date and time it was added, and an icon is shown on the token. A character cannot have the
+            same condition twice. You can also drop the condition on the character's line in the players manager (see @UUID[Compendium.cthack.guide-en.JournalEntry.VxBiKbxjMlK7dyK7.JournalEntryPage.Syeh6uaZWPJzq16a]{GM tools}), without opening their sheet.
           </p>
           <p>Some conditions are applied automatically:</p>
           <ul>
-            <li><strong>Mild Concussion</strong>, <strong>Staggered</strong> and <strong>Winded</strong>: a disadvantage on save rolls;</li>
+            <li><strong>Mild Concussion</strong>, <strong>Staggered</strong> and <strong>Winded</strong>: a disadvantage on saves, resource rolls (including the Hit Die) and spell sanity rolls;</li>
             <li><strong>Cracked Bones</strong>: −4 to the Strength, Dexterity and Constitution saves.</li>
           </ul>
-          <p>The others are reminders: apply their effects at the table. To remove a condition, right-click it and choose <strong>Delete</strong>.</p>
+          <p>
+            Only the GM can change a condition. Its unlocked sheet has settings for more automatic effects, left empty in the English compendiums: a <strong>duration</strong> die, rolled in the chat when the condition is
+            added and whose result stays on the sheet (the system does not count it down), saves with a <strong>disadvantage</strong>, a <strong>reminder</strong> shown in the save dialog, and an advantage. The
+            <strong>key</strong> links a condition to its automatic effects and to the icon of its token: do not change it on the ones of the compendiums.
+          </p>
+          <p>The other conditions are reminders: apply their effects at the table. To remove a condition, right-click it and choose <strong>Delete</strong>.</p>
         </div>
     video:
       controls: true
@@ -351,50 +433,66 @@ pages:
             Creatures and hostile NPCs use the <strong>Opponent</strong> sheet. The <strong>Opponents</strong> compendium holds the creatures of the core book, ready to use.
           </p>
           <div class="guide-row">
-            <div class="guide-image guide-image-half"><img src="systems/cthack/ui/guide/en/fiche-adversaire.webp" alt="Opponent sheet, Description tab" /></div>
-            <div class="guide-image guide-image-half"><img src="systems/cthack/ui/guide/en/fiche-adversaire-combat.webp" alt="Opponent sheet, Attacks tab" /></div>
+            <div class="guide-image guide-image-half"><img src="systems/cthack/ui/guide/en/fiche-adversaire.webp" alt="Opponent sheet, Description page" /></div>
+            <div class="guide-image guide-image-half"><img src="systems/cthack/ui/guide/en/fiche-adversaire-combat.webp" alt="Opponent sheet, Attacks, Abilities, Magic page" /></div>
           </div>
 
-          <h3>The header</h3>
+          <h3>The left column</h3>
+          <p>It stays visible on both pages of the sheet:</p>
           <ul>
-            <li><strong>HD</strong>: the Opponent's hit dice;</li>
-            <li><strong>HP</strong>: current and maximum hit points;</li>
-            <li><strong>AP</strong>: armour points, deducted automatically from the damage it takes;</li>
-            <li><strong>Penalty</strong>: the malus suffered by the characters who attack or resist it.</li>
+            <li><strong>Hit Points</strong>: current and maximum. The <strong>−</strong> and <strong>+</strong> buttons remove or add one; you can also type the value;</li>
+            <li><strong>Hit Dice</strong>: the Opponent's number of hit dice;</li>
+            <li><strong>Armor</strong>: its armor points, deducted automatically from the damage it takes;</li>
+            <li><strong>Penalty</strong>: the malus suffered by the characters who attack or resist it. Typed without a sign it is negative (5 gives −5); only a "+" makes it a bonus.</li>
           </ul>
           <div class="guide-astuce">
             <p>
-              On an unlocked sheet, changing the <strong>HD</strong> recomputes the maximum HP (4 per HD, keeping the wounds already taken) and the penalty (−1 per HD beyond the first).
+              On an unlocked sheet, changing the <strong>Hit Dice</strong> recomputes the maximum hit points (4 per die, keeping the wounds already taken) and the penalty (−1 per die beyond
+              the first).
             </p>
           </div>
 
-          <h3>The tabs</h3>
+          <h3>The two pages</h3>
+          <p>Two buttons, at the bottom of the left column, choose the page shown on the right:</p>
           <ul>
-            <li><strong>Description</strong>: the creature's text (open by default).</li>
-            <li><strong>Attacks, Abilities, Magic</strong>: three lists, each with a <strong>+</strong> button when the sheet is unlocked.</li>
+            <li>
+              <strong>Attacks, Abilities, Magic</strong> (open by default): three lists, each with a <strong>+</strong> button when the sheet is unlocked. Clicking a line unfolds its
+              description.
+            </li>
+            <li><strong>Description</strong>: the creature's text, which can be edited without unlocking the sheet.</li>
           </ul>
-          <p>Only attacks, opponent abilities and spells can be dropped on this sheet. Right-click an element to edit or delete it.</p>
+          <p>Only attacks, opponent abilities and spells can be dropped on this sheet, once unlocked. Right-click an element to edit or delete it.</p>
+
+          <p>Without any attack, ability or spell, the sheet opens reduced to its left column. It widens on the Description page, or once unlocked.</p>
 
           <h3>Attacks</h3>
           <p>
             An attack is defined by fixed damage, a number of attacks and, for the Opponents of older supplements, a damage die (die + fixed damage, for example "d8 + 2"). In
-            Cthulhu Hack the players always roll the dice: the GM never rolls for an Opponent.
+            Cthulhu Hack the players always roll the dice: the GM has no attack roll to make for an Opponent.
           </p>
           <p>
-            To use an attack against a character (an attack left at the end of the round, for example), target their token, then click the die icon of the attack. Choose the save to
-            make (Dexterity or Strength) and any advantage: the attack is counted in the combat tracker, and a message visible to everyone announces the attack;
-            only the character's players get its <strong>Defend</strong> button. On a success nothing happens; on a failure the roll card carries the damage of the attack (the player rolls the damage die if there is
-            one), with the <strong>Apply</strong> button for the GM. The attack macro does the same.
+            To use an attack against a character (an attack left at the end of the round, for example), target their token, then click the <strong>damage</strong> of the attack. Choose the
+            save to make (Dexterity or Strength) and any advantage, then <strong>Ask for the save</strong>: the attack is counted in the combat tracker, and a message visible to everyone
+            announces the attack; only the character's players get its <strong>Defend</strong> button. On a success nothing happens; on a failure the roll card carries the damage of the
+            attack (the player rolls the damage die if there is one), with the <strong>Apply</strong> button for the GM.
+          </p>
+          <p>
+            <strong>Without a targeted character</strong>, the same click simply rolls the damage of the attack. In a combat, it is also counted for the round. The attack macro does the same.
+          </p>
+          <p>
+            On an unlocked sheet, the fixed damage and the number of attacks are changed directly on the line; the damage die is chosen on the attack's sheet. An attack usable several times
+            per round is marked "×2", "×3"…
           </p>
           <p>An attack is also used for the counter-attack when a character fails their attack (see @UUID[Compendium.cthack.guide-en.JournalEntry.VxBiKbxjMlK7dyK7.JournalEntryPage.MkpSqd2pzzBsYpRB]{Rolls and messages}).</p>
 
           <h3>Abilities and spells</h3>
           <ul>
             <li>
-              <strong>Opponent abilities</strong> track limited uses like the characters' abilities: right-click to <strong>Use</strong>, <strong>Increase</strong> or
-              <strong>Reset</strong>.
+              <strong>Opponent abilities</strong> track limited uses like the characters' abilities: clicking the remaining uses spends one, and the right-click menu recovers them.
             </li>
-            <li><strong>Spells</strong> are cast with the die icon (sanity check); the spell's die goes down on a failure.</li>
+            <li>
+              <strong>Spells</strong> are cast by clicking their die (sanity check), which goes down on a failure. Right-click this die to choose its value.
+            </li>
           </ul>
         </div>
     video:
@@ -423,11 +521,11 @@ pages:
           <h3>Available rolls</h3>
           <ul>
             <li><strong>Save</strong>: click a save name on the sheet. Success if the d20 is lower than or equal to the threshold.</li>
-            <li><strong>Resource</strong>: click Flashlights, Smokes, Sanity, Wealth or the miscellaneous resource. On a failure the die goes down one step.</li>
-            <li><strong>Material</strong>: die icon of a weapon or item. On a failure the material die goes down.</li>
-            <li><strong>Sanity</strong>: die icon of a spell.</li>
-            <li><strong>Damage</strong>: click a character's armed or unarmed damage, or the die icon of an Opponent's attack.</li>
-            <li><strong>Attack</strong>: a weapon macro, or a Strength or Dexterity save declared as an attack against a targeted Opponent.</li>
+            <li><strong>Resource</strong>: click Flashlights, Smokes, Sanity, Wealth, the miscellaneous resource or the Hit Dice. On a failure the die goes down one step.</li>
+            <li><strong>Material</strong>: click the material die of a weapon or item. On a failure it goes down one step.</li>
+            <li><strong>Sanity</strong>: click the die of a spell.</li>
+            <li><strong>Damage</strong>: click a character's armed or unarmed damage, or the damage of an Opponent's attack, without a targeted character.</li>
+            <li><strong>Attack</strong>: the d20 icon or the macro of a weapon, or a Strength or Dexterity save declared as an attack against a targeted Opponent.</li>
           </ul>
 
           <h2>The roll dialog</h2>
@@ -439,20 +537,26 @@ pages:
               sees its armour. If several tokens are targeted, only the first one counts and a warning says so.
             </li>
             <li>
-              <strong>Attack</strong>: when an Opponent is targeted, the player declares an <strong>Armed</strong> or <strong>Unarmed</strong> attack (with the matching damage die).
-              For a Strength or Dexterity save, a <strong>No attack</strong> choice is offered, and selected by default.
+              <strong>Attack</strong>: when an Opponent is targeted, or for a weapon roll without a target, the player declares an <strong>Armed</strong> or <strong>Unarmed</strong> attack (with the matching damage die).
+              For a Strength or Dexterity save, a <strong>No attack</strong> choice is offered, and selected by default. The damage of the attack (die, bonus, maximum) is pre-filled
+              from the character and the weapon, and can be changed for this roll. <strong>Doubled damage</strong> is for the surprise attack ability.
             </li>
-            <li><strong>Save</strong> and <strong>Malus</strong>: the save value and a malus from 0 to −10, pre-filled with the targeted Opponent's malus.</li>
-            <li><strong>Final threshold</strong>: the threshold to beat, updated on every change.</li>
+            <li><strong>Value</strong> and <strong>Modifier</strong>: the save value and a modifier from +10 to −10, pre-filled with the targeted Opponent's malus.</li>
+            <li><strong>Threshold</strong>: the number to roll or less, updated on every change.</li>
             <li>
-              <strong>Modifiers</strong>: the occupation, the skills (reissue rules), the standard abilities that apply and the personal abilities that give an advantage. Clicking a
-              modifier adds one step of advantage.
+              <strong>Modifiers</strong>: the occupation, the skills, then the abilities, items and weapons that give an advantage for this roll. Clicking a
+              modifier adds one step of advantage; clicking it again removes it. The origin of each one is shown, and a tooltip gives the full text when it is too long. The occupation and the skills are also offered for Flashlights, Smokes, Wealth and Miscellaneous rolls.
             </li>
-            <li><strong>Advantages and disadvantages</strong>: a five-step slider, from double disadvantage to double advantage.</li>
-            <li><strong>Roll visibility</strong>: public, private to the GM, blind or self only.</li>
+            <li>
+              <strong>Advantages and disadvantages</strong>: five buttons, from double disadvantage to double advantage. The sentence below explains the roll: the dice rolled, the one that is
+              kept and the result needed.
+            </li>
+            <li><strong>Visibility</strong>, next to the roll button: public, private to the GM, blind or self only. The dialog starts with the choice made in Foundry's chat;
+              changing it only counts for this roll. A player who attacks an Opponent or defends against one cannot choose "self only", because the GM must see the card to carry on the exchange.</li>
           </ul>
+          <p>When a character defends against an Opponent, the dialog shows the incoming attack and its damage.</p>
           <p>
-            Conditions that impose a disadvantage (Mild Concussion, Staggered, Winded) are already taken into account when the dialog opens. With an advantage the system rolls extra dice
+            Conditions that impose a disadvantage (Mild Concussion, Staggered, Winded) and heavy armor worn with less than 15 in Strength are already taken into account when the dialog opens, which gives the reason; the chat card repeats it. With an advantage the system rolls extra dice
             and keeps the best one; with a disadvantage it keeps the worst one.
           </p>
 
@@ -466,17 +570,29 @@ pages:
                 <li>the declared attack type (Armed or Unarmed);</li>
                 <li>the dice rolled: with an advantage or a disadvantage, the discarded die is greyed out;</li>
                 <li>the result against the threshold, the formula and the modifiers used;</li>
-                <li>the threshold breakdown, which can be unfolded (save, opponent malus, malus);</li>
+                <li>the threshold breakdown, which can be unfolded (save, opponent malus, modifier);</li>
                 <li>the <strong>Success</strong> or <strong>Failure</strong> banner;</li>
                 <li>for a lost resource, how the die changed (for example "d4 → 0").</li>
               </ul>
-              <p>Clicking a token portrait in the card pans the scene to that token.</p>
+              <p>Clicking the character's portrait, at the top of the card, or the target's portrait pans the scene to their token.</p>
             </div>
           </div>
           <div class="guide-image guide-image-card"><img src="systems/cthack/ui/guide/en/carte-ressource.webp" alt="Failed resource roll card" /></div>
 
+          <h3>Private messages</h3>
+          <p>
+            A message which is not public has a <strong>dashed border</strong>. Those who can read it also see a banner with its visibility: GM, blind, self, or the names of the recipients. The others only see that a private
+            roll was made, without its result.
+          </p>
+
           <h2>Combat from the chat</h2>
           <p>When a character attacks a targeted Opponent, the whole exchange fits on <strong>a single card</strong>, updated as the actions go.</p>
+
+          <h3>Criticals</h3>
+          <p>
+            In an attack, or a defense against an Opponent, a <strong>natural 1</strong> is a critical success and a <strong>natural 20</strong> a critical failure, whatever the threshold. A critical success on an attack
+            doubles the character's damage; a critical failure doubles the damage they take. The damage, bonus included, is doubled before the armor is deducted. A critical attack whose damage is already doubled (surprise attack) deals four times the damage.
+          </p>
 
           <h3>The attack succeeds</h3>
           <ol>
@@ -485,7 +601,7 @@ pages:
               <strong>Simultaneous damage</strong> setting, this roll is made automatically.
             </li>
             <li>The damage is added to the card. Only you see the armour deducted and the real damage.</li>
-            <li>The <strong>Apply … damage to …</strong> button, for the GM only, removes the real damage from the Opponent's HP. The card then shows how the HP changed.</li>
+            <li>The <strong>Apply … damage to …</strong> button, for the GM only, removes the real damage from the Opponent's HP. The card then shows you how the HP changed; the players do not see it. If the armor absorbs everything, the card tells you so and there is no button.</li>
           </ol>
           <div class="guide-row">
             <div class="guide-image guide-image-card"><img src="systems/cthack/ui/guide/en/carte-degats.webp" alt="Damage rolled on the card" /></div>
@@ -494,8 +610,11 @@ pages:
 
           <h3>The attack fails: the counter-attack</h3>
           <ol>
-            <li>The card says the Opponent strikes back and waits for the GM. Click <strong>Choose the attack</strong>.</li>
-            <li>A dialog lists the Opponent's attacks, with their dice or fixed damage. Pick one and click <strong>Choose the attack</strong>.</li>
+            <li>
+              The card waits for the GM's answer. To strike back, click <strong>Choose the attack</strong>. Otherwise, end the exchange without damage: <strong>Other action</strong> if the Opponent moves or casts a spell
+              (its attack is used), <strong>No riposte</strong> if it waits (its attack is given back in the combat tracker).
+            </li>
+            <li>A dialog lists the Opponent's attacks, with their dice or fixed damage. Pick one and click <strong>Use …</strong>.</li>
             <li>
               Fixed damage is added to the card at once. A damage die (Opponent of an older supplement) is rolled by the player, with the <strong>Roll the damage</strong> button of
               the card.
@@ -517,7 +636,10 @@ pages:
           <h3>Other damage rolls</h3>
           <ul>
             <li>A character's damage roll against a targeted Opponent deducts its armour and offers the Apply button.</li>
-            <li>An Opponent's attack rolled from its sheet against a targeted character also offers the Apply button.</li>
+            <li>
+              An Opponent's attack used from its sheet against a targeted character asks them for a save; on a failure, the card offers the Apply button. Without a targeted character, the
+              damage is rolled, to be applied by hand.
+            </li>
           </ul>
 
           <h2>Asking for a roll from a journal: @jet</h2>
@@ -583,19 +705,51 @@ pages:
           <h3>The players manager</h3>
           <p>
             The <strong>Players status</strong> window opens automatically for the GM when the world loads. If you close it, reopen it with the <strong>Players Manager</strong> button
-            of the Cthulhu Hack sidebar tab.
+            of the Cthulhu Hack sidebar tab, or with the <strong>Alt + G</strong> shortcut, which also closes it (it can be changed in Foundry's controls).
           </p>
           <div class="guide-image"><img src="systems/cthack/ui/guide/en/gestionnaire.webp" alt="Players manager" /></div>
           <p>
-            It shows one line per connected player and their character: resources, hit dice and hit points depending on the settings, Adrenaline tokens (or Fortune tokens with the
-            reissue) and the six saves. It updates live during the game.
+            It shows one line per connected player and their character: resources, hit dice and hit points depending on the settings, Fortune tokens and the six
+            saves. The maximum of a spent resource is shown next to its value, and a triangle marks a disadvantage from a condition. It updates live during the game.
           </p>
           <ul>
             <li>Click a <strong>column header</strong> to ask <strong>all</strong> players for that roll: a "Roll of … for all !" message is posted.</li>
             <li>Click a <strong>cell</strong> to ask <strong>that player only</strong>: they get a private message, with a drum roll.</li>
-            <li>Click the <strong>character's name</strong> to open their sheet; hover over it to see their abilities and spells.</li>
+            <li><strong>Double-click the character's name</strong> to open their sheet; hover over it to see their occupation, abilities and spells.</li>
+            <li><strong>Right-click a die</strong> to choose its value, without opening the sheet.</li>
+            <li>The <strong>−</strong> and <strong>+</strong> buttons on either side of the hit points remove or add one. Clicking a <strong>Fortune token</strong> gives it to the GM, or back to the player.</li>
+            <li>
+              <strong>Drop</strong> an item, a weapon, an ability, a spell or a condition on a character's line to give it to them, even if their sheet is locked.
+            </li>
           </ul>
           <p>The player answers by clicking <strong>Let's roll !</strong> in the message: their character's roll dialog opens.</p>
+
+          <h3>The compact display</h3>
+          <p>
+            A button of the title bar switches the window to the <strong>compact display</strong>, which is smaller: icons replace the names of the resources and the player's name moves to the character's tooltip. The same button goes back to the normal display. The same
+            actions are available in both, and Foundry remembers your choice.
+          </p>
+          <div class="guide-image"><img src="systems/cthack/ui/guide/en/gestionnaire-compact.webp" alt="Players status, compact display" /></div>
+
+          <h3>A character's details</h3>
+          <p>
+            At the end of each line, the box icon opens a summary of the character beside the window: their compact sheet (see @UUID[Compendium.cthack.guide-en.JournalEntry.VxBiKbxjMlK7dyK7.JournalEntryPage.jUW07znuDRrGJ0cm]{The Character}), without the rolls, which are left to the player. A number shows how many conditions they suffer. In this
+            window, you can:
+          </p>
+          <div class="guide-row">
+            <div class="guide-image guide-image-card"><img src="systems/cthack/ui/guide/en/gestionnaire-details.webp" alt="A character's details" /></div>
+            <div>
+              <ul>
+                <li>spend or recover a use of an ability;</li>
+                <li>change a material or spell die, with a right click;</li>
+                <li>change the status of an item (equipped, unequipped, home), when encumbrance is on;</li>
+                <li>send a description to the chat;</li>
+                <li>remove a condition, after a confirmation;</li>
+                <li>open an element's sheet, with a right click on its line;</li>
+                <li>drop an element, as on the character's line.</li>
+              </ul>
+            </div>
+          </div>
 
           <h3>Combat tracking</h3>
           <p>
@@ -616,40 +770,31 @@ pages:
             </li>
             <li>
               <strong>Opponents' attacks</strong>: under an Opponent's name, one pip per attack of the round (sum of the attacks on their sheet, "Claw x 3" counts for 3), followed
-              by the number left. An attack is counted automatically when the GM uses an attack of the Opponent against a character (sheet or macro), and when a character makes a save or a weapon
+              by the number left. An attack is counted automatically when the GM uses an attack of the Opponent (sheet or macro), and when a character makes a save or a weapon
               roll targeting the Opponent, even rolled by a player (whether the roll succeeds or not; choosing the attack on the combat card counts nothing more). Click a pip to mark attacks as used, an empty pip to recover them. The right-click <strong>Attacks per round</strong> entry changes this total for
               the encounter (0 goes back to the sheet). Players only see these pips if they can see the Opponent.
             </li>
             <li><strong>New round</strong>: once everyone has acted, or with the Next round button, Moments and used attacks are reset.</li>
           </ul>
 
-          <h3>Fortune</h3>
-          <div class="guide-row">
-            <div class="guide-image guide-image-narrow"><img src="systems/cthack/ui/guide/en/fortune.webp" alt="Fortune menu" /></div>
-            <div>
-              <p>
-                With the Fortune option, every character sheet shows "Fortune : N", the number of tokens left for the whole table. <strong>Right-click</strong> it (GM only):
-              </p>
-              <ul>
-                <li><strong>Use</strong>: removes one token and announces in the chat who spent it and how many are left;</li>
-                <li><strong>Increase</strong>: adds one token to the pool.</li>
-              </ul>
-              <p>Without the reissue rules, the total is also shown at the top of the players manager.</p>
-            </div>
-          </div>
-
           <h3>Search</h3>
           <p>
-            The <strong>Search</strong> button of the Cthulhu Hack tab opens a window where you type a text. The system searches the world's journals, actors and items (not the
-            compendiums) and sends you, and only you, the list of results as links. Above 20 results it asks you to refine your search.
+            The <strong>Search</strong> button of the Cthulhu Hack tab opens a window where you type a text. The system searches the world's journals, actors and items,
+            including those owned by characters and opponents (not the compendiums), and sends the GMs, and only them, the list of results as links. Above 20 results it asks you to refine your search.
           </p>
           <div class="guide-row">
             <div class="guide-image guide-image-half"><img src="systems/cthack/ui/guide/en/recherche.webp" alt="Search window" /></div>
             <div class="guide-image guide-image-card"><img src="systems/cthack/ui/guide/en/recherche-resultats.webp" alt="Search results" /></div>
           </div>
           <p>
-            The <strong>Highlight On / Off</strong> button of the message highlights the searched text in open journals. Shortcut: right-clicking the name of a character or an
+            The <strong>Highlight the text</strong> button of the message highlights the searched text in journals, for you only and until the page is reloaded. Shortcut: right-clicking the name of a character or an
             Opponent, on its sheet, searches for that name.
+          </p>
+
+          <h3>Release notes</h3>
+          <p>
+            After an update of the system, a window presents the news to the GM. Tick <strong>Do not show the notes of these versions again</strong> to keep it closed until the next
+            update. The <strong>Release Notes</strong> button of the Cthulhu Hack tab of the sidebar opens it again at any time.
           </p>
 
           <h3>Sharing a description</h3>
@@ -671,7 +816,7 @@ pages:
               <tr><td>A character's item</td><td>Material roll</td></tr>
               <tr><td>An ability, of a character or an Opponent</td><td>Uses it (removes one use)</td></tr>
               <tr><td>A spell, of a character or an Opponent</td><td>Sanity roll</td></tr>
-              <tr><td>An Opponent's attack</td><td>Save asked of the targeted character</td></tr>
+              <tr><td>An Opponent's attack</td><td>Save asked of the targeted character; without a target, damage roll</td></tr>
             </tbody>
           </table>
           <p>

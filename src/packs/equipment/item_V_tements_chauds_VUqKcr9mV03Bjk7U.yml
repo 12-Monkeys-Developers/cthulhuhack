@@ -1,0 +1,36 @@
+_id: VUqKcr9mV03Bjk7U
+name: Vêtements chauds
+type: item
+img: systems/cthack/ui/gear/winter-gloves.webp
+system:
+  description: <p>Donne un <strong>Avantage</strong> aux <strong>Sauvegardes de Constitution</strong> pour résister au froid.</p>
+  locked: true
+  dice: d6
+  size:
+    equipped: 0
+    unequipped: 0
+    status: equipped
+  advantageGiven: true
+  advantageText: Sauvegardes de Constitution pour résister au froid
+  advantageRolls:
+    - con
+  category: clothing
+  armor: 0
+  heavy: false
+effects: []
+folder: qBD1dJDJpBw4q5zV
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_stats:
+  compendiumSource: null
+  duplicateSource: null
+  exportSource: null
+  coreVersion: '14.371'
+  systemId: cthack
+  systemVersion: 7.0.0
+  createdTime: null
+  modifiedTime: null
+  lastModifiedBy: null
+_key: '!items!VUqKcr9mV03Bjk7U'
