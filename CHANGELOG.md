@@ -1,10 +1,11 @@
-7.0.1
+7.1.0
 - Nom d'un nouveau document accordé avec son type : « Nouvelle arme », « Nouvel objet », « Nouvel adversaire »… au lieu de « Nouveau arme », depuis la fiche comme depuis l'onglet Acteurs ou Objets
 - Fiches de personnage et d'adversaire : les boutons Description et Notes sont en pointillé, avec l'infobulle « Description (aucune) » ou « Notes (aucune) », quand la description ou les notes sont vides, y compris quand la page est affichée
 - Chat : nom de l'auteur des messages plus discret, en 16 px demi-gras au lieu de 18 px gras
 - Traduction : « Échec » avec son accent sur les cartes de jet et dans le message de résultat
 - Fiches de personnage et d'adversaire : un chevron après le nom signale les objets, armes, capacités, sorts, conditions et attaques qui ont une description à déplier ; les autres ne s'ouvrent plus pour rien
 - Fiche de personnage : une ressource épuisée n'a plus deux bordures superposées (pointillés et trait plein), y compris avec les modules qui la colorent
+- Demande de défense : une fois la Sauvegarde faite, le texte et le bouton « Se défendre » laissent place au résultat, chez le joueur comme chez le MJ
 - Modules : trois crochets pour adapter les attaques des Adversaires. `cthack.attackDamage` décrit les dégâts d'une attaque (une attaque sans dégâts peut blesser, le texte affiché change sur la fiche, dans les fenêtres et sur la carte) ; `cthack.chooseOpponentAttack` fait choisir l'attaque au MJ avant le jet de Dé de vie de la riposte ; `cthack.preRollHitDice` règle l'Avantage du jet de Dé de vie selon l'attaque. Avec la santé en Dés de vie, la carte retient l'attaque choisie par le MJ. Sans personnage ciblé, une telle attaque demande de cibler le personnage touché
 
 7.0.0

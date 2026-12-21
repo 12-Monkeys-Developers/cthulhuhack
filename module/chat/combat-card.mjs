@@ -183,7 +183,7 @@ export class CombatCard {
         avantage: choice.avantage,
         saveText: advantageLabel ? `${saveLabel} (${advantageLabel})` : saveLabel,
       }),
-      flags: { cthack: { typeMessage: "askDefense" } },
+      flags: { cthack: { typeMessage: "askDefense", victimUuid: character.uuid } },
     })
   }
 
@@ -356,6 +356,58 @@ export class CombatCard {
     if (!token || token.document.parent !== canvas.scene) return
     if (token.isOwner) token.control({ releaseOthers: true })
     canvas.animatePan(token.center)
+  }
+
+  /**
+   * Record on the request message that the character has made its save : the result replaces the text and the button.
+   * A player cannot modify the message of the GM : the active GM does it.
+   * @param {string} messageId The id of the request message.
+   * @param {"success"|"failure"} resultType The result of the save.
+   * @returns {Promise<void>}
+   */
+  static async markDefended(messageId, resultType) {
+    const message = game.messages.get(messageId)
+    if (message?.getFlag("cthack", "typeMessage") !== "askDefense") return
+    if (message.canUserModify(game.user, "update")) {
+      await message.setFlag("cthack", "defended", resultType)
+      return
+    }
+    const gm = game.users.activeGM
+    if (!gm) return ui.notifications.warn(game.i18n.localize("CTHACK.Card.noActiveGM"))
+    await gm.query("cthack.markDefended", { messageId, resultType })
+  }
+
+  /**
+   * Handle the "cthack.markDefended" query on the GM side : only an owner of the attacked character can record its save.
+   * @param {Object} data
+   * @param {string} data.messageId The id of the request message.
+   * @param {"success"|"failure"} data.resultType The result of the save.
+   * @param {Object} context
+   * @param {User} context.user The user who sent the query.
+   * @returns {Promise<boolean>} Whether the message has been updated.
+   */
+  static async _handleDefendedQuery({ messageId, resultType }, { user }) {
+    const message = game.messages.get(messageId)
+    if (message?.getFlag("cthack", "typeMessage") !== "askDefense" || !["success", "failure"].includes(resultType)) return false
+    const character = fromUuidSync(message.getFlag("cthack", "victimUuid"))
+    if (!character?.testUserPermission(user, "OWNER")) return false
+    await message.setFlag("cthack", "defended", resultType)
+    return true
+  }
+
+  /**
+   * Display the result of the save on a request message, instead of the text and the button.
+   * @param {ChatMessage} message The message.
+   * @param {HTMLElement} html Its element.
+   */
+  static renderDefended(message, html) {
+    const resultType = message.getFlag("cthack", "defended")
+    const pending = resultType && html.querySelector(".ask-defense .card-pending")
+    if (!pending) return
+    const done = document.createElement("div")
+    done.className = "card-applied"
+    done.innerHTML = `<i class="fa-solid fa-check"></i> ${game.i18n.format("CTHACK.Defense.done", { result: game.i18n.localize(`CTHACK.Roll.${resultType}`) })}`
+    pending.replaceWith(done)
   }
 
   /**

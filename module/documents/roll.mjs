@@ -385,7 +385,7 @@ export default class CtHackRoll extends Roll {
     let defense
     if (options.isDefense && options.defenseAttack) {
       const damageFormula = options.defenseAttack.system.damageFormula
-      defense = { name: options.defenseAttack.name, damage: { formula: damageFormula, img: RollDialog.getDieImage(damageFormula) } }
+      defense = { name: options.defenseAttack.name, damage: { formula: options.defenseAttack.system.damageInfo.text, img: RollDialog.getDieImage(damageFormula) } }
       const usesHitDice = game.settings.get("cthack", "HealthDisplay") === "hd"
       targetStats.push(game.i18n.localize(usesHitDice ? "CTHACK.Defense.failureHitDice" : "CTHACK.Defense.failureDamage"))
     }

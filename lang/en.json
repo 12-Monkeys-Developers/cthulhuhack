@@ -555,6 +555,7 @@
     },
     "Defense": {
       "title": "Use an attack",
+      "done": "Save made: {result}",
       "noTarget": "Target the character hit by {attack}: they will roll their Hit Dice.",
       "use": "Use against the targeted character (they make a save); without a target, roll the damage",
       "save": "Character's save",

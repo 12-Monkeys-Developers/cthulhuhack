@@ -286,6 +286,7 @@ export default class CtHackCharacter extends foundry.abstract.TypeDataModel {
           if (!defense) return null
           opponentTarget = defense.token
           rollOptions.defenseAttack = defense.attack
+          rollOptions.defenseAskMessageId = options.defense.askMessageId
         }
         break
       case ROLL_TYPE.WEAPON:
@@ -406,6 +407,8 @@ export default class CtHackCharacter extends foundry.abstract.TypeDataModel {
     const message = await roll.toMessage({ system }, { messageMode: roll.options.rollMode })
     // Dégâts fixes de la défense : le jet constant est ajouté à la carte, comme pour une riposte
     if (defenseRoll) await message.update({ rolls: [...message.rolls, defenseRoll].map((r) => r.toJSON()) })
+    // La demande de défense affiche le résultat à la place de son bouton
+    if (rollOptions.defenseAskMessageId) await CombatCard.markDefended(rollOptions.defenseAskMessageId, roll.resultType)
 
     // Une sauvegarde ou un jet d'arme contre un Opposant utilise une de ses attaques du round, sauf une défense : l'attaque a été décomptée à la demande du MJ
     if ([ROLL_TYPE.SAVE, ROLL_TYPE.WEAPON].includes(rollType) && opponentTarget?.actor?.type === "opponent" && !rollOptions.defenseAttack) {

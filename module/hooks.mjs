@@ -3,6 +3,7 @@ import { configureDiceSoNice } from "./dice.mjs"
 import { Macros } from "./macros.mjs"
 import { SearchChat } from "./applications/research.mjs"
 import { ExhaustedSpell } from "./chat/exhausted-spell.mjs"
+import { CombatCard } from "./chat/combat-card.mjs"
 
 export function registerHooks() {
   Hooks.once("setup", function () {
@@ -32,6 +33,7 @@ export function registerHooks() {
 
   Hooks.on("renderChatMessageHTML", (app, html, data) => {
     highlightSuccessFailure(app, html, data)
+    CombatCard.renderDefended(app, html)
     ExhaustedSpell.activateButton(app, html)
     if (game.user.isGM) {
       html.querySelectorAll(".ask-roll-dice, .ask-defense-dice").forEach((btn) => {
@@ -47,7 +49,7 @@ export function registerHooks() {
           return
         }
         btn.addEventListener("click", (event) => {
-          character.rollSave(save, { rollAdvantage: avantage || "=", askedByGM: true, defense: { opponentTokenUuid, attackId } })
+          character.rollSave(save, { rollAdvantage: avantage || "=", askedByGM: true, defense: { opponentTokenUuid, attackId, askMessageId: app.id } })
         })
       })
       html.querySelectorAll(".ask-roll-dice").forEach((btn) => {
