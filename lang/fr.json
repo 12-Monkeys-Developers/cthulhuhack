@@ -684,7 +684,7 @@
       "doubleAvantage": "Avec double avantage",
       "doubleDesavantage": "Avec double désavantage",
       "success": "Réussite",
-      "failure": "Echec",
+      "failure": "Échec",
       "criticalSuccess": "Réussite critique",
       "criticalFailure": "Échec critique",
       "resourceLost": "Ressource perdue",
@@ -850,7 +850,7 @@
     "RollWithMalus": "Avec un malus de {modifier}.",
     "RollDifficulty": "Difficulté : {difficulty}.",
     "RollSuccess": "C'est un Succès !",
-    "RollFailure": "C'est un Echec !",
+    "RollFailure": "C'est un Échec !",
     "AskRollForAll": "Jet de {resource} pour tous !",
     "AskRollIndividual": "Jet de {resource} pour {name}"
   },

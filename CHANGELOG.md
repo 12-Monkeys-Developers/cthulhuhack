@@ -2,6 +2,7 @@
 - Nom d'un nouveau document accordé avec son type : « Nouvelle arme », « Nouvel objet », « Nouvel adversaire »… au lieu de « Nouveau arme », depuis la fiche comme depuis l'onglet Acteurs ou Objets
 - Fiches de personnage et d'adversaire : les boutons Description et Notes sont en pointillé, avec l'infobulle « Description (aucune) » ou « Notes (aucune) », quand la description ou les notes sont vides
 - Chat : nom de l'auteur des messages plus discret, en 16 px demi-gras au lieu de 18 px gras
+- Traduction : « Échec » avec son accent sur les cartes de jet et dans le message de résultat
 
 7.0.0
 - Le système applique désormais uniquement les règles de la réédition. Le réglage « Cthulhu Hack Réédition » disparaît des réglages : les compétences du personnage sont toujours proposées comme modificateur des jets, comme son métier
