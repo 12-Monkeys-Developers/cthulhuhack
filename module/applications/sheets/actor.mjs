@@ -123,9 +123,10 @@ export default class CtHackActorSheet extends CtHackDocumentSheetMixin(sheets.Ac
   async _onFirstRender(context, options) {
     await super._onFirstRender(context, options)
     this.#skippedParts.clear()
-    // A click on a die or a button of an item line does not open its description
+    // A click on a die or a button of an item line does not open its description, nor a click on a line with nothing to unfold.
+    // preventDefault only stops the opening : the actions of the dice and buttons still run.
     this.element.addEventListener("click", (event) => {
-      if (event.target.closest("summary :is([data-action], [data-die])")) event.preventDefault()
+      if (event.target.closest("summary :is([data-action], [data-die]), details.is-empty > summary")) event.preventDefault()
     })
     this.element.addEventListener("close", (event) => {
       if (event.target.tagName !== "PROSE-MIRROR" || !this.#skippedParts.size) return
@@ -139,6 +140,18 @@ export default class CtHackActorSheet extends CtHackDocumentSheetMixin(sheets.Ac
   async _onRender(context, options) {
     await super._onRender(context, options)
     this._renderModeToggle(this.element)
+    this.#markEmptyDetails()
+  }
+
+  /**
+   * Lines of items that have nothing to unfold (no description, advantage or attack) : marked « is-empty », they do not open
+   * and have no chevron. What unfolds is always the « .item-description » of the line : a new unfolding block must use it too.
+   */
+  #markEmptyDetails() {
+    for (const details of this.element.querySelectorAll("details[data-sync]")) {
+      const empty = CtHackActorSheet.isEmptyText(details.querySelector(".item-description")?.innerHTML)
+      details.classList.toggle("is-empty", empty)
+    }
   }
 
   /** @override */

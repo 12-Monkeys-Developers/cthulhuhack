@@ -351,6 +351,22 @@
     }
   }
 
+  // Ligne dépliable : chevron après le nom, retourné quand elle est ouverte. Sans rien à déplier : ni chevron ni main au survol
+  details:not(.is-empty) > summary :is(.item-name, .item-name-img)::after {
+    content: "\f107";
+    margin-left: 6px;
+    font-family: var(--font-awesome);
+    font-size: 0.75em;
+    font-weight: 900;
+    color: var(--cthack-sheet-label-color);
+  }
+  details[open]:not(.is-empty) > summary :is(.item-name, .item-name-img)::after {
+    content: "\f106";
+  }
+  details.is-empty > summary {
+    cursor: default;
+  }
+
   .item-description {
     padding: 6px 8px 8px 40px;
     font-size: 0.875rem;

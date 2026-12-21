@@ -1391,6 +1391,20 @@ a.inline-roll {
   border-style: dashed;
   opacity: 1;
 }
+.cthack.sheet.actor details:not(.is-empty) > summary :is(.item-name, .item-name-img)::after {
+  content: "\f107";
+  margin-left: 6px;
+  font-family: var(--font-awesome);
+  font-size: 0.75em;
+  font-weight: 900;
+  color: var(--cthack-sheet-label-color);
+}
+.cthack.sheet.actor details[open]:not(.is-empty) > summary :is(.item-name, .item-name-img)::after {
+  content: "\f106";
+}
+.cthack.sheet.actor details.is-empty > summary {
+  cursor: default;
+}
 .cthack.sheet.actor .item-description {
   padding: 6px 8px 8px 40px;
   font-size: 0.875rem;
