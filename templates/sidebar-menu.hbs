@@ -15,23 +15,25 @@
   </a>
 </section>
 
-{{#if user.isGM}}
-  <section class="cthack system flexcol">
-    <h4 class="divider">{{localize "CTHACK.Sidebar.menu"}}</h4>
+<section class="cthack system flexcol">
+  <h4 class="divider">{{localize "CTHACK.Sidebar.menu"}}</h4>
 
+  {{#if user.isGM}}
     <button type="button" data-action="openApp" data-app="gmmanager" data-tooltip="{{localize 'CTHACK.Sidebar.gmManagerTooltip'}}">
       <i class="fa-solid fa-users" inert></i>
       {{localize "CTHACK.Sidebar.gmManager"}}
     </button>
+  {{/if}}
 
-    <button type="button" data-action="openApp" data-app="search" data-tooltip="{{localize 'CTHACK.Sidebar.searchTooltip'}}">
-      <i class="fas fa-magnifying-glass" inert></i>
-      {{localize "CTHACK.Sidebar.search"}}
-    </button>
+  <button type="button" data-action="openApp" data-app="search" data-tooltip="{{localize 'CTHACK.Sidebar.searchTooltip'}}">
+    <i class="fas fa-magnifying-glass" inert></i>
+    {{localize "CTHACK.Sidebar.search"}}
+  </button>
 
+  {{#if user.isGM}}
     <button type="button" data-action="openApp" data-app="release-notes" data-tooltip="{{localize 'CTHACK.Sidebar.releaseNotesTooltip'}}">
       <i class="fa-solid fa-scroll" inert></i>
       {{localize "CTHACK.ReleaseNotes.Title"}}
     </button>
-  </section>
-{{/if}}
+  {{/if}}
+</section>
