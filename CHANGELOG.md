@@ -5,6 +5,7 @@
 - Traduction : « Échec » avec son accent sur les cartes de jet et dans le message de résultat
 - Fiches de personnage et d'adversaire : un chevron après le nom signale les objets, armes, capacités, sorts, conditions et attaques qui ont une description à déplier ; les autres ne s'ouvrent plus pour rien
 - Fiche de personnage : une ressource épuisée n'a plus deux bordures superposées (pointillés et trait plein), y compris avec les modules qui la colorent
+- Modules : trois crochets pour adapter les attaques des Adversaires. `cthack.attackDamage` décrit les dégâts d'une attaque (une attaque sans dégâts peut blesser, le texte affiché change sur la fiche, dans les fenêtres et sur la carte) ; `cthack.chooseOpponentAttack` fait choisir l'attaque au MJ avant le jet de Dé de vie de la riposte ; `cthack.preRollHitDice` règle l'Avantage du jet de Dé de vie selon l'attaque. Avec la santé en Dés de vie, la carte retient l'attaque choisie par le MJ
 
 7.0.0
 - Le système applique désormais uniquement les règles de la réédition. Le réglage « Cthulhu Hack Réédition » disparaît des réglages : les compétences du personnage sont toujours proposées comme modificateur des jets, comme son métier

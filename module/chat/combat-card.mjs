@@ -52,6 +52,11 @@ export class CombatCard {
     const opponent = await fromUuid(system.target?.uuid)
     const attack = await CombatCard.chooseAttack(opponent, { victim: system.actor })
     if (!attack) return
+    // Santé en Dés de vie (choix de l'attaque demandé par un module) : le personnage fait son jet de Dé de vie
+    if (game.settings.get("cthack", "HealthDisplay") === "hd") {
+      await CombatCard.updateCard(message, { combat: COMBAT_STATUS.AWAITING_HIT_DICE, opponentAttack: CombatCard.getAttackInfo(attack) })
+      return
+    }
     // Les joueurs lancent les dés : le dé de dégâts d'une attaque est lancé par le joueur depuis la carte
     if (attack.system.hasDamageDice) {
       await CombatCard.updateCard(message, { combat: COMBAT_STATUS.AWAITING_OPPONENT_DICE, opponentAttack: CombatCard.getAttackInfo(attack) })
@@ -101,12 +106,12 @@ export class CombatCard {
   }
 
   /**
-   * The attack data stored in a card.
+   * The attack data stored in a card : the formula is the damage displayed, see the hook `cthack.attackDamage`.
    * @param {Item} attack The attack of the opponent.
    * @returns {{id: string, name: string, formula: string}}
    */
   static getAttackInfo(attack) {
-    return { id: attack.id, name: attack.name, formula: attack.system.damageFormula }
+    return { id: attack.id, name: attack.name, formula: attack.system.damageInfo.text }
   }
 
   /**
@@ -137,7 +142,7 @@ export class CombatCard {
    * @returns {Promise<ChatMessage|null>} The request message.
    */
   static async requestDefense(opponent, attack) {
-    if (!game.user.isGM || !attack?.system.hasDamage) return null
+    if (!game.user.isGM || !attack?.system.damageInfo.damaging) return null
     const character = game.user.targets.first()?.actor
     // Sans personnage ciblé : un simple jet de dégâts, comme pour un personnage
     if (character?.type !== "character") return CombatCard.rollAttackDamage(opponent, attack)
@@ -150,7 +155,7 @@ export class CombatCard {
     opponent = tokenDocument.actor
     const opponentInfo = CthackUtils.getActorInfo(opponent, tokenDocument)
     const victim = CthackUtils.getActorInfo(character, game.user.targets.first().document)
-    const attackInfo = { ...CombatCard.getAttackInfo(attack), img: attack.displayImg, isFixed: !attack.system.hasDamageDice }
+    const attackInfo = { ...CombatCard.getAttackInfo(attack), img: attack.displayImg, isDice: attack.system.hasDamageDice, label: attack.system.damageInfo.label }
     const choice = await CombatCard.chooseDefense({ opponent: opponentInfo, victim, attack: attackInfo })
     if (!choice) return null
 
@@ -253,9 +258,9 @@ export class CombatCard {
         id: a.id,
         name: a.name,
         img: a.displayImg,
-        formula: a.system.damageFormula,
+        formula: a.system.damageInfo.text,
         dieImg: RollDialog.getDieImage(a.system.damageFormula),
-        isFixed: !a.system.hasDamageDice,
+        label: a.system.damageInfo.label,
         nb: a.system.nb,
         checked: index === 0,
       })),
@@ -313,7 +318,21 @@ export class CombatCard {
     if (!system.canRollHitDice()) return
     const character = await fromUuid(system.victim.uuid)
     if (!character) return ui.notifications.warn(game.i18n.format("CTHACK.Card.targetNotFound", { name: system.victim.name }))
-    const roll = await character.rollResource("hitDice")
+    // L'attaque de l'Opposant, quand la carte l'a enregistrée : défense, ou riposte dont le MJ a choisi l'attaque
+    const opponent = system.opponentAttack?.id && system.target?.uuid ? await fromUuid(system.target.uuid) : null
+    const attack = opponent?.items.get(system.opponentAttack.id) ?? null
+    const options = {}
+    /**
+     * A hook event that fires before the Hit Dice roll of a character wounded by an opponent's attack.
+     * @function cthack.preRollHitDice
+     * @memberof hookEvents
+     * @param {ChatMessage} message   The combat card.
+     * @param {Actor} character       The wounded character.
+     * @param {Item|null} attack      The attack of the opponent, if the card knows it.
+     * @param {Object} options        The options of the roll to change : rollAdvantage ("=", "+", "++", "-" or "--").
+     */
+    Hooks.callAll("cthack.preRollHitDice", message, character, attack, options)
+    const roll = await character.rollResource("hitDice", options)
     // Jet annulé, ou Dé de vie déjà à 0 : la carte reste en attente
     if (!roll) return
     const changes = { hitDiceRolled: true }

@@ -25,8 +25,8 @@
                   <span class="item-sub">×</span>
                   <input type="number" min="1" step="1" value="{{item.system.nb}}" data-item-field="system.nb" data-tooltip="{{localize 'CTHACK.AttacksPerRound'}}" aria-label="{{localize 'CTHACK.AttacksPerRound'}} : {{item.name}}"/>
                 </span>
-              {{else if item.system.hasDamage}}
-                <button type="button" class="use attack-use" data-action="requestDefense" data-tooltip="{{localize 'CTHACK.Defense.use'}}" aria-label="{{localize 'CTHACK.Defense.use'}} : {{item.name}}">{{localize "CTHACK.Damage"}} <strong>{{item.system.damageFormula}}</strong>{{#if (gt item.system.nb 1)}}<span class="attack-nb">×{{item.system.nb}}</span>{{/if}}</button>
+              {{else if item.system.damageInfo.damaging}}
+                <button type="button" class="use attack-use" data-action="requestDefense" data-tooltip="{{localize 'CTHACK.Defense.use'}}" aria-label="{{localize 'CTHACK.Defense.use'}} : {{item.name}}">{{localize "CTHACK.Damage"}} <strong>{{item.system.damageInfo.text}}</strong>{{#if (gt item.system.nb 1)}}<span class="attack-nb">×{{item.system.nb}}</span>{{/if}}</button>
               {{else if (gt item.system.nb 1)}}
                 <span class="attack-nb">×{{item.system.nb}}</span>
               {{/if}}

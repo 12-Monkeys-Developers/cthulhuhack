@@ -9,7 +9,7 @@
       <span class="card-kind">{{localize "CTHACK.Card.attack"}}</span>
       <span class="card-label">{{attack.name}}</span>
       <span class="card-target-name">{{localize "CTHACK.Card.versus" name=victim.name}}</span>
-      <span class="card-attack">{{#if attack.isFixed}}{{localize "CTHACK.Card.fixedDamage"}}{{else}}{{localize "CTHACK.Card.damageDice"}}{{/if}} : {{attack.formula}}</span>
+      <span class="card-attack">{{#if attack.isDice}}{{localize "CTHACK.Card.damageDice"}}{{else}}{{attack.label}}{{/if}} : {{attack.formula}}</span>
     </div>
   </header>
 

@@ -238,7 +238,7 @@ export class Macros {
     if (!item) return ui.notifications.warn(game.i18n.format("MACROS.AttackNotFound", { opponentName: actor.name, itemName: itemName }))
 
     // Nothing to roll for an attack without damage
-    if (!item.system.hasDamage) return
+    if (!item.system.damageInfo.damaging) return
 
     // Ask the players of the targeted character for a save
     return await CombatCard.requestDefense(actor, item)

@@ -72,7 +72,7 @@ export class CthackUtils {
    */
   static getDamagingAttacks(opponent) {
     if (opponent?.type !== "opponent") return []
-    return opponent.itemTypes.attack.filter((a) => a.system.hasDamage)
+    return opponent.itemTypes.attack.filter((a) => a.system.damageInfo.damaging)
   }
 
   /**

@@ -468,7 +468,19 @@ export default class CtHackCharacter extends foundry.abstract.TypeDataModel {
     if (!opponent) return COMBAT_STATUS.NONE
     if (!CthackUtils.getDamagingAttacks(opponent).length) return COMBAT_STATUS.NO_DAMAGE
     // Santé en Dés de vie : pas de choix d'attaque par le MJ, le personnage fait directement son jet de Dé de vie
-    if (game.settings.get("cthack", "HealthDisplay") === "hd") return COMBAT_STATUS.AWAITING_HIT_DICE
+    if (game.settings.get("cthack", "HealthDisplay") === "hd") {
+      const choice = { choose: false }
+      /**
+       * A hook event that fires when a character fails an attack against an opponent, with the health managed with the Hit Dice.
+       * Set `choice.choose` to true to let the GM choose the attack of the opponent before the Hit Dice roll.
+       * @function cthack.chooseOpponentAttack
+       * @memberof hookEvents
+       * @param {Actor} opponent   The targeted opponent.
+       * @param {Object} choice    The choice to change : choose.
+       */
+      Hooks.callAll("cthack.chooseOpponentAttack", opponent, choice)
+      if (!choice.choose) return COMBAT_STATUS.AWAITING_HIT_DICE
+    }
     return COMBAT_STATUS.AWAITING_GM
   }
 
