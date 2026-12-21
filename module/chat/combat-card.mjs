@@ -144,8 +144,15 @@ export class CombatCard {
   static async requestDefense(opponent, attack) {
     if (!game.user.isGM || !attack?.system.damageInfo.damaging) return null
     const character = game.user.targets.first()?.actor
-    // Sans personnage ciblé : un simple jet de dégâts, comme pour un personnage
-    if (character?.type !== "character") return CombatCard.rollAttackDamage(opponent, attack)
+    if (character?.type !== "character") {
+      // Attaque qui blesse sans dégâts à lancer (crochet cthack.attackDamage) : il faut le personnage touché
+      if (!attack.system.hasDamage) {
+        ui.notifications.warn(game.i18n.format("CTHACK.Defense.noTarget", { attack: attack.name }))
+        return null
+      }
+      // Sans personnage ciblé : un simple jet de dégâts, comme pour un personnage
+      return CombatCard.rollAttackDamage(opponent, attack)
+    }
     // Le token de l'Opposant : celui de la fiche, sinon un token contrôlé, sinon le premier de la scène (tokens non liés compris)
     const tokenDocument = opponent.token ?? canvas.tokens?.controlled.find((t) => t.actor?.id === opponent.id)?.document ?? opponent.getActiveTokens(false, true)[0]
     if (!tokenDocument) {

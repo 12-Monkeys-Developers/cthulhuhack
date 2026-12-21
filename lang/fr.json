@@ -555,6 +555,7 @@
     },
     "Defense": {
       "title": "Utiliser une attaque",
+      "noTarget": "Ciblez le personnage touché par {attack} : il lancera son Dé de vie.",
       "use": "Utiliser contre le personnage ciblé (il fait une Sauvegarde) ; sans cible, lancer les dégâts",
       "save": "Sauvegarde du personnage",
       "advantage": {
