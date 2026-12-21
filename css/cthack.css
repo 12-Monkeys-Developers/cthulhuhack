@@ -153,8 +153,8 @@ a.inline-roll {
   margin-right: 4px;
 }
 .chat-message .message-header .title {
-  font-size: 18px;
-  font-weight: bold;
+  font-size: 16px;
+  font-weight: 600;
   display: inline;
   text-wrap: auto;
 }
@@ -162,7 +162,7 @@ a.inline-roll {
   display: flex;
   flex-direction: row;
   align-items: center;
-  font-weight: bold;
+  font-weight: 600;
 }
 .chat-message .message-header .avatar.pan-to-token:hover img {
   box-shadow: 0 0 6px var(--font-color-primary);
