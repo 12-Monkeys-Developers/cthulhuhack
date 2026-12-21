@@ -4,6 +4,7 @@
 - Chat : nom de l'auteur des messages plus discret, en 16 px demi-gras au lieu de 18 px gras
 - Traduction : « Échec » avec son accent sur les cartes de jet et dans le message de résultat
 - Fiches de personnage et d'adversaire : un chevron après le nom signale les objets, armes, capacités, sorts, conditions et attaques qui ont une description à déplier ; les autres ne s'ouvrent plus pour rien
+- Fiche de personnage : une ressource épuisée n'a plus deux bordures superposées (pointillés et trait plein), y compris avec les modules qui la colorent
 
 7.0.0
 - Le système applique désormais uniquement les règles de la réédition. Le réglage « Cthulhu Hack Réédition » disparaît des réglages : les compétences du personnage sont toujours proposées comme modificateur des jets, comme son métier

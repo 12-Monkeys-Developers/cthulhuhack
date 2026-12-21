@@ -140,7 +140,7 @@
                   {{#if tile.lost}}<span class="tile-max">max {{tile.max}}</span>{{/if}}
                 </a>
               {{else}}
-                <div class="tile is-fixed {{#if tile.lost}}resource-lost{{/if}}" data-die="{{tile.key}}" {{#if tile.tooltip}}data-tooltip="{{tile.tooltip}}" data-tooltip-direction="UP"{{/if}}>
+                <div class="tile is-fixed {{#if tile.lost}}resource-exhausted{{/if}}" data-die="{{tile.key}}" {{#if tile.tooltip}}data-tooltip="{{tile.tooltip}}" data-tooltip-direction="UP"{{/if}}>
                   <img src="{{tile.img}}" alt="{{tile.value}}"/>
                   <span class="tile-label">{{tile.label}}</span>
                   {{#if tile.lost}}<span class="tile-max">max {{tile.max}}</span>{{/if}}
