@@ -6,3 +6,6 @@ node_modules/
 styles/**/*.css
 # Sources (livre de règles)
 /source
+
+# Réglages personnels de Claude Code
+/.claude/

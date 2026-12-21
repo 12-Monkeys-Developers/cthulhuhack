@@ -9,7 +9,8 @@
     "LDBtoYAML": "node ./tools/LDBtoYML.mjs",
     "YMLtoLDB": "node ./tools/YMLtoLDB.mjs",
     "guide": "node ./guide/build-guide.mjs",
-    "format": "prettier --write \"gulpfile.js\" \"cthack.mjs\" \"module/**/*.mjs\" \"tools/*.mjs\" \"styles/**/*.less\""
+    "format": "prettier --write \"gulpfile.js\" \"cthack.mjs\" \"module/**/*.mjs\" \"tools/*.mjs\" \"styles/**/*.less\"",
+    "prepare": "husky"
   },
   "browserslist": [
     "last 3 versions"
@@ -23,6 +24,11 @@
   },
   "devDependencies": {
     "@foundryvtt/foundryvtt-cli": "^1.0.2",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.1",
     "prettier": "^3.9.9"
+  },
+  "lint-staged": {
+    "{gulpfile.js,cthack.mjs,module/**/*.mjs,tools/*.mjs,styles/**/*.less}": "prettier --write"
   }
 }
