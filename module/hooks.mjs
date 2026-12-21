@@ -1,7 +1,6 @@
 import { highlightSuccessFailure } from "./chat.mjs"
 import { configureDiceSoNice } from "./dice.mjs"
 import { Macros } from "./macros.mjs"
-import { SearchChat } from "./applications/research.mjs"
 import { ExhaustedSpell } from "./chat/exhausted-spell.mjs"
 import { CombatCard } from "./chat/combat-card.mjs"
 
@@ -64,11 +63,8 @@ export function registerHooks() {
           else if (type === "save") character.rollSave(value, { rollAdvantage: avantage, askedByGM: true })
         })
       })
-    } // Search feature
-    const typeMessage = data.message.flags.world?.type
-    if (typeMessage === "searchPage") {
-      const highlightBtn = html.querySelector(SearchChat.HIGHLIGHT_BUTTON)
-      if (highlightBtn) SearchChat.activateHighlightButton(highlightBtn, data.message.flags.world.searchPattern)
     }
+    // Results of the search in the chat, before 7.2.0 : the highlight button no longer works
+    if (data.message.flags.world?.type === "searchPage") html.querySelector(".search-chat .search-highlight, .search-chat #highlight")?.remove()
   })
 }

@@ -8,6 +8,7 @@ import { registerHooks } from "./module/hooks.mjs"
 import News from "./module/news.mjs"
 import { setupTextEnrichers } from "./module/enrichers.mjs"
 import { CombatCard } from "./module/chat/combat-card.mjs"
+import { SearchSources } from "./module/utils/search-sources.mjs"
 
 import { SYSTEM } from "./module/config/system.mjs"
 export * from "./module/elements/_module.mjs"
@@ -35,7 +36,13 @@ Hooks.once("init", function () {
 
   game.cthack = {
     macros: Macros,
+    /**
+     * Open the search window and search a text.
+     * @example game.cthack.search("Dozier", { mode: "exact", scopes: ["journals"] })
+     */
+    search: (query, options = {}) => applications.CtHackSearch.open({ query, ...options }),
   }
+  SearchSources.registerHooks()
 
   // Combat without initiative : the GM orders the combatants, the Moments done and the attacks of the opponents are tracked
   CONFIG.Combat.documentClass = documents.CtHackCombat

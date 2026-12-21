@@ -78,16 +78,23 @@
 
   <h3>Search</h3>
   <p>
-    The <strong>Search</strong> button of the Cthulhu Hack tab opens a window where you type a text. The system searches the world's journals, actors and items,
-    including those owned by characters and opponents (not the compendiums), and sends the GMs, and only them, the list of results as links. Above 20 results it asks you to refine your search.
+    The <strong>Search</strong> button of the Cthulhu Hack tab, or the <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>F</kbd> shortcut, opens the search window. The results
+    appear as you type, grouped into journals, actors (with the items they own), items and compendiums, with extracts where the text found is highlighted.
+    Everyone only finds what they are allowed to see.
   </p>
+  <ul>
+    <li><strong>Approximate</strong>: all the words, in any order, with one typing error allowed per word (two for long words); "dozzier" finds "Dozier". A word of three letters or more also finds the words which start with it, and a phrase between quotes must be found as it is. Common words ("the", "of"...) are ignored when there are others.</li>
+    <li><strong>Exact</strong>: the phrase as it is written.</li>
+    <li>In both cases, upper case and accents do not matter. <strong>Names only</strong> limits the search to the names.</li>
+    <li><strong>Compendiums searched</strong>, displayed when the Compendiums box is ticked, chooses the compendiums of journals, actors and items, sorted by system, world or module. An adventure is only searched once imported in the world. The first search in a compendium prepares it for a few moments; only the names and the texts are read.</li>
+  </ul>
   <div class="guide-row">
     <div class="guide-image guide-image-half"><img src="@@img:recherche@@" alt="Search window" /></div>
     <div class="guide-image guide-image-card"><img src="@@img:recherche-resultats@@" alt="Search results" /></div>
   </div>
   <p>
-    The <strong>Highlight the text</strong> button of the message highlights the searched text in journals, for you only and until the page is reloaded. Shortcut: right-clicking the name of a character or an
-    Opponent, on its sheet, searches for that name.
+    Clicking a result opens the document; a journal opens on the page found, with the searched text highlighted. A result can also be dragged into the chat or a journal
+    to create a link there. Shortcut: right-clicking the name of a character or an Opponent, on its sheet, searches for that name.
   </p>
 
   <h3>Release notes</h3>

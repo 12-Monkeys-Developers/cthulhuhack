@@ -785,6 +785,36 @@
     "News": {
       "Alias": "Nouvelles des XII Singes"
     },
+    "Search": {
+      "Title": "Recherche",
+      "Keybinding": "Ouvrir la recherche",
+      "Placeholder": "Texte à rechercher",
+      "Mode": {
+        "label": "Recherche",
+        "fuzzy": "Approchée",
+        "exact": "Exacte",
+        "fuzzyHint": "Tous les mots, dans n'importe quel ordre, avec une faute de frappe tolérée par mot (deux pour les mots longs). Un mot de trois lettres ou plus trouve aussi les mots qui commencent par lui. Une expression entre guillemets doit être présente telle quelle.",
+        "exactHint": "L'expression telle qu'elle est écrite. Les majuscules et les accents ne comptent pas."
+      },
+      "NameOnly": "Noms seulement",
+      "Scope": {
+        "label": "Chercher dans",
+        "journals": "Journaux",
+        "actors": "Acteurs",
+        "items": "Objets",
+        "compendiums": "Compendiums"
+      },
+      "Packs": "Compendiums cherchés",
+      "Indexing": "Préparation de la recherche…",
+      "Empty": "Saisissez le texte à rechercher.",
+      "TooShort": "Saisissez au moins deux lettres.",
+      "NoResults": "Aucun résultat.",
+      "Total": "{count} résultat(s)",
+      "More": "Voir plus",
+      "OpenHint": "Cliquer pour ouvrir, glisser pour créer un lien",
+      "NotFound": "Ce document n'existe plus.",
+      "IndexError": "La recherche n'a pas pu lire certains compendiums : voir la console (F12)."
+    },
     "ReleaseNotes": {
       "Title": "Notes de version",
       "Heading": "Quoi de neuf ?",
@@ -882,23 +912,5 @@
     "SearchName": "Clic droit pour rechercher le nom",
     "Max": "Max : ",
     "saveIntroTextTooltip": "Caractéristique : {value} <br> Adversité : {modificateur}"
-  },
-
-  "SEARCHTOOL": {
-    "WindowTitle": "Rechercher",
-    "ButtonSearch": "Rechercher",
-    "DialogTitle": "Recherche de texte dans les Journaux, Personnages et Objets",
-    "DialogInput": "Texte à rechercher :",
-    "ChatIntro": "Résultat de la recherche",
-    "ChatText": "Texte recherché : ",
-    "OwnedItems": "Objets des personnages et adversaires",
-    "NoResults": "Aucun résultat",
-    "TooManyResults": "Plus de 20 résultats, affinez votre recherche.",
-    "HighlightButton": "Surligner on/off",
-    "HighlightTooltip": "Basculer le surlignage du texte recherché dans les documents",
-    "HighlightedButton": "Ne plus surligner",
-    "HighlightedTooltip": "Ne plus surligner le texte recherché dans les documents",
-    "UnhighlightedButton": "Surligner le texte",
-    "UnhighlightedTooltip": "Surligner le texte recherché dans les documents"
   }
 }

@@ -85,17 +85,23 @@
 
   <h3>La recherche</h3>
   <p>
-    Le bouton <strong>Recherche</strong> de l'onglet Cthulhu Hack ouvre une fenêtre où saisir un texte. Le système cherche dans les journaux, les acteurs et les objets du monde,
-    y compris ceux que portent les personnages et les adversaires (pas dans les compendiums), et envoie, aux MJ seulement, la liste des résultats sous forme de liens. Au-delà de 20 résultats, il vous invite à affiner la recherche.
+    Le bouton <strong>Recherche</strong> de l'onglet Cthulhu Hack, ou le raccourci <kbd>Ctrl</kbd> + <kbd>Maj</kbd> + <kbd>F</kbd>, ouvre la fenêtre de recherche. Les résultats
+    s'affichent pendant la frappe, groupés en journaux, acteurs (avec les objets qu'ils portent), objets et compendiums, avec des extraits où le texte trouvé est surligné.
+    Chacun ne trouve que ce qu'il a le droit de voir.
   </p>
+  <ul>
+    <li><strong>Approchée</strong> : tous les mots, dans n'importe quel ordre, avec une faute de frappe tolérée par mot (deux pour les mots longs) ; « dozzier » trouve « Dozier ». Un mot de trois lettres ou plus trouve aussi les mots qui commencent par lui, et une expression entre guillemets doit être présente telle quelle. Les mots courants (« le », « de »…) sont ignorés quand il y en a d'autres.</li>
+    <li><strong>Exacte</strong> : l'expression telle qu'elle est écrite.</li>
+    <li>Dans les deux cas, les majuscules et les accents ne comptent pas : « eglise » trouve « Église ». <strong>Noms seulement</strong> limite la recherche aux noms.</li>
+    <li><strong>Compendiums cherchés</strong>, affiché quand la case Compendiums est cochée, choisit les compendiums de journaux, d'acteurs et d'objets, rangés par système, monde ou module. Une aventure n'est cherchée qu'une fois importée dans le monde. La première recherche dans un compendium le prépare quelques instants ; seuls les noms et les textes sont lus.</li>
+  </ul>
   <div class="guide-row">
     <div class="guide-image guide-image-half"><img src="@@img:recherche@@" alt="Fenêtre de recherche" /></div>
     <div class="guide-image guide-image-card"><img src="@@img:recherche-resultats@@" alt="Résultats de la recherche" /></div>
   </div>
   <p>
-    Le bouton <strong>Surligner le texte</strong> du message met en évidence le texte cherché dans les journaux, pour vous seul et jusqu'au prochain
-    rechargement de la page. Raccourci : un clic droit sur le nom d'un personnage ou
-    d'un Adversaire, dans sa fiche, cherche ce nom.
+    Un clic sur un résultat ouvre le document ; un journal s'ouvre sur la page trouvée, le texte cherché surligné. Un résultat se glisse aussi dans le chat ou dans un journal
+    pour y créer un lien. Raccourci : un clic droit sur le nom d'un personnage ou d'un Adversaire, dans sa fiche, cherche ce nom.
   </p>
 
   <h3>Les notes de version</h3>

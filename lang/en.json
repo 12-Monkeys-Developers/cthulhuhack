@@ -785,6 +785,36 @@
     "News": {
       "Alias": "News from Les XII Singes"
     },
+    "Search": {
+      "Title": "Search",
+      "Keybinding": "Open the search",
+      "Placeholder": "Text to search",
+      "Mode": {
+        "label": "Search",
+        "fuzzy": "Approximate",
+        "exact": "Exact",
+        "fuzzyHint": "All the words, in any order, with one typing error allowed per word (two for long words). A word of three letters or more also finds the words which start with it. A phrase between quotes must be found as it is.",
+        "exactHint": "The phrase as it is written. Upper case and accents do not matter."
+      },
+      "NameOnly": "Names only",
+      "Scope": {
+        "label": "Search in",
+        "journals": "Journals",
+        "actors": "Actors",
+        "items": "Items",
+        "compendiums": "Compendiums"
+      },
+      "Packs": "Compendiums searched",
+      "Indexing": "Preparing the search…",
+      "Empty": "Type the text to search.",
+      "TooShort": "Type at least two letters.",
+      "NoResults": "No results.",
+      "Total": "{count} result(s)",
+      "More": "Show more",
+      "OpenHint": "Click to open, drag to create a link",
+      "NotFound": "This document no longer exists.",
+      "IndexError": "The search could not read some compendiums: see the console (F12)."
+    },
     "ReleaseNotes": {
       "Title": "Release Notes",
       "Heading": "What's new?",
@@ -882,23 +912,5 @@
     "SearchName": "Right click to search the name",
     "Max": "Max : ",
     "saveIntroTextTooltip": "Caracteristic : {value} <br> Modifier : {modificateur}"
-  },
-
-  "SEARCHTOOL": {
-    "WindowTitle": "Search Tool",
-    "ButtonSearch": "Search",
-    "DialogTitle": "Search for Text in Journals, Characters, Items...",
-    "DialogInput": "Text to search :",
-    "ChatIntro": "Search result",
-    "ChatText": "Searched text: ",
-    "OwnedItems": "Items of characters and opponents",
-    "NoResults": "No result",
-    "TooManyResults": "More than 20 results, refine your search.",
-    "HighlightButton": "Highlight on/off",
-    "HighlightTooltip": "Toggle highlighting of pattern in documents",
-    "HighlightedButton": "Stop highlighting",
-    "HighlightedTooltip": "Toggle off highlighting of pattern in documents",
-    "UnhighlightedButton": "Highlight the text",
-    "UnhighlightedTooltip": "Toggle on highlighting of pattern in documents"
   }
 }

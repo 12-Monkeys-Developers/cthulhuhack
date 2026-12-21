@@ -1,0 +1,35 @@
+<section class="search-results" aria-live="polite">
+  {{#if (eq status "indexing")}}
+    <p class="search-status"><i class="fa-solid fa-spinner fa-spin" inert></i> {{localize "CTHACK.Search.Indexing"}}</p>
+  {{else if (eq status "empty")}}
+    <p class="search-status">{{localize "CTHACK.Search.Empty"}}</p>
+  {{else if (eq status "tooShort")}}
+    <p class="search-status">{{localize "CTHACK.Search.TooShort"}}</p>
+  {{else if (eq status "none")}}
+    <p class="search-status">{{localize "CTHACK.Search.NoResults"}}</p>
+  {{else}}
+    <p class="search-total">{{localize "CTHACK.Search.Total" count=total}}</p>
+    {{#each groups as |group|}}
+      <section class="search-group">
+        <h3><i class="{{group.icon}}" inert></i> {{localize group.label}} <span class="search-count">{{group.count}}</span></h3>
+        <ol>
+          {{#each group.results as |result|}}
+            <li class="search-result" data-uuid="{{result.uuid}}" data-document-name="{{result.documentName}}" draggable="true">
+              <a class="search-result-title" data-action="openResult" data-tooltip="{{localize 'CTHACK.Search.OpenHint'}}">
+                <i class="{{result.icon}}" inert></i>
+                <span class="search-result-name">{{result.name}}</span>
+                {{#if result.path}}<span class="search-result-path">{{result.path}}</span>{{/if}}
+              </a>
+              {{#each result.snippets as |snippet|}}
+                <p class="search-snippet">{{{snippet}}}</p>
+              {{/each}}
+            </li>
+          {{/each}}
+        </ol>
+        {{#if group.more}}
+          <button type="button" class="search-more" data-action="showMore" data-group="{{group.key}}">{{localize "CTHACK.Search.More"}}</button>
+        {{/if}}
+      </section>
+    {{/each}}
+  {{/if}}
+</section>

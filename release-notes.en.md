@@ -1,5 +1,15 @@
 <!-- Release notes displayed to the GM in Foundry. English version of release-notes.md, which explains the format. -->
 
+# 7.2.0
+
+## Search
+
+- **New search window**: Search button of the Cthulhu Hack tab, or Ctrl + Shift + F. The results appear as you type, with extracts where the text found is highlighted.
+- **Approximate or exact**: the approximate search allows typing errors ("dozzier" finds "Dozier"); upper case and accents never matter.
+- **Journals, actors, items and compendiums**: tick where to search and choose the compendiums. An adventure is searched once imported in the world.
+- **A click opens the result**: a journal opens on the right page, with the text highlighted. Drag a result to create a link.
+- **For everyone**: players can use it, and only find what they are allowed to see.
+
 # 7.0.0
 
 > **Before you play:** back up your world, then also update your Cthulhu Hack modules. The elements already in your world keep their texts and settings: take them again from the compendiums to get what is new.

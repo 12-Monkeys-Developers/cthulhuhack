@@ -1,5 +1,5 @@
 import { CtHackDocumentSheetMixin } from "../api/_module.mjs"
-import { SearchChat } from "../research.mjs"
+import CtHackSearch from "../search.mjs"
 import { createDieMenu, getDieMenuItems } from "../die-menu.mjs"
 import { hasSizeStatus, toggleEquipped } from "../item-actions.mjs"
 
@@ -317,10 +317,7 @@ export default class CtHackActorSheet extends CtHackDocumentSheetMixin(sheets.Ac
    * @param {HTMLElement} target   The capturing HTML element which defined a [data-action]
    */
   static async #onSearchName(event, target) {
-    const name = target.dataset.name
-    let search = await new SearchChat().create(name)
-    await search.searchWorld()
-    await search.display()
+    await CtHackSearch.open({ query: target.dataset.name, mode: "exact" })
   }
 
   /**

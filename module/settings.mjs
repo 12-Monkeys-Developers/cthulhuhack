@@ -1,3 +1,5 @@
+import CtHackSearch from "./applications/search.mjs"
+
 export const registerSystemSettings = function () {
   /**
    * Revised option
@@ -216,12 +218,32 @@ export const registerSystemSettings = function () {
     type: Object,
     default: { left: 110, top: 100, isOpen: false },
   })
+
+  /**
+   * Search window : mode, kinds of documents and compendiums searched, kept for each user.
+   */
+  game.settings.register("cthack", "searchOptions", {
+    name: "Options of the search window",
+    scope: "user",
+    config: false,
+    type: Object,
+    default: { mode: "fuzzy", nameOnly: false, scopes: { journals: true, actors: true, items: true, compendiums: true }, excludedPacks: [] },
+  })
 }
 
 /**
  * Keyboard shortcuts, which each user can change in the controls of Foundry
  */
 export const registerSystemKeybindings = function () {
+  game.keybindings.register("cthack", "search", {
+    name: "CTHACK.Search.Keybinding",
+    editable: [{ key: "KeyF", modifiers: ["Control", "Shift"] }],
+    onDown: () => {
+      CtHackSearch.open()
+      return true
+    },
+  })
+
   game.keybindings.register("cthack", "gmManager", {
     name: "CTHACK.Manager.Keybinding",
     editable: [{ key: "KeyG", modifiers: ["Alt"] }],

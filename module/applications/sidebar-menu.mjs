@@ -1,7 +1,7 @@
 const { HandlebarsApplicationMixin } = foundry.applications.api
 const { AbstractSidebarTab } = foundry.applications.sidebar
 import ReleaseNotes from "./release-notes.mjs"
-import { SearchDialog } from "../applications/research.mjs"
+import CtHackSearch from "./search.mjs"
 
 export default class CtHackSidebarMenu extends HandlebarsApplicationMixin(AbstractSidebarTab) {
   /** @inheritDoc */
@@ -31,7 +31,7 @@ export default class CtHackSidebarMenu extends HandlebarsApplicationMixin(Abstra
         if (!foundry.applications.instances.has("cthack-application-manager")) game.system.applicationManager.render({ force: true })
         break
       case "search":
-        await SearchDialog.open()
+        await CtHackSearch.open()
         break
       case "release-notes":
         if (!foundry.applications.instances.has("cthack-release-notes")) await ReleaseNotes.displayAll()

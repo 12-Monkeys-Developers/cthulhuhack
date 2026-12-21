@@ -6,6 +6,16 @@
   Ce fichier s'adresse aux MJ et aux joueurs : CHANGELOG.md reste le journal complet.
 -->
 
+# 7.2.0
+
+## Recherche
+
+- **Nouvelle fenêtre de recherche** : bouton Recherche de l'onglet Cthulhu Hack, ou Ctrl + Maj + F. Les résultats s'affichent pendant la frappe, avec des extraits où le texte trouvé est surligné.
+- **Approchée ou exacte** : la recherche approchée tolère les fautes de frappe (« dozzier » trouve « Dozier ») ; les majuscules et les accents ne comptent jamais.
+- **Journaux, acteurs, objets et compendiums** : cochez où chercher et choisissez les compendiums. Une aventure est cherchée une fois importée dans le monde.
+- **Un clic ouvre le résultat** : un journal s'ouvre sur la bonne page, le texte surligné. Glissez un résultat pour créer un lien.
+- **Pour tous** : les joueurs peuvent l'utiliser, et ne trouvent que ce qu'ils ont le droit de voir.
+
 # 7.0.0
 
 > **Avant de jouer :** sauvegardez votre monde, puis mettez aussi à jour vos modules Cthulhu Hack. Les éléments déjà présents dans votre monde gardent leurs textes et leurs réglages : reprenez-les des compendiums pour profiter des nouveautés.
