@@ -1,6 +1,6 @@
 7.0.1
 - Nom d'un nouveau document accordé avec son type : « Nouvelle arme », « Nouvel objet », « Nouvel adversaire »… au lieu de « Nouveau arme », depuis la fiche comme depuis l'onglet Acteurs ou Objets
-- Fiches de personnage et d'adversaire : les boutons Description et Notes sont en pointillé, avec l'infobulle « Description (aucune) » ou « Notes (aucune) », quand la description ou les notes sont vides
+- Fiches de personnage et d'adversaire : les boutons Description et Notes sont en pointillé, avec l'infobulle « Description (aucune) » ou « Notes (aucune) », quand la description ou les notes sont vides, y compris quand la page est affichée
 - Chat : nom de l'auteur des messages plus discret, en 16 px demi-gras au lieu de 18 px gras
 - Traduction : « Échec » avec son accent sur les cartes de jet et dans le message de résultat
 

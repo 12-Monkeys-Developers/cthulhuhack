@@ -1272,6 +1272,9 @@ a.inline-roll {
 .cthack.sheet.actor .sheet-views [data-tab].is-empty {
   border-style: dashed;
 }
+.cthack.sheet.actor .sheet-views [data-tab].active.is-empty {
+  border-color: currentColor;
+}
 .cthack.sheet.actor .tab.text-page.active {
   display: flex;
   flex-direction: column;

@@ -214,6 +214,10 @@
       &.is-empty {
         border-style: dashed;
       }
+      // Page affichée et vide : la bordure prend la couleur de l'icône, sinon elle se confond avec le fond
+      &.active.is-empty {
+        border-color: currentColor;
+      }
     }
   }
 
