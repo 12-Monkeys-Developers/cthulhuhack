@@ -1,3 +1,6 @@
+7.2.1
+- Fenêtre de recherche : un peu plus large, les quatre cases « Chercher dans » tiennent sur une ligne ; plus d'espaces en trop dans le nombre de compendiums cherchés
+
 7.2.0
 - Nouvelle fenêtre de recherche, à la place des résultats envoyés dans le chat : bouton Recherche de l'onglet Cthulhu Hack ou Ctrl + Maj + F. Recherche approchée (fautes de frappe tolérées, débuts de mots, expressions entre guillemets) ou exacte, sans tenir compte des majuscules ni des accents, dans les journaux, les acteurs et leurs objets, les objets et les compendiums choisis (seuls leurs noms et textes sont lus, sans charger les documents). Résultats pendant la frappe, groupés, avec des extraits surlignés ; un clic ouvre le document, un journal sur la page trouvée avec le texte surligné, et un résultat se glisse pour créer un lien. Ouverte à tous : chacun ne trouve que ce qu'il peut voir, sans les blocs secrets ni les pages cachées. Une aventure n'est cherchée qu'une fois importée dans le monde. Macros : `game.cthack.search("texte", { mode, scopes })`. Le bouton Surligner des anciens messages de recherche disparaît
 

@@ -37,8 +37,7 @@
     <div class="search-packs {{#if packsOpen}}open{{/if}}" {{#unless options.scopes.compendiums}}hidden{{/unless}}>
       <button type="button" class="search-packs-toggle" data-action="togglePacks">
         <i class="fa-solid fa-chevron-right" inert></i>
-        {{localize "CTHACK.Search.Packs"}}
-        (<span class="search-packs-count">{{packsSelected}}</span>/{{packsTotal}})
+        <span>{{localize "CTHACK.Search.Packs"}} (<span class="search-packs-count">{{packsSelected}}</span>/{{packsTotal}})</span>
       </button>
       <div class="search-packs-list">
         {{#each packs as |group|}}

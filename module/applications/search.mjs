@@ -40,7 +40,7 @@ export default class CtHackSearch extends HandlebarsApplicationMixin(Application
   static DEFAULT_OPTIONS = {
     id: "cthack-search",
     classes: ["cthack", "cthack-search", "themed", "theme-dark"],
-    position: { width: 560, height: 680 },
+    position: { width: 600, height: 680 },
     window: {
       title: "CTHACK.Search.Title",
       icon: "fa-solid fa-magnifying-glass",
